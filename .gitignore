@@ -1,0 +1,6 @@
+# Private inputs and everything derived from them. Only docs/ is published.
+data/
+__pycache__/
+*.pyc
+.claude/settings.local.json
+.env

@@ -1,0 +1,138 @@
+// Page smoke test: runs docs/app.js against docs/data/site.json in a small DOM
+// stub, renders every tab, clicks every control, opens every pod, and exits 1
+// on any exception or on a tab that renders nothing.
+// Usage: node tests/smoke.js docs
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const dir = process.argv[2] || 'docs';
+const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+const data = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'site.json'), 'utf8'));
+
+class Node_ {
+  constructor(tag) {
+    this.tagName = (tag || '').toUpperCase(); this.children = []; this.parent = null; this.attrs = {};
+    this.listeners = {}; this.style = {}; this.dataset = {}; this._text = ''; this.value = ''; this.checked = false;
+    const self = this;
+    this.classList = {
+      add: (c) => { const s = new Set(self.className.split(' ').filter(Boolean)); s.add(c); self.className = [...s].join(' '); },
+      remove: (c) => { self.className = self.className.split(' ').filter((x) => x && x !== c).join(' '); },
+      toggle: (c, on) => { if (on === undefined) on = !self.classList.contains(c); on ? self.classList.add(c) : self.classList.remove(c); },
+      contains: (c) => self.className.split(' ').includes(c),
+    };
+  }
+  get className() { return this.attrs.class || ''; }
+  set className(v) { this.attrs.class = v; }
+  get id() { return this.attrs.id || ''; }
+  set id(v) { this.attrs.id = v; }
+  get textContent() { return this._text + this.children.map((c) => c.textContent).join(''); }
+  set textContent(v) { this.children = []; this._text = String(v); }
+  get options() { return this.children.filter((c) => c.tagName === 'OPTION'); }
+  get clientWidth() { return 900; }
+  get offsetWidth() { return 200; }
+  get offsetHeight() { return 80; }
+  setAttribute(k, v) { this.attrs[k] = String(v); if (k.startsWith('data-')) this.dataset[k.slice(5)] = String(v); if (k === 'value') this.value = String(v); if (k === 'checked') this.checked = true; }
+  getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+  removeAttribute(k) { delete this.attrs[k]; }
+  append(...kids) { for (const k of kids) { const n = typeof k === 'string' ? Object.assign(new Node_('#text'), { _text: k }) : k; n.parent = this; this.children.push(n); } }
+  appendChild(n) { this.append(n); return n; }
+  replaceChildren(...kids) { this.children = []; this._text = ''; this.append(...kids); }
+  addEventListener(t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); }
+  removeEventListener() {}
+  dispatch(t, ev = {}) { for (const f of this.listeners[t] || []) f(Object.assign({ clientX: 10, clientY: 10, target: this }, ev)); if (t === 'change' && this.onchange) this.onchange(ev); }
+  click() { this.dispatch('click'); }
+  getBoundingClientRect() { return { left: 0, top: 0, width: 900, height: 300 }; }
+  scrollIntoView() {}
+  all() { const out = []; const walk = (n) => { for (const c of n.children) { out.push(c); walk(c); } }; walk(this); return out; }
+  matches(sel) {
+    const m = sel.match(/^([a-z0-9]*)((?:\.[\w-]+)*)$/i);
+    if (!m) return false;
+    if (m[1] && this.tagName !== m[1].toUpperCase()) return false;
+    const cls = m[2].split('.').filter(Boolean);
+    return cls.every((c) => this.classList.contains(c));
+  }
+  querySelectorAll(sel) {
+    const parts = sel.trim().split(/\s+/);
+    let set = [this];
+    for (const p of parts) set = [...new Set(set.flatMap((n) => n.all().filter((x) => x.matches(p))))];
+    return set;
+  }
+  querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+}
+
+// build the static skeleton from index.html: every element with an id, plus nav buttons and sections
+const body = new Node_('body');
+const byId = {};
+function mk(tag, attrs) { const n = new Node_(tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; }
+const nav = mk('nav', { class: 'tabs' });
+body.append(nav);
+for (const m of html.matchAll(/<button role="tab" data-tab="(\w+)"[^>]*>/g)) nav.append(mk('button', { 'data-tab': m[1] }));
+for (const m of html.matchAll(/<section class="tab[^"]*" id="([\w-]+)">([\s\S]*?)<\/section>/g)) {
+  const s = mk('section', { class: 'tab', id: m[1] }); body.append(s); byId[m[1]] = s;
+  for (const k of m[2].matchAll(/<(\w+)[^>]*\bid="([\w-]+)"/g)) {
+    if (k[2] === 'seg-exp') continue;
+    const n = mk(k[1] === 'select' ? 'select' : 'div', { id: k[2] }); byId[k[2]] = n; s.append(n);
+  }
+}
+const segExp = mk('div', { id: 'seg-exp', class: 'seg' });
+for (const v of ['dk', 'ud', 'all']) segExp.append(mk('button', { 'data-v': v }));
+byId['seg-exp'] = segExp; byId['tab-exposures'].append(segExp);
+for (const m of html.matchAll(/id="([\w-]+)"/g)) {
+  if (!byId[m[1]]) { const n = mk(m[1].includes('select') ? 'select' : 'div', { id: m[1] }); byId[m[1]] = n; body.append(n); }
+}
+const document = {
+  getElementById: (id) => byId[id] || null,
+  querySelectorAll: (s) => body.querySelectorAll(s),
+  querySelector: (s) => body.querySelector(s),
+  createElement: (t) => new Node_(t),
+  createElementNS: (ns, t) => new Node_(t),
+  createTextNode: (s) => Object.assign(new Node_('#text'), { _text: s }),
+  documentElement: new Node_('html'),
+  body,
+};
+const errors = [];
+const ctx = {
+  document, console, Node: Node_, JSON, Math, Date, Map, Set, Promise, Object, Array, String, Number, isFinite,
+  localStorage: { getItem() { return null; }, setItem() {} },
+  location: { hash: '' }, history: { replaceState() {} },
+  getComputedStyle: () => ({ getPropertyValue: () => '#123456' }),
+  matchMedia: () => ({ matches: false }),
+  setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
+  innerWidth: 1200, innerHeight: 800, addEventListener() {},
+  fetch: async () => ({ json: async () => data }),
+};
+ctx.window = ctx;
+vm.createContext(ctx);
+const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
+
+(async () => {
+  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawUdPod, rendered };', ctx, { filename: 'app.js' }); }
+  catch (e) { errors.push('load: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+  await new Promise((r) => setImmediate(r));
+  await new Promise((r) => setImmediate(r));
+  const T = ctx.__T;
+  const counts = {};
+  const run = (label, f) => { try { f(); } catch (e) { errors.push(label + ': ' + e.stack.split('\n').slice(0, 3).join(' | ')); } };
+  if (T) {
+    for (const name of Object.keys(T.TABS)) {
+      run('tab ' + name, () => T.activate(name));
+      run('tab rerender ' + name, () => T.TABS[name]());
+      const sec = byId['tab-' + name];
+      counts[name] = { nodes: sec.all().length, rows: sec.all().filter((n) => n.tagName === 'TR').length, svgs: sec.all().filter((n) => n.tagName === 'SVG').length };
+      if (counts[name].nodes < (name === 'method' ? 5 : 20)) errors.push(`tab ${name} rendered almost nothing (${counts[name].nodes} nodes)`);
+      // click every table header and every button / hover every hit area
+      run('interact ' + name, () => {
+        for (const th of sec.all().filter((n) => n.tagName === 'TH').slice(0, 40)) th.click();
+        for (const b of sec.all().filter((n) => n.tagName === 'BUTTON')) b.click();
+        for (const r of sec.all().filter((n) => n.tagName === 'RECT').slice(0, 60)) { r.dispatch('pointermove'); r.dispatch('pointerleave'); }
+        for (const s of sec.all().filter((n) => n.tagName === 'SELECT')) { if (s.options[1]) { s.value = s.options[1].value; s.dispatch('change'); } }
+        for (const i of sec.all().filter((n) => n.tagName === 'INPUT')) { i.value = 'a'; i.dispatch('input'); i.value = ''; i.dispatch('input'); }
+      });
+    }
+    for (const b of segExp.children) run('exposure mode ' + b.dataset.v, () => b.click());
+    run('all DK pods', () => { for (const p of data.pods) T.openPod(p.id); });
+    run('all UD pods', () => { for (const p of data.ud.pods) T.drawUdPod(p); });
+  } else errors.push('app did not expose its functions');
+  console.log(JSON.stringify({ errors, counts }, null, 1));
+  if (errors.length) { console.error('SMOKE TEST FAILED'); process.exit(1); }
+  console.log('smoke test passed');
+})();

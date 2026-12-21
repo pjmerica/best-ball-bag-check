@@ -1,0 +1,82 @@
+"""Rebuild everything: fresh nflverse stats, every build step, then the page smoke test.
+
+    py build/run_all.py                 # full rebuild
+    py build/run_all.py --no-download   # use the nflverse files already in data/nflverse
+    py build/run_all.py --no-bbmdb      # skip the bbmdb.com fetch (keeps the last copy)
+    py build/run_all.py --copy-downloads  # first copy new milly / roster exports from Downloads
+
+Writes docs/data/site.json. Commit and push docs/ afterwards.
+"""
+import argparse
+import glob
+import os
+import shutil
+import subprocess
+import sys
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import DOWNLOADS, NFLVERSE, RAW, ROOT, SEASON  # noqa: E402
+
+UA = 'bestball-portfolio-analysis/1.0 (personal research; low volume)'
+SOURCES = {
+    f'stats_player_week_{SEASON}.csv':
+        f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{SEASON}.csv',
+    'games.csv': 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
+}
+STEPS = ['load_dk', 'history', 'enrich_dk', 'score_dk', 'sim', 'ud', 'fetch_bbmdb', 'analyze']
+
+
+def download():
+    os.makedirs(NFLVERSE, exist_ok=True)
+    for name, url in SOURCES.items():
+        req = urllib.request.Request(url, headers={'User-Agent': UA})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = r.read()
+        if len(data) < 10_000:
+            raise SystemExit(f'{name}: only {len(data)} bytes from {url}; refusing to overwrite')
+        tmp = os.path.join(NFLVERSE, name + '.part')
+        with open(tmp, 'wb') as f:
+            f.write(data)
+        os.replace(tmp, os.path.join(NFLVERSE, name))
+        print(f'downloaded {name} ({len(data) / 1e6:.1f} MB)')
+
+
+def copy_downloads():
+    """Copy milly portfolio exports and DK roster exports that data/raw doesn't have yet."""
+    n = 0
+    for pat in ('milly_portfolio*.json', 'dk_bb_my_rosters_*.csv'):
+        for src in glob.glob(os.path.join(DOWNLOADS, pat)):
+            dst = os.path.join(RAW, os.path.basename(src))
+            if not os.path.exists(dst):
+                shutil.copy2(src, dst)
+                n += 1
+                print('copied', os.path.basename(src))
+    print(f'{n} new export(s) copied from Downloads')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--no-download', action='store_true')
+    ap.add_argument('--no-bbmdb', action='store_true')
+    ap.add_argument('--copy-downloads', action='store_true')
+    a = ap.parse_args()
+
+    if a.copy_downloads:
+        copy_downloads()
+    if not a.no_download:
+        download()
+    here = os.path.dirname(os.path.abspath(__file__))
+    for step in STEPS:
+        if step == 'fetch_bbmdb' and a.no_bbmdb:
+            print('-- skipping fetch_bbmdb')
+            continue
+        print(f'-- {step}', flush=True)
+        subprocess.run([sys.executable, os.path.join(here, step + '.py')], cwd=ROOT, check=True)
+    print('-- smoke test', flush=True)
+    subprocess.run(['node', os.path.join(ROOT, 'tests', 'smoke.js'), os.path.join(ROOT, 'docs')], cwd=ROOT, check=True)
+    print('done: docs/data/site.json rebuilt')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,966 @@
+/* Best Ball Bag Check - renders docs/data/site.json. No external libraries. */
+'use strict';
+
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+let D = null;
+const rendered = {};
+
+// ------------------------------------------------------------------ formatting
+const isNum = (v) => typeof v === 'number' && isFinite(v);
+const f1 = (v) => (isNum(v) ? v.toFixed(1) : '–');
+const f0 = (v) => (isNum(v) ? Math.round(v).toLocaleString() : '–');
+const pct = (v, d = 1) => (isNum(v) ? v.toFixed(d) + '%' : '–');
+const sgn = (v, d = 1) => (isNum(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d) : '–');
+const money = (v) => (isNum(v) ? '$' + Math.round(v).toLocaleString() : '–');
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function el(tag, attrs = {}, kids = []) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null) continue;
+    if (k === 'text') e.textContent = v;
+    else if (k === 'cls') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of [].concat(kids)) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+}
+function svg(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  if (parent) parent.append(e);
+  return e;
+}
+function text(parent, x, y, s, attrs = {}) {
+  const t = svg('text', Object.assign({ x, y }, attrs), parent);
+  t.textContent = s;
+  return t;
+}
+
+// ------------------------------------------------------------------ tooltip
+const tip = () => $('tip');
+function showTip(evt, title, rows) {
+  const t = tip();
+  t.replaceChildren();
+  if (title) t.append(el('div', { cls: 't-title', text: title }));
+  for (const r of rows) {
+    const row = el('div', { cls: 't-row' });
+    if (r.color) { const k = el('span', { cls: 't-key' }); k.style.background = r.color; row.append(k); }
+    row.append(el('b', { text: r.value }));
+    if (r.label) row.append(el('span', { text: r.label }));
+    t.append(row);
+  }
+  t.style.display = 'block';
+  const pad = 14;
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  const w = t.offsetWidth, h = t.offsetHeight;
+  if (x + w > window.innerWidth - 8) x = evt.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = evt.clientY - h - pad;
+  t.style.left = x + 'px';
+  t.style.top = y + 'px';
+}
+const hideTip = () => { tip().style.display = 'none'; };
+
+function legend(id, items) {
+  const L = $(id);
+  if (!L) return;
+  L.replaceChildren();
+  for (const it of items) {
+    const i = el('i', { cls: it.kind || '' });
+    if (it.kind !== 'dash') i.style.background = it.color;
+    L.append(el('span', {}, [i, it.name]));
+  }
+}
+
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo || 1;
+  const step0 = Math.pow(10, Math.floor(Math.log10(span / n)));
+  const err = (span / n) / step0;
+  const step = step0 * (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+// ------------------------------------------------------------------ charts
+/* Horizontal grouped bars. opts: cats[], series[{name,color,values[]}], fmt, ref{value,label}, tip(ci) */
+function hbars(container, o) {
+  const box = typeof container === 'string' ? $(container) : container;
+  box.replaceChildren();
+  const W = Math.max(box.clientWidth, 320);
+  const ns = o.series.length;
+  const barH = o.barH || (ns > 2 ? 10 : 14);
+  const gap = 2;
+  const rowH = ns * barH + (ns - 1) * gap + 12;
+  const labelW = Math.min(o.labelW || 170, W * 0.38);
+  const right = 54;
+  const top = 6;
+  const H = top + o.cats.length * rowH + 22;
+  const vals = o.series.flatMap((s) => s.values).filter(isNum);
+  let lo = Math.min(0, ...vals, o.ref ? o.ref.value : 0);
+  let hi = Math.max(0, ...vals, o.ref ? o.ref.value : 0);
+  if (o.domain) { lo = o.domain[0]; hi = o.domain[1]; }
+  const ticks = niceTicks(lo, hi, 4);
+  lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+  const neg = lo < 0 ? 48 : 0; // room for value labels left of negative bars
+  const x = (v) => labelW + neg + ((v - lo) / (hi - lo)) * (W - labelW - neg - right);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'bar chart' });
+  for (const t of ticks) {
+    svg('line', { x1: x(t), x2: x(t), y1: top, y2: H - 20, class: 'grid' }, s);
+    text(s, x(t), H - 6, o.tickFmt ? o.tickFmt(t) : t, { 'text-anchor': 'middle' });
+  }
+  o.cats.forEach((c, ci) => {
+    const y0 = top + ci * rowH + 6;
+    text(s, labelW - 8, y0 + (rowH - 12) / 2 + 4, c, { 'text-anchor': 'end', class: 'cat' });
+    o.series.forEach((se, si) => {
+      const v = se.values[ci];
+      if (!isNum(v)) return;
+      const y = y0 + si * (barH + gap);
+      const a = x(0), b = x(v);
+      const xL = Math.min(a, b), w = Math.max(Math.abs(b - a), 1);
+      const r = Math.min(4, w / 2, barH / 2);
+      // rounded data end, square at baseline
+      const d = v >= 0
+        ? `M${xL},${y}h${w - r}a${r},${r} 0 0 1 ${r},${r}v${barH - 2 * r}a${r},${r} 0 0 1 -${r},${r}h-${w - r}z`
+        : `M${xL + w},${y}h-${w - r}a${r},${r} 0 0 0 -${r},${r}v${barH - 2 * r}a${r},${r} 0 0 0 ${r},${r}h${w - r}z`;
+      const p = svg('path', { d, fill: se.color, class: 'mark' }, s);
+      const lab = (o.fmt || f1)(v);
+      text(s, v >= 0 ? b + 5 : b - 5, y + barH / 2 + 4, lab, { 'text-anchor': v >= 0 ? 'start' : 'end', class: 'val' });
+      const hit = svg('rect', { x: labelW, y: y - 1, width: W - labelW, height: barH + 2, class: 'hit' }, s);
+      const on = (e) => {
+        p.classList.add('hl');
+        const rows = o.series.map((ss) => ({ color: ss.color, value: (o.fmt || f1)(ss.values[ci]), label: ss.name }));
+        showTip(e, c, rows.concat(o.tip ? o.tip(ci) : []));
+      };
+      hit.addEventListener('pointermove', on);
+      hit.addEventListener('pointerleave', () => { p.classList.remove('hl'); hideTip(); });
+    });
+  });
+  svg('line', { x1: x(0), x2: x(0), y1: top, y2: H - 20, class: 'axis' }, s);
+  if (o.ref) {
+    svg('line', { x1: x(o.ref.value), x2: x(o.ref.value), y1: top - 2, y2: H - 20, class: 'ref' }, s);
+    text(s, x(o.ref.value) + 4, top + 8, o.ref.label, { class: 'ref-label' });
+  }
+  box.append(s);
+}
+
+/* Vertical columns (histograms). opts: cats[], series[{name,color,values}], refs[{at (index, fractional ok), label}] */
+function columns(container, o) {
+  const box = typeof container === 'string' ? $(container) : container;
+  box.replaceChildren();
+  const W = Math.max(box.clientWidth, 320);
+  const H = o.height || 240;
+  const L = 44, R = 12, T = 20, B = 34;
+  const ns = o.series.length;
+  const n = o.cats.length;
+  const band = (W - L - R) / n;
+  const bw = Math.min(24, (band - 2 * ns) / ns);
+  const vals = o.series.flatMap((s) => s.values).filter(isNum);
+  const hi = Math.max(...vals, 0) * 1.08 || 1;
+  const ticks = niceTicks(0, hi, 4);
+  const top = Math.max(hi, ticks[ticks.length - 1]);
+  const y = (v) => T + (1 - v / top) * (H - T - B);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'column chart' });
+  for (const t of ticks) {
+    svg('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), class: 'grid' }, s);
+    text(s, L - 6, y(t) + 4, o.yFmt ? o.yFmt(t) : t.toLocaleString(), { 'text-anchor': 'end' });
+  }
+  const every = Math.ceil(n / Math.floor((W - L - R) / 46));
+  o.cats.forEach((c, i) => {
+    const cx = L + band * i + band / 2;
+    if (i % every === 0) text(s, cx, H - B + 16, c, { 'text-anchor': 'middle' });
+    o.series.forEach((se, si) => {
+      const v = se.values[i];
+      if (!isNum(v) || v <= 0) return;
+      const x0 = cx - (ns * bw + (ns - 1) * 2) / 2 + si * (bw + 2);
+      const h = y(0) - y(v);
+      const r = Math.min(4, bw / 2, h);
+      svg('path', { d: `M${x0},${y(0)}v-${h - r}a${r},${r} 0 0 1 ${r},-${r}h${bw - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${h - r}z`, fill: se.color, class: 'mark' }, s);
+    });
+    const hit = svg('rect', { x: L + band * i, y: T, width: band, height: H - T - B, class: 'hit' }, s);
+    hit.addEventListener('pointermove', (e) => showTip(e, o.tipTitle ? o.tipTitle(i) : c,
+      o.series.map((se) => ({ color: se.color, value: (o.fmt || f0)(se.values[i]), label: se.name }))));
+    hit.addEventListener('pointerleave', hideTip);
+  });
+  svg('line', { x1: L, x2: W - R, y1: y(0), y2: y(0), class: 'axis' }, s);
+  (o.refs || []).forEach((rf, k) => {
+    const xx = L + band * rf.at + band / 2;
+    svg('line', { x1: xx, x2: xx, y1: T - 6, y2: y(0), class: 'ref' }, s);
+    text(s, xx + (rf.left ? -4 : 4), T - 8 + k * 14, rf.label, { class: 'ref-label', 'text-anchor': rf.left ? 'end' : 'start' });
+  });
+  if (o.xLabel) text(s, (L + W - R) / 2, H - 2, o.xLabel, { 'text-anchor': 'middle' });
+  box.append(s);
+}
+
+/* Lines with crosshair. opts: x[], series[{name,color,values}], ref{value,label}, yFmt, fmt */
+function lines(container, o) {
+  const box = typeof container === 'string' ? $(container) : container;
+  box.replaceChildren();
+  const W = Math.max(box.clientWidth, 320);
+  const H = o.height || 240;
+  const L = 46, R = o.endLabels ? 96 : 16, T = 14, B = 30;
+  const vals = o.series.flatMap((s) => s.values).filter(isNum).concat(o.ref ? [o.ref.value] : []);
+  let lo = o.yMin != null ? o.yMin : Math.min(...vals);
+  let hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.08 || 1;
+  if (o.yMin == null) lo -= pad;
+  hi += pad;
+  const ticks = niceTicks(lo, hi, 4);
+  lo = Math.min(lo, ticks[0]);
+  const xs = o.x;
+  const x = (i) => L + (i / (xs.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'line chart' });
+  for (const t of ticks) {
+    if (t < lo || t > hi) continue;
+    svg('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), class: 'grid' }, s);
+    text(s, L - 6, y(t) + 4, o.yFmt ? o.yFmt(t) : t, { 'text-anchor': 'end' });
+  }
+  xs.forEach((v, i) => text(s, x(i), H - 10, v, { 'text-anchor': 'middle' }));
+  if (o.ref) {
+    svg('line', { x1: L, x2: W - R, y1: y(o.ref.value), y2: y(o.ref.value), class: 'ref' }, s);
+    text(s, L + 4, y(o.ref.value) - 5, o.ref.label, { class: 'ref-label' });
+  }
+  for (const se of o.series) {
+    let d = '';
+    se.values.forEach((v, i) => { if (isNum(v)) d += (d ? 'L' : 'M') + x(i) + ',' + y(v); });
+    svg('path', { d, fill: 'none', stroke: se.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, s);
+    const li = se.values.map(isNum).lastIndexOf(true);
+    if (li >= 0) {
+      svg('circle', { cx: x(li), cy: y(se.values[li]), r: 4, fill: se.color, stroke: cssVar('--surface'), 'stroke-width': 2 }, s);
+      if (o.endLabels) text(s, x(li) + 8, y(se.values[li]) + 4, se.name, { class: 'val' });
+    }
+  }
+  const cross = svg('line', { y1: T, y2: H - B, class: 'axis', visibility: 'hidden' }, s);
+  const hit = svg('rect', { x: L, y: T, width: W - L - R, height: H - T - B, class: 'hit' }, s);
+  hit.addEventListener('pointermove', (e) => {
+    const rect = s.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * W;
+    const i = Math.max(0, Math.min(xs.length - 1, Math.round(((px - L) / (W - L - R)) * (xs.length - 1))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    showTip(e, (o.xName || '') + xs[i], o.series.map((se) => ({ color: se.color, value: (o.fmt || f1)(se.values[i]), label: se.name })));
+  });
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+  box.append(s);
+}
+
+/* Scatter with nearest-point hover. opts: points[{x,y,label,rows[]}], xLabel, yLabel, refX, refY */
+function scatter(container, o) {
+  const box = typeof container === 'string' ? $(container) : container;
+  box.replaceChildren();
+  const W = Math.max(box.clientWidth, 320);
+  const H = o.height || 300;
+  const L = 46, R = 14, T = o.yLabel ? 24 : 12, B = 40;
+  const xsV = o.points.map((p) => p.x), ysV = o.points.map((p) => p.y);
+  const xt = niceTicks(Math.min(...xsV, 0), Math.max(...xsV, 0), 5);
+  const yt = niceTicks(Math.min(...ysV, 0), Math.max(...ysV, 0), 5);
+  const [x0, x1] = [Math.min(xt[0], ...xsV), Math.max(xt[xt.length - 1], ...xsV)];
+  const [y0, y1] = [Math.min(yt[0], ...ysV), Math.max(yt[yt.length - 1], ...ysV)];
+  const x = (v) => L + ((v - x0) / (x1 - x0)) * (W - L - R);
+  const y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'scatter chart' });
+  for (const t of xt) { svg('line', { x1: x(t), x2: x(t), y1: T, y2: H - B, class: 'grid' }, s); text(s, x(t), H - B + 16, (o.xFmt || String)(t), { 'text-anchor': 'middle' }); }
+  for (const t of yt) { svg('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), class: 'grid' }, s); text(s, L - 6, y(t) + 4, (o.yFmt || String)(t), { 'text-anchor': 'end' }); }
+  svg('line', { x1: x(0), x2: x(0), y1: T, y2: H - B, class: 'axis' }, s);
+  svg('line', { x1: L, x2: W - R, y1: y(0), y2: y(0), class: 'axis' }, s);
+  text(s, (L + W - R) / 2, H - 4, o.xLabel, { 'text-anchor': 'middle' });
+  if (o.yLabel) text(s, L - 40, 12, o.yLabel, {});
+  const dots = o.points.map((p) => svg('circle', { cx: x(p.x), cy: y(p.y), r: 4.5, fill: p.color || cssVar('--s1'), stroke: cssVar('--surface'), 'stroke-width': 2, 'fill-opacity': 0.85 }, s));
+  // direct labels: skip any that would collide with one already placed or run off the plot
+  const placed = [];
+  (o.labels || []).forEach((i) => {
+    const p = o.points[i], lab = p.short || p.label;
+    const w = lab.length * 6.2, h = 12;
+    const cands = [[7, -6, 'start'], [-7, -6, 'end'], [7, 14, 'start'], [-7, 14, 'end']];
+    for (const [dx, dy, anchor] of cands) {
+      const tx = x(p.x) + dx, ty = y(p.y) + dy;
+      const bx = anchor === 'end' ? tx - w : tx, by = ty - h + 2;
+      if (bx < L || bx + w > W - R || by < T - 2 || by + h > H - B) continue;
+      if (placed.some((q) => bx < q.x + q.w && bx + w > q.x && by < q.y + q.h && by + h > q.y)) continue;
+      placed.push({ x: bx, y: by, w, h });
+      text(s, tx, ty, lab, { class: 'val', 'text-anchor': anchor });
+      break;
+    }
+  });
+  const hit = svg('rect', { x: L, y: T, width: W - L - R, height: H - T - B, class: 'hit' }, s);
+  let last = -1;
+  hit.addEventListener('pointermove', (e) => {
+    const rect = s.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * W, py = ((e.clientY - rect.top) / rect.height) * H;
+    let best = -1, bd = 1e9;
+    o.points.forEach((p, i) => { const d = (x(p.x) - px) ** 2 + (y(p.y) - py) ** 2; if (d < bd) { bd = d; best = i; } });
+    if (last >= 0) dots[last].setAttribute('r', 4.5);
+    if (best >= 0 && bd < 40 * 40) { dots[best].setAttribute('r', 7); last = best; showTip(e, o.points[best].label, o.points[best].rows); }
+    else { hideTip(); last = -1; }
+  });
+  hit.addEventListener('pointerleave', () => { if (last >= 0) dots[last].setAttribute('r', 4.5); hideTip(); });
+  box.append(s);
+}
+
+// ------------------------------------------------------------------ tables
+/* cols: [{k,label,fmt,num,title,cls(row)}] */
+function table(container, o) {
+  const box = typeof container === 'string' ? $(container) : container;
+  const state = o._state || { key: o.sort, desc: o.desc !== false };
+  o._state = state;
+  const draw = () => {
+    box.replaceChildren();
+    let rows = o.rows.slice();
+    if (state.key) {
+      const col = o.cols.find((c) => c.k === state.key);
+      const val = col && col.sortVal ? col.sortVal : (r) => r[state.key];
+      rows.sort((a, b) => {
+        const va = val(a), vb = val(b);
+        if (va == null && vb == null) return 0;
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        return (va > vb ? 1 : va < vb ? -1 : 0) * (state.desc ? -1 : 1);
+      });
+    }
+    const total = rows.length;
+    if (o.limit && rows.length > o.limit) rows = rows.slice(0, o.limit);
+    const tbl = el('table', { cls: 'data' });
+    const thead = el('thead');
+    const htr = el('tr');
+    for (const c of o.cols) {
+      const th = el('th', { cls: c.num ? 'num' : '', title: c.title || null, text: c.label, scope: 'col' });
+      if (state.key === c.k) th.setAttribute('aria-sort', state.desc ? 'descending' : 'ascending');
+      th.addEventListener('click', () => {
+        if (state.key === c.k) state.desc = !state.desc; else { state.key = c.k; state.desc = !!c.num; }
+        draw();
+      });
+      htr.append(th);
+    }
+    thead.append(htr);
+    const tb = el('tbody');
+    for (const r of rows) {
+      const tr = el('tr', { cls: (o.rowCls ? o.rowCls(r) : '') + (o.onRow ? ' clickable' : '') });
+      if (o.onRow) tr.addEventListener('click', () => o.onRow(r));
+      for (const c of o.cols) {
+        const v = c.fmt ? c.fmt(r[c.k], r) : r[c.k];
+        const td = el('td', { cls: (c.num ? 'num ' : '') + (c.cls ? c.cls(r) : '') });
+        if (v instanceof Node) td.append(v); else td.textContent = v == null ? '–' : v;
+        tr.append(td);
+      }
+      tb.append(tr);
+    }
+    tbl.append(thead, tb);
+    const wrap = el('div', { cls: 'tbl-wrap' }, tbl);
+    if (o.maxH) wrap.style.maxHeight = o.maxH + 'px';
+    box.append(wrap);
+    if (o.limit && total > o.limit) box.append(el('div', { cls: 'tbl-foot', text: `Showing ${o.limit} of ${total} rows. Use search or sort to find others.` }));
+    else if (o.foot) box.append(el('div', { cls: 'tbl-foot', text: o.foot }));
+  };
+  draw();
+  return { redraw: (rows) => { if (rows) o.rows = rows; draw(); } };
+}
+const advCell = (v) => el('span', { cls: v ? 'adv-yes' : 'adv-no', text: v ? '✓ Advanced' : '✗ Out' });
+const signCell = (v, d = 1) => el('span', { cls: isNum(v) ? (v > 0 ? 'up' : v < 0 ? 'down' : '') : '', text: sgn(v, d) });
+
+function searchBox(container, placeholder, onInput, extra = []) {
+  const c = $(container);
+  c.replaceChildren();
+  const inp = el('input', { type: 'search', placeholder, 'aria-label': placeholder });
+  inp.addEventListener('input', () => onInput());
+  c.append(inp, ...extra);
+  return inp;
+}
+function posSelect(onChange) {
+  const s = el('select', { 'aria-label': 'Position' }, ['All', 'QB', 'RB', 'WR', 'TE'].map((p) => el('option', { value: p, text: p === 'All' ? 'All positions' : p })));
+  s.addEventListener('change', onChange);
+  return s;
+}
+const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').replace(/-/g, ' ')
+  .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, '').replace(/\s+/g, ' ').trim();
+
+// ------------------------------------------------------------------ tabs
+const TABS = {};
+function activate(name) {
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+  document.querySelectorAll('section.tab').forEach((s) => s.classList.toggle('active', s.id === 'tab-' + name));
+  if (!rendered[name] && TABS[name]) { TABS[name](); rendered[name] = true; }
+  history.replaceState(null, '', '#' + name);
+}
+let resizeT = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => {
+    const active = document.querySelector('section.tab.active');
+    if (!active) return;
+    const name = active.id.slice(4);
+    if (TABS[name]) TABS[name]();
+  }, 200);
+});
+
+// ------------------------------------------------------------------ OVERVIEW
+TABS.overview = () => {
+  const h = D.head;
+  const C = { me: cssVar('--s1'), field: cssVar('--s2'), exp: cssVar('--s3') };
+  const hero = $('hero');
+  hero.replaceChildren(
+    el('div', {}, [el('div', { cls: 'big', text: pct(h.my_rate) }), el('div', { cls: 'big-label', text: `${h.my_adv} of ${h.n_my} DraftKings teams advanced` })]),
+    el('div', { cls: 'note' }, [
+      el('div', { text: `Field in the same pods: ${pct(h.field_rate)}. Random: 16.7%.` }),
+      el('div', { text: `Draft-day expectation: ${pct(h.my_xadv)} (${f1(h.exp_adv)} teams), calibrated ${pct(h.my_xadv_cal)} (${f1(h.exp_adv_cal)}).` }),
+      el('div', { text: `${sgn(h.adv_over_exp)} advances above the model, more than in ${pct(h.adv_pctile, 0)} of its simulated seasons.` }),
+    ]));
+  const tiles = [
+    ['Expected advance rate', pct(h.my_xadv), `calibrated ${pct(h.my_xadv_cal)} · field ${pct(h.field_xadv)}`],
+    ['Advances above expectation', sgn(h.adv_over_exp), `${h.my_adv} actual vs ${f1(h.exp_adv)} expected`],
+    ['Avg points, weeks 1-14', f0(h.my_pts), `field ${f0(h.field_pts)} · expected ${f0(h.my_exp)}`],
+    ['Week 15: expected pod wins', f1(h.exp_w15_wins), `of ${h.my_adv} advancers · top 2: ${f1(h.exp_w15_top2)}`],
+    ['Underdog (estimated)', pct(h.ud_est_rate), `${f1(h.ud_est_adv)} of ${h.ud_teams} teams`],
+    ['Entry fees (known)', money(h.fees), `${h.fees_known} of ${h.n_my} DraftKings teams`],
+  ];
+  const T = $('tiles');
+  T.replaceChildren(...tiles.map(([l, v, d]) => el('div', { cls: 'tile' }, [el('div', { cls: 'label', text: l }), el('div', { cls: 'value', text: v }), el('div', { cls: 'delta', text: d })])));
+
+  // simulated distribution
+  const dist = D.adv_dist;
+  const lo = Math.max(0, h.adv_p5 - 15), hi = Math.min(dist.length - 1, Math.max(h.adv_p95 + 15, h.my_adv + 8));
+  const cats = [], vals = [];
+  const total = dist.reduce((a, b) => a + b, 0);
+  const BIN = 4;
+  const start = lo - (lo % BIN);
+  for (let a = start; a <= hi; a += BIN) {
+    let sv = 0;
+    for (let i = a; i < a + BIN; i++) sv += dist[i] || 0;
+    cats.push(String(a)); vals.push(100 * sv / total);
+  }
+  const at = (v) => (v - start) / BIN - 0.5;
+  columns('ch-advdist', {
+    cats, series: [{ name: 'share of simulated seasons', color: C.me, values: vals }], fmt: (v) => pct(v, 1), yFmt: (v) => v + '%',
+    refs: [{ at: at(h.exp_adv), label: `model avg ${f1(h.exp_adv)}`, left: true }, { at: at(h.my_adv), label: `actual ${h.my_adv}` }],
+    xLabel: 'DraftKings teams advanced (bins of 4)', tipTitle: (i) => `${cats[i]}-${+cats[i] + BIN - 1} teams advance`, height: 230,
+  });
+
+  // findings
+  const P = D.players.filter((p) => p.my_n > 0);
+  const carried = P.slice().sort((a, b) => b.pivotal - a.pivotal).slice(0, 4);
+  const cost = P.slice().sort((a, b) => b.rescue - a.rescue).slice(0, 4);
+  const fam = D.by.family.filter((r) => r.n >= 20).sort((a, b) => b.rate - a.rate);
+  const bm = D.by.build.mine, bf = D.by.build.field;
+  const gaps = bm.filter((r) => r.n >= 30).map((r) => ({ r, f: bf.find((x) => x.key === r.key) })).filter((x) => x.f)
+    .sort((a, b) => (b.r.rate - b.f.rate) - (a.r.rate - a.f.rate));
+  const wk = D.weekly.filter((w) => w.my_top2 != null);
+  let jump = null;
+  for (let i = 1; i < wk.length; i++) { const d = wk[i].my_top2 - wk[i - 1].my_top2; if (!jump || d > jump.d) jump = { w: wk[i].week, d }; }
+  const F = $('findings');
+  const li = (parts) => el('li', {}, parts);
+  F.replaceChildren(
+    li([el('b', { text: 'The draft got you part of the way. ' }), `On draft day the model had your teams at ${pct(h.my_xadv)} (${pct(h.my_xadv_cal)} calibrated), against ${pct(h.field_xadv)} for the field: an edge of about ${f1(h.my_xadv_cal - 16.7)}-${f1(h.my_xadv - 16.7)} points from value and builds. The season delivered the rest, up to ${pct(h.my_rate)}.`]),
+    li([el('b', { text: 'Who carried you: ' }), carried.map((p) => `${p.name} (${p.pivotal} advances; your ${p.my_n} teams with him advanced ${pct(p.my_rate, 0)})`).join(', ') + '.']),
+    li([el('b', { text: 'What cost you: ' }), cost.map((p) => `${p.name} (${p.rescue} teams, ${sgn(p.over, 0)} pts vs ADP)`).join(', ') + '.']),
+    gaps.length ? li([el('b', { text: 'Best build vs the field: ' }), `${gaps[0].r.key}: you ${pct(gaps[0].r.rate)} on ${gaps[0].r.n} teams vs the field's ${pct(gaps[0].f.rate)} on ${gaps[0].f.n}.`]) : null,
+    fam.length ? li([el('b', { text: 'By contest: ' }), `best ${fam[0].key} ${pct(fam[0].rate)} (${fam[0].adv}/${fam[0].n}), weakest ${fam[fam.length - 1].key} ${pct(fam[fam.length - 1].rate)} (${fam[fam.length - 1].adv}/${fam[fam.length - 1].n}).`]) : null,
+    jump ? li([el('b', { text: 'When it happened: ' }), `${pct(wk[3].my_top2, 0)} of your teams were in an advancing spot after week 4, ${pct(wk[8].my_top2, 0)} after week 9, ${pct(wk[13].my_top2, 0)} at the end. The biggest one-week gain came in week ${jump.w} (${sgn(jump.d)} percentage points).`]) : null,
+    li([el('b', { text: 'Week 15: ' }), `${h.my_adv} teams alive. Against the advancers from your own pods they project ${f1(h.exp_w15_wins)} pod wins (${f1(h.exp_w15_top2)} top-2 finishes) once ${h.w15_pending.length ? h.w15_pending.join(' / ') + ' finish Monday' : 'the week ends'}.`]),
+  );
+
+  // contest family
+  const fr = D.by.family.slice().sort((a, b) => b.n - a.n);
+  legend('lg-family', [{ name: 'Your actual advance rate', color: C.me }, { name: 'Draft-day expectation (xAdv)', color: C.exp }, { name: 'Random 16.7%', kind: 'dash' }]);
+  hbars('ch-family', {
+    cats: fr.map((r) => `${r.key} (${r.n})`), labelW: 300,
+    series: [{ name: 'actual', color: C.me, values: fr.map((r) => r.rate) }, { name: 'xAdv', color: C.exp, values: fr.map((r) => r.xadv) }],
+    fmt: (v) => pct(v), tickFmt: (v) => v + '%', ref: { value: 16.7, label: '16.7%' },
+    tip: (i) => [{ value: `${fr[i].adv} of ${fr[i].n}`, label: 'advanced' }, { value: money(fr[i].fees), label: 'fees' }],
+  });
+  table('tb-family', {
+    rows: fr, sort: 'n', cols: [
+      { k: 'key', label: 'Contest family' }, { k: 'n', label: 'Teams', num: true }, { k: 'adv', label: 'Advanced', num: true },
+      { k: 'rate', label: 'Adv %', num: true, fmt: (v) => pct(v) }, { k: 'xadv', label: 'xAdv %', num: true, fmt: (v) => pct(v) },
+      { k: 'pts', label: 'Avg pts', num: true, fmt: f0 }, { k: 'over', label: 'Pts vs exp', num: true, fmt: (v) => signCell(v, 0) },
+      { k: 'fees', label: 'Fees', num: true, fmt: money }],
+  });
+};
+
+// ------------------------------------------------------------------ WHY
+TABS.why = () => {
+  const C = { me: cssVar('--s1'), field: cssVar('--s2'), exp: cssVar('--s3'), s4: cssVar('--s4'), bad: cssVar('--bad') };
+  const P = D.players.filter((p) => p.my_n > 0);
+  const top = P.filter((p) => p.pivotal > 0).sort((a, b) => b.pivotal - a.pivotal).slice(0, 15);
+  hbars('ch-carried', {
+    cats: top.map((p) => `${p.name} (${p.pos})`), series: [{ name: 'advances carried', color: C.me, values: top.map((p) => p.pivotal) }],
+    fmt: f0, labelW: 190,
+    tip: (i) => [{ value: `${top[i].my_adv}/${top[i].my_n}`, label: 'your teams with him advanced' }, { value: sgn(top[i].over, 0), label: 'pts vs ADP, wks 1-14' }],
+  });
+  const bot = P.filter((p) => p.rescue > 0).sort((a, b) => b.rescue - a.rescue).slice(0, 15);
+  hbars('ch-cost', {
+    cats: bot.map((p) => `${p.name} (${p.pos})`), series: [{ name: 'advances cost', color: C.field, values: bot.map((p) => p.rescue) }],
+    fmt: f0, labelW: 190,
+    tip: (i) => [{ value: `${bot[i].my_adv}/${bot[i].my_n}`, label: 'your teams with him advanced' }, { value: sgn(bot[i].over, 0), label: 'pts vs ADP, wks 1-14' }],
+  });
+  const groups = ['My advancers', 'My other teams', 'Field advancers', 'Field other teams'];
+  const gcol = [C.me, C.field, C.exp, C.s4];
+  const surplusChart = (dim, id, lg, order) => {
+    const rows = D.surplus[dim];
+    const keys = order || [...new Set(rows.map((r) => r.key))];
+    legend(lg, groups.map((g, i) => ({ name: g, color: gcol[i] })));
+    hbars(id, {
+      cats: keys, labelW: 90,
+      series: groups.map((g, i) => ({ name: g, color: gcol[i], values: keys.map((k) => (rows.find((r) => r.group === g && r.key === k) || {}).over) })),
+      fmt: (v) => sgn(v, 0), tickFmt: (v) => (v > 0 ? '+' : '') + v,
+    });
+  };
+  surplusChart('pos', 'ch-surplus-pos', 'lg-surplus', ['QB', 'RB', 'WR', 'TE']);
+  surplusChart('band', 'ch-surplus-band', 'lg-surplus2', ['Picks 1-4', '5-8', '9-12', '13-16', '17-20']);
+
+  const myRate = D.head.my_rate;
+  let posF = 'All';
+  const rowsFor = () => {
+    const q = norm(inp.value);
+    return P.filter((p) => (posF === 'All' || p.pos === posF) && (!q || norm(p.name).includes(q)))
+      .map((p) => Object.assign({ lift: isNum(p.my_rate) && isNum(p.my_rate_wo) ? p.my_rate - p.my_rate_wo : null, net: p.pivotal - p.rescue }, p));
+  };
+  const ps = posSelect(() => { posF = ps.value; t.redraw(rowsFor()); });
+  const inp = searchBox('ctl-why', 'Search players', () => t.redraw(rowsFor()), [ps]);
+  const t = table('tb-why', {
+    rows: rowsFor(), sort: 'my_n', cols: [
+      { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' },
+      { k: 'adp', label: 'ADP', num: true, fmt: f1, title: 'Average draft-day ADP across your pods' },
+      { k: 'my_n', label: 'Your teams', num: true },
+      { k: 'my_rate', label: 'Your adv %', num: true, fmt: (v) => pct(v), title: 'Advance rate of your teams holding him' },
+      { k: 'lift', label: 'Lift', num: true, fmt: (v) => signCell(v), title: 'Your advance rate with him minus without him' },
+      { k: 'field_rate', label: 'Field adv %', num: true, fmt: (v) => pct(v), title: 'Advance rate of field teams in your pods holding him' },
+      { k: 'my_xadv', label: 'xAdv %', num: true, fmt: (v) => pct(v), title: 'Draft-day expected advance rate of your teams holding him' },
+      { k: 'pts', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'exp', label: 'Exp', num: true, fmt: f1, title: 'ADP expectation' },
+      { k: 'over', label: 'vs exp', num: true, fmt: (v) => signCell(v) },
+      { k: 'my_counted', label: 'Counted/team', num: true, fmt: f1, title: 'Average points he scored inside your lineups (weeks 1-14)' },
+      { k: 'pivotal', label: 'Carried', num: true, title: 'Your advancing teams that needed his surplus' },
+      { k: 'rescue', label: 'Cost', num: true, title: 'Your non-advancing teams that advance if he hits his ADP' },
+      { k: 'net', label: 'Net', num: true, fmt: (v) => signCell(v, 0) }],
+    foot: `Your overall advance rate: ${pct(myRate)}.`,
+  });
+};
+
+// ------------------------------------------------------------------ FIELD
+TABS.field = () => {
+  const C = { me: cssVar('--s1'), field: cssVar('--s2'), exp: cssVar('--s3') };
+  const W = D.weekly;
+  legend('lg-weekly', [{ name: 'Your teams', color: C.me, kind: 'line' }, { name: 'Field', color: C.field, kind: 'line' }]);
+  lines('ch-weekly', { x: W.map((w) => w.week), xName: 'Week ', series: [{ name: 'Your teams', color: C.me, values: W.map((w) => w.my_avg) }, { name: 'Field', color: C.field, values: W.map((w) => w.field_avg) }] });
+  const w14 = W.filter((w) => w.my_top2 != null);
+  lines('ch-top2', { x: w14.map((w) => w.week), xName: 'After week ', series: [{ name: 'Your teams in the top 2', color: C.me, values: w14.map((w) => w.my_top2) }], ref: { value: 16.7, label: 'random 16.7%' }, yFmt: (v) => v + '%', fmt: (v) => pct(v), yMin: 0 });
+
+  const dims = { build: 'RB build (first 6 picks by ADP)', stack: 'QB stack', qbs: 'Number of QBs', tes: 'Number of TEs', early_qb: 'Early QB', early_te: 'Early TE', shape: 'Roster shape (QB-RB-WR-TE)' };
+  let cur = 'build';
+  const seg = el('div', { cls: 'seg' }, Object.entries(dims).map(([k, v]) => el('button', { type: 'button', 'aria-pressed': k === cur ? 'true' : 'false', 'data-v': k, text: v.split(' (')[0] })));
+  $('ctl-build').replaceChildren(seg);
+  const drawBuild = () => {
+    seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === cur ? 'true' : 'false'));
+    $('cap-build').textContent = dims[cur] + '. Bars show actual advance rates; the tooltip and table add the draft-day expectation.';
+    const mine = D.by[cur].mine, field = D.by[cur].field;
+    let keys = [...new Set(mine.map((r) => r.key).concat(field.map((r) => r.key)))];
+    if (cur === 'shape') keys = mine.slice().sort((a, b) => b.n - a.n).slice(0, 12).map((r) => r.key);
+    else keys.sort();
+    const g = (arr, k) => arr.find((r) => r.key === k) || {};
+    legend('lg-build', [{ name: 'Your teams', color: C.me }, { name: 'Field', color: C.field }, { name: 'Random 16.7%', kind: 'dash' }]);
+    hbars('ch-build', {
+      cats: keys.map((k) => `${k} (${g(mine, k).n || 0} / ${g(field, k).n || 0})`), labelW: 230,
+      series: [{ name: 'Your teams', color: C.me, values: keys.map((k) => g(mine, k).rate) }, { name: 'Field', color: C.field, values: keys.map((k) => g(field, k).rate) }],
+      fmt: (v) => pct(v), tickFmt: (v) => v + '%', ref: { value: 16.7, label: '16.7%' },
+      tip: (i) => [{ value: pct(g(mine, keys[i]).xadv), label: 'your xAdv' }, { value: pct(g(field, keys[i]).xadv), label: 'field xAdv' }],
+    });
+    const rows = keys.map((k) => ({ key: k, mn: g(mine, k).n, mr: g(mine, k).rate, mx: g(mine, k).xadv, fn: g(field, k).n, fr: g(field, k).rate, fx: g(field, k).xadv }));
+    table('tb-build', {
+      rows, sort: 'mn', cols: [{ k: 'key', label: 'Group' }, { k: 'mn', label: 'Your teams', num: true }, { k: 'mr', label: 'Your adv %', num: true, fmt: (v) => pct(v) },
+        { k: 'mx', label: 'Your xAdv %', num: true, fmt: (v) => pct(v) }, { k: 'fn', label: 'Field teams', num: true },
+        { k: 'fr', label: 'Field adv %', num: true, fmt: (v) => pct(v) }, { k: 'fx', label: 'Field xAdv %', num: true, fmt: (v) => pct(v) }],
+    });
+  };
+  seg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.v; drawBuild(); }));
+  drawBuild();
+
+  // leverage scatter
+  const pts = D.players.filter((p) => p.my_n >= 5).map((p) => ({
+    x: p.my_exp - p.field_exp, y: p.all_rate - 16.67, label: `${p.name} (${p.pos}, ${p.team})`, p,
+    rows: [{ value: `${pct(p.my_exp)} vs ${pct(p.field_exp)}`, label: 'your exposure vs field' }, { value: pct(p.all_rate), label: `advance rate of the ${p.all_n} teams holding him` },
+      { value: isNum(p.my_rate) ? pct(p.my_rate) : '–', label: 'your teams with him' }, { value: sgn(p.over, 0), label: 'pts vs ADP' }],
+  }));
+  const lab = pts.map((p, i) => [i, Math.abs(p.x) * Math.abs(p.y)]).sort((a, b) => b[1] - a[1]).slice(0, 7).map((x) => x[0]);
+  pts.forEach((p) => { p.short = p.p.name; });
+  scatter('ch-lev', { points: pts, labels: lab, xLabel: 'Your exposure minus field exposure (pts)', yLabel: 'Advance rate vs 16.7% (pts)', xFmt: (v) => (v > 0 ? '+' : '') + v, yFmt: (v) => (v > 0 ? '+' : '') + v, height: 320 });
+
+  // month
+  const mm = D.by.month.mine, mf = D.by.month.field;
+  const months = mm.map((r) => r.key);
+  const g = (arr, k) => arr.find((r) => r.key === k) || {};
+  legend('lg-month', [{ name: 'Your teams', color: C.me }, { name: 'Field', color: C.field }, { name: 'Random 16.7%', kind: 'dash' }]);
+  hbars('ch-month', {
+    cats: months.map((k) => `${k} (${g(mm, k).n})`), labelW: 110,
+    series: [{ name: 'Your teams', color: C.me, values: months.map((k) => g(mm, k).rate) }, { name: 'Field', color: C.field, values: months.map((k) => g(mf, k).rate) }],
+    fmt: (v) => pct(v), tickFmt: (v) => v + '%', ref: { value: 16.7, label: '16.7%' },
+    tip: (i) => [{ value: pct(g(mm, months[i]).xadv), label: 'your xAdv' }],
+  });
+  table('tb-month', {
+    rows: months.map((k) => ({ key: k, n: g(mm, k).n, r: g(mm, k).rate, x: g(mm, k).xadv, fr: g(mf, k).rate, fx: g(mf, k).xadv })), sort: 'key', desc: false,
+    cols: [{ k: 'key', label: 'Month' }, { k: 'n', label: 'Your teams', num: true }, { k: 'r', label: 'Your adv %', num: true, fmt: (v) => pct(v) }, { k: 'x', label: 'Your xAdv %', num: true, fmt: (v) => pct(v) },
+      { k: 'fr', label: 'Field adv %', num: true, fmt: (v) => pct(v) }, { k: 'fx', label: 'Field xAdv %', num: true, fmt: (v) => pct(v) }],
+  });
+  // seat
+  const seat = D.by.seat.slice().sort((a, b) => +a.key - +b.key);
+  hbars('ch-seat', {
+    cats: seat.map((r) => `Seat ${r.key} (${r.n})`), labelW: 100, series: [{ name: 'Your adv %', color: C.me, values: seat.map((r) => r.rate) }],
+    fmt: (v) => pct(v), tickFmt: (v) => v + '%', ref: { value: 16.7, label: '16.7%' }, tip: (i) => [{ value: pct(seat[i].xadv), label: 'xAdv' }],
+  });
+  const sm = D.by.stack_team.mine, sf = D.by.stack_team.field;
+  table('tb-stack', {
+    rows: sm.map((r) => ({ key: r.key, n: r.n, rate: r.rate, xadv: r.xadv, fn: g(sf, r.key).n, fr: g(sf, r.key).rate })), sort: 'n', maxH: 330,
+    cols: [{ k: 'key', label: 'QB team' }, { k: 'n', label: 'Your stacks', num: true }, { k: 'rate', label: 'Your adv %', num: true, fmt: (v) => pct(v) },
+      { k: 'xadv', label: 'xAdv %', num: true, fmt: (v) => pct(v) }, { k: 'fn', label: 'Field stacks', num: true }, { k: 'fr', label: 'Field adv %', num: true, fmt: (v) => pct(v) }],
+  });
+};
+
+// ------------------------------------------------------------------ EXPECTED
+TABS.expected = () => {
+  const h = D.head;
+  const C = { me: cssVar('--s1'), field: cssVar('--s2'), exp: cssVar('--s3') };
+  const tiles = [
+    ['Your xAdv (draft-day model)', pct(h.my_xadv), `${f1(h.exp_adv)} expected advances`],
+    ['Your xAdv, calibrated', pct(h.my_xadv_cal), `${f1(h.exp_adv_cal)} expected · slope ${h.cal_slope}`],
+    ['Field xAdv', pct(h.field_xadv), `calibrated ${pct(h.field_xadv_cal)}`],
+    ['Actual', pct(h.my_rate), `${h.my_adv} advances`],
+    ['Your points vs expectation', sgn(h.my_pts - h.my_exp, 1), `per team, weeks 1-14`],
+    ['Field points vs expectation', sgn(h.field_pts - h.field_exp, 1), 'per team, weeks 1-14'],
+  ];
+  $('tiles-exp').replaceChildren(...tiles.map(([l, v, d]) => el('div', { cls: 'tile' }, [el('div', { cls: 'label', text: l }), el('div', { cls: 'value', text: v }), el('div', { cls: 'delta', text: d })])));
+  const cb = D.calib.filter((c) => c.n >= 20);
+  legend('lg-calib', [{ name: 'Model said', color: C.exp }, { name: 'Actually advanced', color: C.me }]);
+  hbars('ch-calib', {
+    cats: cb.map((c) => `xAdv ${c.bin} (${c.n})`), labelW: 140,
+    series: [{ name: 'Model said', color: C.exp, values: cb.map((c) => c.xadv) }, { name: 'Actually advanced', color: C.me, values: cb.map((c) => c.actual) }],
+    fmt: (v) => pct(v), tickFmt: (v) => v + '%', tip: (i) => [{ value: String(cb[i].mine_n), label: 'of them yours' }],
+  });
+  const ho = D.hist_over;
+  const cats = ho.edges.slice(0, -1).map((e) => (e > 0 ? '+' : '') + e);
+  const sm = ho.mine.reduce((a, b) => a + b, 0), sf = ho.field.reduce((a, b) => a + b, 0);
+  legend('lg-over', [{ name: 'Your teams', color: C.me }, { name: 'Field', color: C.field }]);
+  columns('ch-over', {
+    cats, series: [{ name: 'Your teams', color: C.me, values: ho.mine.map((v) => 100 * v / sm) }, { name: 'Field', color: C.field, values: ho.field.map((v) => 100 * v / sf) }],
+    fmt: (v) => pct(v), yFmt: (v) => v + '%', xLabel: 'Points over expectation (bins of 50)',
+    tipTitle: (i) => `${ho.edges[i]} to ${ho.edges[i + 1]} pts`, refs: [{ at: ho.edges.indexOf(0) - 0.5, label: 'expected' }],
+  });
+  let posF = 'All', mineOnly = true;
+  const rowsFor = () => {
+    const q = norm(inp.value);
+    return D.players.filter((p) => (posF === 'All' || p.pos === posF) && (!mineOnly || p.my_n > 0) && (!q || norm(p.name).includes(q)));
+  };
+  const ps = posSelect(() => { posF = ps.value; t.redraw(rowsFor()); });
+  const cbx = el('input', { type: 'checkbox', checked: 'checked' });
+  cbx.addEventListener('change', () => { mineOnly = cbx.checked; t.redraw(rowsFor()); });
+  const inp = searchBox('ctl-ou', 'Search players', () => t.redraw(rowsFor()), [ps, el('label', {}, [cbx, 'Only players on my teams'])]);
+  const t = table('tb-ou', {
+    rows: rowsFor(), sort: 'over', cols: [
+      { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' }, { k: 'adp', label: 'ADP', num: true, fmt: f1 },
+      { k: 'pts', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'exp', label: 'Expected', num: true, fmt: f1 }, { k: 'over', label: 'Over / under', num: true, fmt: (v) => signCell(v) },
+      { k: 'counted', label: 'Counted/team', num: true, fmt: f1, title: 'Average points inside the lineups of all teams holding him' },
+      { k: 'my_exp', label: 'Your %', num: true, fmt: (v) => pct(v) }, { k: 'field_exp', label: 'Field %', num: true, fmt: (v) => pct(v) },
+      { k: 'all_rate', label: 'Adv % (all teams)', num: true, fmt: (v) => pct(v) }],
+  });
+};
+
+// ------------------------------------------------------------------ WEEK 15
+TABS.w15 = () => {
+  const h = D.head, w = D.w15;
+  const C = { me: cssVar('--s1'), field: cssVar('--s2') };
+  $('w15-warn').replaceChildren(
+    el('b', { text: 'Real week 15 pods are not public. ' }),
+    `DraftKings shows round 2 groups only inside your account, and neither the exports nor public sites carry them. Below, each advancing team is compared with the ${w.n_field_adv + h.my_adv} advancers from your own pods, a sample of the same week 15 field. ` +
+    (w.pending.length ? `Stats run through Sunday; ${w.pending.join(' and ')} play Monday night, so their players count at their ADP expectation for now.` : 'Week 15 is complete.'));
+  const tiles = [
+    ['Teams alive in week 15', String(h.my_adv), `${pct(h.my_rate)} of ${h.n_my}`],
+    ['Expected pod wins', f1(h.exp_w15_wins), '12-team pods, 1 advances'],
+    ['Expected top-2 finishes', f1(h.exp_w15_top2), 'if 2 of 12 advance'],
+    ['Avg week 15 score (projected)', f1(w.rows.reduce((a, r) => a + r.w15_proj, 0) / Math.max(w.rows.length, 1)), 'your advancers'],
+  ];
+  $('tiles-w15').replaceChildren(...tiles.map(([l, v, d]) => el('div', { cls: 'tile' }, [el('div', { cls: 'label', text: l }), el('div', { cls: 'value', text: v }), el('div', { cls: 'delta', text: d })])));
+  const hh = w.hist;
+  const sm = hh.mine.reduce((a, b) => a + b, 0) || 1, sf = hh.field.reduce((a, b) => a + b, 0) || 1;
+  legend('lg-w15', [{ name: 'Your advancers', color: C.me }, { name: 'Field advancers', color: C.field }]);
+  columns('ch-w15', {
+    cats: hh.edges.slice(0, -1).map(String), series: [{ name: 'Your advancers', color: C.me, values: hh.mine.map((v) => 100 * v / sm) }, { name: 'Field advancers', color: C.field, values: hh.field.map((v) => 100 * v / sf) }],
+    fmt: (v) => pct(v), yFmt: (v) => v + '%', xLabel: 'Week 15 points (projected)', tipTitle: (i) => `${hh.edges[i]}-${hh.edges[i + 1]} pts`,
+  });
+  table('tb-w15p', {
+    rows: w.players.filter((p) => p.n >= 3), sort: 'n', maxH: 420, cols: [
+      { k: 'name', label: 'Player', fmt: (v, r) => v + (r.pending ? ' *' : '') }, { k: 'pos', label: 'Pos' },
+      { k: 'n', label: 'Your advancers', num: true }, { k: 'my_pct', label: 'Your %', num: true, fmt: (v) => pct(v, 0) }, { k: 'field_pct', label: 'Field %', num: true, fmt: (v) => pct(v, 0) },
+      { k: 'w15', label: 'Wk 15 pts', num: true, fmt: f1 }, { k: 'bbm7_rate', label: 'BBM VII wk15 adv %', num: true, fmt: (v) => pct(v) }],
+    foot: w.pending.length ? `* plays Monday (${w.pending.join(', ')}); week 15 points so far are 0.` : null,
+  });
+  table('tb-w15', {
+    rows: w.rows, sort: 'p_win', onRow: (r) => openPod(r.pod, r.team), cols: [
+      { k: 'team', label: 'Team' }, { k: 'contest', label: 'Contest' }, { k: 'w15', label: 'Wk 15 so far', num: true, fmt: f1 },
+      { k: 'pending', label: 'Still to play', num: true }, { k: 'w15_proj', label: 'Projected', num: true, fmt: f1 },
+      { k: 'pct', label: 'Beats % of advancers', num: true, fmt: (v) => pct(v, 0) }, { k: 'p_win', label: 'Win pod %', num: true, fmt: (v) => pct(v) },
+      { k: 'p_top2', label: 'Top 2 %', num: true, fmt: (v) => pct(v) }, { k: 'top', label: 'Top scorers', fmt: (v) => v.join(', ') }],
+  });
+};
+
+// ------------------------------------------------------------------ EXPOSURES
+TABS.exposures = () => {
+  let mode = 'dk', posF = 'All';
+  const seg = $('seg-exp');
+  const udBy = new Map(D.ud.players.map((p) => [norm(p.name), p]));
+  const dkBy = new Map(D.players.filter((p) => p.my_n > 0).map((p) => [norm(p.name), p]));
+  const nDK = D.head.n_my, nUD = D.head.ud_teams;
+  const combined = () => {
+    const keys = new Set([...dkBy.keys(), ...udBy.keys()]);
+    return [...keys].map((k) => {
+      const a = dkBy.get(k), b = udBy.get(k);
+      const n = (a ? a.my_n : 0) + (b ? b.n : 0);
+      return { name: (a || b).name, pos: (a || b).pos, team: (a || b).team, dk: a ? a.my_n : 0, ud: b ? b.n : 0, n, all_pct: 100 * n / (nDK + nUD), dk_pct: a ? a.my_exp : 0, ud_pct: b ? b.exp : 0 };
+    });
+  };
+  const cfg = {
+    dk: () => ({ rows: D.players.filter((p) => p.my_n > 0).map((p) => Object.assign({ diff: p.my_exp - p.field_exp }, p)), sort: 'my_n', cols: [
+      { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' }, { k: 'my_n', label: 'Teams', num: true },
+      { k: 'my_exp', label: 'Your %', num: true, fmt: (v) => pct(v) }, { k: 'field_exp', label: 'Field %', num: true, fmt: (v) => pct(v) },
+      { k: 'diff', label: 'vs field', num: true, fmt: (v) => signCell(v) },
+      { k: 'my_pick', label: 'Avg pick', num: true, fmt: f1, title: 'Your average pick (teams in the Sep 3 roster export)' },
+      { k: 'adp', label: 'ADP', num: true, fmt: f1, title: 'Average draft-day ADP across your pods' },
+      { k: 'my_value', label: 'Value', num: true, fmt: (v) => signCell(v), title: 'ADP minus your pick: + means you took him later than ADP' },
+      { k: 'pts', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'over', label: 'vs exp', num: true, fmt: (v) => signCell(v) },
+      { k: 'my_rate', label: 'Your adv %', num: true, fmt: (v) => pct(v) }, { k: 'field_rate', label: 'Field adv %', num: true, fmt: (v) => pct(v) }] }),
+    ud: () => ({ rows: D.ud.players, sort: 'n', cols: [
+      { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' }, { k: 'n', label: 'Teams', num: true },
+      { k: 'exp', label: 'Your %', num: true, fmt: (v) => pct(v) }, { k: 'pick', label: 'Avg pick', num: true, fmt: f1 },
+      { k: 'pts', label: 'UD pts 1-14', num: true, fmt: f1 }, { k: 'counted', label: 'Counted/team', num: true, fmt: f1 },
+      { k: 'est', label: 'Est. adv %', num: true, fmt: (v) => pct(v), title: 'Average estimated advance chance of your UD teams holding him' },
+      { k: 'dk_exp', label: 'DK %', num: true, fmt: (v) => pct(v) }, { k: 'bbm7_rate', label: 'BBM VII wk15 adv %', num: true, fmt: (v) => pct(v) }] }),
+    all: () => ({ rows: combined(), sort: 'n', cols: [
+      { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' }, { k: 'n', label: 'Teams', num: true },
+      { k: 'all_pct', label: `% of ${nDK + nUD}`, num: true, fmt: (v) => pct(v) }, { k: 'dk', label: 'DK teams', num: true }, { k: 'dk_pct', label: 'DK %', num: true, fmt: (v) => pct(v) },
+      { k: 'ud', label: 'UD teams', num: true }, { k: 'ud_pct', label: 'UD %', num: true, fmt: (v) => pct(v) }] }),
+  };
+  let t = null, base = null;
+  const rowsFor = () => {
+    const q = norm(inp.value);
+    return base.rows.filter((p) => (posF === 'All' || p.pos === posF) && (!q || norm(p.name).includes(q)));
+  };
+  const ps = posSelect(() => { posF = ps.value; t.redraw(rowsFor()); });
+  const inp = searchBox('ctl-exp', 'Search players', () => t.redraw(rowsFor()), [ps]);
+  const draw = () => {
+    seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === mode ? 'true' : 'false'));
+    base = cfg[mode]();
+    t = table('tb-exp', { rows: rowsFor(), sort: base.sort, cols: base.cols });
+  };
+  seg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.v; draw(); }));
+  draw();
+};
+
+// ------------------------------------------------------------------ PODS
+const LINEUP = { Q: 1, R: 2, W: 3, T: 1 };
+function bestBall(pts, pos) { // pts[], pos chars -> used bool[]
+  const used = pts.map(() => false);
+  const order = pts.map((_, i) => i).sort((a, b) => pts[b] - pts[a]);
+  const take = { Q: 0, R: 0, W: 0, T: 0 };
+  for (const i of order) { const p = pos[i]; if (LINEUP[p] && take[p] < LINEUP[p]) { take[p]++; used[i] = true; } }
+  for (const i of order) { if (!used[i] && 'RWT'.includes(pos[i])) { used[i] = true; break; } }
+  return used;
+}
+let podIndex = null;
+function openPod(podId, teamId) {
+  activate('pods');
+  const sel = $('pod-select');
+  sel.value = podId;
+  drawPod(podId, teamId);
+  $('pod-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function teamLabel(pod, t) {
+  if (t.me) return 'You';
+  const others = pod.teams.filter((x) => !x.me);
+  return 'Opponent ' + (others.indexOf(t) + 1);
+}
+function drawPod(podId, teamId) {
+  const C = { me: cssVar('--s1') };
+  const pod = podIndex.get(podId);
+  if (!pod) return;
+  $('pod-meta').textContent = `${pod.contest} · drafted ${pod.date}` + (pod.seat ? ` · your seat ${pod.seat}` : '') + (pod.fee != null ? ` · $${pod.fee}` : '') + ` · ADP as of ${pod.adp_snapshot}`;
+  const rows = pod.teams.map((t) => ({ t, label: teamLabel(pod, t), tot: t.tot, exp: t.exp, over: t.tot - t.exp, xadv: t.xadv, rank: t.rank, adv: t.adv, build: t.build, w15: t.w[14] }));
+  table('tb-pod', {
+    rows, sort: 'rank', desc: false, rowCls: (r) => (r.t.me ? 'me' : ''), onRow: (r) => { $('team-select').value = r.t.id; drawRoster(pod, r.t.id); },
+    cols: [{ k: 'rank', label: '#', num: true }, { k: 'label', label: 'Team' }, { k: 'tot', label: 'Pts', num: true, fmt: f1 }, { k: 'exp', label: 'Exp', num: true, fmt: f0 },
+      { k: 'over', label: 'vs exp', num: true, fmt: (v) => signCell(v, 0) }, { k: 'xadv', label: 'xAdv', num: true, fmt: (v) => pct(v, 0) },
+      { k: 'adv', label: 'Result', fmt: advCell }, { k: 'build', label: 'Build' }, { k: 'w15', label: 'Wk 15', num: true, fmt: (v, r) => (r.adv ? f1(v) : '–') }],
+  });
+  // race vs cut line
+  const me = pod.teams.find((t) => t.me);
+  const cum = pod.teams.map((t) => { let s = 0; return t.w.slice(0, 14).map((v) => (s += v)); });
+  const mi = pod.teams.indexOf(me);
+  const margin = [];
+  for (let k = 0; k < 14; k++) {
+    const others = cum.filter((_, i) => i !== mi).map((c) => c[k]).sort((a, b) => b - a);
+    margin.push(cum[mi][k] - others[1]);
+  }
+  legend('lg-race', [{ name: 'You minus the 2nd-best other team', color: C.me, kind: 'line' }]);
+  lines('ch-race', { x: margin.map((_, i) => i + 1), xName: 'After week ', series: [{ name: 'margin', color: C.me, values: margin }], ref: { value: 0, label: 'cut line' }, fmt: (v) => sgn(v), height: 220 });
+  const ts = $('team-select');
+  ts.replaceChildren(...pod.teams.slice().sort((a, b) => a.rank - b.rank).map((t) => el('option', { value: t.id, text: `${teamLabel(pod, t)} (#${t.rank})` })));
+  ts.value = teamId || me.id;
+  ts.onchange = () => drawRoster(pod, ts.value);
+  drawRoster(pod, ts.value);
+}
+function drawRoster(pod, teamId) {
+  const t = pod.teams.find((x) => x.id === teamId);
+  const P = t.p.map((i) => D.players[i]);
+  const used = [];
+  for (let k = 0; k < 15; k++) used.push(bestBall(P.map((p) => p.wk[k] || 0), t.pos.split('')));
+  const rows = P.map((p, j) => {
+    const r = { name: p.name, pos: p.pos, team: p.team, adp: p.adp, bye: p.bye };
+    let tot = 0, cnt = 0, ex = 0;
+    for (let k = 0; k < 15; k++) { r['w' + k] = p.wk[k]; r['u' + k] = used[k][j]; if (k < 14) { tot += p.wk[k] || 0; ex += p.xwk[k] || 0; if (used[k][j]) cnt += p.wk[k] || 0; } }
+    Object.assign(r, { tot, cnt, ex, over: tot - ex });
+    return r;
+  });
+  const wcols = [];
+  for (let k = 0; k < 15; k++) {
+    wcols.push({ k: 'w' + k, label: 'W' + (k + 1), num: true, fmt: (v, r) => (r.bye === k + 1 ? 'bye' : isNum(v) ? v.toFixed(1) : '–'),
+      cls: (r) => (r.bye === k + 1 ? 'bye' : r['u' + k] ? 'counted' : 'bench') });
+  }
+  table('tb-roster', {
+    rows, sort: 'adp', desc: false, maxH: 640,
+    cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' }, { k: 'adp', label: 'ADP', num: true, fmt: f1 }]
+      .concat(wcols, [{ k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'cnt', label: 'Counted', num: true, fmt: f1 },
+        { k: 'ex', label: 'Exp', num: true, fmt: f1 }, { k: 'over', label: 'vs exp', num: true, fmt: (v) => signCell(v) }]),
+    foot: 'Bold = in that week\'s best-ball lineup (QB, 2 RB, 3 WR, TE, FLEX). Week 15 counts only for advancing teams.',
+  });
+}
+TABS.pods = () => {
+  if (!podIndex) podIndex = new Map(D.pods.map((p) => [p.id, p]));
+  let famF = 'All', advF = 'All';
+  const rowsFor = () => {
+    const q = (inp.value || '').toLowerCase();
+    return D.my_teams.filter((t) => (famF === 'All' || t.family === famF) && (advF === 'All' || (advF === 'Advanced') === t.adv) &&
+      (!q || (t.contest || '').toLowerCase().includes(q) || t.pod.toLowerCase().includes(q) || (t.stack || '').toLowerCase().includes(q)));
+  };
+  const fams = ['All', ...new Set(D.my_teams.map((t) => t.family))];
+  const fs = el('select', { 'aria-label': 'Contest family' }, fams.map((f) => el('option', { value: f, text: f === 'All' ? 'All contests' : f })));
+  fs.addEventListener('change', () => { famF = fs.value; t.redraw(rowsFor()); });
+  const as = el('select', { 'aria-label': 'Result' }, ['All', 'Advanced', 'Out'].map((f) => el('option', { value: f, text: f === 'All' ? 'All results' : f })));
+  as.addEventListener('change', () => { advF = as.value; t.redraw(rowsFor()); });
+  const inp = searchBox('ctl-teams', 'Search contest, pod or stack team', () => t.redraw(rowsFor()), [fs, as]);
+  const t = table('tb-teams', {
+    rows: rowsFor(), sort: 'margin', maxH: 460, onRow: (r) => openPod(r.pod, r.team),
+    cols: [{ k: 'pod', label: 'Pod' }, { k: 'contest', label: 'Contest' }, { k: 'date', label: 'Drafted' }, { k: 'fee', label: 'Fee', num: true, fmt: money },
+      { k: 'seat', label: 'Seat', num: true }, { k: 'tot', label: 'Pts', num: true, fmt: f1 }, { k: 'exp', label: 'Exp', num: true, fmt: f0 },
+      { k: 'over', label: 'vs exp', num: true, fmt: (v) => signCell(v, 0) }, { k: 'rank', label: 'Rank', num: true }, { k: 'adv', label: 'Result', fmt: advCell },
+      { k: 'margin', label: 'vs cut', num: true, fmt: (v) => signCell(v), title: 'Points above 3rd place (advancers) or behind 2nd place (others)' },
+      { k: 'xadv', label: 'xAdv', num: true, fmt: (v) => pct(v, 0) }, { k: 'build', label: 'Build' },
+      { k: 'stack', label: 'Stack', fmt: (v, r) => (v ? `${v} +${r.stack_n}` : '–') }, { k: 'weeks_top2', label: 'Wks in top 2', num: true },
+      { k: 'w15_proj', label: 'Wk 15 proj', num: true, fmt: f1 }],
+  });
+  const sel = $('pod-select');
+  if (!sel.options.length) {
+    const mt = new Map(D.my_teams.map((t) => [t.pod, t]));
+    sel.replaceChildren(...D.pods.map((p) => { const m = mt.get(p.id); return el('option', { value: p.id, text: `${p.id} · ${p.contest} · ${m.adv ? 'advanced' : 'rank ' + m.rank}` }); }));
+    sel.addEventListener('change', () => drawPod(sel.value));
+    const firstAdv = D.my_teams.find((t) => t.adv);
+    sel.value = firstAdv ? firstAdv.pod : D.pods[0].id;
+  }
+  drawPod(sel.value, $('team-select').value || null);
+};
+
+// ------------------------------------------------------------------ UNDERDOG
+TABS.ud = () => {
+  const h = D.head, U = D.ud;
+  const tiles = [
+    ['Underdog teams (exposure exports)', String(h.ud_teams), '2026 Season + pre-NFL-draft slates'],
+    ['Estimated advance rate', pct(h.ud_est_rate), `${f1(h.ud_est_adv)} estimated advances`],
+    ['Full-board UD pods', String(h.ud_pods), `${h.ud_pod_adv} of your teams advanced`],
+  ];
+  $('tiles-ud').replaceChildren(...tiles.map(([l, v, d]) => el('div', { cls: 'tile' }, [el('div', { cls: 'label', text: l }), el('div', { cls: 'value', text: v }), el('div', { cls: 'delta', text: d })])));
+  $('cap-udpods').textContent = `Scoring checked against Underdog's own totals through week 10: ${D.meta.ud_check} match to the cent (one Field General team is missing a pick in the export). Superflex lineup: QB, 2 RB, 2 WR, TE, FLEX, SUPERFLEX. Click a pod for its board.`;
+  const podRows = U.pods.map((p) => { const me = p.teams.find((t) => t.me); return { id: p.id, contest: p.contest, fmt: p.fmt, date: p.date, rank: me.rank, tot: me.tot, adv: me.adv, w15: me.w15, cut: p.teams.find((t) => t.rank === 2).tot, p }; });
+  table('tb-udpods', {
+    rows: podRows, sort: 'date', desc: false, onRow: (r) => drawUdPod(r.p),
+    cols: [{ k: 'contest', label: 'Contest' }, { k: 'fmt', label: 'Format' }, { k: 'date', label: 'Drafted' }, { k: 'tot', label: 'Your pts 1-14', num: true, fmt: f1 },
+      { k: 'cut', label: '2nd place', num: true, fmt: f1 }, { k: 'rank', label: 'Rank', num: true }, { k: 'adv', label: 'Result', fmt: advCell }, { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
+  });
+  table('tb-udt', {
+    rows: U.by_tournament, sort: 'n', maxH: 420,
+    cols: [{ k: 'tournament', label: 'Tournament' }, { k: 'slate', label: 'Slate' }, { k: 'n', label: 'Teams', num: true }, { k: 'fee', label: 'Fee', num: true, fmt: money },
+      { k: 'pts', label: 'Avg pts', num: true, fmt: f0 }, { k: 'est', label: 'Est. advances', num: true, fmt: f1 }],
+  });
+  const bs = $('bb-select');
+  const names = Object.keys(D.bbmdb);
+  if (!bs.options.length) bs.replaceChildren(...names.map((n) => el('option', { value: n, text: `${n} (round ${D.bbmdb[n].stage})` })));
+  const myUD = new Map(U.players.map((p) => [norm(p.name), p]));
+  const drawBB = () => {
+    const tb = D.bbmdb[bs.value];
+    if (!tb) return;
+    table('tb-bb', {
+      rows: tb.rows.map((r) => Object.assign({ mine: (myUD.get(norm(r.name)) || {}).exp }, r)), sort: 'n', maxH: 420,
+      cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'n', label: 'Teams in round', num: true, fmt: f0 }, { k: 'rate', label: 'Advancing %', num: true, fmt: (v) => pct(v) },
+        { k: 'base', label: 'Base %', num: true, fmt: (v) => pct(v) }, { k: 'adp', label: 'Closing ADP', num: true, fmt: f1 }, { k: 'mine', label: 'Your UD %', num: true, fmt: (v) => pct(v) }],
+      foot: `bbmdb fetched ${D.meta.bbmdb_fetched}. Round ${tb.stage} results are provisional until the week ends.`,
+    });
+  };
+  bs.onchange = drawBB;
+  drawBB();
+  table('tb-udteams', {
+    rows: U.teams, sort: 'est', maxH: 460,
+    cols: [{ k: 'tournament', label: 'Tournament' }, { k: 'slate', label: 'Slate' }, { k: 'date', label: 'Drafted' }, { k: 'fee', label: 'Fee', num: true, fmt: money },
+      { k: 'seat', label: 'Seat', num: true }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'pctile', label: 'Beats % of field', num: true, fmt: (v) => pct(v, 0) },
+      { k: 'est', label: 'Est. adv %', num: true, fmt: (v) => pct(v) }, { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
+  });
+};
+function drawUdPod(p) {
+  const box = $('ud-pod-detail');
+  box.replaceChildren(el('h3', { text: `${p.contest} · ${p.date} · ${p.fmt}`, style: 'margin-top:14px' }));
+  const holder = el('div');
+  box.append(holder);
+  const rows = p.teams.map((t, i) => ({ label: t.me ? 'You' : `Seat ${t.seat}`, rank: t.rank, tot: t.tot, adv: t.adv, w15: t.w15, n: t.n,
+    picks: t.picks.slice(0, 6).map((x) => x.name).join(', '), me: t.me }));
+  table(holder, {
+    rows, sort: 'rank', desc: false, rowCls: (r) => (r.me ? 'me' : ''),
+    cols: [{ k: 'rank', label: '#', num: true }, { k: 'label', label: 'Team' }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'adv', label: 'Result', fmt: advCell },
+      { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }, { k: 'picks', label: 'First six picks' }],
+  });
+  const me = p.teams.find((t) => t.me);
+  const h2 = el('div', { style: 'margin-top:10px' });
+  box.append(h2);
+  table(h2, {
+    rows: me.picks, sort: 'pick', desc: false, maxH: 400,
+    cols: [{ k: 'pick', label: 'Pick', num: true }, { k: 'name', label: 'Your player' }, { k: 'pos', label: 'Pos' }, { k: 'adp', label: 'UD ADP', num: true, fmt: f1 },
+      { k: 'pts', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'cnt', label: 'Counted', num: true, fmt: f1 }],
+  });
+}
+
+// ------------------------------------------------------------------ METHOD
+TABS.method = () => {
+  const m = D.meta, h = D.head;
+  $('m-auc').textContent = String(h.auc);
+  $('method-checks').replaceChildren(
+    el('div', { cls: 'ok-box' }, [el('b', { text: 'Scoring check, DraftKings: ' }), `week 1 best-ball points recomputed from nflverse match DraftKings' own week 1 score for ${pct(m.week1_check)} of all ${h.n_my + h.n_field} teams, to the cent. That checks the scoring rules, the lineup and every player-name match.`]),
+    el('div', { cls: 'ok-box' }, [el('b', { text: 'Scoring check, Underdog: ' }), `cumulative points through week 10 match Underdog's totals for ${m.ud_check} of the full-board Underdog teams (the miss has a pick missing from the export). The stand-in field used for Underdog estimates averages the same as the real opponents in your Underdog pods.`]),
+    el('div', { cls: 'warn-box' }, [el('b', { text: 'Expectation model: ' }), `across the ${h.n_my + h.n_field - h.n_empty} completed teams in your pods it ranks teams better than chance (AUC ${h.auc}) but is over-confident: a calibration slope of ${h.cal_slope} means real differences between teams were about ${Math.round(h.cal_slope * 100)}% as large as the model predicted. Brier score ${h.brier} vs ${h.brier_base} for a flat 16.7%. That's why the calibrated rate is shown beside it.`]),
+  );
+};
+
+// ------------------------------------------------------------------ boot
+function setTheme(t) {
+  if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
+  try { localStorage.setItem('bbc-theme', t || ''); } catch (e) { /* private mode */ }
+  for (const k of Object.keys(rendered)) rendered[k] = false;
+  const active = document.querySelector('section.tab.active');
+  if (active && D) { const n = active.id.slice(4); TABS[n](); rendered[n] = true; }
+}
+async function boot() {
+  try { const t = localStorage.getItem('bbc-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { /* ignore */ }
+  $('theme').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => activate(b.dataset.tab)));
+  const res = await fetch('data/site.json', { cache: 'no-cache' });
+  D = await res.json();
+  $('sub').textContent = `${D.head.n_my} DraftKings teams · ${D.head.ud_teams} Underdog teams · stats through ${D.meta.stats_through}`;
+  $('foot').textContent = `Built ${D.meta.built}. Data: your DraftKings / Underdog exports, nflverse, bbmdb.com. Opponents are shown anonymously.`;
+  const start = (location.hash || '#overview').slice(1);
+  activate(TABS[start] ? start : 'overview');
+}
+boot();

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Ball Bag Check 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <h1>Best Ball Bag Check 2026</h1>
+      <span class="sub" id="sub">Loading…</span>
+      <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-tab="why">Why we advanced</button>
+      <button role="tab" data-tab="field">Vs the field</button>
+      <button role="tab" data-tab="expected">Expected vs actual</button>
+      <button role="tab" data-tab="w15">Week 15</button>
+      <button role="tab" data-tab="exposures">Exposures</button>
+      <button role="tab" data-tab="pods">My teams &amp; pods</button>
+      <button role="tab" data-tab="ud">Underdog</button>
+      <button role="tab" data-tab="method">Method</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============================================================ OVERVIEW -->
+<section class="tab active" id="tab-overview">
+  <h2>DraftKings round 1: how many teams advanced</h2>
+  <p class="lead">Every DraftKings team in the export was re-scored week by week from real 2026 stats. Each of its 12-team pods was then settled after week 14 (top 2 advance). "Field" means the other 11 teams in those same pods.</p>
+  <div class="hero card" id="hero"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Your advance count vs what the draft-day model expected</h3>
+      <p class="cap">Simulated seasons (each player's season drawn from past players at the same ADP) give a range of outcomes for your teams. The dashed lines mark the model's average and what really happened.</p>
+      <div class="chart" id="ch-advdist"></div>
+    </div>
+    <div class="card">
+      <h3>Key findings</h3>
+      <ul class="findings" id="findings"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Advance rate by contest family</h3>
+    <p class="cap">Your actual rate against the draft-day expectation for the same teams. The dashed line is the 16.7% you'd get from 2 of 12 at random.</p>
+    <div class="legend" id="lg-family"></div>
+    <div class="chart" id="ch-family"></div>
+    <details class="tbl"><summary>Table</summary><div id="tb-family"></div></details>
+  </div>
+</section>
+
+<!-- ============================================================ WHY -->
+<section class="tab" id="tab-why">
+  <h2>Why we advanced</h2>
+  <p class="lead">For every team and every player on it, the player's real weekly points are swapped for what an average player at his draft-day ADP scores, and the pod is re-settled. <b>Carried</b>: one of your advancing teams would have missed without his surplus. <b>Cost</b>: one of your non-advancing teams would have made it had he only hit his ADP.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Players who carried your advances</h3>
+      <p class="cap">Number of your advancing teams that needed this player's surplus.</p>
+      <div class="chart" id="ch-carried"></div>
+    </div>
+    <div class="card">
+      <h3>Players whose busts cost you an advance</h3>
+      <p class="cap">Number of your non-advancing teams that would have advanced if this player had hit his ADP.</p>
+      <div class="chart" id="ch-cost"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Where the surplus came from: position</h3>
+      <p class="cap">Average points per team above (or below) ADP expectation in weeks 1-14, summed over each position's players.</p>
+      <div class="legend" id="lg-surplus"></div>
+      <div class="chart" id="ch-surplus-pos"></div>
+    </div>
+    <div class="card">
+      <h3>Where the surplus came from: draft capital</h3>
+      <p class="cap">Same measure by each team's picks ranked by ADP (picks 1-4 are its four most expensive players).</p>
+      <div class="legend" id="lg-surplus2"></div>
+      <div class="chart" id="ch-surplus-band"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Every player on your DraftKings teams</h3>
+    <p class="cap">Click a column to sort. "Lift" is your advance rate with the player minus your rate without him.</p>
+    <div class="controls" id="ctl-why"></div>
+    <div id="tb-why"></div>
+  </div>
+</section>
+
+<!-- ============================================================ FIELD -->
+<section class="tab" id="tab-field">
+  <h2>How we advanced against the field</h2>
+  <p class="lead">Same pods, same draft dates, same scoring: every comparison here is your teams against the 5,285 completed opponent teams in your own pods.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Average weekly score</h3>
+      <p class="cap">Best-ball points per team per week. Week 15 is the first playoff week (advancers only count from here).</p>
+      <div class="legend" id="lg-weekly"></div>
+      <div class="chart" id="ch-weekly"></div>
+    </div>
+    <div class="card">
+      <h3>Share of your teams in an advancing spot, week by week</h3>
+      <p class="cap">Standings on cumulative points after each week. A random team sits in the top 2 of 12 16.7% of the time.</p>
+      <div class="chart" id="ch-top2"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Builds: advance rate, you vs the field</h3>
+    <div class="controls" id="ctl-build"></div>
+    <p class="cap" id="cap-build"></p>
+    <div class="legend" id="lg-build"></div>
+    <div class="chart" id="ch-build"></div>
+    <details class="tbl"><summary>Table</summary><div id="tb-build"></div></details>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Exposure vs the field, and whether it paid</h3>
+      <p class="cap">Each dot is a player on at least 5 of your teams. Right = you held more of him than the field did. Up = teams holding him (yours and the field's) advanced more often than 16.7%.</p>
+      <div class="chart" id="ch-lev"></div>
+    </div>
+    <div class="card">
+      <h3>Advance rate by draft month</h3>
+      <p class="cap">Your teams against the field drafted in the same pods.</p>
+      <div class="legend" id="lg-month"></div>
+      <div class="chart" id="ch-month"></div>
+      <details class="tbl"><summary>Table</summary><div id="tb-month"></div></details>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Advance rate by your draft seat</h3>
+      <p class="cap">Seat is known for the 402 teams in the Sep 3 roster export.</p>
+      <div class="chart" id="ch-seat"></div>
+    </div>
+    <div class="card">
+      <h3>QB stacks by NFL team</h3>
+      <p class="cap">Teams whose first QB came with at least one of his own WR/TE.</p>
+      <div id="tb-stack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EXPECTED -->
+<section class="tab" id="tab-expected">
+  <h2>Expected vs actual</h2>
+  <p class="lead">The expectation comes only from what the market knew on draft day: ADP on the day of the draft, positions and byes. Each player's season is drawn from real 2020-2025 seasons of players at the same position and ADP, with injuries and missed games included.</p>
+  <div class="tiles" id="tiles-exp"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Is the expectation calibrated?</h3>
+      <p class="cap">All 5,768 completed teams in your pods, grouped by their draft-day expected advance rate.</p>
+      <div class="legend" id="lg-calib"></div>
+      <div class="chart" id="ch-calib"></div>
+    </div>
+    <div class="card">
+      <h3>Points over expectation, weeks 1-14</h3>
+      <p class="cap">Actual best-ball points minus the model's expected points, per team.</p>
+      <div class="legend" id="lg-over"></div>
+      <div class="chart" id="ch-over"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>How far over or under every drafted player finished</h3>
+    <p class="cap">DraftKings points in weeks 1-14 against the ADP expectation (average over the pods he was drafted in).</p>
+    <div class="controls" id="ctl-ou"></div>
+    <div id="tb-ou"></div>
+  </div>
+</section>
+
+<!-- ============================================================ WEEK 15 -->
+<section class="tab" id="tab-w15">
+  <h2>Week 15 (round 2)</h2>
+  <div class="warn-box" id="w15-warn"></div>
+  <div class="tiles" id="tiles-w15"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Week 15 scores of advancing teams</h3>
+      <p class="cap">Your advancers against the other advancers from your pods, the closest available stand-in for the real week 15 pods. Players in the pending Monday game are set to their ADP expectation for the week.</p>
+      <div class="legend" id="lg-w15"></div>
+      <div class="chart" id="ch-w15"></div>
+    </div>
+    <div class="card">
+      <h3>Who is on your advancing teams</h3>
+      <p class="cap">Share of your advancers holding each player vs share of the field's advancers. bbmdb's Best Ball Mania VII column is Underdog's field: the share of week 15 teams holding the player that are advancing right now.</p>
+      <div id="tb-w15p"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Each advancing team</h3>
+    <p class="cap">Chance to win a 12-team week 15 pod = how often its score beats 11 advancers drawn at random from your pods. Click a row to open the pod.</p>
+    <div id="tb-w15"></div>
+  </div>
+</section>
+
+<!-- ============================================================ EXPOSURES -->
+<section class="tab" id="tab-exposures">
+  <h2>Exposures</h2>
+  <p class="lead">DraftKings: 483 teams (every lineup in the export). Underdog: 362 teams from the two exposure exports (2026 Season slate and pre-NFL-draft slate). "Field %" is the share of the other 5,313 DraftKings teams in your pods that drafted the player.</p>
+  <div class="controls">
+    <div class="seg" id="seg-exp">
+      <button type="button" aria-pressed="true" data-v="dk">DraftKings</button>
+      <button type="button" aria-pressed="false" data-v="ud">Underdog</button>
+      <button type="button" aria-pressed="false" data-v="all">Both</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="controls" id="ctl-exp"></div>
+    <div id="tb-exp"></div>
+  </div>
+</section>
+
+<!-- ============================================================ PODS -->
+<section class="tab" id="tab-pods">
+  <h2>My teams &amp; pods</h2>
+  <p class="lead">All 483 DraftKings teams. Click a team to open its pod: the full standings, every opponent (anonymous), and week-by-week lineups (bold = counted in the best-ball lineup that week).</p>
+  <div class="card">
+    <div class="controls" id="ctl-teams"></div>
+    <div id="tb-teams"></div>
+  </div>
+  <div class="card" id="pod-card">
+    <div class="controls">
+      <label>Pod <select id="pod-select"></select></label>
+      <span class="note" id="pod-meta"></span>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>Standings after week 14</h3>
+        <div id="tb-pod"></div>
+      </div>
+      <div>
+        <h3>Race to the cut line</h3>
+        <p class="cap">Cumulative points minus the cut line (2nd place) after each week.</p>
+        <div class="legend" id="lg-race"></div>
+        <div class="chart" id="ch-race"></div>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">Roster <select id="team-select"></select></h3>
+    <div id="tb-roster"></div>
+  </div>
+</section>
+
+<!-- ============================================================ UNDERDOG -->
+<section class="tab" id="tab-ud">
+  <h2>Underdog</h2>
+  <p class="lead">The Underdog exposure exports have your rosters but not your pods, so their advance chances are <b>estimates</b>. Each team's weeks 1-14 score is compared with stand-in opponents: the field teams from your DraftKings pods, re-scored with Underdog rules. The 11 Underdog drafts in the milly export do include full pods; those are settled exactly below.</p>
+  <div class="tiles" id="tiles-ud"></div>
+  <div class="card">
+    <h3>Underdog pods with full boards (milly export)</h3>
+    <p class="cap" id="cap-udpods"></p>
+    <div id="tb-udpods"></div>
+    <div id="ud-pod-detail"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Estimated advances by tournament</h3>
+      <div id="tb-udt"></div>
+    </div>
+    <div class="card">
+      <h3>bbmdb: Underdog field, week 15 round</h3>
+      <p class="cap">Public bbmdb player table: teams in the tournament's current round holding each player and how many of them are advancing.</p>
+      <div class="controls"><label>Tournament <select id="bb-select"></select></label></div>
+      <div id="tb-bb"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Every Underdog team (estimated)</h3>
+    <div id="tb-udteams"></div>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section class="tab" id="tab-method">
+  <h2>Method, checks and limits</h2>
+  <div id="method-checks"></div>
+  <div class="card">
+    <h3>Data</h3>
+    <ul class="findings">
+      <li><b>DraftKings pods:</b> the bbc-extension export of 2026-11-05. It has 483 lineups, each with its 12-team board (240 picks), and DraftKings' own week 1 score for every team. Opponents are published as anonymous team numbers only.</li>
+      <li><b>Your picks, seats, contests and fees:</b> DraftKings roster exports up to 2026-09-03, matched to the lineups by their 20-player sets (402 of 483). The other 81 were drafted later. Their contest comes from DraftKings' weekly contest name where that name is unique; 26 stay "unidentified".</li>
+      <li><b>ADP on draft day:</b> 63 DraftKings pre-draft ranking downloads, 2026-02-12 to 2026-08-23. Each pod uses the latest download taken before its draft.</li>
+      <li><b>2026 stats and schedule:</b> nflverse player stats by week and the nflverse schedule.</li>
+      <li><b>History for the expectation:</b> 2020-2025 closing best-ball ADP (FantasyPros consensus, the last snapshot by Sep 7) with each player's real weekly stats (FF Starters data).</li>
+      <li><b>Underdog:</b> the exposure exports of 2026-09-09 (2026 Season slate, 288 teams) and 2026-08-21 (pre-NFL-draft slate, 74 teams), plus the 11 Underdog drafts with full boards in the 2026-11-18 milly export.</li>
+      <li><b>bbmdb.com:</b> its public Players table (one request per tournament, no user information sent). It covers Underdog only and shows each tournament's current round.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Definitions</h3>
+    <dl class="gloss">
+      <dt>Advanced</dt><dd>Top 2 of the 12-team pod on total best-ball points in weeks 1-14 (DraftKings round 1).</dd>
+      <dt>Field</dt><dd>The other 11 teams in your own pods (5,313 teams; 28 of them abandoned after one pick and score almost nothing).</dd>
+      <dt>xAdv (draft-day model)</dt><dd>The share of 2,000 simulated seasons in which the team finishes top 2 in its pod. Every player's season is drawn from one of the 40 past seasons (2020-2025) by players at the same position whose ADP was closest to his draft-day ADP. The draw keeps that season's real week-by-week points, injuries and missed games included, moved around the 2026 bye. A player has one draw per simulated season, shared by every pod, and teammates are mildly correlated.</dd>
+      <dt>xAdv calibrated</dt><dd>The same numbers shrunk by one slope so that, across all 5,768 completed teams in your pods, expected and actual advance rates line up. It removes the model's overconfidence, but it uses one fact from 2026: how much draft-day value mattered this season.</dd>
+      <dt>Expected points</dt><dd>The average simulated weeks 1-14 total for the team.</dd>
+      <dt>Points over expectation</dt><dd>Actual minus expected points. For a player: his real weeks 1-14 DraftKings points minus the average of his comparable seasons.</dd>
+      <dt>Carried / Cost</dt><dd>See "Why we advanced". One player's real weeks are swapped for his ADP expectation, everything else stays real, and the pod is re-settled.</dd>
+      <dt>Lift</dt><dd>Your advance rate on teams with the player minus your rate on teams without him.</dd>
+      <dt>Builds</dt><dd>From each team's picks ordered by ADP (opponents' pick numbers aren't in the export): RBs in its first six = 0 Zero RB, 1 Hero RB, 2, 3+ Robust RB. Early QB = a QB with ADP 60 or better. Early TE = a TE among its first four.</dd>
+      <dt>Stack</dt><dd>The team's highest-ADP QB plus WR/TE from the same NFL team.</dd>
+      <dt>Week 15 chance</dt><dd>Share of the other advancers from your pods that your week 15 score beats, raised to the 11th power (beat all 11 others). Players in the pending game are counted at their ADP expectation for the week.</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Known limits</h3>
+    <ul class="findings">
+      <li>Week 15 pods (round 2 groups) aren't public. DraftKings only shows them inside your logged-in account. To use the real pods, export again with the extension once the groups are posted, put the file in <code>data/raw/</code> and rebuild.</li>
+      <li>Some contests may advance a different number than top 2 of 12. DraftKings' contest pages block automated reading, so every pod is settled as top 2 of 12 after week 14, the standard round 1 rule.</li>
+      <li>The draft-day model predicts single teams only weakly (AUC <span id="m-auc"></span>). That is normal for best ball, where one season of injuries and touchdowns decides most pods. Read it as a portfolio-level number.</li>
+      <li>Opponents' draft order is approximated by ADP (the export lists picks by roster slot, not by round).</li>
+      <li>Player names are matched to nflverse. Players with no 2026 stat line (injured all year, retired, never signed) score zero, as they did on DraftKings.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Refresh</h3>
+    <p class="note">From the project folder: <code>py build/run_all.py</code>. It downloads the latest nflverse stats and schedule, rebuilds every step, and writes <code>docs/data/site.json</code>. Then commit and push.</p>
+  </div>
+</section>
+</main>
+<footer id="foot"></footer>
+<div id="tip" role="tooltip"></div>
+<script src="app.js"></script>
+</body>
+</html>

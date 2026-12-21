@@ -1,5 +1,5 @@
 # Private inputs and everything derived from them. Only docs/ is published.
-data/
+/data/
 __pycache__/
 *.pyc
 .claude/settings.local.json

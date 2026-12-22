@@ -5,7 +5,12 @@
 
 let SEAS = null;
 function loadSeasons() {
-  if (!SEAS) SEAS = fetch('data/seasons.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { SEAS = j; return j; });
+  if (!SEAS) {
+    const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json());
+    // data/ud_seasons.json (build/ud_seasons.py): Underdog 2024-25 rebuilt from the exposure exports; optional
+    SEAS = Promise.all([get('data/seasons.json'), get('data/ud_seasons.json').catch(() => null)])
+      .then(([j, ud]) => { j.ud = ud; SEAS = j; return j; });
+  }
   return Promise.resolve(SEAS);
 }
 // draw now if the file is already here (re-renders, theme switch), else once it arrives
@@ -47,6 +52,7 @@ function drawSeasons(J) {
   const cur = S.find((s) => s.current);
   const tot = S.reduce((a, s) => ({ teams: a.teams + s.teams, fees: a.fees + s.fees, cash: a.cash + s.cash, fin: a.fin + s.r4.n }),
     { teams: 0, fees: 0, cash: 0, fin: 0 });
+  box.append(el('h2', { cls: 'site-head', text: 'DraftKings' }));
   box.append(tilesOf([
     ['Teams drafted', tot.teams.toLocaleString(), S.map((s) => `${s.season}: ${s.teams}`).join(' · ')],
     ['Entry fees', usd0(tot.fees), S.map((s) => `${s.season}: ${usd0(s.fees)}`).join(' · ')],
@@ -180,6 +186,150 @@ function drawSeasons(J) {
     });
     box.append(cP);
   }
+  if (J.ud) drawUdSeasons(J.ud, box);
+}
+
+// ------------------------------------------------------------------ UNDERDOG 2024-26
+// an estimated chance: never printed as a certain 100% or 0%
+const P100 = (v, d = 1) => {
+  if (!isNum(v)) return '–';
+  const lim = 0.5 * 10 ** -(d + 2);
+  if (v >= 1 - lim) return `>${(100 - 10 ** -d).toFixed(d)}%`;
+  if (v < lim) return `<${(10 ** -d).toFixed(d)}%`;
+  return pct(v * 100, d);
+};
+const SPOTS_TIP = 'How many of each pod reach week 15. Best Ball Mania: from Underdog\'s data. Others: the same tournament in 2026 (bbmdb), else assumed 2 of 12 (marked *).';
+
+function drawUdSeasons(U, box) {
+  const S = U.seasons;
+  const past = S.filter((s) => !s.current);
+  const cur = S.find((s) => s.current);
+  const T = U.teams;
+  const reg = T.filter((t) => !t.playoff);
+  const known = T.filter((t) => t.known);
+  const best = reg.slice().sort((a, b) => b.p - a.p)[0];
+  const sum = (a, f) => a.reduce((x, s) => x + f(s), 0);
+  box.append(el('h2', { cls: 'site-head', text: 'Underdog' }),
+    el('p', { cls: 'lead', text: 'Underdog has no contest history to download, and publishes results only for Best Ball Mania and a few playoff contests. ' +
+      'So 2024 and 2025 are rebuilt from your old exposure exports: every roster scored week by week from that season\'s stats, and its chance to reach week 15 ' +
+      'measured against that season\'s real Best Ball Mania pods (Underdog\'s public files). Those are estimates, except the teams Underdog\'s own files show. ' +
+      (cur ? `${cur.season} comes from your real pods (bbmdb).` : '') }));
+  box.append(tilesOf([
+    ['Teams 2024-25', String(sum(past, (s) => s.teams)), past.map((s) => `${s.season}: ${s.teams}`).join(' · ') + (T.length > reg.length ? ` · + ${T.length - reg.length} playoff` : '')],
+    ['Expected to reach week 15', f1(sum(past, (s) => s.expected)), `equal odds ${f1(sum(past, (s) => s.even))}`],
+    ['Entry fees 2024-25', usd0(sum(past, (s) => s.fees)), 'winnings unknown: Underdog does not publish them'],
+    ['Best shot', best ? P100(best.p, 0) : '–', best ? `${best.code}, ${best.tournament} (${best.season}), ${f1(best.pts)} pts` : ''],
+    ['In Underdog\'s own files', String(known.length), known.length ? `${known.filter((t) => t.known.adv).length} advanced` : 'none of your contests'],
+  ]));
+
+  // ---------------------------------------------- season table
+  const c1 = cardOf('Season by season',
+    'Expected = the sum of every team\'s chance to reach week 15. Equal odds = what pod-average teams would get (2 of 12 in most tournaments). ' +
+    'Percentile: where the median team\'s points sit among that season\'s Best Ball Mania teams (50% = the middle).');
+  table(c1.appendChild(el('div')), {
+    rows: S.map((s) => ({ ...s, order: s.season })), sort: 'order', desc: false, cols: [
+      { k: 'season', label: 'Season', fmt: (v, r) => (r.current ? `${v} (real pods)` : `${v} (estimate)`), sortVal: (r) => r.order },
+      { k: 'teams', label: 'Teams', num: true }, { k: 'fees', label: 'Entry fees', num: true, fmt: usd0 },
+      { k: 'avg_pts', label: 'Avg pts wks 1-14', num: true, fmt: f1 },
+      { k: 'median_pctile', label: 'Percentile', num: true, fmt: (v) => P100(v, 0), title: 'Median team vs that season\'s Best Ball Mania teams' },
+      { k: 'expected', label: 'Expected week 15', num: true, fmt: (v, r) => (r.current ? `${f1(v)}†` : f1(v)) },
+      { k: 'even', label: 'Equal odds', num: true, fmt: f1 },
+      { k: 'known', label: 'Actual', num: true, fmt: (v, r) => (r.current ? `${r.known_adv} of ${v} advanced` : v ? `${r.known_adv} of ${v} (Underdog's files)` : '–') }],
+    foot: cur ? `† ${cur.season}: ${cur.note}.` : '',
+  });
+  box.append(c1);
+
+  // ---------------------------------------------- charts: how good a shot each team had; expected vs equal odds
+  const g = el('div', { cls: 'grid2' });
+  const cA = cardOf('How good a shot each team had', 'Your 2024 and 2025 teams by their chance to reach week 15. A pod-average team has about 17% (2 of 12).');
+  const cvA = el('div', { cls: 'chart' });
+  cA.append(legendOf(past.map((s) => ({ name: String(s.season), color: seasonColor(s.season) }))), cvA);
+  const cB = cardOf('Expected against equal odds', `Teams expected to reach week 15 from their points, against equal odds${cur ? `; ${cur.season} also shows what really advanced` : ''}.`);
+  const cvB = el('div', { cls: 'chart' });
+  const colB = { exp: cssVar('--s1'), even: cssVar('--s3'), act: cssVar('--s2') };
+  cB.append(legendOf([{ name: 'Expected', color: colB.exp }, { name: 'Equal odds', color: colB.even }].concat(cur ? [{ name: 'Advanced', color: colB.act }] : [])), cvB);
+  g.append(cA, cB);
+  box.append(g);
+  const bands = Array.from({ length: 10 }, (_, i) => `${i * 10}-${i * 10 + 10}%`);
+  columns(cvA, {
+    cats: bands, aria: 'Teams by chance to reach week 15', xLabel: 'Chance to reach week 15', tipTitle: (i) => `${bands[i]} chance`,
+    series: past.map((s) => ({ name: String(s.season), color: seasonColor(s.season), values: s.p_dist })), fmt: (v) => (isNum(v) ? String(v) : '–'),
+  });
+  const cats = S.map((s) => String(s.season));
+  columns(cvB, {
+    cats, aria: 'Expected and equal-odds week 15 teams by season', tipTitle: (i) => `${cats[i]}: ${S[i].teams} teams`,
+    series: [{ name: 'Expected', color: colB.exp, values: S.map((s) => s.expected) }, { name: 'Equal odds', color: colB.even, values: S.map((s) => s.even) }]
+      .concat(cur ? [{ name: 'Advanced', color: colB.act, values: S.map((s) => (s.current ? s.known_adv : null)) }] : []),
+    fmt: (v) => (isNum(v) ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : '–'),
+  });
+
+  // ---------------------------------------------- tournaments and teams, one season at a time
+  const opts = [];
+  for (const s of past.slice().reverse()) {
+    opts.push({ v: `${s.season}`, label: String(s.season), season: s.season, playoff: false });
+    if (T.some((t) => t.season === s.season && t.playoff)) opts.push({ v: `${s.season}p`, label: `${s.season} playoffs`, season: s.season, playoff: true });
+  }
+  const sel = el('select', { 'aria-label': 'Underdog season' }, opts.map((o) => el('option', { value: o.v, text: o.label })));
+  const cT = cardOf('By tournament', 'Teams entered, the advancing spots used, average points and the teams expected to advance. ' + SPOTS_TIP);
+  const tb = el('div');
+  const cX = cardOf('Every team', 'Points scored with Underdog\'s rules from that season\'s stats, the percentile among that season\'s Best Ball Mania teams, ' +
+    'and the chance those points reach week 15 in a real pod. Result: only where Underdog\'s own files have the team. Top scorers: points that counted in the lineup.');
+  const xb = el('div');
+  cT.append(el('div', { cls: 'controls' }, [sel]), tb);
+  cX.append(xb);
+  box.append(cT, cX);
+  const draw = () => {
+    const o = opts.find((x) => x.v === sel.value) || opts[0];
+    if (!o) return;
+    const po = o.playoff;
+    table(tb, {
+      rows: U.tours.filter((t) => t.season === o.season && t.playoff === po), sort: 'teams', maxH: 520, cols: [
+        { k: 'tournament', label: 'Tournament' }, { k: 'teams', label: 'Teams', num: true }, { k: 'fee', label: 'Fee', num: true, fmt: usd },
+        { k: 'fees', label: 'Fees', num: true, fmt: usd0 },
+        { k: 'k', label: 'Advance', num: true, title: SPOTS_TIP, fmt: (v, r) => `${v} of ${po ? 6 : 12}${r.k_src.startsWith('assumed') ? '*' : ''}` },
+        { k: 'avg_pts', label: 'Avg pts', num: true, fmt: f1 }, { k: 'expected', label: 'Expected', num: true, fmt: (v) => v.toFixed(2) },
+        { k: 'even', label: 'Equal odds', num: true, fmt: (v) => v.toFixed(2) },
+        { k: 'best_p', label: 'Best chance', num: true, fmt: (v, r) => `${P100(v, 0)} (${r.best})` }],
+    });
+    table(xb, {
+      rows: T.filter((t) => t.season === o.season && t.playoff === po), sort: 'p', maxH: 620, cols: [
+        { k: 'code', label: 'Team' }, { k: 'tournament', label: 'Tournament' }, { k: 'date', label: 'Drafted' },
+        { k: 'pts', label: po ? 'Wild-card pts' : 'Pts wks 1-14', num: true, fmt: f1 },
+        { k: 'pctile', label: 'Percentile', num: true, fmt: (v) => P100(v, 0) },
+        { k: 'p', label: po ? 'Chance to advance' : 'Chance week 15', num: true, fmt: (v) => P100(v, 1) },
+        { k: 'known', label: 'Result', fmt: (v) => (v ? el('span', { cls: v.adv ? 'up' : 'down',
+          text: v.adv ? `advanced; next round ${v.later.map(f1).join(', ')} pts, out` : 'out' }) : '–'),
+          title: 'From Underdog\'s own files: reached the next round or not, and the points there',
+          sortVal: (r) => (r.known ? 1 + r.known.adv : 0) },
+        { k: 'top', label: 'Top scorers', fmt: (v) => v.map((x) => `${x.name} ${f1(x.pts)}`).join(', '), sortVal: (r) => (r.top[0] ? r.top[0].pts : 0) }],
+    });
+  };
+  sel.addEventListener('change', draw);
+  draw();
+
+  // ---------------------------------------------- how it was checked
+  const ck = U.checks || {};
+  const items = [];
+  for (const s of past) {
+    const c = ck[s.season], F = U.fields[s.season];
+    if (F) items.push(`${s.season} field: ${F.contest}, ${F.pods.toLocaleString()} real pods (${F.teams.toLocaleString()} teams; ${F.next_round.toLocaleString()} reached round 2, ` +
+      `${F.k} of every 12). The middle team scored ${f1(F.median)}; the 2nd-best team in a pod (the usual cut) scored ${f1(F.cut2)} in the middle pod.`);
+    if (c) items.push(`${s.season} scoring: our weeks 1-14 points equal Underdog's to the cent for ${P100(c.exact, 0)} of ${c.teams} Best Ball Mania teams, ` +
+      `within a point for ${P100(c.within_1, 0)} (average miss ${c.mean_abs.toFixed(2)}).`);
+    if (s.assumed_k) items.push(`${s.season}: ${s.assumed_k} team${s.assumed_k === 1 ? '' : 's'} in tournaments with no known advancing spots, counted as 2 of 12 (*).`);
+  }
+  const pk = Object.keys(U.fields).find((k) => k.endsWith('_playoff'));
+  if (pk) {
+    const F = U.fields[pk], c = ck[pk];
+    items.push(`Playoff best ball: scored on the wild-card round, QB + 4 flex, against ${F.pods.toLocaleString()} real ${F.contest} pods of ${F.n} (${F.k} advance).` +
+      (c ? ` That lineup matches Underdog's points to the cent for ${P100(c.exact, 0)} of ${c.teams} public teams.` : ''));
+  }
+  if (ck.yours) items.push(`Your ${ck.yours.teams} teams in Underdog's files: our points ` +
+    (ck.yours.max_abs < 0.005 ? 'equal Underdog\'s to the cent for every one.' : `differ from Underdog's by at most ${ck.yours.max_abs.toFixed(2)}.`));
+  items.push('Not known for 2024-25: your actual pods and winnings. The field is Best Ball Mania\'s; smaller tournaments may have been softer, so these chances may run a little low.');
+  const cM = cardOf('How this was worked out');
+  cM.append(el('ul', { cls: 'notes' }, items.map((t) => el('li', { text: t }))));
+  box.append(cM);
 }
 
 // ------------------------------------------------------------------ HALL OF FAME

@@ -3,12 +3,13 @@
     py build/run_all.py                 # full rebuild
     py build/run_all.py --no-download   # use the nflverse files already in data/nflverse
     py build/run_all.py --no-bbmdb      # skip the bbmdb.com fetch (keeps the last copy; ~10 min for all pods)
-    py build/run_all.py --copy-downloads  # first copy new milly / roster exports and the DraftKings entry history from Downloads
+    py build/run_all.py --copy-downloads  # first copy new milly / roster exports, the DraftKings entry history and Underdog exposure exports from Downloads
 
 Writes docs/data/site.json. Commit and push docs/ afterwards.
 """
 import argparse
 import glob
+import re
 import os
 import shutil
 import subprocess
@@ -29,7 +30,7 @@ PAST = {f'stats_player_week_{y}.csv':
         f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{y}.csv'
         for y in (2024, 2025)}
 STEPS = ['milly_store', 'load_dk', 'history', 'enrich_dk', 'score_dk', 'dk_history', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb',
-         'dk_w15', 'sweat', 'analyze', 'season', 'week15', 'teams', 'seasons']
+         'dk_w15', 'sweat', 'analyze', 'season', 'week15', 'teams', 'seasons', 'fetch_ud_public', 'ud_seasons']
 
 
 def download():
@@ -51,11 +52,15 @@ def download():
 
 def copy_downloads():
     """Copy milly portfolio exports and DK roster exports that data/raw doesn't have yet."""
+    import filecmp
     n = 0
     for pat in ('milly_portfolio*.json', 'dk_bb_my_rosters_*.csv'):
+        have = glob.glob(os.path.join(RAW, pat))
         for src in glob.glob(os.path.join(DOWNLOADS, pat)):
             dst = os.path.join(RAW, os.path.basename(src))
-            if not os.path.exists(dst):
+            # already saved under another name (books are kept dated): skip the duplicate
+            dup = any(os.path.getsize(h) == os.path.getsize(src) and filecmp.cmp(h, src, shallow=False) for h in have)
+            if not os.path.exists(dst) and not dup:
                 shutil.copy2(src, dst)
                 n += 1
                 print('copied', os.path.basename(src))
@@ -78,6 +83,17 @@ def copy_downloads():
             shutil.copy2(src, dst)
             n += 1
             print('copied', os.path.basename(dst))
+    # Underdog exposure exports, every slate and season ({user}_{slate}_{date}.csv): the 2024/2025 rosters
+    uuid = r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+    ud_name = re.compile(rf'^{uuid}(_{uuid})?_\d{{4}}-\d{{2}}-\d{{2}}\.csv$')
+    for src in glob.glob(os.path.join(DOWNLOADS, '*.csv')):
+        if not ud_name.match(os.path.basename(src)):
+            continue
+        dst = os.path.join(RAW, 'ud_exposure_all', os.path.basename(src))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+            shutil.copy2(src, dst)
+            n += 1
     print(f'{n} new export(s) copied from Downloads')
 
 

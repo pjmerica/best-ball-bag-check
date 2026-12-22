@@ -15,6 +15,8 @@ const w15Path = path.join(dir, 'data', 'week15.json');
 const week15 = fs.existsSync(w15Path) ? JSON.parse(fs.readFileSync(w15Path, 'utf8')) : null;
 const seasPath = path.join(dir, 'data', 'seasons.json');
 const seasons = fs.existsSync(seasPath) ? JSON.parse(fs.readFileSync(seasPath, 'utf8')) : null;
+const udSeasPath = path.join(dir, 'data', 'ud_seasons.json');
+const udSeasons = fs.existsSync(udSeasPath) ? JSON.parse(fs.readFileSync(udSeasPath, 'utf8')) : null;
 
 // every id in the page must be unique (two tabs sharing one id draw into the wrong tab)
 {
@@ -115,7 +117,7 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async (u) => ({ json: async () => (String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -242,8 +244,25 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
           if (f.path && f.path.some((p) => p.missing)) errors.push(`hall of fame ${f.season} ${f.contest}: a round not found`);
           if (f.check_final === false) errors.push(`hall of fame ${f.season} ${f.contest}: week 17 score does not match DraftKings`);
         }
-        const sel = sb.all().find((n) => n.tagName === 'SELECT');
-        if (sel) for (const o of sel.options) run('seasons select ' + o.value, () => { sel.value = o.value; sel.dispatch('change'); });
+        for (const sel of sb.all().filter((n) => n.tagName === 'SELECT')) {
+          for (const o of sel.options) run('seasons select ' + o.value, () => { sel.value = o.value; sel.dispatch('change'); });
+        }
+        // Underdog 2024-25: every team listed, the playoff contests too, and nothing that looks like an id
+        if (udSeasons) {
+          if (!/Underdog/.test(sb.textContent)) errors.push('seasons tab: no Underdog section');
+          const usel = sb.all().filter((n) => n.tagName === 'SELECT').find((n) => n.getAttribute && n.getAttribute('aria-label') === 'Underdog season');
+          if (!usel) errors.push('seasons tab: no Underdog season select');
+          else for (const o of usel.options) {
+            usel.value = o.value; usel.dispatch('change');
+            const want = udSeasons.teams.filter((t) => `${t.season}${t.playoff ? 'p' : ''}` === o.value).length;
+            const rows = sb.all().filter((n) => n.tagName === 'TR').length;
+            if (rows < want) errors.push(`Underdog ${o.value}: ${rows} rows for ${want} teams`);
+          }
+          const us = JSON.stringify(udSeasons);
+          if (/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(us)) errors.push('ud_seasons.json carries an Underdog id');
+          if (/username|user_id|draft_entry|"entry"/i.test(us)) errors.push('ud_seasons.json carries a user or entry field');
+          for (const t of udSeasons.teams) if (!(t.p >= 0 && t.p <= 1) || !(t.pts >= 0)) { errors.push(`Underdog ${t.code}: bad chance or points`); break; }
+        }
       }
       const ss = JSON.stringify(seasons);
       if (/\d{9,}/.test(ss)) errors.push('seasons.json carries a 9+ digit number (an id?)');

@@ -1,6 +1,24 @@
 # Changelog
 
-## 2026-12-22 (afternoon)
+## 2026-12-22 (evening)
+
+- **Underdog 2024 and 2025 on the Seasons tab** (`build/fetch_ud_public.py`, `build/ud_seasons.py`,
+  `docs/data/ud_seasons.json`). Underdog has no results download, so the seasons are rebuilt from the owner's old
+  exposure exports: 151 teams in 2024, 216 in 2025, plus 25 playoff best-ball teams.
+  - **Scoring:** every roster is scored week by week from that season's nflverse stats.
+  - **Chance to reach week 15:** each team's points are measured against that season's real Best Ball Mania pods.
+    Underdog publishes them at underdognetwork.com/football/best-ball-research; there are 56,056 pods each season.
+  - **Expected to reach week 15:** 14.9 in 2024 (equal odds 26.2) and 42.4 in 2025 (equal odds 41.0). These are
+    estimates.
+  - **Exact results:** where Underdog's own files hold one of the owner's teams, the result is exact. That's 2 Best
+    Ball Mania V teams (out) and 7 Way Too Early Wild Card teams. 2 of the 7 advanced and went out in round 2.
+  - **Checks:** our weeks 1-14 points equal Underdog's to the cent for 480 of 480 public BBM V teams. For BBM VI it's
+    94%, and all are within half a point. All 9 of the owner's teams in the files match.
+- **Advancing spots per tournament:** Best Ball Mania advanced 2 of 12 (counted in the round-2 files). For the
+  others, the 2026 tournament of the same name is used; 103 teams in tournaments with no known spots are counted as
+  2 of 12, marked *.
+- `run_all.py --copy-downloads` also copies the Underdog exposure exports (`data/raw/ud_exposure_all/`). It no longer
+  re-copies a Milly book that is already saved under a dated name.
 
 - **Seasons 2024-26 tab** (`build/seasons.py`, `docs/seasons.js`, `docs/data/seasons.json`): every NFL best-ball season in
   DraftKings' entry history, side by side. For each season:

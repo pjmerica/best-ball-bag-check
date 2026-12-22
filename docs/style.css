@@ -179,3 +179,8 @@ footer { color: var(--ink-3); font-size: 12px; text-align: center; padding: 20px
 .step-d { font-size: 12px; color: var(--ink-2); }
 .hof-used { font-weight: 700; }
 .hof-bench { color: var(--ink-3); }
+/* seasons: one block per site */
+h2.site-head { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--ring); }
+#seasons-body > h2.site-head:first-child { margin-top: 4px; padding-top: 0; border-top: 0; }
+ul.notes { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); max-width: 980px; }
+ul.notes li { margin: 5px 0; }

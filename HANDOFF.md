@@ -1,6 +1,6 @@
 # Handoff: Best Ball Bag Check
 
-**Written:** 2026-12-21. **Updated:** 2026-12-22 (week 15 final: DraftKings' entry history matched to the lineups, Underdog's final week-15 pods frozen, Week 15 results section; afternoon: Seasons 2024-26 and Hall of fame tabs).
+**Written:** 2026-12-21. **Updated:** 2026-12-22 (week 15 final: DraftKings' entry history matched to the lineups, Underdog's final week-15 pods frozen, Week 15 results section; afternoon: Seasons 2024-26 and Hall of fame tabs; evening: Underdog 2024-25 on the Seasons tab).
 
 Start with `README.md`, which covers what the site shows, how to rebuild it, and the inputs. This file covers the build pipeline, the decisions behind it, the checks, and what is still open.
 
@@ -37,6 +37,8 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 | `teams.py` | `data/advancing_teams_ids.csv` (private), `docs/data/team_ids.json` (public) | The real ids of every advancing team beside the site's code (DraftKings lineup id, contest entry key, round-1 contest key, draft group; Underdog draft entry, draft and tournament ids). The CSV keeps rows from earlier runs and the contest, fee, points and margin; the public file has only the ids of the teams advancing now, shown on the Teams tab (`docs/teams.js`) |
 | `season.py` | `docs/data/season.json` | The Season story tab (DraftKings week by week, close calls, zero weeks, stacks, exposure by month, Underdog). It checks itself against `dk_teams` and refuses to write any id field |
 | `seasons.py` | `docs/data/seasons.json` | The Seasons 2024-26 and Hall of fame tabs (`docs/seasons.js`), from the newest entry history alone. Seasons run March to February. Teams = round-1 week-1 rows. Round = `(Round N)` in the contest name. Tournament = the name with "Early Bird", "Week N", "Round N" and "(i/n)" taken out. Playoff best ball (game type, name, or a date after the season's last regular-season Sunday; the 2026 final runs into January) is kept apart. Hall of fame: every round-4 row. Its roster comes from that final's standings export (`data/raw/dk_standings/contest-standings-{Contest_Key}.csv`): your rows are found by your username and the "(i/n)" suffix, on this machine only (`DK_USERNAME`, default the owner's). The roster is scored with that season's nflverse stats, and its rounds 2-3 are matched by tournament and points to the cent. For the current season the roster comes from `dk_layout`. Refuses to write a 9+-digit number or the username |
+| `fetch_ud_public.py` | `data/external/ud_public/` (private) | Underdog's public pick-by-pick files, from underdognetwork.com/football/best-ball-research on storage.googleapis.com/underdog-inc/underblog/. Files: Best Ball Mania V (2024) and VI (2025), and the Way Too Early Wild Card (2024-25 playoffs). Round-1 files are about 5 GB and are streamed, not saved. Each is reduced to: one row per team (pod, points; usernames and user ids dropped); the owner's own teams, matched by the `Draft Entry` ids in their exports; and every pick of 40 drafts, for the scoring check. The round-2 to round-4 files give the advancing count and which of the owner's teams are in them (`made_playoffs` is 0 on every round-1 row, so it can't be used). A file is fetched only if its outputs are missing; `--force` refetches. Each run takes about 2 minutes per 5 GB |
+| `ud_seasons.py` | `docs/data/ud_seasons.json` | Underdog 2024-25 on the Seasons tab. It reads the owner's old exposure exports (`data/raw/ud_exposure_all/`; the newest copy of each entry wins). Seasons go by draft date; playoff contests are 6-team pods with 10 rounds, drafted in November. Scoring: Underdog's rules from that season's nflverse stats, weeks 1-14. The playoff contests are scored on the wild-card round with QB + 4 FLEX. Chance to reach week 15: the team takes a random team's place in each real BBM pod of that season, and we count how often it finishes top k. A 20-player Little Board team is measured on its first 18 picks. k: Best Ball Mania 2 of 12; otherwise the 2026 same-name tournament (`ud_teams.parquet`), else 2 of 12 ("assumed"). The 2026 row comes from `site.json`. Refuses to write anything that looks like an Underdog id |
 
 `common.py` holds the DraftKings and Underdog scoring (`fumbles_lost` counts every fumble lost, `ud_variant` picks the Underdog scoring from a tournament title), the vectorized best-ball lineup, name normalization and `ALIASES`.
 
@@ -45,6 +47,13 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 ## Checks (all passed 2026-12-21; DraftKings history and seasons 2026-12-22)
 
 - **Hall of fame:** for all three 2025 finalists, the week-17 best ball scored from nflverse equals DraftKings' points to the cent (`check_final`). All 14 round-1 weeks also match a weekly row of yours, and the round-2 and round-3 rows match uniquely. In 4 of the 42 weeks another of your lineups had the same points: the week still counts as found, and its place shows only when the tied rows agree (blank in those 4).
+- **Underdog 2024-25 scoring:** checked against Underdog's own points (`roster_points`) for every team in 40 public BBM drafts per season:
+  - 2024: 480 of 480 to the cent;
+  - 2025: 94% to the cent, all within 0.5 (stat corrections);
+  - the owner's 9 teams in the public files: all to the cent.
+
+  Underdog's files drop hyphens ("SmithNjigba"), so names are also matched with spaces removed. The players still unmatched had no weeks 1-14 stats that season (Aiyuk, Mixon, Derek Carr in 2025 ...).
+- **Underdog playoff lineup:** no team in the Way Too Early Wild Card file counts more than 5 players: one QB plus any 4 of RB/WR/TE. QB + 4 FLEX reproduces 92% of 240 public teams to the cent (QB/RB/WR/TE/FLEX: 67%). In the rest, Underdog left a scoring RB/WR out of the lineup (Najee Harris 3 times); the cause is not known.
 - **Seasons:** teams per season = week-1 rows. 2024's weeks 3-14 have 215 rows against 216 in weeks 1-2. The cause is not known; it changes none of the round counts. `seasons.py` prints every week whose count differs.
 
 - **DraftKings history:** all 6,762 weekly rows (weeks 1-14) equal one of your lineups' best-ball scores that week to the cent, and week 9's contest keys link all 483 rows to their lineups with the same points. 6,473 rows link to exactly one lineup; the rest are lineups with identical scores. Tournaments from the history agree with the roster exports for every lineup that has both. The week-1 row's entry fee matches the roster export for 438 of 438.
@@ -75,7 +84,12 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 
 ## Open
 
-- **2024 and 2025: done 2026-12-22** (Seasons 2024-26 tab). There are no DraftKings rosters before 2026 except the finals' standings exports, so the earlier seasons show results only: no players and no exposures. The UUID-named CSVs in Downloads (`7264918b-…_{tournament}_{date}.csv`) are Underdog exposure exports from 2024/2025, with rosters but no results. They are not used.
+- **2024 and 2025: done 2026-12-22** (Seasons 2024-26 tab). There are no DraftKings rosters before 2026 except the finals' standings exports, so the earlier seasons show results only: no players and no exposures. The UUID-named CSVs in Downloads (`{user}_{slate}_{date}.csv`) are Underdog exposure exports from 2024 on, with rosters but no results: `ud_seasons.py` scores them (evening of 2026-12-22).
+- **Underdog 2024-25 are estimates** (owner, 2026-12-22: "score them now with probabilities, I will work on finding better info"). The owner is looking for real results; when they arrive, add them as known results in `ud_seasons.py`. Gaps:
+  - The newest 2024 export is from Aug 27, 2024, so teams drafted after that are missing.
+  - The field is Best Ball Mania's, which may be sharper than the small tournaments.
+  - 103 teams are in tournaments with assumed advancing spots.
+  - The 18 Little Way Too Early Wild Card teams aren't in Underdog's files.
 - **2026 finalists:** they join the Hall of fame when a fresh entry history (after week 16) has round-4 rows. Until then the current-season roster comes from `dk_layout`. For a past final, export that contest's standings and run `py build/run_all.py --copy-downloads`.
 - **`dk_history.py` run alone twice** labels from its own patched `dk_pods_enriched`. Run `enrich_dk.py` first (as `run_all.py` does).
 - **Week 16:** bbmdb will move to stage 16. `ud_bbmdb.py`, `analyze.py` and the Week 15 tab assume the current round is week 15, so check them before the next full run with the bbmdb fetch; the week-15 record is safe in `ud_week15_final.json`. DraftKings' round-3 entries appear in a fresh entry-history download.

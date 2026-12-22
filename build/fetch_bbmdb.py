@@ -20,6 +20,7 @@ tournament's current round ("stage").
 """
 import json
 import os
+import shutil
 import sys
 import time
 import urllib.error
@@ -269,6 +270,10 @@ def main():
             print(f'  pods {i + 1}/{len(pf["teams"])}', flush=True)
             json.dump(pf, open(OUT_PORTFOLIO, 'w', encoding='utf-8'))  # progress, so --resume can pick up
     json.dump(pf, open(OUT_PORTFOLIO, 'w', encoding='utf-8'))
+    # bbmdb serves only the current round: keep a copy per round so a later run can't lose it
+    arch = os.path.join(EXT, 'archive')
+    os.makedirs(arch, exist_ok=True)
+    shutil.copy2(OUT_PORTFOLIO, os.path.join(arch, f"bbmdb_portfolio_stage{pf.get('stage')}_{pf['fetched_at'][:10]}.json"))
     print(f'portfolio: {len(pf["teams"])} teams, {len(pf["pods"])} pods')
 
 

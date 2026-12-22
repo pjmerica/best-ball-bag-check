@@ -13,7 +13,8 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 - **Never send the owner's username to DraftKings** (owner, 2026-12-21). Nothing here contacts DraftKings at all, and DraftKings' bot protection (Akamai 403) is never worked around. DraftKings data comes only from the owner's exports and the Milly Metrics extension's storage.
 - **Milly Metrics storage:** `build/milly_store.py` reads the extension's Chrome folder read-only and keeps only the book keys. It never reads `milly_token`, `milly_email`, `dk_userkey` or `ud_user_id`.
 - **Opponents stay anonymous.** DraftKings pods are `P001`…, Underdog pods `U001`…, teams `P001-01`… Never put a DraftKings or Underdog username into `docs/`. **Ids: one exception, owner's call 2026-12-21:** the owner's own advancing teams show their real ids on the Teams tab, from `docs/data/team_ids.json` (written by `teams.py`: the teams advancing now, id fields only). No other file in `docs/` may carry an entry id, draft id or contest key, and opponents never get theirs. The smoke test fails if `site.json` carries a DraftKings id or any team id, if the Underdog boards carry an entry id, or if `team_ids.json` lists anything but the advancing teams' id fields.
-- **Smoke test:** run `node tests/smoke.js docs` before every push (`run_all.py` does it).
+- **Smoke test:** run `node tests/smoke.js docs` before every push (`run_all.py` does it, after `tests/test_props_proj.py`).
+- **Props team codes:** the props feed writes the Rams and Jaguars as LAR / JAC (nflverse: LA / JAX). Build game codes with `props_proj.matchup_code`, never `away + home`.
 
 ## Pipeline (`build/`, run in this order by `run_all.py`)
 

@@ -2,6 +2,9 @@
 
 ## 2026-12-21 (night)
 
+- Fixed: the props matching dropped every player in games with the Rams or the Jaguars (the feed spells them
+  LAR / JAC, nflverse LA / JAX), so the sweat would have called them inactive. Tonight's NE at KC numbers were not
+  affected. `props_proj.matchup_code` builds the feed's codes; `tests/test_props_proj.py` (run by `run_all.py`) checks it.
 - **Teams tab**: every one of your 855 teams on its own (filtered to the advancers by default): roster week by week
   with the counted players in bold, place in the pod after each week against the advancing line, the players who
   carried it or cost it, the pod's standings, and its week 15 (Underdog: the real bbmdb pod and what is still to

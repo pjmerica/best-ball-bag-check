@@ -31,6 +31,15 @@ SCALE = {'pass_yds': 0.989, 'rush_yds': 1.057, 'rec_yds': 1.122, 'pass_tds': 0.9
 SPREAD = {'pass_yds': (70.8, 0.015), 'rush_yds': (10.6, 0.353), 'rec_yds': (12.1, 0.454)}
 INT_QB = 0.70
 FUM = {'QB': 0.151, 'RB': 0.049, 'TE': 0.026, 'WR': 0.018}
+# nflverse team codes the props feed spells differently (its game codes are 'DALLAR', 'JACHOU')
+ODDS_TEAM = {'LA': 'LAR', 'JAX': 'JAC'}
+
+
+def matchup_code(away, home):
+    """the props feed's game code for two nflverse team codes: ('DAL', 'LA') -> 'DALLAR'"""
+    return ODDS_TEAM.get(away, away) + ODDS_TEAM.get(home, home)
+
+
 ALIASES = {'nathan carter': 'nate carter', 'hollywood brown': 'marquise brown', 'joshua palmer': 'josh palmer',
            'drew ogletree': 'andrew ogletree', 'zonovan knight': 'bam knight'}
 
@@ -106,8 +115,8 @@ def load(fetch=False):
 
 
 def projections(d, matchups, season_avg, pos_of):
-    """{key: dict(m_ud, m_dk, stats, ...)} for players in the given games, as away+home codes
-    ('NEKC'). season_avg: key -> per-game actuals (pass_yds, ..., any_tds) to fill missing stats."""
+    """{key: dict(m_ud, m_dk, stats, ...)} for players in the given games, as the feed's away+home codes
+    ('NEKC'; build them with matchup_code, which spells LA and JAX the feed's way). season_avg: key -> per-game actuals (pass_yds, ..., any_tds) to fill missing stats."""
     out = {}
     for p in d.get('players', []):
         mu = p.get('matchup') or ''

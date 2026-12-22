@@ -74,6 +74,8 @@ def main():
             continue
         print(f'-- {step}', flush=True)
         subprocess.run([sys.executable, os.path.join(here, step + '.py')], cwd=ROOT, check=True)
+    print('-- tests', flush=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tests', 'test_props_proj.py')], cwd=ROOT, check=True)
     print('-- smoke test', flush=True)
     subprocess.run(['node', os.path.join(ROOT, 'tests', 'smoke.js'), os.path.join(ROOT, 'docs')], cwd=ROOT, check=True)
     print('done: docs/data/site.json rebuilt')

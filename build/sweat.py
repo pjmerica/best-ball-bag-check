@@ -87,12 +87,16 @@ def main():
         avg = hist.assign(any_tds=hist.rushing_tds.fillna(0) + hist.receiving_tds.fillna(0)).groupby('key').agg(
             pass_yds=('passing_yards', 'mean'), pass_tds=('passing_tds', 'mean'), rush_yds=('rushing_yards', 'mean'),
             rec_yds=('receiving_yards', 'mean'), receptions=('receptions', 'mean'), any_tds=('any_tds', 'mean'))
-        matchups = {f'{a}{h}' for a, h in zip(todo.away_team, todo.home_team)}
+        # the feed spells LA / JAX as LAR / JAC: match games by its codes, and teams to their game exactly
+        game_of = {}
+        for a_, h_ in zip(todo.away_team, todo.home_team):
+            game_of[a_] = game_of[h_] = props_proj.matchup_code(a_, h_)
+        matchups = set(game_of.values())
         pp = props_proj.projections(odds, matchups, avg.to_dict('index'), P.pos.to_dict())
         covered = {v['matchup'] for v in pp.values()}
         print(f"props: {odds.get('lastUpdated')}, {len(pp)} players in {sorted(covered)}")
         for k in P.index:
-            game = next((m for m in covered if P.team[k] and P.team[k] in m), None)
+            game = game_of.get(P.team[k]) if game_of.get(P.team[k]) in covered else None
             if k in pp:
                 h = hist[hist.key == k]
                 for site in ('ud', 'dk'):

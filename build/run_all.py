@@ -3,7 +3,7 @@
     py build/run_all.py                 # full rebuild
     py build/run_all.py --no-download   # use the nflverse files already in data/nflverse
     py build/run_all.py --no-bbmdb      # skip the bbmdb.com fetch (keeps the last copy; ~10 min for all pods)
-    py build/run_all.py --copy-downloads  # first copy new milly / roster exports from Downloads
+    py build/run_all.py --copy-downloads  # first copy new milly / roster exports and the DraftKings entry history from Downloads
 
 Writes docs/data/site.json. Commit and push docs/ afterwards.
 """
@@ -24,8 +24,8 @@ SOURCES = {
         f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{SEASON}.csv',
     'games.csv': 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
 }
-STEPS = ['milly_store', 'load_dk', 'history', 'enrich_dk', 'score_dk', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb', 'dk_w15',
-         'sweat', 'analyze', 'season', 'teams']
+STEPS = ['milly_store', 'load_dk', 'history', 'enrich_dk', 'score_dk', 'dk_history', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb',
+         'dk_w15', 'sweat', 'analyze', 'season', 'week15', 'teams']
 
 
 def download():
@@ -53,6 +53,17 @@ def copy_downloads():
                 shutil.copy2(src, dst)
                 n += 1
                 print('copied', os.path.basename(src))
+    # DraftKings' contest entry history (My Contests > History > Download): one dated copy per day
+    src = os.path.join(DOWNLOADS, 'draftkings-contest-entry-history.csv')
+    if os.path.exists(src):
+        import time
+        day = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(src)))
+        dst = os.path.join(RAW, 'dk_entry_history', f'draftkings-contest-entry-history_{day}.csv')
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+            shutil.copy2(src, dst)
+            n += 1
+            print('copied', os.path.basename(dst))
     print(f'{n} new export(s) copied from Downloads')
 
 

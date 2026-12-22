@@ -17,7 +17,7 @@ Live site: https://pjmerica.github.io/best-ball-bag-check/
 | Vs the field | Weekly scores, how often a team sat in an advancing spot, builds, stacks, exposure vs field, draft month and draft seat |
 | Expected vs actual | Draft-day xAdv (a simulation), calibration, points over expectation, every drafted player's over/under |
 | Season story | The DraftKings season week by week: the weeks that decided pods, who filled your lineups, close calls, zero-point weeks, stacks, exposure by draft month, and Underdog |
-| Week 15 | Who you're sweating in the games left (props-based simulation of every live pod); DraftKings advancers against the other advancers from the same pods, and real round-2 groups once a Milly Metrics sync has them |
+| Week 15 | **Results (final):** what happened, DraftKings' own place, points and prize for every round-2 entry (your contest history, each matched to its lineup), bbmdb's final Underdog pods, every team's lineup and your players on both sites. Below: what the page showed while the week was being played (the sweat, advancers against the other advancers from your pods) |
 | Exposures | DraftKings, Underdog or both, against the field |
 | Teams | One team at a time, DraftKings and Underdog: roster week by week (counted or bench), place in the pod after each week, who carried it, the pod, and its week 15. Filter to the teams that advanced; each team has its own link (`#teams/P012-03`, `#teams/U045`). Advancing teams show their real DraftKings / Underdog ids |
 | My teams & pods | Every DraftKings team. Click to open its pod: standings, anonymous opponents, week-by-week lineups |
@@ -36,7 +36,7 @@ To refresh the Milly Metrics data, press **Sync Underdog** / **Sync DraftKings**
 
 | Flag | Effect |
 |------|--------|
-| `--copy-downloads` | Copies new `milly_portfolio*.json` and `dk_bb_my_rosters_*.csv` files from Downloads first |
+| `--copy-downloads` | Copies new `milly_portfolio*.json` and `dk_bb_my_rosters_*.csv` files, and `draftkings-contest-entry-history.csv` (dated), from Downloads first |
 | `--no-bbmdb` | Keeps the last bbmdb copy (the bbmdb fetch takes 30-45 minutes: one request per week-15 pod, about 20 s each) |
 | `--no-download` | Keeps the current nflverse files |
 
@@ -50,6 +50,7 @@ None of these are committed: `data/` is gitignored.
 |------|------|
 | `data/raw/milly_portfolio_*.json` | Milly Metrics books: "Save my book" downloads, and `milly_portfolio_chrome.json`, copied from the extension's Chrome storage by `build/milly_store.py`. DraftKings lineups and full boards; Underdog drafts with full boards |
 | `data/raw/dk_bb_my_rosters_*.csv` | DraftKings roster exports: pick numbers, contest, entry fee, draft seat |
+| `data/raw/dk_entry_history/` | DraftKings' contest entry history (My Contests > History > Download): every entry's weekly points, place and prize, round 2 included. Also has 2024 and 2025 (not used yet) |
 | `data/raw/dk_adp/` | DraftKings pre-draft rankings snapshots, used for ADP on each draft's date |
 | `data/raw/ud_exposure/` | Underdog exposure exports (2026 Season slate and pre-NFL-draft slate) |
 | `data/nflverse/` | nflverse `stats_player_week_2026.csv` and nfldata `games.csv` (byes) |
@@ -60,7 +61,7 @@ None of these are committed: `data/` is gitignored.
 
 ## Privacy
 
-The real DraftKings and Underdog ids of every team that advanced (lineup id, contest entry key, contest key, draft group; Underdog draft entry, draft and tournament ids) are saved next to the site's team codes in `data/advancing_teams_ids.csv` by `build/teams.py`. That file is private (gitignored) and keeps every team that has ever been listed.
+The real DraftKings and Underdog ids of every team that advanced (lineup id, week 15 entry and contest keys, week 9 entry and contest keys, draft group; Underdog draft entry, draft and tournament ids) are saved next to the site's team codes in `data/advancing_teams_ids.csv` by `build/teams.py`, with each team's week 15 result. That file is private (gitignored) and keeps every team that has ever been listed. `data/week15_results.csv` has every week-15 team's result with its ids.
 
 At the owner's request the same ids are also on the site: each advancing team's page on the Teams tab shows them (with copy buttons), the team list has an Entry ID column, and "Download all IDs (CSV)" saves them. They come from `docs/data/team_ids.json`, which holds only the ids of the teams advancing now. Opponents' ids are never published.
 

@@ -11,6 +11,8 @@ const seasonPath = path.join(dir, 'data', 'season.json');
 const season = fs.existsSync(seasonPath) ? JSON.parse(fs.readFileSync(seasonPath, 'utf8')) : null;
 const udBoards = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'ud_pods.json'), 'utf8'));
 const teamIds = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'team_ids.json'), 'utf8'));
+const w15Path = path.join(dir, 'data', 'week15.json');
+const week15 = fs.existsSync(w15Path) ? JSON.parse(fs.readFileSync(w15Path, 'utf8')) : null;
 
 // every id in the page must be unique (two tabs sharing one id draw into the wrong tab)
 {
@@ -53,6 +55,8 @@ class Node_ {
   click() { this.dispatch('click'); }
   getBoundingClientRect() { return { left: 0, top: 0, width: 900, height: 300 }; }
   scrollIntoView() {}
+  remove() { if (this.parent) { this.parent.children = this.parent.children.filter((c) => c !== this); this.parent = null; } }
+  after(n) { const p = this.parent; if (!p) return; const i = p.children.indexOf(this); n.parent = p; p.children.splice(i + 1, 0, n); }
   all() { const out = []; const walk = (n) => { for (const c of n.children) { out.push(c); walk(c); } }; walk(this); return out; }
   matches(sel) {
     const m = sel.match(/^([a-z0-9]*)((?:\.[\w-]+)*)$/i);
@@ -109,7 +113,7 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async (u) => ({ json: async () => (String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : data) }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -120,6 +124,8 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   catch (e) { errors.push('load: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'dk_w15.js'), 'utf8') + '\n;globalThis.__DK = { openDkW15, drawDkW15 };', ctx, { filename: 'dk_w15.js' }); }
   catch (e) { errors.push('load dk_w15: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'w15_results.js'), 'utf8') + '\n;globalThis.__W = { drawW15Results, lineupBox, loadW15Results };', ctx, { filename: 'w15_results.js' }); }
+  catch (e) { errors.push('load w15_results: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'teams.js'), 'utf8') + '\n;globalThis.__TM = { teamList, showTeam, drawDkTeam, drawUdTeam, drawIds, loadTeamIds };', ctx, { filename: 'teams.js' }); }
   catch (e) { errors.push('load teams.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (fs.existsSync(path.join(dir, 'season.js'))) { try { vm.runInContext(fs.readFileSync(path.join(dir, 'season.js'), 'utf8'), ctx, { filename: 'season.js' }); } catch (e) { errors.push('load season.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); } }
@@ -185,6 +191,36 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
       }
       if (JSON.stringify(data).includes(Object.values(Object.values(teamIds.teams)[0])[0])) errors.push('site.json carries a team id');
     } else errors.push('teams.js did not load');
+    // week 15 results: the section renders, every team's lineup opens, and the file carries no id
+    if (week15 && ctx.__W) {
+      run('week 15 results', () => T.TABS.w15());
+      for (let k = 0; k < 4; k++) await new Promise((r) => setImmediate(r));
+      const box = byId['w15-results'];
+      const nRows = box.all().filter((n) => n.tagName === 'TR').length;
+      if (nRows < week15.dk.teams.length + (week15.ud ? week15.ud.teams.length : 0)) errors.push(`week 15 results: only ${nRows} table rows`);
+      if (!box.all().some((n) => n.tagName === 'SVG')) errors.push('week 15 results: no chart');
+      run('every week 15 lineup', () => {
+        const det = new Node_('div');
+        for (const r of week15.dk.teams) { ctx.__W.lineupBox(det, r, 'DraftKings'); if (det.all().filter((n) => n.tagName === 'TR').length < 9) errors.push('week 15 lineup ' + r.team + ' is short'); }
+        for (const r of (week15.ud ? week15.ud.teams : [])) ctx.__W.lineupBox(det, r, 'Underdog');
+      });
+      for (const th of box.all().filter((n) => n.tagName === 'TH').slice(0, 40)) run('week 15 sort', () => th.click());
+      const s15 = JSON.stringify(week15);
+      if (/\d{9,}/.test(s15)) errors.push('week15.json carries a 9+ digit number (an id?)');
+      if (/entry_key|contest_key|draft_entry|"user"|userName/i.test(s15)) errors.push('week15.json carries an id field');
+      for (const x of Object.values(teamIds.teams)) for (const v of Object.values(x)) if (s15.includes(v)) errors.push('week15.json carries team id ' + v);
+      if (week15.dk.head.n !== week15.dk.teams.length) errors.push('week 15: DraftKings count does not match its rows');
+      const wild = week15.dk.teams.filter((r) => r.r1 === 'wildcard').map((r) => r.team);
+      for (const w of wild) if (!teamIds.teams[w]) errors.push('wildcard ' + w + ' has no ids');
+      if (ctx.__TM) {
+        const L = ctx.__TM.teamList();
+        const t = L.find((x) => x.site === 'DraftKings' && x.adv);
+        const b = byId['team-detail'];
+        run('team page week 15 line', () => ctx.__TM.showTeam(t.code, false));
+        for (let k = 0; k < 3; k++) await new Promise((r) => setImmediate(r));
+        if (!/Week 15: (went on|out)/.test(b.textContent)) errors.push('team page has no week 15 result line');
+      }
+    } else if (!week15) errors.push('no week15.json');
     const dk = data.dk_w15;
     if (dk && dk.available) {
       run('all DK week 15 groups', () => dk.pods.forEach((p, i) => ctx.__DK.openDkW15(dk, i)));

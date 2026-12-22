@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-22
+
+- **Week 15 recorded, both sites.** New "Week 15 results" section at the top of the Week 15 tab (`build/week15.py`,
+  `docs/w15_results.js`, `docs/data/week15.json`): what happened, where every DraftKings team finished in its group,
+  results by tournament, each team's lineup, the Underdog pods as they finished, and every player on both sites.
+  Each team page on the Teams tab gets its week-15 result. Private record with ids: `data/week15_results.csv`.
+- **DraftKings' contest entry history** (`build/dk_history.py`, from the owner's download). DraftKings runs every pod as
+  a new contest each week, so its rows were matched to the lineups by points:
+  - weeks 1-14: all 6,762 rows equal one of your lineups' scores to the cent (a full-season check of the scoring);
+  - week 15: all 137 round-2 entries matched (exact points, one candidate in the tournament). 8 went on to week 16.
+- **Wildcards:** $100K Minicamp sent two 3rd-place teams (P019-06, P033-05) to round 2, so 137 DraftKings teams played
+  week 15, not 135. The comparisons with the field keep the top-2 rule; the Teams tab, ids and the record count them.
+- **Tournament labels and fees:** the history labels the 53 pods the roster exports missed (22 "Weekly Contest" pods were
+  $20M Millionaire: 149 Millionaire teams, 48 alive in week 15, not 126 and 41) and fills 27 entry fees from each
+  lineup's week-1 row (matches the roster exports 438 of 438).
+- **Ids:** the Teams tab adds each DraftKings team's week 15 entry ID and contest key; the keys the Milly Metrics book
+  carries are relabelled as week 9's (the week it was synced; DraftKings issues new keys every week).
+- **Underdog's final week-15 pods** from bbmdb after Monday night: 16 of 127 advanced. The first all-final copy is frozen
+  in `data/processed/ud_week15_final.json`; bbmdb's archive copies are now named to the minute, so a second run in the
+  same round no longer overwrites the first.
+
 ## 2026-12-21 (night)
 
 - Fixed: the props matching dropped every player in games with the Rams or the Jaguars (the feed spells them

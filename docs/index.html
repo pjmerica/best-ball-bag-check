@@ -181,6 +181,8 @@
 <section class="tab" id="tab-w15">
   <h2>Week 15 (round 2)</h2>
   <div class="warn-box" id="w15-warn"></div>
+  <div id="w15-results"></div>
+  <h3 class="section-sub">While the week was being played</h3>
   <div class="ok-box" id="w15-ud"></div>
   <div class="card" id="w15-dk"></div>
   <div class="card" id="card-sweat">
@@ -482,7 +484,7 @@
   <div class="card">
     <h3>Known limits</h3>
     <ul class="findings">
-      <li>Week 15 pods (round 2 groups) aren't public. DraftKings only shows them inside your logged-in account. To use the real pods, export again with the extension once the groups are posted, put the file in <code>data/raw/</code> and rebuild.</li>
+      <li>DraftKings week 15 groups (round 2) aren't public, so the page never sees your opponents' scores there. Your own results are exact: DraftKings' contest entry history (My Contests &gt; History &gt; Download) gives each entry's place, points and prize, and each row is matched to its lineup by its points (to the cent) and tournament. DraftKings runs every pod as a new contest each week, so the history has no lineup id of its own.</li>
       <li>Some contests may advance a different number than top 2 of 12. DraftKings' contest pages block automated reading, so every pod is settled as top 2 of 12 after week 14, the standard round 1 rule.</li>
       <li>The draft-day model predicts single teams only weakly (AUC <span id="m-auc"></span>). That is normal for best ball, where one season of injuries and touchdowns decides most pods. Read it as a portfolio-level number.</li>
       <li>Opponents' draft order is approximated by ADP (the export lists picks by roster slot, not by round).</li>
@@ -499,6 +501,7 @@
 <div id="tip" role="tooltip"></div>
 <script src="app.js"></script>
 <script src="dk_w15.js"></script>
+<script src="w15_results.js"></script>
 <script src="season.js"></script>
 <script src="teams.js"></script>
 </body>

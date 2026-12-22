@@ -368,8 +368,13 @@ def main():
     mr = rr[rr.is_me & rr.key.isin(pidx.keys())]
     carried_by = mr[mr.pivotal].groupby('team_id').key.apply(lambda s: [pidx[k] for k in s]).to_dict()
     cost_by = mr[mr.rescue].groupby('team_id').key.apply(lambda s: [pidx[k] for k in s]).to_dict()
+    # DraftKings' own round-2 list (dk_history.py) adds wildcard spots: $100K Minicamp sent two 3rd-place teams on.
+    # `adv` stays the top-2 rule (the field's wildcards are unknown, so the comparisons with the field use it); `wild` marks them
+    r2p = os.path.join(PROC, 'dk_round2.parquet')
+    wild = set(pd.read_parquet(r2p).query('wildcard').team_id) if os.path.exists(r2p) else set()
     for _, t in mine.sort_values(['advanced', 'margin'], ascending=[False, False]).iterrows():
         my_teams.append(dict(team=t.team_id, pod=t.pod_id, contest=t.contest_short, family=t.family, date=t.draft_date[:10],
+                             wild=t.team_id in wild,
                              fee=r(t.entry_fee, 0), seat=None if pd.isna(t.draft_seat) else int(t.draft_seat),
                              tot=r(t.total), exp=r(t.exp_total), over=r(t.over), rank=int(t['rank']), adv=bool(t.advanced),
                              margin=r(t.margin), xadv=r(100 * t.xadv), xadv_cal=r(100 * t.xadv_cal), pctile=r(100 * t.actual_pctile),

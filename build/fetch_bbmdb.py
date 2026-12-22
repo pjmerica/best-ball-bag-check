@@ -271,9 +271,11 @@ def main():
             json.dump(pf, open(OUT_PORTFOLIO, 'w', encoding='utf-8'))  # progress, so --resume can pick up
     json.dump(pf, open(OUT_PORTFOLIO, 'w', encoding='utf-8'))
     # bbmdb serves only the current round: keep a copy per round so a later run can't lose it
+    # (named to the minute: two runs in one round, before and after Monday night, both stay)
     arch = os.path.join(EXT, 'archive')
     os.makedirs(arch, exist_ok=True)
-    shutil.copy2(OUT_PORTFOLIO, os.path.join(arch, f"bbmdb_portfolio_stage{pf.get('stage')}_{pf['fetched_at'][:10]}.json"))
+    stamp = pf['fetched_at'][:16].replace(':', '')
+    shutil.copy2(OUT_PORTFOLIO, os.path.join(arch, f"bbmdb_portfolio_stage{pf.get('stage')}_{stamp}.json"))
     print(f'portfolio: {len(pf["teams"])} teams, {len(pf["pods"])} pods')
 
 

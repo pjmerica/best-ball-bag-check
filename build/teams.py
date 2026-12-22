@@ -7,9 +7,10 @@ Writes two files:
   the Teams tab. The owner asked for them on the site (2026-12-21). Nothing else in docs/ carries an id.
 
 Columns: site, code (the site's team code), contest, entry_fee, drafted, seat, pts_1_14, margin,
-round1 (advanced in round 1), week15 (Underdog: holding an advancing spot when bbmdb was read),
-and the ids: DraftKings lineup_id, contest_entry_key, round1_contest_key, draft_group_id;
-Underdog draft_entry_id, draft_id, tournament_id.
+round1 (advanced in round 1; DraftKings wildcards say so), week15 / week15_pts / week15_place / week15_prize (the final
+week 15 result, data/week15_results.csv from week15.py), and the ids: DraftKings lineup_id, round2_entry_key and
+round2_contest_key (week 15), contest_entry_key and round1_contest_key (the week-9 contest the Milly Metrics book
+points at: DraftKings starts a new contest every week), draft_group_id; Underdog draft_entry_id, draft_id, tournament_id.
 """
 import json
 import os
@@ -24,11 +25,14 @@ from load_dk import newest_dk_export  # noqa: E402
 from dk_w15 import round1_source  # noqa: E402
 
 OUT = os.path.join(ROOT, 'data', 'advancing_teams_ids.csv')
+W15 = os.path.join(ROOT, 'data', 'week15_results.csv')
 PUBLIC = os.path.join(DOCS, 'data', 'team_ids.json')
 # what the Teams tab shows, in order: (column, label)
-ID_FIELDS = {'DraftKings': [('contest_entry_key', 'Entry ID (contest entry key)'), ('lineup_id', 'Lineup ID'),
-                            ('round1_contest_key', 'Round 1 contest key'), ('draft_group_id', 'Draft group ID')],
+ID_FIELDS = {'DraftKings': [('round2_entry_key', 'Week 15 entry ID'), ('lineup_id', 'Lineup ID'),
+                            ('round2_contest_key', 'Week 15 contest key'), ('contest_entry_key', 'Week 9 entry ID'),
+                            ('round1_contest_key', 'Week 9 contest key'), ('draft_group_id', 'Draft group ID')],
              'Underdog': [('draft_entry_id', 'Draft entry ID'), ('draft_id', 'Draft ID'), ('tournament_id', 'Tournament ID')]}
+OPTIONAL = {'round2_entry_key', 'round2_contest_key'}   # only once a team has played week 15
 
 
 def id_text(v):
@@ -38,6 +42,12 @@ def id_text(v):
     if isinstance(v, float) and v.is_integer():
         return str(int(v))
     return str(v)
+
+
+def week15_cols(res):
+    """the final week 15 result of one team, from data/week15_results.csv"""
+    return dict(week15=res.get('week15_result', ''), week15_pts=res.get('week15_pts', ''),
+                week15_place=res.get('week15_place', ''), week15_prize=res.get('week15_prize', ''))
 
 
 def main():
@@ -50,16 +60,29 @@ def main():
     # one of your lineups per round-1 contest (true for all 483): otherwise a contest key can't name the team
     assert len(lineups) == len(book['dk_lineups']), 'two of your lineups share a contest; match by lineup instead'
     pods = pd.read_parquet(os.path.join(PROC, 'dk_pods.parquet')).set_index('pod_id')
+    # week 15 as it finished (week15.py); DraftKings' own round-2 list also adds the Minicamp wildcards
+    w15 = pd.read_csv(W15, dtype=str, keep_default_na=False) if os.path.exists(W15) else pd.DataFrame(columns=['site', 'code'])
+    w15 = {(x['site'], x['code']): x for x in w15.to_dict('records')}
+    wild = set()
+    r2p = os.path.join(PROC, 'dk_round2.parquet')
+    if os.path.exists(r2p):
+        r2 = pd.read_parquet(r2p)
+        wild = set(r2.team_id[r2.wildcard])
     for t in site['my_teams']:
-        if not t['adv']:
+        if not t['adv'] and t['team'] not in wild:
             continue
         ck = str(pods.contest_key[t['pod']])
         lu = lineups.get(ck)
         assert lu is not None, f"no lineup for {t['team']}'s contest"
+        res = w15.get(('DraftKings', t['team']), {})
         rows.append(dict(site='DraftKings', code=t['team'], contest=t['contest'], entry_fee=t['fee'], drafted=t['date'],
-                         seat=t['seat'], pts_1_14=t['tot'], margin=t['margin'], round1='advanced', week15='',
-                         lineup_id=lu.get('LineupId'), contest_entry_key=lu.get('ContestEntryKey'), round1_contest_key=ck,
-                         draft_group_id=lu.get('ContestDraftGroupId'), draft_entry_id='', draft_id='', tournament_id=''))
+                         seat=t['seat'], pts_1_14=t['tot'], margin=t['margin'],
+                         round1='advanced' if t['adv'] else 'advanced (wildcard: 3rd in its pod)',
+                         **week15_cols(res),
+                         lineup_id=lu.get('LineupId'), round2_entry_key=res.get('round2_entry_key'),
+                         round2_contest_key=res.get('round2_contest_key'), contest_entry_key=lu.get('ContestEntryKey'),
+                         round1_contest_key=ck, draft_group_id=lu.get('ContestDraftGroupId'),
+                         draft_entry_id='', draft_id='', tournament_id=''))
 
     # ------------------------------------------------ Underdog: your advanced teams (real pods; bbmdb where no cut)
     up = pd.read_parquet(os.path.join(PROC, 'ud_pods.parquet')).set_index('pod_id')
@@ -78,8 +101,10 @@ def main():
         rows.append(dict(site='Underdog', code=p['id'], contest=p['contest'], entry_fee=x.entry_fee, drafted=p['date'],
                          seat=p['seat'], pts_1_14=p['tot'], margin=p['margin'],
                          round1='advanced' + (' (bbmdb)' if p.get('src') == 'bbmdb' else ''),
-                         week15=('' if alive is None else ('advancing now' if alive['now'] else 'not advancing now')),
-                         lineup_id='', contest_entry_key='', round1_contest_key='', draft_group_id='',
+                         **(week15_cols(w15[('Underdog', p['id'])]) if ('Underdog', p['id']) in w15 else
+                            dict(week15='' if alive is None else ('advancing now' if alive['now'] else 'not advancing now'))),
+                         lineup_id='', round2_entry_key='', round2_contest_key='', contest_entry_key='', round1_contest_key='',
+                         draft_group_id='',
                          draft_entry_id=x.entry, draft_id=x.draft_id, tournament_id=tour.get(x.draft_id)))
 
     # ids as plain text in both files (DraftKings' lineup ids arrive as floats: 5649812867.0)
@@ -91,12 +116,13 @@ def main():
     # the public copy: this run's advancing teams only (codes from earlier runs may name other teams now)
     pub = {}
     for r in rows:
-        ids = {c: r[c] for c, _ in ID_FIELDS[r['site']]}
+        ids = {c: r[c] for c, _ in ID_FIELDS[r['site']] if r[c] or c not in OPTIONAL}
         assert all(ids.values()), f"{r['code']} is missing an id: {ids}"
         pub[r['code']] = ids
     json.dump(dict(fields=ID_FIELDS, teams=pub), open(PUBLIC, 'w', encoding='utf-8'), separators=(',', ':'))
     if os.path.exists(OUT):        # keep teams listed by earlier runs; this run's values win
         old = pd.read_csv(OUT, dtype=str, keep_default_na=False)
+        old = old.reindex(columns=list(new.columns) + [c for c in old.columns if c not in new.columns], fill_value='')
         for c in id_cols:          # earlier runs wrote some ids as 123.0
             old[c] = old[c].map(lambda v: v[:-2] if re.fullmatch(r'\d+\.0', v) else v)
         key = lambda df: df.site + '|' + df.code + '|' + df.lineup_id + df.draft_entry_id  # noqa: E731

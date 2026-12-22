@@ -1,6 +1,6 @@
 # Handoff: Best Ball Bag Check
 
-**Written:** 2026-12-21. **Updated:** 2026-12-21 evening (every Underdog pod, Season story tab, sweat, DraftKings week-15 reader).
+**Written:** 2026-12-21. **Updated:** 2026-12-22 (week 15 final: DraftKings' entry history matched to the lineups, Underdog's final week-15 pods frozen, Week 15 results section).
 
 Start with `README.md`, which covers what the site shows, how to rebuild it, and the inputs. This file covers the build pipeline, the decisions behind it, the checks, and what is still open.
 
@@ -25,6 +25,7 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 | `history.py` | hist_comps | 2020-2025 closing ADP (last snapshot on or before Sep 7) joined to weekly stats from FF Starters; 15 game slots with the bye removed; scored in DK and UD |
 | `enrich_dk.py` | dk_rosters_enriched, dk_pods_enriched | ADP on each draft date, team, position. Lineups match the roster exports by 20-player set (402 of 483) for pick, contest, fee and seat |
 | `score_dk.py` | dk_teams, dk_team_weeks.npy, … | Actual weekly best ball, weeks 1-15; standings after week 14; top 2 advance |
+| `dk_history.py` | dk_hist_weeks, dk_round2 (private: entry and contest keys); fills labels and fees in dk_pods_enriched | DraftKings' "contest entry history" CSV (`data/raw/dk_entry_history/`, the owner downloads it; `run_all.py --copy-downloads` copies it). DraftKings runs each pod as a new contest every week, so the rows carry no lineup id: weeks 1-14 are matched by that week's points to the cent plus the weekly place in the pod (week 9 also by contest key), round 2 by week-15 points among the top-2 finishers (then 3rd: wildcards) and the tournament. Labels the 53 pods the roster exports missed, and fills 27 entry fees from each lineup's week-1 row. Other seasons in the file are counted, not used |
 | `sim.py` | dk_sim_teams, dk_sim_my_adv_dist.npy | Draft-day xAdv: K=40 nearest-ADP historical comps per player, Gaussian copula (NFL-team correlation 0.15), 2,000 seasons, about 7 minutes |
 | `fetch_bbmdb.py` | `data/external/bbmdb_*.json` | bbmdb.com (Plotly Dash, no API): POSTs the callbacks its pages call. Underdog only, current round only. 2 s between requests, about 20 s per pod; `--resume`. Each run is archived in `data/external/archive/` |
 | `ud.py` | ud_* | Scores every Underdog pod from the newest book (download or Chrome copy; the newest copy of each draft wins) in its tournament's scoring (half PPR; `ud_ppr` for PPR, `ud_tep` for TE premium; Superflex lineups). Settles round 1 with the tournament's advancing spots (`k_adv`, from bbmdb's field tables), the cut line, your margin and "carried" per player. Also keeps the earlier estimate for exported teams against stand-in opponents |
@@ -32,6 +33,7 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 | `dk_w15.py` | `dk_w15_pods.json` | DraftKings round-2 groups from a Milly Metrics sync done during week 15 (a board with one of your rosters, starting week 15+, and mostly not your round-1 pod-mates). Writes `{"available": false}` until one exists |
 | `sweat.py` | `sweat.json` | The games still to play this week: props projections (`props_proj.py`), 6,000 correlated simulations re-settling the real Underdog week-15 pods and the DraftKings stand-in field, each player's effect on your expected advances (a multiple regression on the draws, so teammates don't leak into each other) |
 | `analyze.py` | `docs/data/site.json`, `docs/data/ud_pods.json` | Everything the page shows; the Underdog boards go to their own file, loaded when a pod is opened |
+| `week15.py` | `docs/data/week15.json`, `data/week15_results.csv` (private, with ids), `data/processed/ud_week15_final.json` | Week 15 as it finished: DraftKings' own place, points and prize per round-2 entry with each lineup's week-15 lineup; Underdog from bbmdb's pods once every game is final. The first all-final stage-15 copy of `ud_real.json` is frozen (and refreshed while bbmdb still serves stage 15), so the record survives bbmdb moving to week 16. The Week 15 tab's results section (`docs/w15_results.js`) and the team pages' week-15 line read it |
 | `teams.py` | `data/advancing_teams_ids.csv` (private), `docs/data/team_ids.json` (public) | The real ids of every advancing team beside the site's code (DraftKings lineup id, contest entry key, round-1 contest key, draft group; Underdog draft entry, draft and tournament ids). The CSV keeps rows from earlier runs and the contest, fee, points and margin; the public file has only the ids of the teams advancing now, shown on the Teams tab (`docs/teams.js`) |
 | `season.py` | `docs/data/season.json` | The Season story tab (DraftKings week by week, close calls, zero weeks, stacks, exposure by month, Underdog). It checks itself against `dk_teams` and refuses to write any id field |
 
@@ -39,7 +41,10 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 
 `props_proj.py` reads `nfl-props/oddsapi.json` at `origin/master` of the owner's `AI_Agent_Work` checkout with `git show` (after a `git fetch`), so that repo's files are never touched. Each book's quote is re-derived and calibrated the way FF Starters' `week 15-17 lines` project does (its 2026 constants are copied into `props_proj.py`; refresh them if that project re-fits). `sweat.py --no-fetch` skips the fetch.
 
-## Checks (all passed 2026-12-21)
+## Checks (all passed 2026-12-21; DraftKings history 2026-12-22)
+
+- **DraftKings history:** all 6,762 weekly rows (weeks 1-14) equal one of your lineups' best-ball scores that week to the cent, and week 9's contest keys link all 483 rows to their lineups with the same points. 6,473 rows link to exactly one lineup; the rest are lineups with identical scores. Tournaments from the history agree with the roster exports for every lineup that has both. The week-1 row's entry fee matches the roster export for 438 of 438.
+- **Round 2 (week 15):** all 137 DraftKings entries matched to a lineup (135 top-2 finishers, each exactly once, plus 2 $100K Minicamp wildcards), every one by exact points with one candidate in its tournament.
 
 - **DraftKings scoring:** week-1 points match DraftKings' board points to the cent for all 5,796 teams.
 - **Underdog scoring:** 352 of 372 teams match Underdog's own totals through week 10 (the Nov 18 sync) to the cent; the other 20 are 0.1 off, all with Bo Nix (one stat correction).
@@ -49,6 +54,10 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 - **Season story:** week-by-week best ball adds up to `dk_teams.total`, and re-settling reproduces all 135 DraftKings advancers.
 
 ## Decisions
+
+- **DraftKings wildcards:** $100K Minicamp sent two 3rd-place teams (P019-06, P033-05) to round 2. `advanced` stays the top-2 rule, because the field's wildcards are unknown and every comparison with the field uses it; `my_teams[].wild` marks them, and the Teams tab, the ids and the week-15 record count them (137 in round 2).
+- **DraftKings keys are weekly.** The `contest_entry_key` / `round1_contest_key` the Milly Metrics book carries are each lineup's week-9 contest (the book was synced in week 9); the Teams tab labels them so. Week 15's keys come from the history (`round2_entry_key`, `round2_contest_key`). The lineup id is the stable one.
+- **Week 15 results** come from DraftKings and bbmdb, not from the stand-in comparison: place, points and prize are DraftKings' own; Underdog's from bbmdb's final pods.
 
 - **The expectation uses only draft-day information:** ADP on the draft date, position and bye. No preseason projections.
 - **"Carried" (DraftKings):** an advancing team would have missed the cut if that player had scored his ADP expectation each week. **"Cost":** a non-advancing team would have advanced if he had met it.
@@ -61,6 +70,9 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 - **Unlabelled contests:** 26 DraftKings lineups not in any roster export show as "Weekly Contest [contest not in roster export]".
 
 ## Open
+
+- **To do later (owner, 2026-12-22): the 2024 and 2025 DraftKings seasons.** The entry-history CSV also has 3,038 (2024) and 5,376 (2025) NFL best-ball rows, plus Playoff Best Ball. The owner wants them looked at after the 2026 week-15 chronicle and post-mortem. They need those seasons' stats and the rosters (the CSV has no players), or matching like `dk_history.py` against rosters from another source.
+- **Week 16:** bbmdb will move to stage 16. `ud_bbmdb.py`, `analyze.py` and the Week 15 tab assume the current round is week 15, so check them before the next full run with the bbmdb fetch; the week-15 record is safe in `ud_week15_final.json`. DraftKings' round-3 entries appear in a fresh entry-history download.
 
 - **DraftKings week-15 groups:** the owner presses **Sync DraftKings** in Milly Metrics on draftkings.com/mycontests while a round is live (no download needed), then `py build/run_all.py`. The extension reads each lineup's current contest, so round-2 groups should come in (not yet seen; the reader was tested on a synthetic book). If DraftKings pauses the sync, wait 30 minutes and press again. The DraftKings part of the Chrome book is still the Nov 4 one; a Dec 9-10 pod read stopped at 334 of 483 and saved nothing.
 - **After Monday night (week 15 final):** `py build/run_all.py` (with the bbmdb fetch) and push, before bbmdb moves to stage 16. Each fetch is archived by stage in `data/external/archive/`.

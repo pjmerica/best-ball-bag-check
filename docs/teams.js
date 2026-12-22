@@ -15,7 +15,7 @@ function loadTeamIds() {
   return Promise.resolve(TIDS);
 }
 const idsOf = (code) => (TIDS && TIDS.teams && TIDS.teams[code]) || null;
-const entryId = (t) => { const x = idsOf(t.code); return x ? (t.site === 'DraftKings' ? x.contest_entry_key : x.draft_entry_id) : null; };
+const entryId = (t) => { const x = idsOf(t.code); return x ? (t.site === 'DraftKings' ? x.round2_entry_key || x.contest_entry_key : x.draft_entry_id) : null; };
 
 function copyText(text, btn) {
   const done = () => { const was = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = was; }, 1200); };
@@ -46,6 +46,7 @@ function drawIds(box, t) {
     const x = J.teams[t.code];
     if (!x) { wrap.append(el('span', { cls: 'cap', text: 'No ids saved for this team.' })); return; }
     for (const [k, label] of J.fields[t.site]) {
+      if (!x[k]) continue;
       const btn = el('button', { type: 'button', text: 'Copy', 'aria-label': 'Copy ' + label });
       btn.addEventListener('click', () => copyText(x[k], btn));
       wrap.append(el('span', { cls: 'id-label', text: label }), el('span', { cls: 'id-val', text: x[k] }), btn);
@@ -58,7 +59,8 @@ function teamList() {
   const udFee = new Map((D.ud.teams || []).filter((t) => t.pod).map((t) => [t.pod, t]));
   const w15 = new Map(D.w15.rows.map((r) => [r.team, r]));
   TL = D.my_teams.map((t) => ({ code: t.team, site: 'DraftKings', contest: t.contest, date: t.date, fee: t.fee, seat: t.seat, tot: t.tot,
-    rank: t.rank, k: 2, adv: t.adv, margin: t.margin, w15: t.adv ? t.w15 : null, live: t.adv, xadv: t.xadv, t, w: w15.get(t.team) }))
+    rank: t.rank, k: 2, adv: t.adv || !!t.wild, wild: !!t.wild, margin: t.margin, w15: t.adv || t.wild ? t.w15 : null, live: t.adv || !!t.wild,
+    xadv: t.xadv, t, w: w15.get(t.team) }))
     .concat(D.ud.pods.map((p) => ({ code: p.id, site: 'Underdog', contest: p.contest, date: p.date, fee: (udFee.get(p.id) || {}).fee, seat: p.seat, tot: p.tot,
       rank: p.rank, k: p.k, adv: p.adv, margin: p.margin, w15: p.adv ? p.w15 : null, live: isNum(p.alive), xadv: (udFee.get(p.id) || {}).est, p })));
   return TL;
@@ -138,6 +140,7 @@ function showTeam(code, scroll) {
     el('p', { cls: 'cap', text: `Drafted ${t.date}` + (isNum(t.fee) ? ` · ${money(t.fee)} entry` : '') + (t.seat ? ` · seat ${t.seat}` : '') +
       (t.site === 'Underdog' ? ` · ${t.p.fmt} · ${t.p.slate || ''}` : ` · ${t.t.family}`) }));
   drawIds(box, t);
+  drawW15Line(box, t);
   if (t.site === 'DraftKings') drawDkTeam(t, box);
   else {
     const wait = el('p', { cls: 'cap', text: 'Loading the pod…' });
@@ -146,6 +149,22 @@ function showTeam(code, scroll) {
       .catch((e) => { wait.textContent = 'Could not load the Underdog boards (' + e.message + ').'; });
   }
   if (scroll && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth' });
+}
+
+// the team's final week 15 result (data/week15.json, loaded by w15_results.js)
+function drawW15Line(box, t) {
+  if (!t.adv || typeof loadW15Results !== 'function') return;
+  const line = el('div', { cls: 'ok-box w15-line' });
+  box.append(line);
+  loadW15Results().then((J) => {
+    const side = t.site === 'DraftKings' ? J.dk : J.ud;
+    const r = side && side.teams.find((x) => x.team === t.code);
+    if (!r) { line.remove(); return; }
+    const place = t.site === 'DraftKings' ? r.place : r.rank;
+    const prize = t.site === 'DraftKings' ? (r.ticket ? ` · won a ${cash(r.ticket)} ticket` : ` · ${cash(r.cash)} prize`) : ` · ${r.k} of ${r.size} went on · margin ${sgn(r.margin, 2)}`;
+    line.replaceChildren(el('b', { text: `Week 15: ${r.adv ? 'went on to week 16' : 'out'}. ` }),
+      `${r.pts.toFixed(2)} pts, place ${place} of ${r.size}${prize}. Top scorers: ${topScorers(r.lineup)}.`);
+  }).catch(() => line.remove());
 }
 
 function teamTiles(box, tiles) {
@@ -196,10 +215,11 @@ function drawDkTeam(t, box) {
   const cost = (m.cost || []).map((i) => D.players[i].name);
   const w = t.w;
   teamTiles(box, [
-    ['Round 1', m.adv ? 'Advanced' : 'Out', `${m.rank} of 12 · ${m.margin > 0 ? 'won by' : 'missed by'} ${f1(Math.abs(m.margin))} pts`],
+    m.wild ? ['Round 1', 'Advanced (wildcard)', `${m.rank} of 12 · ${f1(Math.abs(m.margin))} pts short of 2nd; DraftKings sent it on as a wildcard`]
+      : ['Round 1', m.adv ? 'Advanced' : 'Out', `${m.rank} of 12 · ${m.margin > 0 ? 'won by' : 'missed by'} ${f1(Math.abs(m.margin))} pts`],
     ['Points, weeks 1-14', f1(m.tot), `expected ${f1(m.exp)} (${sgn(m.over)}) · beat ${pct(m.pctile, 1)} of the field`],
     ['Draft-day xAdv', pct(m.xadv), `calibrated ${pct(m.xadv_cal)} · in the top 2 after ${m.weeks_top2} of 14 weeks`],
-    m.adv && w ? ['Week 15', f1(w.w15), `projected ${f1(w.w15_proj)} · wins a group of 12 advancers ${pct(w.p_win)}`] : ['Build', m.build, m.stack ? `QB stack: ${m.stack} (+${m.stack_n})` : 'no QB stack'],
+    m.adv && w ? ['Week 15', f1(w.w15), (D.w15.pending.length ? `projected ${f1(w.w15_proj)} · ` : '') + `beats 11 advancers from your pods ${pct(w.p_win)} of the time`] : ['Build', m.build, m.stack ? `QB stack: ${m.stack} (+${m.stack_n})` : 'no QB stack'],
   ]);
   if (carried.length || cost.length) {
     box.append(el('p', { cls: 'cap', text: (carried.length ? `Carried by ${carried.join(', ')}: with any one of them at his ADP expectation this team misses. ` : '') +
@@ -238,7 +258,7 @@ function drawDkTeam(t, box) {
     const R = D.dk_w15;
     box.append(el('p', { cls: 'cap', style: 'margin-top:12px', text: R && R.available
       ? 'Week 15 group: see the DraftKings week 15 groups on the Week 15 tab.'
-      : 'Week 15: DraftKings round 2 groups are not public, so the chance above compares this team with the other advancers from your pods. A Milly Metrics "Sync DraftKings" during the round brings in the real group.' }));
+      : 'Week 15: DraftKings round 2 groups are not public, so the "beats 11 advancers" chance compares this team with the other advancers from your pods. Its real place and points (DraftKings\' contest history) are in the week 15 line at the top.' }));
     sweatRows(box, P.map((p) => p.name), 'DraftKings');
   }
 }

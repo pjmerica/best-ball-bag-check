@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22 (later): one Underdog mark corrected
+
+- **The owner confirmed the suspect mark** ("I think I just didn't update them, I think you are right"): in The
+  Schnauzer 2, U25-097 (1715.1 pts, 91% chance) reached week 15, not U25-098 (1375.6 pts, ~0%). The sheet is left as
+  it is; corrections go in `data/external/ud_sheet_2025/mark_fixes.csv` (private: draft ids), which `ud_seasons.py`
+  and `dk_2025.py` apply on top of the sheet's marks (`read_marks`). The page lists the corrected teams in its notes
+  and marks them "corrected by you" in the every-team table.
+- Underdog 2025 still 47 / 7 / 2. Teams that advanced averaged a 72% chance, the rest 5.5%; the 0-10% band now has
+  1 advancer (1.08 expected).
+
 ## 2026-12-22 (late night): the owner's marks, Underdog 2025 real results
 
 - **The owner's second tracker sheet** (the copy with the marks) replaces the first as `data/external/ud_sheet_2025/`
@@ -15,7 +25,7 @@
 - **Hall of fame:** the 2 Underdog finalists (U25-035, The Little Board; U25-194, Flock Community Contest 9), with
   their rosters and weekly points; place and prize not known (Underdog does not publish them).
 - One mark to check with the owner: U25-098 (The Schnauzer 2, 1375.6 pts, ~0% chance) is marked as advancing while
-  U25-097 (1715.1 pts, 91%) is not.
+  U25-097 (1715.1 pts, 91%) is not. (Corrected later the same day: see above.)
 
 ## 2026-12-22 (night): every 2025 DraftKings team matched
 

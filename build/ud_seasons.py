@@ -17,8 +17,9 @@ roster but no results, and Underdog publishes results only for its flagship cont
 - Exact results where Underdog published them: the owner's Best Ball Mania V and Way Too Early Wild Card teams.
 - 2025 results from the owner's tracker sheet: the "Adv. to W15 / W16 / W17" marks (build/sheet_2025.py,
   rosters.csv), matched to the exports by draft id. The same marks agree with DraftKings' entry history on all 377
-  DraftKings teams. A blank counts as no (the owner marked the teams that advanced). For the teams that advanced, the
-  points in weeks 15-17 are scored the same way (the pod's place is not known).
+  DraftKings teams. A blank counts as no (the owner marked the teams that advanced). The owner's corrections to the
+  marks are in mark_fixes.csv next to rosters.csv (private: draft ids). For the teams that advanced, the points in
+  weeks 15-17 are scored the same way (the pod's place is not known).
 
 Playoff best ball (6-team pods, 10 rounds, drafted in November) is scored on the wild-card round from the
 nflverse postseason rows and measured against the public Way Too Early Wild Card pods.
@@ -42,6 +43,7 @@ from common import (DOCS, LINEUPS, NFLVERSE, POS_CODE, PROC, RAW, ROOT, SKILL, b
 PAST = os.path.join(RAW, 'ud_exposure_all')
 PUB = os.path.join(ROOT, 'data', 'external', 'ud_public')
 MARKS = os.path.join(ROOT, 'data', 'external', 'ud_sheet_2025', 'rosters.csv')     # the owner's Adv. to W15/16/17
+FIXES = os.path.join(ROOT, 'data', 'external', 'ud_sheet_2025', 'mark_fixes.csv')  # the owner's corrections to them
 OUT = os.path.join(DOCS, 'data', 'ud_seasons.json')
 SEASONS = (2024, 2025)
 FIELD = {2024: 'bbm5_rd1', 2025: 'bbm6_rd1'}
@@ -79,17 +81,33 @@ def load_exports():
     return E, d[d['Draft Entry'].isin(E.entry)]
 
 
+def read_marks(platform):
+    """The tracker sheet's rows for one platform (build/sheet_2025.py), with the owner's corrections to its marks
+    applied: mark_fixes.csv next to it (platform, draft, adv_w15, adv_w16, adv_w17, note; private, since it holds
+    draft ids). Returns the rows and the drafts corrected."""
+    m = pd.read_csv(MARKS, dtype={'draft': str})
+    m = m[m.platform == platform].copy()
+    fixed = set()
+    if os.path.exists(FIXES):
+        f = pd.read_csv(FIXES, dtype={'draft': str})
+        for _, x in f[f.platform == platform].iterrows():
+            hit = m.draft == x.draft
+            if hit.any():
+                m.loc[hit, ['adv_w15', 'adv_w16', 'adv_w17']] = [int(x.adv_w15), int(x.adv_w16), int(x.adv_w17)]
+                fixed.add(x.draft)
+    return m, fixed
+
+
 def load_marks():
-    """The owner's tracker marks for Underdog, per draft id: (week 15, week 16, week 17), 1 = Yes; and the
-    roster's players (normalized names), to check the match."""
+    """The owner's tracker marks for Underdog, per draft id: (week 15, week 16, week 17), 1 = Yes; the roster's
+    players (normalized names), to check the match; and the drafts whose marks the owner corrected."""
     if not os.path.exists(MARKS):
-        return {}, {}
-    m = pd.read_csv(MARKS)
-    m = m[m.platform == 'Underdog']
+        return {}, {}, set()
+    m, fixed = read_marks('Underdog')
     one = m.drop_duplicates('draft')
     marks = {d: (int(a), int(b), int(c)) for d, a, b, c in zip(one.draft, one.adv_w15, one.adv_w16, one.adv_w17)}
     names = {d: set(g.player.map(nkey)) for d, g in m.groupby('draft')}
-    return marks, names
+    return marks, names, fixed
 
 
 def weekly_table(season, weeks, post=False):
@@ -408,8 +426,8 @@ def main():
         for e, g in m.groupby('draft_entry_id'):
             t = g.tournament_entry_id.iloc[0]
             mine[e] = {'pts': float(g.roster_points.iloc[0]), 'adv': int(t in later), 'later': later.get(t, []), 'src': 'underdog'}
-    marks, mark_names = load_marks()
-    mark_check = {'rosters': len(marks), 'found': 0, 'same_players': 0}
+    marks, mark_names, mark_fixed = load_marks()
+    mark_check = {'rosters': len(marks), 'found': 0, 'same_players': 0, 'fixed': []}
 
     teams, checks, fields, missing_all = [], {}, {}, {}
     for season in SEASONS:
@@ -456,6 +474,8 @@ def main():
                     late, SL, UL, _ = score(list(zip(g.key, g.Position)), tabs_late[VARIANT(r.tournament)])
                     t['known'] = {'adv': int(reached > 14), 'reached': reached, 'src': 'tracker',
                                   'later': [round(float(v), 2) for v in late[:reached - 14]]}
+                    if r.draft in mark_fixed:
+                        t['known']['fixed'] = True     # the owner corrected the sheet's mark
                     if reached == 17:       # a finalist: the whole roster, for the Hall of fame
                         t['roster'] = [{'name': nm, 'pos': ps, 'season_pts': round(float(S[i].sum()), 1),
                                         'r1_used': int(used[i].sum()),
@@ -499,7 +519,7 @@ def main():
 
     if marks:
         print(f"tracker marks: {mark_check['rosters']} Underdog rosters, {mark_check['found']} found in the exports by draft id, "
-              f"{mark_check['same_players']} with the same players")
+              f"{mark_check['same_players']} with the same players, {len(mark_fixed)} corrected by the owner")
         checks['marks'] = mark_check
     why = build_why(d, teams, fields)
 
@@ -510,6 +530,8 @@ def main():
         tag = f"U{str(t['season'])[2:]}{'P' if t['playoff'] else ''}"
         n_by[tag] = n_by.get(tag, 0) + 1
         t['code'] = f'{tag}-{n_by[tag]:03d}'
+        if t.get('known', {}).get('fixed'):
+            mark_check['fixed'].append(t['code'])
         t.pop('_entry')
 
     seasons = []

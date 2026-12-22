@@ -224,9 +224,11 @@ function buildRows(builds) {
 function udResult(v) {
   if (!v) return '–';
   if (v.src === 'tracker') {
-    if (!v.adv) return el('span', { cls: 'down', text: 'out after week 14' });
+    const fix = v.fixed ? ' (corrected by you)' : '';
+    const tip = v.fixed ? { title: 'You corrected your tracker sheet\'s mark for this team' } : {};
+    if (!v.adv) return el('span', { cls: 'down', text: `out after week 14${fix}`, ...tip });
     const where = v.reached === 17 ? 'reached the final' : v.reached === 16 ? 'reached week 16' : 'reached week 15';
-    return el('span', { cls: 'up', text: `${where}; ${v.later.map(f1).join(' / ')} pts` });
+    return el('span', { cls: 'up', text: `${where}; ${v.later.map(f1).join(' / ')} pts${fix}`, ...tip });
   }
   return el('span', { cls: v.adv ? 'up' : 'down', text: v.adv ? `advanced; next round ${v.later.map(f1).join(', ')} pts, out` : 'out' });
 }
@@ -460,6 +462,7 @@ function drawUdSeasons(U, box) {
     (ck.yours.max_abs < 0.005 ? 'equal Underdog\'s to the cent for every one.' : `differ from Underdog's by at most ${ck.yours.max_abs.toFixed(2)}.`));
   if (ck.marks) items.push(`2025 results: your tracker sheet's "Adv. to W15 / W16 / W17" marks, matched to your exports by draft id (${ck.marks.found} of ${ck.marks.rosters}, ` +
     `${ck.marks.same_players === ck.marks.found ? 'every one with the same players' : `${ck.marks.same_players} with the same players`}). A blank counts as not advanced. ` +
+    (ck.marks.fixed && ck.marks.fixed.length ? `Corrected by you after the sheet: ${ck.marks.fixed.join(', ')} (marked "corrected by you" in the table). ` : '') +
     'The same sheet\'s marks agree with DraftKings\' entry history on all 377 DraftKings teams. Weeks 15-17 points are scored from the stats; the place in the pod is not known.');
   items.push('Not known: your actual pods and winnings (Underdog does not publish them), and 2024\'s results beyond Underdog\'s files. The field is Best Ball Mania\'s; ' +
     'smaller tournaments may have been softer, so the chances may run a little low.');

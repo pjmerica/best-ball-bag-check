@@ -27,7 +27,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DOCS, RAW, ROOT, load_weekly, norm_name  # noqa: E402
 from seasons import ROUND_WEEK, cents, load, other_positions, r2, score_roster, tname  # noqa: E402
-from ud_seasons import BUILD_DIMS, build_of  # noqa: E402
+from ud_seasons import BUILD_DIMS, build_of, read_marks  # noqa: E402
 
 SEASON = 2025
 EXPORTS = os.path.join(RAW, 'dk_exposure_past')
@@ -72,8 +72,7 @@ def load_marks(platform='DraftKings'):
     """The owner's tracker marks per draft id: (week 15, week 16, week 17), 1 = marked Yes (build/sheet_2025.py)."""
     if not os.path.exists(MARKS):
         return {}
-    m = pd.read_csv(MARKS, dtype={'draft': str})
-    m = m[m.platform == platform].drop_duplicates('draft')
+    m = read_marks(platform)[0].drop_duplicates('draft')
     return {d: (int(a), int(b), int(c)) for d, a, b, c in zip(m.draft, m.adv_w15, m.adv_w16, m.adv_w17)}
 
 

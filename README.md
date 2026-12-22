@@ -17,7 +17,7 @@ Live site: https://pjmerica.github.io/best-ball-bag-check/
 | Vs the field | Weekly scores, how often a team sat in an advancing spot, builds, stacks, exposure vs field, draft month and draft seat |
 | Expected vs actual | Draft-day xAdv (a simulation), calibration, points over expectation, every drafted player's over/under |
 | Season story | The DraftKings season week by week: the weeks that decided pods, who filled your lineups, close calls, zero-point weeks, stacks, exposure by draft month, and Underdog |
-| Seasons 2024-26 | Every DraftKings best-ball season from your entry history: teams drafted, how many reached week 15 (against 2 in 12 at equal odds), fees, cash and net; rounds 2, 3 and the final; average weekly place in the pod, week by week; every tournament; the January playoff contests. 2025 rosters from your tracker sheet with their real results (every team, the players on them and the builds, with real advance rates). Then Underdog 2024 and 2025, rebuilt from your old exposure exports: every team's points and its chance to reach week 15 against that season's real Best Ball Mania pods (estimates; exact where Underdog's own files have the team), by tournament and team, beside 2026's real pods; and why: your players and builds against the whole Best Ball Mania field (each player's exposure, ADP and field advance rate) |
+| Seasons 2024-26 | Every DraftKings best-ball season from your entry history: teams drafted, how many reached week 15 (against 2 in 12 at equal odds), fees, cash and net; rounds 2, 3 and the final; average weekly place in the pod, week by week; every tournament; the January playoff contests. 2025 rosters from your DraftKings exposure exports, all 377 matched to their real results (every team, the players on them and the builds, with real advance rates). Then Underdog 2024 and 2025, rebuilt from your old exposure exports: every team's points and its chance to reach week 15 against that season's real Best Ball Mania pods (estimates; exact where Underdog's own files have the team), by tournament and team, beside 2026's real pods; and why: your players and builds against the whole Best Ball Mania field (each player's exposure, ADP and field advance rate) |
 | Hall of fame | Every lineup that reached a week-17 final: place and winnings, how it got there (round 1 week by week, the group wins), weekly points and its roster. Below: this season's teams still alive |
 | Week 15 | **Results (final):** what happened, DraftKings' own place, points and prize for every round-2 entry (your contest history, each matched to its lineup), bbmdb's final Underdog pods, every team's lineup and your players on both sites. Below: what the page showed while the week was being played (the sweat, advancers against the other advancers from your pods) |
 | Exposures | DraftKings, Underdog or both, against the field |
@@ -38,7 +38,7 @@ To refresh the Milly Metrics data, press **Sync Underdog** / **Sync DraftKings**
 
 | Flag | Effect |
 |------|--------|
-| `--copy-downloads` | Copies new `milly_portfolio*.json` and `dk_bb_my_rosters_*.csv` files, `draftkings-contest-entry-history.csv` (dated), `contest-standings-*.csv` and the Underdog exposure exports, from Downloads first |
+| `--copy-downloads` | Copies new `milly_portfolio*.json` and `dk_bb_my_rosters_*.csv` files, `draftkings-contest-entry-history.csv` (dated), `contest-standings-*.csv`, the Underdog exposure exports and DraftKings exposure exports of past seasons (`dk_exposure*.csv`, the newest file per draft), from Downloads first |
 | `--no-bbmdb` | Keeps the last bbmdb copy (the bbmdb fetch takes 30-45 minutes: one request per week-15 pod, about 20 s each) |
 | `--no-download` | Keeps the current nflverse files |
 
@@ -52,9 +52,10 @@ None of these are committed: `data/` is gitignored.
 |------|------|
 | `data/raw/milly_portfolio_*.json` | Milly Metrics books: "Save my book" downloads, and `milly_portfolio_chrome.json`, copied from the extension's Chrome storage by `build/milly_store.py`. DraftKings lineups and full boards; Underdog drafts with full boards |
 | `data/raw/dk_bb_my_rosters_*.csv` | DraftKings roster exports: pick numbers, contest, entry fee, draft seat |
-| `data/external/ud_sheet_2025/` | Your 2025 Best Ball Exposures Tracker (Google Sheet): its address in `source.txt`, the downloaded .xlsx, and the tournament structures and DraftKings rosters taken from it (`build/sheet_2025.py`; `--fetch` downloads the sheet again) |
+| `data/external/ud_sheet_2025/` | Your 2025 Best Ball Exposures Tracker (Google Sheet): its address in `source.txt`, the downloaded .xlsx, and the tournament structures and DraftKings rosters taken from it (`build/sheet_2025.py`; `--fetch` downloads the sheet again). Its result columns are empty |
 | `data/raw/dk_entry_history/` | DraftKings' contest entry history (My Contests > History > Download): every entry's weekly points, place and prize, every round, 2024 onward (the Seasons tab and the Hall of fame) |
 | `data/raw/dk_standings/` | DraftKings contest standings exports (a contest's page > Export Lineups), `contest-standings-{contest key}.csv`: the rosters of the week-17 finals. They hold every entrant's name, so they stay private |
+| `data/raw/dk_exposure_past/` | DraftKings exposure exports of past seasons (`dk_exposure_{file date}.csv`): every 2025 draft with all 20 picks, the source of the 2025 rosters (`build/dk_2025.py`) |
 | `data/raw/dk_adp/` | DraftKings pre-draft rankings snapshots, used for ADP on each draft's date |
 | `data/raw/ud_exposure/` | Underdog exposure exports (2026 Season slate and pre-NFL-draft slate) |
 | `data/raw/ud_exposure_all/` | Every Underdog exposure export as downloaded (`{user}_{slate}_{date}.csv`, 2024 onward): the 2024 and 2025 rosters |

@@ -51,10 +51,42 @@ def download():
         print(f'downloaded {name} ({len(data) / 1e6:.1f} MB)')
 
 
+def copy_dk_exposure_past():
+    """DraftKings exposure exports of finished seasons (Downloads/dk_exposure*.csv: draftId, pick, player, position):
+    every roster of a past season. Each draft counts from the newest export that has it, and only those exports are
+    copied, to data/raw/dk_exposure_past/dk_exposure_{file date}.csv. Returns how many were copied."""
+    import csv
+    import filecmp
+    import time
+    newest = {}
+    for src in sorted(glob.glob(os.path.join(DOWNLOADS, 'dk_exposure*.csv')), key=os.path.getmtime):
+        try:
+            with open(src, newline='', encoding='utf-8-sig') as fh:
+                drafts = {r['draftId']: r['timestamp'][:7] for r in csv.DictReader(fh) if r.get('draftId') and r.get('timestamp')}
+        except (OSError, KeyError, csv.Error, UnicodeDecodeError):
+            continue
+        for d, ym in drafts.items():
+            if int(ym[:4]) < SEASON:    # drafted before this season's year (December playoff drafts belong to that year)
+                newest[d] = src
+    n, used = 0, set()
+    for src in sorted(set(newest.values()), key=os.path.getmtime):
+        day = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(src)))
+        if day in used:                 # two exports of one day: the later one gets its time too
+            day = time.strftime('%Y-%m-%d_%H%M%S', time.localtime(os.path.getmtime(src)))
+        used.add(day)
+        dst = os.path.join(RAW, 'dk_exposure_past', f'dk_exposure_{day}.csv')
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if not (os.path.exists(dst) and filecmp.cmp(src, dst, shallow=False)):
+            shutil.copy2(src, dst)
+            n += 1
+            print('copied', os.path.basename(src), '->', os.path.relpath(dst, ROOT))
+    return n
+
+
 def copy_downloads():
     """Copy milly portfolio exports and DK roster exports that data/raw doesn't have yet."""
     import filecmp
-    n = 0
+    n = copy_dk_exposure_past()
     for pat in ('milly_portfolio*.json', 'dk_bb_my_rosters_*.csv'):
         have = glob.glob(os.path.join(RAW, pat))
         for src in glob.glob(os.path.join(DOWNLOADS, pat)):

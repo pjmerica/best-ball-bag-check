@@ -1,5 +1,9 @@
-"""DraftKings 2025: the owner's rosters from their 2025 tracker sheet (build/sheet_2025.py), tied to their real results
-in DraftKings' contest entry history.
+"""DraftKings 2025: every one of the owner's 2025 rosters, tied to their real results in DraftKings' contest entry history.
+
+Rosters: DraftKings' own exposure exports of the season (data/raw/dk_exposure_past/, copied from Downloads by
+run_all.py --copy-downloads; the newest export has every draft still standing, all 20 picks). A draft that is in an
+older export but not in the newest one was dropped by DraftKings (cancelled: no entry). Without exports, the rosters
+of the owner's 2025 tracker sheet are used (build/sheet_2025.py; it stops at Jul 24, 2025).
 
 The entry history has one row per lineup per week of round 1 (that week's points and place in the pod) and one row
 per lineup that reached round 2, 3 or the final, but no roster and nothing linking a lineup's rows. So each complete
@@ -11,6 +15,7 @@ owner's lineups can score the same in a week; then that week's place is left bla
 Writes docs/data/dk_2025.json: teams D25-001 ... (no draft ids, no contest keys, no usernames), the players and
 builds on them with their real advance rates.
 """
+import glob
 import json
 import os
 import sys
@@ -20,24 +25,97 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DOCS, ROOT, load_weekly, norm_name  # noqa: E402
+from common import DOCS, RAW, ROOT, load_weekly, norm_name  # noqa: E402
 from seasons import ROUND_WEEK, cents, load, other_positions, r2, score_roster, tname  # noqa: E402
 from ud_seasons import BUILD_DIMS, build_of  # noqa: E402
 
 SEASON = 2025
+EXPORTS = os.path.join(RAW, 'dk_exposure_past')
 ROSTERS = os.path.join(ROOT, 'data', 'external', 'ud_sheet_2025', 'dk_rosters.csv')
 OUT = os.path.join(DOCS, 'data', 'dk_2025.json')
+DK_POS = {1: 'QB', 2: 'RB', 3: 'WR', 4: 'TE'}
 # DraftKings' points where its stats differ from nflverse's (stat corrections). Found from the rosters themselves:
 # Caleb Williams week 6 counted in 5 rosters, all of which miss DraftKings' week-6 total by exactly his -0.50
 # (DraftKings 19.88, nflverse 20.38: 5 rushing yards), and in none of the 159 that match every week.
 DK_CORRECTIONS = {('caleb williams', 6): -0.5}
 
 
+def load_rosters():
+    """The season's rosters: DraftKings' exposure exports (newest export per draft), else the tracker sheet.
+    Returns the picks (draft, tournament, fee, drafted, pick, player, pos, complete), the source and the drafts
+    DraftKings dropped (in an older export only)."""
+    parts = []
+    for f in sorted(glob.glob(os.path.join(EXPORTS, '*.csv'))):
+        x = pd.read_csv(f, dtype={'draftId': str})
+        parts.append(x.assign(file=os.path.basename(f)))
+    if parts:
+        x = pd.concat(parts, ignore_index=True)
+        first = pd.to_datetime(x.groupby('draftId').timestamp.transform('min').str[:19])
+        x = x[(first.dt.year == SEASON) & (first.dt.month <= 9)]          # the season's drafts (playoff drafts are December)
+    if parts and len(x):
+        latest = x.file.max()
+        dropped = sorted(set(x.draftId) - set(x[x.file == latest].draftId))
+        x = x[x.file == latest]
+        R = pd.DataFrame({'draft': x.draftId, 'tournament': x.contestName, 'fee': x.fee,
+                          'drafted': x.groupby('draftId').timestamp.transform('min').str[:10], 'pick': x.pick.astype(int),
+                          'player': (x['first'].fillna('') + ' ' + x['last'].fillna('')).str.strip(),
+                          'pos': x.positionId.map(DK_POS)})
+        R['complete'] = R.groupby('draft').pick.transform('size') == 20
+        return R, f'DraftKings exposure export of {latest[12:22]}', dropped
+    if os.path.exists(ROSTERS):
+        return pd.read_csv(ROSTERS, dtype={'draft': str}), 'your 2025 tracker sheet', []
+    return None, None, []
+
+
+def cnt(v):
+    """A count that may hold shares: a whole number as an int, else 2 decimals."""
+    v = round(float(v), 2)
+    return int(v) if v == int(v) else v
+
+
+def later_rounds(teams, X):
+    """Weeks 15-17: each round-2/3/4 row of the entry history goes to at most one roster. A row is found by its
+    tournament and that week's points; rosters with the same tournament and points share the rows that have them.
+    As many rows as rosters: each reached the round (places listed as a range when the rows differ). Fewer rows than
+    rosters: the history can't tell which reached it, so each gets an equal share (`maybe`), and the counts add up to
+    the history's. Sets t['r2'..'r4'], t['adv'] (1, 0 or the share) and t['won'] (cash, times the share)."""
+    alive = list(teams)
+    for rnd in (2, 3, 4):
+        rows = X[X['round'] == rnd]
+        groups = {}
+        for t in alive:
+            groups.setdefault((t['tournament'], cents(t['_tot'][ROUND_WEEK[rnd] - 1])), []).append(t)
+        nxt = []
+        for (tk, c), ts in groups.items():
+            m = rows[(rows.tk == tk) & (rows.c == c)]
+            if not len(m):
+                continue
+            k = len(m)
+            places = sorted(int(p) for p in m.Place)
+            cash = float(m.cash.mean())
+            for t in ts:
+                r = {'size': int(m.Contest_Entries.iloc[0]), 'pts': r2(m.Points.iloc[0]), 'cash': r2(cash), 'ticket': r2(m.ticket.mean())}
+                if places[0] == places[-1]:
+                    r['place'] = places[0]
+                else:
+                    r['places'] = [places[0], places[-1]]
+                if len(ts) > k:
+                    r['maybe'] = {'share': round(k / len(ts), 4), 'rows': k, 'with': [u['code'] for u in ts if u is not t]}
+                t[f'r{rnd}'] = r
+                nxt.append(t)
+        alive = nxt
+    for t in teams:
+        part = lambda r: r['maybe']['share'] if 'maybe' in r else 1   # noqa: E731
+        t['adv'] = part(t['r2']) if 'r2' in t else 0
+        t['won'] = r2(sum((t[f'r{k}'].get('cash') or 0) * part(t[f'r{k}']) for k in (2, 3, 4) if f'r{k}' in t))
+
+
 def main():
-    if not os.path.exists(ROSTERS):
-        print(f'no {ROSTERS}: run build/sheet_2025.py first; skipped')
+    R, source, dropped = load_rosters()
+    if R is None:
+        print(f'no DraftKings {SEASON} rosters (no exports in {EXPORTS}, no {ROSTERS}); skipped')
         return
-    R = pd.read_csv(ROSTERS, dtype={'draft': str})
+    print(f'rosters from {source}: {R.draft.nunique()} drafts; {len(dropped)} dropped by DraftKings (older exports only)')
     h = load()
     X = h[~h.playoff & (h.season == SEASON)].copy()
     X['c'] = X.Points.map(cents)
@@ -65,18 +143,7 @@ def main():
              'pts': r2(tot[:14].sum()), 'weeks': [r2(v) for v in tot[:14]], 'places': places, 'found': found,
              'top2': int(sum(p <= 2 for p in places if p is not None)),
              'avg_place': r2(np.mean([p for p in places if p is not None])) if any(p is not None for p in places) else None}
-        for rnd in (2, 3, 4):
-            m = X[(X['round'] == rnd) & (X.tk == tk) & (X.c == cents(tot[ROUND_WEEK[rnd] - 1]))]
-            if len(m) == 1:
-                r = m.iloc[0]
-                t[f'r{rnd}'] = {'place': int(r.Place), 'size': int(r.Contest_Entries), 'pts': r2(r.Points), 'cash': r2(r.cash),
-                                'ticket': r2(r.ticket)}
-            elif len(m) > 1:
-                t[f'r{rnd}'] = {'ambiguous': int(len(m))}
-            else:
-                break
-        t['adv'] = 'r2' in t
-        t['won'] = r2(sum((t.get(f'r{k}') or {}).get('cash') or 0 for k in (2, 3, 4)))
+        t['_tot'] = tot
         counted = (pts[:14] * used[:14]).sum(axis=0)
         top = np.argsort(-counted)[:3]
         t['top'] = [{'name': players[i][1], 'pos': players[i][0], 'pts': r2(counted[i])} for i in top]
@@ -89,7 +156,8 @@ def main():
     teams.sort(key=lambda t: (t['drafted'], t['tournament']))
     for i, t in enumerate(teams, 1):
         t['code'] = f'D25-{i:03d}'
-    n, adv = len(teams), sum(t['adv'] for t in teams)
+    later_rounds(teams, X)
+    n, adv = len(teams), cnt(sum(t['adv'] for t in teams))
     base = adv / n if n else 0
     # players on the matched teams and their real advance rate
     P = {}
@@ -100,7 +168,7 @@ def main():
             p['adv'] += t['adv']
             p['counted'] += c
             p['pick'] += pk
-    players = sorted(({'name': p['name'], 'pos': p['pos'], 'n': p['n'], 'my_pct': round(100 * p['n'] / n, 1), 'adv': p['adv'],
+    players = sorted(({'name': p['name'], 'pos': p['pos'], 'n': p['n'], 'my_pct': round(100 * p['n'] / n, 1), 'adv': cnt(p['adv']),
                        'rate': round(p['adv'] / p['n'], 4), 'counted': round(p['counted'] / p['n'], 1),
                        'pick': round(p['pick'] / p['n'], 1)} for p in P.values()), key=lambda r: (-r['n'], r['pick']))
     builds = {}
@@ -111,25 +179,26 @@ def main():
             v = vals.setdefault(b[dim], [0, 0])
             v[0] += 1
             v[1] += a
-        builds[dim] = [{'v': v, 'n': c, 'adv': a, 'rate': round(a / c, 4)} for v, (c, a) in vals.items()]
+        builds[dim] = [{'v': v, 'n': c, 'adv': cnt(a), 'rate': round(a / c, 4)} for v, (c, a) in vals.items()]
     tours = []
     for tk, g in pd.DataFrame(teams).groupby('tournament'):
         allx = r1[(r1.week == 1) & (r1.tk == tk)]
-        tours.append({'tournament': tk, 'teams': len(g), 'entries': int(len(allx)), 'adv': int(g.adv.sum()),
+        tours.append({'tournament': tk, 'teams': len(g), 'entries': int(len(allx)), 'adv': cnt(g.adv.sum()),
                       'all_adv': int(((X['round'] == 2) & (X.tk == tk)).sum()), 'fee': r2(g.fee.median()),
                       'avg_pts': r2(g.pts.mean())})
     for t in teams:
-        for k in ('_draft', '_players', '_pos'):
+        for k in ('_draft', '_players', '_pos', '_tot'):
             t.pop(k)
-    out = {'built': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'season': SEASON,
-           'sheet_drafts': int(R.draft.nunique()), 'complete': int(R[R.complete].draft.nunique()), 'matched': n,
-           'entries': entries, 'entries_adv': int((X['round'] == 2).sum()), 'sheet_through': str(R.drafted.max()),
+    out = {'built': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'season': SEASON, 'source': source,
+           'rosters': int(R.draft.nunique()), 'complete': int(R[R.complete].draft.nunique()), 'matched': n,
+           'unmatched': len(unmatched), 'dropped': len(dropped),
+           'entries': entries, 'entries_adv': int((X['round'] == 2).sum()), 'through': str(R.drafted.max()),
            'adv': adv, 'base': round(base, 4), 'won': r2(sum(t['won'] for t in teams)), 'fees': r2(sum(t['fee'] for t in teams)),
            'teams': teams, 'players': players, 'builds': builds, 'tours': sorted(tours, key=lambda t: -t['teams'])}
     txt = json.dumps(out, separators=(',', ':'))
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(txt)
-    print(f'DraftKings {SEASON}: {out["sheet_drafts"]} rosters in the sheet, {out["complete"]} complete, {n} matched to the entry '
+    print(f'DraftKings {SEASON}: {out["rosters"]} rosters ({source}), {out["complete"]} complete, {n} matched to the entry '
           f'history ({len(unmatched)} not); {adv} reached week 15 ({100 * base:.1f}%), of all {entries} entries {out["entries_adv"]} did')
     print(f'wrote {OUT}')
 

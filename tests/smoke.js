@@ -273,7 +273,7 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
             if (w && w.players.filter((p) => p.n > 0).length < 20) errors.push(`Underdog ${o.value}: too few players`);
           }
         }
-        // DraftKings 2025 from the tracker sheet: real results, no ids
+        // DraftKings 2025 from DraftKings' exposure exports: real results, no ids
         if (dk25) {
           if (!/your rosters, with their real results/.test(sb.textContent)) errors.push('seasons tab: no DraftKings 2025 roster section');
           const ds = JSON.stringify(dk25);
@@ -281,7 +281,8 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
           if (/"draft(_?id)?"|"entry(_?id|_key)?"|contest_?key|username|"user"/i.test(ds)) errors.push('dk_2025.json carries an id field');
           if (dk25.matched < 0.9 * dk25.complete) errors.push(`dk_2025: only ${dk25.matched} of ${dk25.complete} complete rosters matched`);
           for (const t of dk25.teams) if (t.found !== 14 || !(t.pts > 0)) { errors.push(`dk_2025 ${t.code}: not fully matched`); break; }
-          if (dk25.adv !== dk25.teams.filter((t) => t.adv).length) errors.push('dk_2025: advance count does not add up');
+          if (Math.abs(dk25.adv - dk25.teams.reduce((a, t) => a + (t.adv || 0), 0)) > 0.01) errors.push('dk_2025: advance count does not add up');
+          if (dk25.adv !== dk25.entries_adv && dk25.matched === dk25.entries) errors.push(`dk_2025: ${dk25.adv} reached week 15, the entry history has ${dk25.entries_adv}`);
         }
       }
       const ss = JSON.stringify(seasons);

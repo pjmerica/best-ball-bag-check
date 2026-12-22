@@ -415,20 +415,26 @@ function drawUdSeasons(U, box) {
   box.append(cM);
 }
 
-// ------------------------------------------------------------------ DRAFTKINGS 2025: rosters from the tracker sheet, real results
+// ------------------------------------------------------------------ DRAFTKINGS 2025: rosters from DraftKings' exposure exports, real results
+// a count that may hold a share (a week-15 row two rosters could have): 12.5 stays, 12 shows as 12
+const cnt = (v) => (isNum(v) ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : '–');
+
 function drawDk2025(D, box) {
   const T = D.teams, base = D.base;
   const allRate = D.entries ? D.entries_adv / D.entries : null;
   const sec = el('div');
   box.append(sec);
   sec.append(el('h3', { cls: 'sub-head', text: `${D.season}: your rosters, with their real results` }),
-    el('p', { cls: 'cap', text: `Your ${D.season} tracker sheet has ${D.sheet_drafts} DraftKings rosters, drafted through ${D.sheet_through}; ${D.complete} were complete ` +
-      `(the rest were still drafting when the sheet was last filled in). Each was scored week by week with DraftKings' rules and found in your entry history ` +
-      `by its points to the cent in all 14 weeks: ${D.matched} matched, so these are real results for ${D.matched} of your ${D.entries} entries. ` +
+    el('p', { cls: 'cap', text: `Your ${D.rosters} ${D.season} DraftKings rosters, all 20 picks each, come from your ${D.source}` +
+      (D.dropped ? ` (${D.dropped} more drafts appear only in older exports: DraftKings dropped them, so they never had an entry)` : '') + '. ' +
+      `Each was scored week by week with DraftKings' rules and found in your entry history by its points to the cent in all 14 weeks: ` +
+      `${D.matched} of ${D.entries} entries matched` + (D.unmatched ? ` (${D.unmatched} rosters did not)` : '') + ', so these are real results. ' +
+      'Weeks 15-17 are found the same way, each row of the history going to one roster only. ' +
       'One stat differs from DraftKings\' (Caleb Williams, week 6: 0.5 less) and is corrected.' }));
   sec.append(tilesOf([
     ['Rosters matched', `${D.matched}`, `of ${D.entries} entries in ${D.season}`],
-    ['Reached week 15', `${D.adv}`, `${pct(base * 100, 1)} · all ${D.season} entries ${pct(allRate * 100, 1)} · equal odds 16.7%`],
+    ['Reached week 15', cnt(D.adv), D.matched === D.entries ? `${pct(base * 100, 1)} of your ${D.season} entries · equal odds 16.7%`
+      : `${pct(base * 100, 1)} · all ${D.season} entries ${D.entries_adv} (${pct(allRate * 100, 1)}) · equal odds 16.7%`],
     ['Fees on these teams', usd0(D.fees), `cash won by them ${usd0(D.won)}`],
     ['Best team', T.length ? f1(Math.max(...T.map((t) => t.pts))) + ' pts' : '–', 'weeks 1-14'],
   ]));
@@ -437,7 +443,7 @@ function drawDk2025(D, box) {
     rows: D.tours, sort: 'teams', maxH: 420, cols: [
       { k: 'tournament', label: 'Tournament' }, { k: 'teams', label: 'Rosters', num: true }, { k: 'entries', label: 'All entries', num: true },
       { k: 'fee', label: 'Fee', num: true, fmt: usd }, { k: 'avg_pts', label: 'Avg pts', num: true, fmt: f1 },
-      { k: 'adv', label: 'Reached week 15', num: true, fmt: (v, r) => `${v} of ${r.teams}` },
+      { k: 'adv', label: 'Reached week 15', num: true, fmt: (v, r) => `${cnt(v)} of ${r.teams}` },
       { k: 'all_adv', label: 'All entries', num: true, fmt: (v, r) => `${v} of ${r.entries}`, title: 'Every entry of yours in the tournament, matched or not' }],
   });
   const cX = cardOf('Every team', 'Points weeks 1-14 with DraftKings\' rules (equal to DraftKings\' own), the average place in the pod week by week (that week\'s points only; 6.5 is the middle), ' +
@@ -446,8 +452,17 @@ function drawDk2025(D, box) {
     if (!t.adv) return el('span', { cls: 'down', text: 'out after week 14' });
     const last = t.r4 || t.r3 || t.r2;
     const where = t.r4 ? 'final' : t.r3 ? 'week 16' : 'week 15';
-    const txt = last.place ? `${where}: ${ordinal(last.place)} of ${last.size.toLocaleString()}, ${f1(last.pts)} pts` : `${where}`;
-    return el('span', { cls: 'up', text: txt + (t.won ? `, won ${usd(t.won)}` : '') });
+    const at = last.place ? ordinal(last.place) : last.places ? `${ordinal(last.places[0])}-${ordinal(last.places[1])}` : '';
+    const txt = at ? `${where}: ${at} of ${last.size.toLocaleString()}, ${f1(last.pts)} pts` : where;
+    const wk = `week-${t.r4 ? 17 : t.r3 ? 16 : 15} score`;
+    if (last.maybe) {
+      const m = last.maybe;
+      return el('span', { cls: 'maybe', title: `${m.rows} row${m.rows > 1 ? 's' : ''} of the entry history ${m.rows > 1 ? 'have' : 'has'} this tournament and ${wk}, and ${m.with.length + 1} rosters have it: ` +
+        `the history can't tell which. Each counts as ${m.share} in the totals.`,
+        text: `maybe: ${txt}, or ${m.with.join(' / ')} (same ${wk})` + (last.cash ? `; won ${usd(last.cash)} if it was this one` : '') });
+    }
+    const tip = last.places ? `Rosters with the same ${wk} in this tournament took these places; which was which is not in the history.` : '';
+    return el('span', { cls: 'up', title: tip, text: txt + (t.won ? `, won ${usd(t.won)}` : '') });
   };
   table(cX.appendChild(el('div')), {
     rows: T, sort: 'pts', maxH: 620, cols: [
@@ -472,14 +487,14 @@ function drawDk2025(D, box) {
       { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'n', label: 'Teams', num: true },
       { k: 'my_pct', label: 'Your %', num: true, fmt: (v) => pct(v, 1) }, { k: 'pick', label: 'Avg pick', num: true, fmt: f1 },
       { k: 'counted', label: 'Pts counted', num: true, fmt: f1 },
-      { k: 'adv', label: 'Reached week 15', num: true, fmt: (v, r) => `${v} of ${r.n}` },
+      { k: 'adv', label: 'Reached week 15', num: true, fmt: (v, r) => `${cnt(v)} of ${r.n}` },
       { k: 'rate', label: 'Rate', num: true, fmt: (v) => rateCell(v, base), title: `Against all your matched teams, ${pct(base * 100, 1)}` }],
   });
   const cB = cardOf('Why: how the teams were built', 'Your matched rosters by build (the first 5 picks = "early") and how often each build really reached week 15.');
   table(cB.appendChild(el('div')), {
     rows: buildRows(D.builds), sort: 'order', desc: false, maxH: 640, cols: [
       { k: 'build', label: 'Build', sortVal: (r) => r.order },
-      { k: 'n', label: 'Teams', num: true }, { k: 'adv', label: 'Reached week 15', num: true },
+      { k: 'n', label: 'Teams', num: true }, { k: 'adv', label: 'Reached week 15', num: true, fmt: cnt },
       { k: 'rate', label: 'Rate', num: true, fmt: (v) => rateCell(v, base) }],
   });
   sec.append(cT, cX, cP, cB);

@@ -76,6 +76,7 @@ p.lead { color: var(--ink-2); margin: 0 0 14px; max-width: 900px; }
 .hero .big-label { color: var(--ink-2); font-size: 14px; }
 .up { color: var(--good-ink); }
 .down { color: var(--bad-ink); }
+.maybe { font-style: italic; }
 .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
 .adv-yes { color: var(--good-ink); font-weight: 600; white-space: nowrap; }
 .adv-no { color: var(--ink-3); white-space: nowrap; }

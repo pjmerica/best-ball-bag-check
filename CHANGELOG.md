@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-22 (night): every 2025 DraftKings team matched
+
+- **DraftKings 2025 rosters now come from DraftKings' own exposure exports** (`dk_exposure*.csv` in Downloads,
+  copied to `data/raw/dk_exposure_past/` by `run_all.py --copy-downloads`, newest file per draft). The tracker sheet
+  is the fallback. All 377 rosters (20 picks each) match the entry history in all 14 weeks; the sheet had given
+  164. 88 reached week 15 (23.3%), as in the history; winnings $8,060 and fees $4,378 add up to the history's.
+  4 drafts appear only in older exports: DraftKings dropped them (the sheet's one unmatched roster was one).
+- **The tracker sheet has no advancers marked.** Its Roster Finder has an "Advance Status" filter, but it reads each
+  roster's "Adv. to W15/16/17" Yes/No cells, and all 303 are blank (a fresh download says the same).
+- **Weeks 15-17: one history row per roster.** Rosters with the same tournament and week score now share the rows
+  that have it: three $15M Millionaire rosters with 138.6 and three such rows all advanced (7th-9th, which was which
+  is unknown); D25-103 and D25-242 ($1.5M Play-Action) both scored 157.7 and one row has it, so each counts 0.5 and
+  the page says "maybe". Before, the pair counted twice (89).
+
 ## 2026-12-22 (late evening): the owner's 2025 tracker sheet, and why teams advanced
 
 - **The owner's 2025 Best Ball Exposures Tracker** (a shared Google Sheet; Michael Dubner's template) is read by

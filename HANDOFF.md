@@ -1,6 +1,6 @@
 # Handoff: Best Ball Bag Check
 
-**Written:** 2026-12-21. The site was built in one session from the owner's DraftKings and Underdog exports.
+**Written:** 2026-12-21. **Updated:** 2026-12-21 evening (every Underdog pod, Season story tab, sweat, DraftKings week-15 reader).
 
 Start with `README.md`, which covers what the site shows, how to rebuild it, and the inputs. This file covers the build pipeline, the decisions behind it, the checks, and what is still open.
 
@@ -10,52 +10,57 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 - **Python:** run it as `py`.
 - **Publishing:** Pages serves `docs/` on `master`. Publish only `docs/`. `data/` holds other users' names and the owner's user keys, and is gitignored.
 - **bbmdb username:** the owner approved using their Underdog username (`pjmerica`) on bbmdb.com on 2026-12-21. That covers bbmdb only.
-- **Opponents stay anonymous.** Pods are `P001`…, teams are `P001-01`… in order of first appearance. Never put a DraftKings or Underdog username into `docs/`.
+- **Never send the owner's username to DraftKings** (owner, 2026-12-21). Nothing here contacts DraftKings at all, and DraftKings' bot protection (Akamai 403) is never worked around. DraftKings data comes only from the owner's exports and the Milly Metrics extension's storage.
+- **Milly Metrics storage:** `build/milly_store.py` reads the extension's Chrome folder read-only and keeps only the book keys. It never reads `milly_token`, `milly_email`, `dk_userkey` or `ud_user_id`.
+- **Opponents stay anonymous.** DraftKings pods are `P001`…, Underdog pods `U001`…, teams `P001-01`… Never put a DraftKings or Underdog username, entry id, draft id or contest key into `docs/`. The smoke test fails if `site.json` carries a DraftKings id or the Underdog boards carry an entry id.
 - **Smoke test:** run `node tests/smoke.js docs` before every push (`run_all.py` does it).
 
 ## Pipeline (`build/`, run in this order by `run_all.py`)
 
-`ud.py` reads bbmdb's field tables (teams per pod reaching week 15, per tournament), so `fetch_bbmdb.py` runs before it.
-
-| Step | Output (`data/processed/`) | Notes |
-|------|----------------------------|-------|
-| `load_dk.py` | dk_pods, dk_rosters, dk_layout | Newest milly export with `dk_boards`. Rosters with fewer than 20 picks are abandoned entries (28) |
+| Step | Output | Notes |
+|------|--------|-------|
+| `milly_store.py` | `data/raw/milly_portfolio_chrome.json` | The newest Milly Metrics book from Chrome (a small LevelDB reader with snappy). Same shape as a "Save my book" download, plus `synced` (when the book and the Underdog part were read) |
+| `load_dk.py` | dk_pods, dk_rosters, dk_layout | The newest book whose lineups still point at round-1 contests (`dk_w15.round1_source`): a week-15 sync re-points them. Rosters with fewer than 20 picks are abandoned entries (28) |
 | `history.py` | hist_comps | 2020-2025 closing ADP (last snapshot on or before Sep 7) joined to weekly stats from FF Starters; 15 game slots with the bye removed; scored in DK and UD |
-| `enrich_dk.py` | dk_rosters_enriched, dk_pods_enriched | ADP on each draft date (latest snapshot on or before it), team, position. Lineups match the roster exports by 20-player set (402 of 483) for pick, contest, fee and seat |
+| `enrich_dk.py` | dk_rosters_enriched, dk_pods_enriched | ADP on each draft date, team, position. Lineups match the roster exports by 20-player set (402 of 483) for pick, contest, fee and seat |
 | `score_dk.py` | dk_teams, dk_team_weeks.npy, … | Actual weekly best ball, weeks 1-15; standings after week 14; top 2 advance |
-| `sim.py` | dk_sim_teams, dk_sim_my_adv_dist.npy | Draft-day xAdv. Each player's season is drawn from the K=40 nearest-ADP historical comps at his position. A Gaussian copula with NFL-team correlation 0.15 is shared across pods. 2,000 seasons. Takes about 7 minutes |
-| `fetch_bbmdb.py` | `data/external/bbmdb_players.json`, `bbmdb_portfolio.json` | bbmdb.com is a Plotly Dash app with no API: it POSTs to `/_dash-update-component` the same callbacks its pages call (Players `nfl-players-store.data`; Portfolio `pf-contest-filter`, `refresh_portfolio_btn`, `portfolio-teams-display` with view mode `teams`; pod view `leaderboard-pod-view-open` with `tournament_entry_id` = the team's `v2:` id; Exposures `nfl-exposures-store.data`). Underdog only, current round (stage) only. Honest User-Agent, 2 s between requests, about 20 s per pod. Pods are stored raw; `--resume` reuses pods fetched in the last 6 hours |
-| `ud.py` | ud_* | Scores the full-board Underdog pods exactly. Estimates the exposure-export teams against stand-in opponents: DraftKings field teams re-scored with Underdog rules, keeping their first 18 or 20 picks |
-| `ud_bbmdb.py` | `ud_real.json` | Parses the pods (`fetch_bbmdb.parse_pod`), drops usernames, matches each alive team to an exported roster (85%+ of players), and marks exported teams advanced/out. Also checks the 11 full-board pods against bbmdb |
-| `analyze.py` | `docs/data/site.json` | Everything the page shows. Logistic calibration of xAdv. Counterfactual carried/cost. Week-15 table |
+| `sim.py` | dk_sim_teams, dk_sim_my_adv_dist.npy | Draft-day xAdv: K=40 nearest-ADP historical comps per player, Gaussian copula (NFL-team correlation 0.15), 2,000 seasons, about 7 minutes |
+| `fetch_bbmdb.py` | `data/external/bbmdb_*.json` | bbmdb.com (Plotly Dash, no API): POSTs the callbacks its pages call. Underdog only, current round only. 2 s between requests, about 20 s per pod; `--resume`. Each run is archived in `data/external/archive/` |
+| `ud.py` | ud_* | Scores every Underdog pod from the newest book (download or Chrome copy; the newest copy of each draft wins) in its tournament's scoring (half PPR; `ud_ppr` for PPR, `ud_tep` for TE premium; Superflex lineups). Settles round 1 with the tournament's advancing spots (`k_adv`, from bbmdb's field tables), the cut line, your margin and "carried" per player. Also keeps the earlier estimate for exported teams against stand-in opponents |
+| `ud_bbmdb.py` | `ud_real.json` | Parses bbmdb's week-15 pods, drops usernames, matches each alive team to an exported roster and to its round-1 pod, checks every pod against bbmdb |
+| `dk_w15.py` | `dk_w15_pods.json` | DraftKings round-2 groups from a Milly Metrics sync done during week 15 (a board with one of your rosters, starting week 15+, and mostly not your round-1 pod-mates). Writes `{"available": false}` until one exists |
+| `sweat.py` | `sweat.json` | The games still to play this week: props projections (`props_proj.py`), 6,000 correlated simulations re-settling the real Underdog week-15 pods and the DraftKings stand-in field, each player's effect on your expected advances (a multiple regression on the draws, so teammates don't leak into each other) |
+| `analyze.py` | `docs/data/site.json`, `docs/data/ud_pods.json` | Everything the page shows; the Underdog boards go to their own file, loaded when a pod is opened |
+| `teams.py` | `data/advancing_teams_ids.csv` (private) | The real ids of every advancing team beside the site's code (DraftKings lineup id, contest entry key, round-1 contest key, draft group; Underdog draft entry, draft and tournament ids). Keeps rows from earlier runs. The public Teams tab (`docs/teams.js`) shows only the site's codes |
+| `season.py` | `docs/data/season.json` | The Season story tab (DraftKings week by week, close calls, zero weeks, stacks, exposure by month, Underdog). It checks itself against `dk_teams` and refuses to write any id field |
 
-`common.py` holds:
+`common.py` holds the DraftKings and Underdog scoring (`fumbles_lost` counts every fumble lost, `ud_variant` picks the Underdog scoring from a tournament title), the vectorized best-ball lineup, name normalization and `ALIASES`.
 
-- DraftKings and Underdog scoring;
-- the vectorized best-ball lineup: DraftKings QB/2RB/3WR/TE/FLEX, Underdog the same, Underdog Superflex QB/2RB/2WR/TE/FLEX/SFLEX;
-- name normalization and `ALIASES`. Add an alias when a new player doesn't match nflverse; `analyze.py` prints the misses.
+`props_proj.py` reads `nfl-props/oddsapi.json` at `origin/master` of the owner's `AI_Agent_Work` checkout with `git show` (after a `git fetch`), so that repo's files are never touched. Each book's quote is re-derived and calibrated the way FF Starters' `week 15-17 lines` project does (its 2026 constants are copied into `props_proj.py`; refresh them if that project re-fits). `sweat.py --no-fetch` skips the fetch.
 
 ## Checks (all passed 2026-12-21)
 
 - **DraftKings scoring:** week-1 points match DraftKings' board points to the cent for all 5,796 teams.
-- **Underdog scoring:** 10 of 11 full-board pods match Underdog's totals through week 10. The miss is a Field General team whose export has 19 picks.
-- **Underdog stand-in opponents:** they average 1,529 points (sd 143), against 1,523 (sd 143) for the real opponents in the Underdog pods.
-- **The simulation is only weakly predictive:** AUC 0.54, calibration slope 0.40. It ranks teams a little better than chance, and its spread is too wide. The page shows both the raw and the calibrated xAdv.
-- **Stale ADP ruled out:** using the snapshot nearest the draft date did not explain the gap.
+- **Underdog scoring:** 352 of 372 teams match Underdog's own totals through week 10 (the Nov 18 sync) to the cent; the other 20 are 0.1 off, all with Bo Nix (one stat correction).
+- **Underdog round 1:** settled in the real pods, all 359 teams in tournaments with a known cut agree with bbmdb's week-15 list (121 advanced, 238 out).
+- **Underdog stand-in opponents:** 1,529 points on average (sd 143), against 1,538 (sd 137) for the real opponents in all 372 pods.
+- **The simulation is only weakly predictive:** AUC 0.54, calibration slope 0.40. The page shows both the raw and the calibrated xAdv.
+- **Season story:** week-by-week best ball adds up to `dk_teams.total`, and re-settling reproduces all 135 DraftKings advancers.
 
 ## Decisions
 
 - **The expectation uses only draft-day information:** ADP on the draft date, position and bye. No preseason projections.
-- **"Carried":** an advancing team would have missed the cut if that player had scored his ADP expectation each week.
-- **"Cost":** a non-advancing team would have advanced if that player had met his ADP expectation.
-- **Week 15:** DraftKings round-2 groups are not in the exports or on any public site. Each advancer is compared with the 966 other advancers from the owner's pods, and P(win pod) = F^11. Players in a pending game count at their ADP expectation.
-- **Underdog round 1 is real only where bbmdb shows it:** every team bbmdb lists in week 15 advanced; exported teams in tournaments bbmdb tracks for the owner and not among them are out. Teams from slates the exposure exports don't cover (the Superflex contests) appear only if they advanced.
-- **bbmdb's "Behind"** is points behind the advancing line; negative for a team in an advancing spot (its lead over the first team out). Advancing spots per pod are inferred from the pod's advance chances, which add up to the number of spots.
-- **Excluded:** the Downloads file `player-exposure-sack.csv` is someone else's exposure (its percentages don't match this portfolio).
+- **"Carried" (DraftKings):** an advancing team would have missed the cut if that player had scored his ADP expectation each week. **"Cost":** a non-advancing team would have advanced if he had met it.
+- **"Carried" (Underdog):** the team advanced, and without that player's points (lineups re-picked) it would have finished at or below the cut line.
+- **Underdog advancing spots** per tournament come from bbmdb's field tables: alive teams = rostered slots / picks per team, divided by the tournament size (BBM VII 2 of 12, Big Board 3, the Hounds 4 …). A rate outside 3-50% means no week-14 cut (The Frenchie 6) or an unknown size (slates missing from the exposure exports); those pods take bbmdb's alive status where bbmdb tracks the tournament.
+- **Week 15 DraftKings:** round-2 groups are not public. Each advancer is compared with the 966 other advancers from the owner's pods: P(win pod) = F^11. A pending game is decided by the player's current NFL team.
+- **Sweat effect:** change in expected advances (Underdog) / group wins (DraftKings) per +1 SD of the player's own points. A player in a covered game with no props at all is treated as inactive.
+- **bbmdb's "Behind"** is points behind the advancing line; negative = lead over the first team out.
+- **Excluded:** the Downloads file `player-exposure-sack.csv` is someone else's exposure.
 - **Unlabelled contests:** 26 DraftKings lineups not in any roster export show as "Weekly Contest [contest not in roster export]".
 
 ## Open
 
-- **Real week-15 pods:** re-export with the extension while week 15 or 16 is live. If the export then carries round-2 boards, `load_dk.py` needs a reader for them.
-- **After week 15 finishes (Monday night, KC and NE):** run `py build/run_all.py` and push to finalize the week-15 numbers. bbmdb then moves to the next round (stage 16), and the week-15 pods will no longer be served: keep a copy of `data/external/bbmdb_portfolio.json` from week 15 if the week-15 view should stay.
-- **Milly Metrics:** the owner has it open in Chrome. This session had no browser tools. A re-export from the extension while a round is live may carry DraftKings round-2 boards.
+- **DraftKings week-15 groups:** the owner presses **Sync DraftKings** in Milly Metrics on draftkings.com/mycontests while a round is live (no download needed), then `py build/run_all.py`. The extension reads each lineup's current contest, so round-2 groups should come in (not yet seen; the reader was tested on a synthetic book). If DraftKings pauses the sync, wait 30 minutes and press again. The DraftKings part of the Chrome book is still the Nov 4 one; a Dec 9-10 pod read stopped at 334 of 483 and saved nothing.
+- **After Monday night (week 15 final):** `py build/run_all.py` (with the bbmdb fetch) and push, before bbmdb moves to stage 16. Each fetch is archived by stage in `data/external/archive/`.
+- **Underdog points after week 10:** the Underdog part of the book was synced Nov 18. A fresh Sync Underdog would re-check the scoring through week 14.

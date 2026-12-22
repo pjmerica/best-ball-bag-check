@@ -59,6 +59,15 @@ def _col(df, c):
     return df[c].fillna(0) if c in df.columns else 0
 
 
+def fumbles_lost(df):
+    """Every fumble lost. nflverse splits rushing / receiving / sack fumbles; a fumble lost on a return
+    or a lateral is only in fumbles_lost_total (Rachaad White week 9, Jalen Coker week 8 of 2026), and
+    both sites charge it (Underdog's own totals differ by exactly -2 there)."""
+    parts = _col(df, 'rushing_fumbles_lost') + _col(df, 'receiving_fumbles_lost') + _col(df, 'sack_fumbles_lost')
+    tot = _col(df, 'fumbles_lost_total')
+    return np.maximum(parts, tot) if isinstance(tot, pd.Series) else parts
+
+
 def dk_points(df):
     """DraftKings NFL Best Ball (DFS classic offense): full PPR with 300/100/100 bonuses."""
     py = _col(df, 'passing_yards'); ry = _col(df, 'rushing_yards'); rcy = _col(df, 'receiving_yards')
@@ -68,8 +77,7 @@ def dk_points(df):
            + _col(df, 'receptions') * 1 + rcy * 0.1 + _col(df, 'receiving_tds') * 6 + (rcy >= 100) * 3
            + (_col(df, 'passing_2pt_conversions') + _col(df, 'rushing_2pt_conversions')
               + _col(df, 'receiving_2pt_conversions')) * 2
-           - (_col(df, 'rushing_fumbles_lost') + _col(df, 'receiving_fumbles_lost')
-              + _col(df, 'sack_fumbles_lost')) * 1
+           - fumbles_lost(df) * 1
            + (_col(df, 'special_teams_tds') + _col(df, 'fumble_recovery_tds')) * 6)
     return pts.astype(float)
 
@@ -81,8 +89,7 @@ def ud_points(df):
            + _col(df, 'receptions') * 0.5 + _col(df, 'receiving_yards') * 0.1 + _col(df, 'receiving_tds') * 6
            + (_col(df, 'passing_2pt_conversions') + _col(df, 'rushing_2pt_conversions')
               + _col(df, 'receiving_2pt_conversions')) * 2
-           - (_col(df, 'rushing_fumbles_lost') + _col(df, 'receiving_fumbles_lost')
-              + _col(df, 'sack_fumbles_lost')) * 2
+           - fumbles_lost(df) * 2
            + (_col(df, 'special_teams_tds') + _col(df, 'fumble_recovery_tds')) * 6)
     return pts.astype(float)
 
@@ -134,6 +141,12 @@ def best_ball(scores, pos, fmt='dk', return_used=False):
     return (total, used) if return_used else total
 
 
+def ud_variant(*titles):
+    """Underdog scoring column for a tournament: full PPR, TE premium or the usual half PPR."""
+    t = ' '.join(x or '' for x in titles)
+    return 'ud_tep' if 'TEP' in t else ('ud_ppr' if 'PPR' in t else 'ud')
+
+
 def load_weekly_2026():
     w = pd.read_csv(os.path.join(NFLVERSE, f'stats_player_week_{SEASON}.csv'), low_memory=False)
     w = w[w.season_type == 'REG'].copy()
@@ -145,6 +158,8 @@ def load_weekly_2026():
     w = w[off | ~w.key.isin(off_keys)].copy()
     w['dk'] = dk_points(w)
     w['ud'] = ud_points(w)
+    w['ud_ppr'] = w['ud'] + 0.5 * w['receptions'].fillna(0)     # Underdog's PPR tournaments (The PPR Frenchie)
+    w['ud_tep'] = w['ud'] + 0.5 * w['receptions'].fillna(0) * (w.position == 'TE')   # TE premium (The TEP Frenchie)
     return w
 
 

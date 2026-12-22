@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026-12-21 (night)
+
+- **Teams tab**: every one of your 855 teams on its own (filtered to the advancers by default): roster week by week
+  with the counted players in bold, place in the pod after each week against the advancing line, the players who
+  carried it or cost it, the pod's standings, and its week 15 (Underdog: the real bbmdb pod and what is still to
+  play). Deep links `#teams/<code>`; search by team code, contest or player.
+- **Advancing teams' ids saved** in the private `data/advancing_teams_ids.csv` (`build/teams.py`): the real DraftKings and
+  Underdog ids beside the site's team codes. Rows from earlier runs are kept.
+- `site.json` gains each DraftKings team's carried / cost players; the Underdog boards gain your players' weekly points
+  and counted weeks.
+- Fixed: the header counted 362 Underdog teams (the exposure exports) instead of all 372; the sweat table's "Size"
+  column printed unrounded numbers. The smoke test now fails on duplicate ids in index.html (the Teams list had
+  first drawn into the My teams & pods tab, which used the same id).
+
+## 2026-12-21 (evening)
+
+- **Every Underdog pod.** `build/milly_store.py` reads the Milly Metrics extension's own Chrome storage (read-only; never
+  the sign-in token, the Milly email or the DraftKings user key). Its book has all 372 Underdog teams with full 12-team
+  pods; the downloaded exports had 11.
+  - Scoring matches Underdog's own totals to the cent for 352 of 372 teams (the rest 0.1 off, one Bo Nix correction).
+    Two fixes got there: fumbles lost on returns (nflverse files them only in `fumbles_lost_total`) and the PPR /
+    TE-premium Frenchie tournaments.
+  - Round 1 settled in every pod with the tournament's real advancing spots: 121 of 359 advanced, and every one of
+    the 359 agrees with bbmdb's week-15 list. Pods with no known cut take bbmdb's status.
+  - New on the Underdog tab: every pod (filter, cut line, margin), each pod's board with your weekly place and the
+    players who carried you, and player columns for carried teams and the same player on your opponents' teams.
+    Boards load from `docs/data/ud_pods.json` when a pod is opened.
+- **Season story tab** (`build/season.py`, `docs/season.js`): the DraftKings season week by week, the weeks that decided
+  pods, a weekly contributor heatmap, close calls, zero-point weeks, stacks, exposure by draft month, and Underdog.
+- **Who you're sweating** (`build/sweat.py`, Week 15 tab): the games still to play simulated from sportsbook props
+  (`build/props_proj.py`, read from the owner's AI_Agent_Work checkout, converted the way FF Starters' "week 15-17
+  lines" project does), re-settling the real Underdog pods and the DraftKings stand-in field.
+- **DraftKings week 15** (`build/dk_w15.py`, `docs/dk_w15.js`): reads round-2 groups from a Milly Metrics sync done
+  during the week (none yet); `load_dk.py` keeps using the newest round-1 book.
+- Week 15: a player's pending game comes from his current NFL team, not his draft-day team (Kenneth Walker III).
+
 ## 2026-12-21 (later)
 
 - Underdog tab uses real data from bbmdb.com, pulled by the owner's username (approved by the owner):

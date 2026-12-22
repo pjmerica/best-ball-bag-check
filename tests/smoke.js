@@ -7,6 +7,16 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = process.argv[2] || 'docs';
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 const data = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'site.json'), 'utf8'));
+const seasonPath = path.join(dir, 'data', 'season.json');
+const season = fs.existsSync(seasonPath) ? JSON.parse(fs.readFileSync(seasonPath, 'utf8')) : null;
+const udBoards = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'ud_pods.json'), 'utf8'));
+
+// every id in the page must be unique (two tabs sharing one id draw into the wrong tab)
+{
+  const seen = {}, dup = [];
+  for (const m of html.matchAll(/\sid="([^"]+)"/g)) { if (seen[m[1]]) dup.push(m[1]); seen[m[1]] = 1; }
+  if (dup.length) { console.error('duplicate ids in index.html: ' + [...new Set(dup)].join(', ')); process.exit(1); }
+}
 
 class Node_ {
   constructor(tag) {
@@ -98,15 +108,20 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async () => ({ json: async () => data }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
 const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
 
 (async () => {
-  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawUdPod, openUdW15, rendered };', ctx, { filename: 'app.js' }); }
+  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawUdPod, drawUdBoard, openUdW15, rendered };', ctx, { filename: 'app.js' }); }
   catch (e) { errors.push('load: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'dk_w15.js'), 'utf8') + '\n;globalThis.__DK = { openDkW15, drawDkW15 };', ctx, { filename: 'dk_w15.js' }); }
+  catch (e) { errors.push('load dk_w15: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'teams.js'), 'utf8') + '\n;globalThis.__TM = { teamList, showTeam, drawDkTeam, drawUdTeam };', ctx, { filename: 'teams.js' }); }
+  catch (e) { errors.push('load teams.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+  if (fs.existsSync(path.join(dir, 'season.js'))) { try { vm.runInContext(fs.readFileSync(path.join(dir, 'season.js'), 'utf8'), ctx, { filename: 'season.js' }); } catch (e) { errors.push('load season.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); } }
   await new Promise((r) => setImmediate(r));
   await new Promise((r) => setImmediate(r));
   const T = ctx.__T;
@@ -130,7 +145,10 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
     }
     for (const b of segExp.children) run('exposure mode ' + b.dataset.v, () => b.click());
     run('all DK pods', () => { for (const p of data.pods) T.openPod(p.id); });
-    run('all UD pods', () => { for (const p of data.ud.pods) T.drawUdPod(p); });
+    run('all UD pods', () => { for (const p of data.ud.pods) T.drawUdBoard(p, udBoards); });
+    if (data.ud.pods.some((p) => !udBoards.pods[p.id])) errors.push('a UD pod has no board');
+    for (const [id, teams] of Object.entries(udBoards.pods)) if (teams.filter((t) => t.me).length !== 1) errors.push(`UD pod ${id}: ${teams.filter((t) => t.me).length} of your teams`);
+    if (/entry|draft_id|user/i.test(Object.keys(udBoards.pods[data.ud.pods[0].id][0]).join(' '))) errors.push('UD boards carry an id');
     if (data.ud.real) {
       run('all UD week 15 pods', () => { data.ud.real.teams.forEach((t, i) => T.openUdW15(data.ud.real, i)); });
       const box = byId['udw15-pod'];
@@ -141,6 +159,20 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         for (const c of p.cards) if (Object.keys(c).some((k) => k === 'user')) errors.push(`UD pod ${i}: a card carries a username`);
       });
     }
+    if (ctx.__TM) {
+      const L = ctx.__TM.teamList();
+      if (L.length !== data.my_teams.length + data.ud.pods.length) errors.push('team list is missing teams');
+      const box = byId['team-detail'];
+      run('every DK team page', () => L.filter((t) => t.site === 'DraftKings').forEach((t) => { box.replaceChildren(); ctx.__TM.drawDkTeam(t, box); if (box.all().length < 30) errors.push('team page ' + t.code + ' is almost empty'); }));
+      run('every UD team page', () => L.filter((t) => t.site === 'Underdog').forEach((t) => { box.replaceChildren(); ctx.__TM.drawUdTeam(t, udBoards, box); if (box.all().length < 30) errors.push('team page ' + t.code + ' is almost empty'); }));
+      run('team page navigation', () => { ctx.__TM.showTeam(L[0].code, true); ctx.__TM.showTeam(L[L.length - 1].code, false); });
+    } else errors.push('teams.js did not load');
+    const dk = data.dk_w15;
+    if (dk && dk.available) {
+      run('all DK week 15 groups', () => dk.pods.forEach((p, i) => ctx.__DK.openDkW15(dk, i)));
+      dk.pods.forEach((p, i) => { if (p.cards.filter((c) => c.sel).length !== 1) errors.push(`DK group ${i}: ${p.cards.filter((c) => c.sel).length} selected cards`); });
+    } else if (dk && byId['w15-dk'] && !/not synced/i.test(byId['w15-dk'].all().map((n) => n.textContent || '').join(' '))) errors.push('DK week 15 note missing');
+    if (/"(userName|userKey|entryKey|ContestKey|LineupId|ContestEntryKey)"/.test(JSON.stringify(data))) errors.push('site.json carries a DraftKings id');
   } else errors.push('app did not expose its functions');
   console.log(JSON.stringify({ errors, counts }, null, 1));
   if (errors.length) { console.error('SMOKE TEST FAILED'); process.exit(1); }

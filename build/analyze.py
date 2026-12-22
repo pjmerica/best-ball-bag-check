@@ -263,6 +263,9 @@ def main():
     g = pd.read_csv(os.path.join(ROOT, 'data', 'nflverse', 'games.csv'))
     w15g = g[(g.season == 2026) & (g.week == 15)]
     pending = sorted(set(w15g[w15g.home_score.isna()].home_team) | set(w15g[w15g.home_score.isna()].away_team))
+    # each player's NFL team now (nflverse), not the draft-day team: Kenneth Walker III was drafted as SEA, plays for KC
+    now_team = load_weekly_2026().sort_values('week').groupby('key').team.last()
+    rr['team_now'] = rr.key.map(now_team).fillna(rr.team)
     # projected week 15: pending players at their ADP expectation for the week
     advi = np.where(adv)[0]
     S15 = np.zeros((len(advi), 20), dtype=np.float32)
@@ -270,12 +273,12 @@ def main():
     loc = {t: i for i, t in enumerate(advi)}
     sub = rr[rr.t.isin(advi)]
     cur = row_w[sub.row.values, 14]
-    proj = np.where(sub.team.isin(pending).values, np.maximum(cur, row_exp[sub.row.values, 14]), cur)
+    proj = np.where(sub.team_now.isin(pending).values, np.maximum(cur, row_exp[sub.row.values, 14]), cur)
     S15[sub.t.map(loc).values, sub.n.values] = proj
     w15_proj = best_ball(S15, P15, 'dk')
     teams['w15_proj'] = np.nan
     teams.loc[advi, 'w15_proj'] = w15_proj
-    pend_n = sub[sub.team.isin(pending)].groupby('t').size()
+    pend_n = sub[sub.team_now.isin(pending)].groupby('t').size()
     teams['w15_pending_players'] = teams.index.map(pend_n).fillna(0).astype(int)
     advt = teams[teams.advanced]
     ref_cur = np.sort(advt.w15.values)
@@ -296,7 +299,7 @@ def main():
                     mine=np.histogram(teams[teams.is_me & teams.advanced].w15_proj.clip(61, 259), w15_hist_edges)[0].tolist(),
                     field=np.histogram(teams[~teams.is_me & teams.advanced].w15_proj.clip(61, 259), w15_hist_edges)[0].tolist())
     w15_players = (rr[rr.is_me & rr.advanced].groupby('key')
-                   .agg(player=('player', 'first'), pos=('pos', 'first'), team=('team', 'last'), n=('team_id', 'size'),
+                   .agg(player=('player', 'first'), pos=('pos', 'first'), team=('team_now', 'last'), n=('team_id', 'size'),
                         w15=('w15', 'first'), counted=('w15_counted', 'mean'))
                    .sort_values('n', ascending=False))
     w15_players['field_n'] = w15_players.index.map(rr[~rr.is_me & rr.advanced].groupby('key').size()).fillna(0)
@@ -361,6 +364,10 @@ def main():
                 surplus[dim].append(dict(group=gname, key=str(k), over=r(v.over / nt), counted=r(v.counted / nt)))
 
     my_teams = []
+    # per team: the players who carried it (advanced only because he beat his ADP) or cost it (would have advanced had he hit it)
+    mr = rr[rr.is_me & rr.key.isin(pidx.keys())]
+    carried_by = mr[mr.pivotal].groupby('team_id').key.apply(lambda s: [pidx[k] for k in s]).to_dict()
+    cost_by = mr[mr.rescue].groupby('team_id').key.apply(lambda s: [pidx[k] for k in s]).to_dict()
     for _, t in mine.sort_values(['advanced', 'margin'], ascending=[False, False]).iterrows():
         my_teams.append(dict(team=t.team_id, pod=t.pod_id, contest=t.contest_short, family=t.family, date=t.draft_date[:10],
                              fee=r(t.entry_fee, 0), seat=None if pd.isna(t.draft_seat) else int(t.draft_seat),
@@ -369,6 +376,7 @@ def main():
                              build=t.build, shape=t.shape, stack=t.qb1_team if t.qb1_stack else None, stack_n=int(t.qb1_stack),
                              weeks_top2=int(t.weeks_in_top2), w15=r(t.w15), w15_proj=r(t.w15_proj) if t.advanced else None,
                              pivotal=int(t.n_pivotal), rescue=int(t.n_rescue),
+                             carried=carried_by.get(t.team_id, []), cost=cost_by.get(t.team_id, []),
                              ranks=[int(t[f'rank_w{k}']) for k in range(1, 15)]))
 
     # ------------------------------------------------ UD
@@ -389,18 +397,49 @@ def main():
         ud_t['tracked'] = False
         ud_t['adv_real'] = np.nan
         alive_idx = {}
-    ud_pods_out = []
-    for _, p in ud_pods.iterrows():
-        pt = ud_pt[ud_pt.pod_id == p.pod_id].sort_values('rank')
+    # every Underdog pod (Milly Metrics book): a summary row each in site.json, the full boards in
+    # docs/data/ud_pods.json (loaded when a pod is opened). Opponents are seats only.
+    ud_alive_pod = {}
+    if real:
+        for i, t in enumerate(real['teams']):
+            if t.get('milly_pod'):
+                ud_alive_pod[t['milly_pod']] = i
+    entry_alive = {e: i for e, i in alive_idx.items()}
+    pod_alive = {p.pod_id: entry_alive.get(p.entry, ud_alive_pod.get(p.pod_id)) for p in ud_pods.itertuples()}
+    adv_or_none = lambda v: None if v != v else bool(v)  # noqa: E731
+    my_pt = ud_pt[ud_pt.is_me].set_index('pod_id')
+    # pods with no known cut (no week-14 elimination in the field table): bbmdb's alive list decides
+    bb_check = {c['pod']: c for c in (real or {}).get('pod_check', [])}
+    ud_pods_out, ud_boards, names = [], {}, {}
+    nid = lambda n: names.setdefault(n, len(names))  # noqa: E731
+    pp_by_team = {k: g.sort_values('pick') for k, g in ud_pp.groupby('team_id')}
+    for p in ud_pods.itertuples():
+        me = my_pt.loc[p.pod_id]
+        ud_pods_out.append(dict(id=p.pod_id, contest=p.contest, slate=p.slate, fmt=p.fmt, date=p.draft_date, seat=int(p.my_seat),
+                                k=None if p.k != p.k else int(p.k), rank=int(me['rank']), tot=r(me.total), cut=r(p.cut),
+                                margin=r(p.margin), w15=r(me.w15), check=bool(p.scoring_check),
+                                adv=adv_or_none(p.advanced) if p.advanced == p.advanced else
+                                (bb_check[p.pod_id]['bbmdb_adv'] if bb_check.get(p.pod_id, {}).get('tracked') else None),
+                                src='pod' if p.advanced == p.advanced else ('bbmdb' if bb_check.get(p.pod_id, {}).get('tracked') else None),
+                                alive=pod_alive.get(p.pod_id)))
         tl = []
-        for _, t in pt.iterrows():
-            picks = ud_pp[ud_pp.team_id == t.team_id].sort_values('pick')
-            tl.append(dict(me=bool(t.is_me), seat=int(t.seat), tot=r(t.total), rank=int(t['rank']), adv=bool(t.advanced),
-                           w15=r(t.w15), n=int(t.n_picks),
-                           picks=[dict(name=x.player, pos=x.pos, pick=int(x.pick), adp=r(x.adp), pts=r(x.pts_1_14),
-                                       cnt=r(x.counted_1_14)) for x in picks.itertuples()]))
-        ud_pods_out.append(dict(id=p.pod_id, contest=p.contest, slate=p.slate, fmt=p.fmt, date=p.draft_date,
-                                check=bool(p.scoring_check), n_picks=int(p.my_n_picks), teams=tl))
+        for t in ud_pt[ud_pt.pod_id == p.pod_id].sort_values('rank').itertuples():
+            pk = pp_by_team[t.team_id]
+            tl.append(dict(me=bool(t.is_me), seat=int(t.seat), rank=int(t.rank), tot=r(t.total), adv=adv_or_none(t.advanced),
+                           w15=r(t.w15), wk=[r(getattr(t, f'w{k}')) for k in range(1, 15)],
+                           p=[[nid(x.player), x.pos, int(x.pick), r(x.adp), r(x.pts_1_14), r(x.counted_1_14),
+                               None if x.carried != x.carried else int(x.carried)]
+                              # your own teams also carry each player's weekly points (weeks 1-15) and the weeks he counted (bit w-1)
+                              + ([[r(v) for v in x.weeks], int(x.used_mask)] if t.is_me else []) for x in pk.itertuples()]))
+        ud_boards[p.pod_id] = tl
+    with open(os.path.join(DOCS, 'data', 'ud_pods.json'), 'w', encoding='utf-8') as f:
+        json.dump(clean(dict(names=list(names), pods=ud_boards)), f, separators=(',', ':'), allow_nan=False)
+    # every player on your Underdog teams vs the opponents in the same pods (round 1, real pods)
+    opp_t = ud_pt[~ud_pt.is_me & ud_pt.advanced.notna()]
+    opp_pp = ud_pp[ud_pp.team_id.isin(opp_t.team_id)].merge(opp_t[['team_id', 'advanced']], on='team_id')
+    opp_stats = opp_pp.groupby('key').agg(opp_n=('team_id', 'size'), opp_adv=('advanced', 'sum'))
+    n_opp_known = len(opp_t)
+    carried = ud_pp[ud_pp.is_me].groupby('key').carried.sum()
     ud_exp = ud_p.merge(ud_t[['entry', 'p_adv_est', 'slate', 'adv_real']], on='entry')
     n_ud = len(ud_t)
     up = (ud_exp.groupby('key').agg(player=('player', 'first'), pos=('pos', 'first'), team=('team', 'last'),
@@ -417,6 +456,9 @@ def main():
                        lift=r(100 * (x.n_adv / x.n_known - (ud_known_adv - x.n_adv) / max(ud_known - x.n_known, 1)))
                        if x.n_known else None,
                        dk_exp=r(100 * pl.my_exp.get(x.key, 0)),
+                       carried=int(carried.get(x.key, 0)),
+                       opp_pct=r(100 * opp_stats.opp_n.get(x.key, 0) / max(n_opp_known, 1)),
+                       opp_rate=r(100 * opp_stats.opp_adv[x.key] / opp_stats.opp_n[x.key]) if x.key in opp_stats.index else None,
                        bbm7_rate=r(bbm7[x.key]['advancing_pct']) if x.key in bbm7 else None)
                   for x in up.itertuples()]
     ud_by_t = (ud_t.groupby(['slate', 'tournament']).agg(n=('entry', 'size'), fee=('fee', 'first'), pts=('total', 'mean'),
@@ -426,7 +468,8 @@ def main():
                .reset_index().sort_values('n', ascending=False))
     ud_teams_out = [dict(tournament=x.tournament, slate=x.slate, date=x.draft_date, fee=r(x.fee, 0), seat=int(x.seat),
                          tot=r(x.total), pctile=r(100 * x.field_pctile), est=r(100 * x.p_adv_est), w15=r(x.w15),
-                         adv=None if pd.isna(x.adv_real) else bool(x.adv_real), alive=alive_idx.get(x.entry))
+                         adv=None if pd.isna(x.adv_real) else bool(x.adv_real), alive=alive_idx.get(x.entry),
+                         pod=x.pod_id if isinstance(x.pod_id, str) else None, margin=r(x.margin))
                     for x in ud_t.sort_values('total', ascending=False).itertuples()]
     bb_tables = {}
     if bbmdb:
@@ -481,7 +524,8 @@ def main():
         exp_w15_wins=r(sum(x['p_win'] for x in w15_rows) / 100, 1),
         exp_w15_top2=r(sum(x['p_top2'] for x in w15_rows) / 100, 1),
         ud_teams=n_ud, ud_est_adv=r(ud_t.p_adv_est.sum()), ud_est_rate=r(100 * ud_t.p_adv_est.mean()),
-        ud_pods=len(ud_pods), ud_pod_adv=int(ud_pt[ud_pt.is_me].advanced.sum()),
+        ud_pods=len(ud_pods), ud_pod_adv=int(np.nansum(ud_pods.advanced)), ud_pod_known=int(ud_pods.advanced.notna().sum()),
+        ud_opp_rate=r(100 * opp_t.advanced.mean()), ud_close=int((ud_pods.margin.abs() < 10).sum()),
         ud_known=ud_known, ud_known_adv=ud_known_adv, ud_known_rate=r(100 * ud_known_adv / ud_known) if ud_known else None,
         ud_known_est=r(ud_t[ud_t.adv_real.notna()].p_adv_est.sum()),
         ud_base_n=int(ud_valid.shape[0]), ud_base_adv=int(ud_valid.adv_real.sum()),
@@ -499,7 +543,9 @@ def main():
                 week1_check=r(100 * teams.week1_check.mean()),
                 n_sims=int(len(my_adv_dist) / 1), bbmdb_fetched=bbmdb['fetched_at'] if bbmdb else None,
                 bbmdb_pf_fetched=real['fetched_at'] if real else None,
-                ud_check=f"{int(ud_pods.scoring_check.sum())} of {len(ud_pods)}")
+                ud_check=f"{int(ud_pods.scoring_check.sum())} of {len(ud_pods)}",
+                ud_check_weeks=int(ud_pods.weeks_at_export.max()),
+                ud_check_off=int(((ud_pods.my_pts_at_export - ud_pods.ud_points_at_export).abs().round(2) == 0.1).sum()))
 
     site = dict(meta=meta, head=head, weekly=weekly, players=p_out, pods=pod_out, my_teams=my_teams,
                 by=dict(build=by_build, shape=by_shape, qbs=by_qbs, tes=by_tes, early_qb=by_eqb, early_te=by_ete,
@@ -522,6 +568,9 @@ def main():
                         real=ud_real_out,
                         ref_stats=dict(n=int(len(np.load(os.path.join(PROC, 'ud_ref_18.npy')))))),
                 bbmdb=bb_tables)
+    for k, f in (('dk_w15', 'dk_w15_pods.json'), ('sweat', 'sweat.json')):
+        p = os.path.join(PROC, f)
+        site[k] = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
     os.makedirs(os.path.join(DOCS, 'data'), exist_ok=True)
     out = os.path.join(DOCS, 'data', 'site.json')
     with open(out, 'w', encoding='utf-8') as f:

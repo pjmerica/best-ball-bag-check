@@ -21,6 +21,8 @@
       <button role="tab" data-tab="expected">Expected vs actual</button>
       <button role="tab" data-tab="w15">Week 15</button>
       <button role="tab" data-tab="exposures">Exposures</button>
+      <button role="tab" data-tab="season">Season story</button>
+      <button role="tab" data-tab="teams">Teams</button>
       <button role="tab" data-tab="pods">My teams &amp; pods</button>
       <button role="tab" data-tab="ud">Underdog</button>
       <button role="tab" data-tab="method">Method</button>
@@ -180,6 +182,15 @@
   <h2>Week 15 (round 2)</h2>
   <div class="warn-box" id="w15-warn"></div>
   <div class="ok-box" id="w15-ud"></div>
+  <div class="card" id="w15-dk"></div>
+  <div class="card" id="card-sweat">
+    <h3>Who you're sweating in the games left this week</h3>
+    <p class="cap" id="cap-sweat"></p>
+    <div class="tiles" id="tiles-sweat"></div>
+    <div id="tb-sweat"></div>
+    <p class="cap" id="cap-sweat-pods" style="margin-top:12px"></p>
+    <div id="tb-sweat-pods"></div>
+  </div>
   <div class="tiles" id="tiles-w15"></div>
   <div class="grid2">
     <div class="card">
@@ -219,6 +230,133 @@
 </section>
 
 <!-- ============================================================ PODS -->
+<!-- ============================================================ SEASON STORY -->
+<section class="tab" id="tab-season">
+  <h2>Season story: how round 1 played out</h2>
+  <p class="lead">Your DraftKings season week by week: when you pulled ahead of the field, which weeks decided your pods, who filled your lineups, the close calls, the cost of zero-point weeks, and how your stacks and draft timing worked out. Same scoring and the same pods as the rest of the site; "field" is the other 11 teams in your pods.</p>
+  <div class="tiles" id="ss-tiles"></div>
+  <div class="card">
+    <h3>The season in numbers</h3>
+    <ul class="findings" id="ss-summary"></ul>
+  </div>
+
+  <h2>Week by week</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Your average week score minus the field's</h3>
+      <p class="cap">Average best-ball score of your teams minus the average of the other teams in your pods, each week. Hover for both averages and how often your team top-scored its pod.</p>
+      <div class="chart" id="ss-edge"></div>
+    </div>
+    <div class="card">
+      <h3>The weeks that decided it</h3>
+      <p class="cap">Each week taken out of every team's total in your pods and the pods re-settled: how many of your advances that week produced (+) or cost (−). It is decided by the teams racing at the cut line, so it can disagree with the average edge beside it.</p>
+      <div class="chart" id="ss-decided"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Your teams in an advancing spot</h3>
+    <p class="cap">Share of your teams in the top 2 of their pod after each week, and the share that were your eventual advancers already there.</p>
+    <div class="legend" id="ss-lg-spot"></div>
+    <div class="chart" id="ss-spot"></div>
+    <div class="note" id="ss-turns"></div>
+    <details class="tbl"><summary>Table: every week</summary><div id="ss-tb-weekly"></div></details>
+  </div>
+
+  <h2>Who carried you</h2>
+  <div class="card">
+    <h3>Points each player put into your lineups, week by week</h3>
+    <p class="cap" id="cap-heat"></p>
+    <div class="chart" id="ss-heat"></div>
+    <details class="tbl"><summary>Table</summary><div id="ss-tb-heat"></div></details>
+  </div>
+  <div class="card">
+    <h3>Points over ADP by draft slot</h3>
+    <p class="cap">Each team's players ranked by draft-day ADP (1st = its earliest pick by ADP): their weeks 1-14 points minus what an average player at that ADP scores. The field's numbers come from the same pods.</p>
+    <div class="legend" id="ss-lg-slot"></div>
+    <div class="chart" id="ss-slot"></div>
+    <details class="tbl"><summary>Table</summary><div id="ss-tb-slot"></div></details>
+  </div>
+
+  <h2>Close calls</h2>
+  <div class="card">
+    <h3>How close your teams finished to the cut line</h3>
+    <p class="cap" id="ss-close-note"></p>
+    <div class="chart" id="ss-close"></div>
+  </div>
+  <div class="card">
+      <h3>Your closest advances</h3>
+      <p class="cap">The single biggest player-week on each team (the team points it would lose had he scored 0), and how many single player-weeks were each worth the spot. Click a row to open the pod.</p>
+      <div id="ss-tb-closeadv"></div>
+  </div>
+  <div class="card">
+      <h3>Your closest misses</h3>
+      <p class="cap">Your fix: the one player-week that, at his ADP expectation, would have put you through. Their spike: a player-week on a team ahead of you that, gone, would have let you in. Click a row to open the pod.</p>
+      <div id="ss-tb-closemiss"></div>
+  </div>
+
+  <h2>Lineups and zero-point weeks</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Share of rostered points that counted</h3>
+      <p class="cap">Of all the points your players scored in weeks 1-14, the share that landed in the weekly best-ball lineup (QB, 2 RB, 3 WR, TE, FLEX), by position.</p>
+      <div class="legend" id="ss-lg-eff"></div>
+      <div class="chart" id="ss-eff"></div>
+      <details class="tbl"><summary>Table</summary><div id="ss-tb-eff"></div></details>
+    </div>
+    <div class="card">
+      <h3>What zero-point weeks cost</h3>
+      <div class="note" id="ss-zero-note"></div>
+      <p class="cap">Points your teams lost to each player's zero weeks: his zeros replaced with his ADP expectation and your lineups re-scored.</p>
+      <div class="chart" id="ss-zero"></div>
+      <details class="tbl"><summary>Table</summary><div id="ss-tb-zero"></div></details>
+    </div>
+  </div>
+
+  <h2>Stacks and draft timing</h2>
+  <div class="card">
+    <h3>Advance rate by QB stack</h3>
+    <p class="cap">A stack is any of the team's QBs with a WR or TE from his NFL team (draft-day teams). Bring-back: the team also has a player from that QB's week 17 opponent. (The "Vs the field" tab groups by the first QB by ADP only.) In brackets: your teams / field teams.</p>
+    <div class="legend" id="ss-lg-stack"></div>
+    <div class="chart" id="ss-stack"></div>
+    <details class="tbl"><summary>Table: your stacks by QB, with their week 15-17 opponents</summary><div id="ss-tb-stackqb"></div></details>
+  </div>
+  <div class="card">
+    <h3>Exposure through the draft season</h3>
+    <p class="cap">Your 20 most-drafted players: the share of your teams drafted each month that hold him (in brackets: your teams that month). Hover for the field's share in the same pods and the ADP that month.</p>
+    <div class="chart" id="ss-months"></div>
+    <details class="tbl"><summary>Table</summary><div id="ss-tb-months"></div></details>
+  </div>
+
+  <div class="card" id="ss-ud-card">
+    <h3>Underdog: week by week</h3>
+    <p class="cap" id="ss-ud-note"></p>
+    <div class="legend" id="ss-lg-ud"></div>
+    <div class="chart" id="ss-ud-weekly"></div>
+    <div class="grid2">
+      <div>
+        <h3>Share of rostered points that counted</h3>
+        <div class="chart" id="ss-ud-eff"></div>
+      </div>
+      <div>
+        <h3>Who filled your Underdog lineups</h3>
+        <div id="ss-tb-ud"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TEAMS -->
+<section class="tab" id="tab-teams">
+  <h2>Teams, one at a time</h2>
+  <p class="lead" id="teams-lead"></p>
+  <div class="card">
+    <div class="controls" id="teams-ctl"></div>
+    <p class="cap" id="teams-count"></p>
+    <div id="tb-teamlist"></div>
+  </div>
+  <div class="card" id="team-detail"></div>
+</section>
+
 <section class="tab" id="tab-pods">
   <h2>My teams &amp; pods</h2>
   <p class="lead">All 483 DraftKings teams. Click a team to open its pod: the full standings, every opponent (anonymous), and week-by-week lineups (bold = counted in the best-ball lineup that week).</p>
@@ -290,8 +428,9 @@
     </div>
   </div>
   <div class="card">
-    <h3>Underdog pods with full boards (milly export)</h3>
+    <h3>Round 1: every Underdog pod, settled</h3>
     <p class="cap" id="cap-udpods"></p>
+    <div class="controls" id="udpods-ctl"></div>
     <div id="tb-udpods"></div>
     <div id="ud-pod-detail"></div>
   </div>
@@ -333,6 +472,10 @@
       <dt>Builds</dt><dd>From each team's picks ordered by ADP (opponents' pick numbers aren't in the export): RBs in its first six = 0 Zero RB, 1 Hero RB, 2, 3+ Robust RB. Early QB = a QB with ADP 60 or better. Early TE = a TE among its first four.</dd>
       <dt>Stack</dt><dd>The team's highest-ADP QB plus WR/TE from the same NFL team.</dd>
       <dt>Underdog week 15 (bbmdb)</dt><dd>Points are Underdog's live week-15 points. "Adv %" is bbmdb's simulated chance that the team advances from its pod; "Exp pts" its expected final week-15 score; "EV" its expected payout; "Behind" points behind the advancing line: for a team in an advancing spot it is negative, its lead over the first team out. Advancing spots per pod are inferred from the pod's advance chances, which add up to the number of spots.</dd>
+      <dt>Underdog round 1 (real pods)</dt><dd>Every Underdog team's whole 12-team pod from the Milly Metrics book, scored with Underdog's rules for that tournament (half PPR; full PPR or TE premium where the title says so; Superflex lineups) and settled with the tournament's number of advancing spots (2, 3, 4 or 6 of 12, from bbmdb's field tables). "Cut line": the score you had to beat, the k-th best of the other 11 teams. "Margin": your weeks 1-14 total minus the cut line.</dd>
+      <dt>Carried (Underdog)</dt><dd>Your team advanced, and with that player's points removed (best-ball lineups re-picked every week) it would have finished at or below the cut line.</dd>
+      <dt>Opp % / Opp adv %</dt><dd>The share of opponent teams in your Underdog pods that rostered the player, and how often those teams advanced.</dd>
+      <dt>Sweat effect</dt><dd>For the games still to play: how much one standard deviation more from a player, with everyone else unchanged, moves your expected Underdog advances or DraftKings group wins, from 6,000 simulated finishes. Projections come from sportsbook props where posted (each book's line and price, the median across books, calibrated on 2026), else from the player's 2026 points per game. Teammates are correlated, but each player's effect is his own.</dd>
       <dt>Week 15 chance</dt><dd>Share of the other advancers from your pods that your week 15 score beats, raised to the 11th power (beat all 11 others). Players in the pending game are counted at their ADP expectation for the week.</dd>
     </dl>
   </div>
@@ -355,5 +498,8 @@
 <footer id="foot"></footer>
 <div id="tip" role="tooltip"></div>
 <script src="app.js"></script>
+<script src="dk_w15.js"></script>
+<script src="season.js"></script>
+<script src="teams.js"></script>
 </body>
 </html>

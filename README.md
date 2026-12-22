@@ -1,6 +1,6 @@
 # Best Ball Bag Check 2026
 
-A static GitHub Pages site that breaks down a 2026 best-ball portfolio: 483 DraftKings teams (all with full 12-team boards) and 362 Underdog teams. It answers three questions:
+A static GitHub Pages site that breaks down a 2026 best-ball portfolio: 483 DraftKings teams and 372 Underdog teams, all with full 12-team boards. It answers three questions:
 
 - **Why did teams advance?** Which players carried them, and which busts cost them a spot.
 - **How did they advance against the field?** Every comparison uses the same pods, the same draft dates and the same scoring.
@@ -16,10 +16,12 @@ Live site: https://pjmerica.github.io/best-ball-bag-check/
 | Why we advanced | Players who carried advances or cost them (a counterfactual re-settle at ADP expectation). Surplus by position and draft capital. Every player's lift |
 | Vs the field | Weekly scores, how often a team sat in an advancing spot, builds, stacks, exposure vs field, draft month and draft seat |
 | Expected vs actual | Draft-day xAdv (a simulation), calibration, points over expectation, every drafted player's over/under |
-| Week 15 | Advancing teams scored against the other advancers from the same pods (real week-15 pods aren't public) |
+| Season story | The DraftKings season week by week: the weeks that decided pods, who filled your lineups, close calls, zero-point weeks, stacks, exposure by draft month, and Underdog |
+| Week 15 | Who you're sweating in the games left (props-based simulation of every live pod); DraftKings advancers against the other advancers from the same pods, and real round-2 groups once a Milly Metrics sync has them |
 | Exposures | DraftKings, Underdog or both, against the field |
+| Teams | One team at a time, DraftKings and Underdog: roster week by week (counted or bench), place in the pod after each week, who carried it, the pod, and its week 15. Filter to the teams that advanced; each team has its own link (`#teams/P012-03`, `#teams/U045`) |
 | My teams & pods | Every DraftKings team. Click to open its pod: standings, anonymous opponents, week-by-week lineups |
-| Underdog | Your real week-15 pods from bbmdb.com (every team alive, every pod's rosters), real round-1 results for exported teams, the 11 full-board pods settled exactly, week-15 exposure vs your pod opponents |
+| Underdog | Your real week-15 pods from bbmdb.com; every round-1 pod settled exactly (cut line, margin, your weekly place, who carried you); player rates against your pod opponents; week-15 exposure |
 | Method | How everything is computed, a glossary, and limits |
 
 ## Rebuilding
@@ -28,7 +30,9 @@ Live site: https://pjmerica.github.io/best-ball-bag-check/
 py build/run_all.py
 ```
 
-The run downloads the latest nflverse weekly stats and schedule, runs every build step, writes `docs/data/site.json`, and finishes with the page smoke test (`node tests/smoke.js docs`). Commit and push `docs/` afterwards; Pages redeploys in about a minute.
+The run downloads the latest nflverse weekly stats and schedule, copies the newest Milly Metrics book out of Chrome, runs every build step, writes `docs/data/` (`site.json`, `ud_pods.json`, `season.json`), and finishes with the page smoke test (`node tests/smoke.js docs`).
+
+To refresh the Milly Metrics data, press **Sync Underdog** / **Sync DraftKings** in the extension (on underdogfantasy.com / draftkings.com/mycontests) and rerun: no download needed. Commit and push `docs/` afterwards; Pages redeploys in about a minute.
 
 | Flag | Effect |
 |------|--------|
@@ -44,15 +48,19 @@ None of these are committed: `data/` is gitignored.
 
 | Path | What |
 |------|------|
-| `data/raw/milly_portfolio_*.json` | Browser-extension exports: DraftKings lineups and full boards; Underdog drafts with full boards. The newest export with `dk_boards` is used |
+| `data/raw/milly_portfolio_*.json` | Milly Metrics books: "Save my book" downloads, and `milly_portfolio_chrome.json`, copied from the extension's Chrome storage by `build/milly_store.py`. DraftKings lineups and full boards; Underdog drafts with full boards |
 | `data/raw/dk_bb_my_rosters_*.csv` | DraftKings roster exports: pick numbers, contest, entry fee, draft seat |
 | `data/raw/dk_adp/` | DraftKings pre-draft rankings snapshots, used for ADP on each draft's date |
 | `data/raw/ud_exposure/` | Underdog exposure exports (2026 Season slate and pre-NFL-draft slate) |
 | `data/nflverse/` | nflverse `stats_player_week_2026.csv` and nfldata `games.csv` (byes) |
 | `../FF Starters/data/` | 2020-2025 closing ADP and weekly stats, from the separate FF Starters project; this is the history the simulation draws from |
 | `data/external/bbmdb_players.json` | bbmdb.com player tables (Underdog only), fetched by `build/fetch_bbmdb.py` |
+| `../AI_Agent_Work` (git, `origin/master`) | `nfl-props/oddsapi.json`: sportsbook player props, for the week-15 sweat projections |
 | `data/external/bbmdb_portfolio.json` | The owner's bbmdb portfolio by username: alive teams, exposures, every week-15 pod as bbmdb sends it (other users' names included, so never published) |
 
 ## Privacy
 
-The raw exports contain other users' DraftKings and Underdog names and the owner's user keys. The build replaces every opponent with an anonymous id (`P001-01`, …), and drops the usernames in bbmdb's pods (opponents show as "Opponent 1" …). Only `docs/` is published, and none of the export's user names or keys appear in it.
+The real DraftKings and Underdog ids of every team that advanced (lineup id, contest entry key, contest key, draft group; Underdog draft entry, draft and tournament ids) are saved next to the site's team codes in `data/advancing_teams_ids.csv` by `build/teams.py`. That file is private (gitignored) and keeps every team that has ever been listed.
+
+
+The raw exports contain other users' DraftKings and Underdog names and the owner's user keys. The build replaces every opponent with an anonymous id (`P001-01`, …), and drops the usernames in bbmdb's pods (opponents show as "Opponent 1" …). Nothing in the build contacts DraftKings. Only `docs/` is published, and none of the export's user names or keys appear in it.

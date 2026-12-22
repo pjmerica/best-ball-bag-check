@@ -82,7 +82,7 @@ def main():
     by_t = {}
     for e, t in t_of.items():
         by_t.setdefault(t, []).append(e)
-    # the 11 full-board pods from the milly export, mine only
+    # the full-board pods from the Milly Metrics book, mine only
     mine_pod = pod_t[pod_t.is_me]
     pod_roster = pod_p[pod_p.is_me].groupby('team_id').key.apply(set).to_dict()
     pod_contest = dict(zip(pods_meta.pod_id, pods_meta.contest))
@@ -144,10 +144,10 @@ def main():
     cal = (r1.assign(b=pd.cut(r1.p_adv_est, bins, include_lowest=True, right=False))
            .groupby('b', observed=True).agg(n=('entry', 'size'), est=('p_adv_est', 'mean'), real=('advanced', 'mean')).reset_index())
 
-    # the 11 full-board pods: does bbmdb agree with my own settlement?
+    # every full-board pod: does bbmdb agree with my own settlement? (None: no known cut)
     pod_check = []
     for _, x in mine_pod.iterrows():
-        pod_check.append(dict(pod=x.pod_id, contest=pod_contest[x.pod_id], mine_adv=bool(x.advanced),
+        pod_check.append(dict(pod=x.pod_id, contest=pod_contest[x.pod_id], mine_adv=None if x.advanced != x.advanced else bool(x.advanced),
                               bbmdb_adv=x.team_id in matched_pod, tracked=pod_contest[x.pod_id] in tracked))
 
     unmatched = [t for t in teams if t['entry'] is None]

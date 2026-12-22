@@ -203,15 +203,16 @@ function lines(container, o) {
   const L = 46, R = o.endLabels ? 96 : 16, T = 14, B = 30;
   const vals = o.series.flatMap((s) => s.values).filter(isNum).concat(o.ref ? [o.ref.value] : []);
   let lo = o.yMin != null ? o.yMin : Math.min(...vals);
-  let hi = Math.max(...vals);
+  let hi = o.yMax != null ? o.yMax : Math.max(...vals);
   const pad = (hi - lo) * 0.08 || 1;
   if (o.yMin == null) lo -= pad;
-  hi += pad;
+  if (o.yMax == null) hi += pad;
   const ticks = niceTicks(lo, hi, 4);
   lo = Math.min(lo, ticks[0]);
   const xs = o.x;
   const x = (i) => L + (i / (xs.length - 1)) * (W - L - R);
-  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  // invert: small values at the top (a place in a standings table)
+  const y = (v) => T + (o.invert ? (v - lo) / (hi - lo) : 1 - (v - lo) / (hi - lo)) * (H - T - B);
   const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'line chart' });
   for (const t of ticks) {
     if (t < lo || t > hi) continue;
@@ -706,7 +707,48 @@ TABS.w15 = () => {
       { k: 'pct', label: 'Beats % of advancers', num: true, fmt: (v) => pct(v, 0) }, { k: 'p_win', label: 'Win pod %', num: true, fmt: (v) => pct(v) },
       { k: 'p_top2', label: 'Top 2 %', num: true, fmt: (v) => pct(v) }, { k: 'top', label: 'Top scorers', fmt: (v) => v.join(', ') }],
   });
+  drawSweat();
 };
+
+// who to root for in the games still to play (build/sweat.py)
+function drawSweat() {
+  const S = D.sweat, card = $('card-sweat');
+  if (!card) return;
+  if (!S || !S.games || !S.games.length) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  const pr = S.props;
+  $('cap-sweat').textContent = `${S.games.join(', ')}: still to play when this was built (${(S.built || '').replace('T', ' ').replace('Z', ' UTC')}). ` +
+    `Every finished game is fixed; each player still to play gets a projection ` +
+    (pr ? `from sportsbook props (median of the books, ${pr.updated.replace('T', ' ').slice(0, 16)} UTC, converted the FF Starters way; a player with no props is treated as inactive)` : 'from his 2026 points per game') +
+    `, and ${S.n_sim.toLocaleString()} simulated finishes (teammates correlated) re-settle every pod. "Effect" is how much one standard deviation more from that player, everyone else unchanged, moves your expected advances (Underdog, real week 15 pods) ` +
+    'and expected group wins (DraftKings, against the other advancers from your pods). Positive: root for him. Negative: your opponents have more of him than you do.';
+  $('tiles-sweat').replaceChildren(...[
+    ['Underdog: expected to advance', f1(S.ud_expected), `10-90% range ${f0(S.ud_p10)}-${f0(S.ud_p90)}`],
+    ['DraftKings: expected group wins', f1(S.dk_expected), `10-90% range ${f1(S.dk_p10)}-${f1(S.dk_p90)}`],
+  ].map(([l, v, d]) => el('div', { cls: 'tile' }, [el('div', { cls: 'label', text: l }), el('div', { cls: 'value', text: v }), el('div', { cls: 'delta', text: d })])));
+  const rows = S.players.filter((x) => x.ud_mine + x.ud_opp + x.dk_mine + x.dk_field > 0)
+    .map((x) => Object.assign({ root: Math.abs(x.total) < 0.02 ? '–' : x.total > 0 ? 'for' : 'against', abs: Math.abs(x.total) }, x));
+  table('tb-sweat', {
+    rows, sort: 'abs', maxH: 460,
+    cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' },
+      { k: 'src', label: 'Projection from', fmt: (v) => ({ props: 'props', season: '2026 avg', out: 'ruled out' }[v] || v) },
+      { k: 'm_ud', label: 'Proj UD', num: true, fmt: f1 }, { k: 'root', label: 'Root' },
+      { k: 'ud_mine', label: 'Your UD teams', num: true }, { k: 'ud_opp', label: 'UD opp teams', num: true },
+      { k: 'ud_lev', label: 'UD effect', num: true, fmt: (v) => signCell(v, 2), title: 'Change in expected Underdog advances per +1 SD from him' },
+      { k: 'dk_mine', label: 'Your DK teams', num: true }, { k: 'dk_field', label: 'DK field teams', num: true },
+      { k: 'dk_lev', label: 'DK effect', num: true, fmt: (v) => signCell(v, 2), title: 'Change in expected DraftKings group wins per +1 SD from him' },
+      { k: 'abs', label: 'Size', num: true, fmt: (v) => (isNum(v) ? v.toFixed(2) : '–'), title: 'Both effects together, ignoring sign: how much this player matters to you', sortVal: (r) => r.abs }],
+  });
+  $('cap-sweat-pods').textContent = 'Your Underdog week 15 pods that the rest of the week can swing, most uncertain first: your chance now and the players who move it most (positive = root for him).';
+  table('tb-sweat-pods', {
+    rows: S.ud_pods.map((x) => Object.assign({ swing: x.p_adv * (1 - x.p_adv), who: x.sweat.map(([n, v]) => `${n} ${v > 0 ? '+' : '−'}${Math.abs(100 * v).toFixed(0)}`).join(', ') }, x)),
+    sort: 'swing', maxH: 360,
+    cols: [{ k: 't', label: 'Tournament' }, { k: 'k', label: 'Spots', num: true }, { k: 'pts', label: 'Your pts', num: true, fmt: f1 },
+      { k: 'line', label: 'Line now', num: true, fmt: f1 }, { k: 'p_adv', label: 'Your chance', num: true, fmt: (v) => pct(100 * v, 0) },
+      { k: 'bbmdb_adv', label: 'bbmdb said', num: true, fmt: (v) => pct(100 * v, 0) }, { k: 'my_pending', label: 'Yours to play', fmt: (v) => v.join(', ') },
+      { k: 'who', label: 'Swing players (pts of chance per +1 SD)' }, { k: 'swing', label: 'Swing', num: true, fmt: (v) => f1(100 * v) }],
+  });
+}
 
 // ------------------------------------------------------------------ EXPOSURES
 TABS.exposures = () => {
@@ -885,7 +927,7 @@ TABS.ud = () => {
       ['Above the field', sgn(h.ud_base_adv - h.ud_base_exp), `${h.ud_base_adv} vs ${f1(h.ud_base_exp)} at the field's rate`],
       ['Advancing right now (wk 15)', String(h.ud_now), `of ${h.ud_alive} · bbmdb expects ${f1(h.ud_w15_exp)}`],
       ['Week 15 expected payout', money(h.ud_ev), `bbmdb EV, summed over alive teams`],
-      ['Full-board UD pods', String(h.ud_pods), `${h.ud_pod_adv} of your teams advanced`],
+      ['Round 1 in your real pods', `${h.ud_pod_adv} of ${h.ud_pod_known}`, `advanced (${pct(100 * h.ud_pod_adv / Math.max(h.ud_pod_known, 1))}) · opponents in the same pods ${pct(h.ud_opp_rate)}`],
     ].map(tile));
     drawUdW15(R);
     // round 1 calibration
@@ -903,7 +945,7 @@ TABS.ud = () => {
     $('tiles-ud').replaceChildren(...[
       ['Underdog teams (exposure exports)', String(h.ud_teams), '2026 Season + pre-NFL-draft slates'],
       ['Estimated advance rate', pct(h.ud_est_rate), `${f1(h.ud_est_adv)} estimated advances`],
-      ['Full-board UD pods', String(h.ud_pods), `${h.ud_pod_adv} of your teams advanced`],
+      ['Round 1 in your real pods', `${h.ud_pod_adv} of ${h.ud_pod_known}`, `advanced (${pct(100 * h.ud_pod_adv / Math.max(h.ud_pod_known, 1))}) · opponents in the same pods ${pct(h.ud_opp_rate)}`],
     ].map(tile));
     ['card-udw15', 'card-udexp'].forEach((id) => { $(id).style.display = 'none'; });
   }
@@ -918,7 +960,8 @@ TABS.ud = () => {
   let posF = 'All';
   const inp = searchBox('udpl-ctl', 'Search players', () => drawPl(), [posSelect((e) => { posF = e.target.value; drawPl(); })]);
   $('cap-udpl').textContent = R
-    ? `Your ${h.ud_teams} exported teams. "Adv %" is the real round 1 rate of your teams with the player (${h.ud_known} teams with a known result; your overall rate ${pct(h.ud_known_rate)}); "Lift" is that minus your rate without him.`
+    ? `Your ${h.ud_teams} exported teams. "Adv %" is the real round 1 rate of your teams with the player (${h.ud_known} teams with a known result; your overall rate ${pct(h.ud_known_rate)}); "Lift" is that minus your rate without him. ` +
+      `"Carried" counts your teams that advanced only because of him: without his points (lineups re-picked) they would have finished outside the advancing spots. "Opp %" and "Opp adv %" are the same player on the other 11 teams of your pods.`
     : 'Your exported Underdog teams.';
   const drawPl = () => {
     const q = norm(inp.value);
@@ -927,7 +970,10 @@ TABS.ud = () => {
       cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' }, { k: 'n', label: 'Teams', num: true },
         { k: 'exp', label: 'UD %', num: true, fmt: (v) => pct(v) }, { k: 'dk_exp', label: 'DK %', num: true, fmt: (v) => pct(v) },
         { k: 'n_adv', label: 'Advanced', num: true }, { k: 'rate', label: 'Adv %', num: true, fmt: (v) => pct(v) },
-        { k: 'lift', label: 'Lift', num: true, fmt: (v) => signCell(v) }, { k: 'est', label: 'Est. %', num: true, fmt: (v) => pct(v) }],
+        { k: 'lift', label: 'Lift', num: true, fmt: (v) => signCell(v) }, { k: 'carried', label: 'Carried', num: true, title: 'Your teams that would have missed without him' },
+        { k: 'opp_pct', label: 'Opp %', num: true, fmt: (v) => pct(v), title: 'Share of opponent teams in your pods with him' },
+        { k: 'opp_rate', label: 'Opp adv %', num: true, fmt: (v) => pct(v), title: 'Round 1 rate of opponent teams with him' },
+        { k: 'est', label: 'Est. %', num: true, fmt: (v) => pct(v) }],
     });
   };
   drawPl();
@@ -947,31 +993,45 @@ TABS.ud = () => {
   };
   bs.onchange = drawBB;
   drawBB();
-  const chk = R ? R.pod_check.filter((x) => x.tracked) : [];
-  const agree = chk.filter((x) => x.mine_adv === x.bbmdb_adv).length;
-  $('cap-udpods').textContent = `Scoring checked against Underdog's own totals through week 10: ${D.meta.ud_check} match to the cent (one Field General team is missing a pick in the export).` +
-    (chk.length ? ` bbmdb agrees with the settlement for ${agree} of ${chk.length}.` : '') + ' Superflex lineup: QB, 2 RB, 2 WR, TE, FLEX, SUPERFLEX. Click a pod for its board.';
-  const podRows = U.pods.map((p) => {
-    const me = p.teams.find((t) => t.me);
-    const c = chk.find((x) => x.pod === p.id);
-    return { id: p.id, contest: p.contest, fmt: p.fmt, date: p.date, rank: me.rank, tot: me.tot, adv: me.adv, w15: me.w15, cut: p.teams.find((t) => t.rank === 2).tot,
-      bb: c ? (c.bbmdb_adv ? 'alive' : 'not listed') : '–', p };
-  });
-  table('tb-udpods', {
-    rows: podRows, sort: 'date', desc: false, onRow: (r) => drawUdPod(r.p),
-    cols: [{ k: 'contest', label: 'Contest' }, { k: 'fmt', label: 'Format' }, { k: 'date', label: 'Drafted' }, { k: 'tot', label: 'Your pts 1-14', num: true, fmt: f1 },
-      { k: 'cut', label: '2nd place', num: true, fmt: f1 }, { k: 'rank', label: 'Rank', num: true }, { k: 'adv', label: 'Result', fmt: advCell },
-      { k: 'bb', label: 'On bbmdb wk 15' }, { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
-  });
+  const m = D.meta;
+  $('cap-udpods').textContent = `Every one of your ${h.ud_pods} Underdog teams with its whole 12-team pod, from the Milly Metrics book. Scoring checked against Underdog's own totals through week ${m.ud_check_weeks}: ` +
+    `${m.ud_check} match to the cent (the other ${m.ud_check_off} are 0.1 off, all from one Bo Nix stat correction). Each pod is settled with its tournament's real number of advancing spots, and bbmdb's week 15 list agrees team by team. ` +
+    '"Cut line" is the score you had to beat (the k-th best of the other 11); "Margin" is your total minus it. Click a pod for its board.';
+  let podMode = 'all';
+  const inpP = searchBox('udpods-ctl', 'Search tournament', () => drawPods(), [
+    el('select', { 'aria-label': 'Filter pods', onchange: (e) => { podMode = e.target.value; drawPods(); } },
+      [['all', 'All pods'], ['adv', 'Advanced'], ['out', 'Missed'], ['close', 'Within 25 points of the cut']].map(([v, t]) => el('option', { value: v, text: t }))),
+  ]);
+  const drawPods = () => {
+    const q = norm(inpP.value);
+    const keep = (p) => (!q || norm(p.contest).includes(q)) && (podMode === 'all' || (podMode === 'adv' && p.adv === true) || (podMode === 'out' && p.adv === false) ||
+      (podMode === 'close' && isNum(p.margin) && Math.abs(p.margin) < 25));
+    table('tb-udpods', {
+      rows: U.pods.filter(keep).map((p) => Object.assign({ place: `${p.rank} of 12`, on15: isNum(p.alive) ? 'alive' : '–' }, p)), sort: 'date', desc: false, maxH: 460,
+      onRow: (r) => drawUdPod(r),
+      cols: [{ k: 'contest', label: 'Tournament' }, { k: 'fmt', label: 'Format' }, { k: 'date', label: 'Drafted' }, { k: 'seat', label: 'Seat', num: true },
+        { k: 'tot', label: 'Your pts 1-14', num: true, fmt: f1 }, { k: 'place', label: 'Place', sortVal: (r) => r.rank },
+        { k: 'k', label: 'Spots', num: true, title: 'Advancing spots per pod in this tournament' }, { k: 'cut', label: 'Cut line', num: true, fmt: f1 },
+        { k: 'margin', label: 'Margin', num: true, fmt: (v) => signCell(v) },
+        { k: 'adv', label: 'Result', fmt: (v, r) => (v == null ? '–' : el('span', {}, [advCell(v), r.src === 'bbmdb' ? ' (bbmdb)' : ''])), sortVal: (r) => (r.adv == null ? null : +r.adv) },
+        { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }, { k: 'on15', label: 'Week 15' }],
+    });
+  };
+  drawPods();
   $('cap-udteams').textContent = R
-    ? '"Result" is real (bbmdb) where bbmdb tracks the tournament for you. "Est. adv %" is the page\'s earlier estimate. Click an advanced team to open its week 15 pod.'
+    ? '"Result" is real: settled in the team\'s own pod and confirmed by bbmdb. "Margin" is points over (or under) the cut line. "Est. adv %" is the estimate made before the pods were available. Click a team: alive teams open their week 15 pod, the rest their round 1 pod.'
     : '"Est. adv %" is estimated against stand-in opponents.';
   table('tb-udteams', {
     rows: U.teams, sort: 'tot', maxH: 460,
-    onRow: R ? (r) => { if (isNum(r.alive)) { openUdW15(R, r.alive); const cw = $('card-udw15'); if (cw.scrollIntoView) cw.scrollIntoView({ behavior: 'smooth' }); } } : null,
+    onRow: (r) => {
+      if (R && isNum(r.alive)) { openUdW15(R, r.alive); const cw = $('card-udw15'); if (cw.scrollIntoView) cw.scrollIntoView({ behavior: 'smooth' }); return; }
+      const p = r.pod && U.pods.find((x) => x.id === r.pod);
+      if (p) { drawUdPod(p); const b = $('ud-pod-detail'); if (b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth' }); }
+    },
     cols: [{ k: 'tournament', label: 'Tournament' }, { k: 'slate', label: 'Slate' }, { k: 'date', label: 'Drafted' }, { k: 'fee', label: 'Fee', num: true, fmt: money },
       { k: 'seat', label: 'Seat', num: true }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'pctile', label: 'Beats % of field', num: true, fmt: (v) => pct(v, 0) },
       { k: 'adv', label: 'Result', fmt: (v) => (v == null ? '–' : advCell(v)), sortVal: (r) => (r.adv == null ? null : +r.adv) },
+      { k: 'margin', label: 'Margin', num: true, fmt: (v) => signCell(v) },
       { k: 'est', label: 'Est. adv %', num: true, fmt: (v) => pct(v) }, { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
   });
 };
@@ -1045,25 +1105,55 @@ function openUdW15(R, i) {
   box.append(grid, el('p', { cls: 'cap', text: 'Bold = counted in the best-ball lineup now. Dimmed = no game this week. Underlined = game still to play. Cards are in order of points now; shaded cards hold an advancing spot.' }));
 }
 
+let UDB = null;   // docs/data/ud_pods.json: every Underdog pod's 12 boards, loaded on first use
+function loadUdBoards() {
+  if (!UDB) UDB = fetch('data/ud_pods.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { UDB = j; return j; });
+  return Promise.resolve(UDB);
+}
 function drawUdPod(p) {
   const box = $('ud-pod-detail');
-  box.replaceChildren(el('h3', { text: `${p.contest} · ${p.date} · ${p.fmt}`, style: 'margin-top:14px' }));
+  box.replaceChildren(el('h3', { text: `${p.contest} · drafted ${p.date} · ${p.fmt} · seat ${p.seat}` + (p.k ? ` · ${p.k} of 12 advance` : ''), style: 'margin-top:14px' }),
+    el('p', { cls: 'cap', text: 'Loading the pod…' }));
+  return loadUdBoards().then((B) => drawUdBoard(p, B)).catch((e) => { box.replaceChildren(el('p', { cls: 'cap', text: 'Could not load the pod boards (' + e.message + ').' })); });
+}
+function drawUdBoard(p, B) {
+  const box = $('ud-pod-detail');
+  const teams = B.pods[p.id];
+  if (!teams) { box.replaceChildren(el('p', { cls: 'cap', text: 'No board for this pod.' })); return; }
+  const nm = (i) => B.names[i];
+  box.replaceChildren(el('h3', { text: `${p.contest} · drafted ${p.date} · ${p.fmt} · seat ${p.seat}` + (p.k ? ` · ${p.k} of 12 advance` : ''), style: 'margin-top:14px' }));
   const holder = el('div');
   box.append(holder);
-  const rows = p.teams.map((t, i) => ({ label: t.me ? 'You' : `Seat ${t.seat}`, rank: t.rank, tot: t.tot, adv: t.adv, w15: t.w15, n: t.n,
-    picks: t.picks.slice(0, 6).map((x) => x.name).join(', '), me: t.me }));
+  let opp = 0;
+  const rows = teams.map((t) => {
+    const top = t.p.filter((x) => x[5] > 0).sort((a, b) => b[5] - a[5]).slice(0, 3).map((x) => `${nm(x[0])} ${f0(x[5])}`).join(', ');
+    return { label: t.me ? 'You' : `Opponent ${++opp} (seat ${t.seat})`, rank: t.rank, tot: t.tot, vs: isNum(p.cut) ? t.tot - p.cut : null, adv: t.adv, w15: t.w15, top, me: t.me, wk: t.wk };
+  });
   table(holder, {
     rows, sort: 'rank', desc: false, rowCls: (r) => (r.me ? 'me' : ''),
-    cols: [{ k: 'rank', label: '#', num: true }, { k: 'label', label: 'Team' }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'adv', label: 'Result', fmt: advCell },
-      { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }, { k: 'picks', label: 'First six picks' }],
+    cols: [{ k: 'rank', label: '#', num: true }, { k: 'label', label: 'Team' }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 },
+      { k: 'adv', label: 'Result', fmt: (v) => (v == null ? '–' : advCell(v)), sortVal: (r) => (r.adv == null ? null : +r.adv) },
+      { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }, { k: 'top', label: 'Top scorers (counted pts)' }],
   });
-  const me = p.teams.find((t) => t.me);
+  // your place in the pod after each week
+  const cum = teams.map((t) => t.wk.reduce((a, v, i) => { a.push((a[i - 1] || 0) + (v || 0)); return a; }, []));
+  const meI = teams.findIndex((t) => t.me);
+  const place = cum[meI].map((_, w) => 1 + cum.filter((c, j) => j !== meI && c[w] > cum[meI][w]).length);
+  const pl = el('div', { cls: 'chart', id: 'ch-udpod-place' });
+  box.append(el('p', { cls: 'cap', style: 'margin-top:10px', text: `Your place in the pod after each week (1 = first${p.k ? `; places 1-${p.k} advance` : ''}).` }), pl);
+  lines(pl, {
+    x: place.map((_, i) => i + 1), xName: 'After week ', series: [{ name: 'Your place', color: cssVar('--s1'), values: place }], yMin: 1, yMax: 12, invert: true,
+    ref: p.k ? { value: p.k + 0.5, label: `advancing line (top ${p.k})` } : null, fmt: (v) => `place ${v}`, yFmt: (v) => String(v), height: 180,
+    aria: 'your place in the pod after each week',
+  });
+  const me = teams[meI];
   const h2 = el('div', { style: 'margin-top:10px' });
   box.append(h2);
   table(h2, {
-    rows: me.picks, sort: 'pick', desc: false, maxH: 400,
+    rows: me.p.map((x) => ({ name: nm(x[0]), pos: x[1], pick: x[2], adp: x[3], pts: x[4], cnt: x[5], car: x[6] })), sort: 'pick', desc: false, maxH: 420,
     cols: [{ k: 'pick', label: 'Pick', num: true }, { k: 'name', label: 'Your player' }, { k: 'pos', label: 'Pos' }, { k: 'adp', label: 'UD ADP', num: true, fmt: f1 },
-      { k: 'pts', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'cnt', label: 'Counted', num: true, fmt: f1 }],
+      { k: 'pts', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'cnt', label: 'Counted', num: true, fmt: f1 },
+      { k: 'car', label: 'Carried you?', fmt: (v) => (v == null ? '–' : v ? 'yes: you miss without him' : ''), sortVal: (r) => r.car }],
   });
 }
 
@@ -1073,7 +1163,7 @@ TABS.method = () => {
   $('m-auc').textContent = String(h.auc);
   $('method-checks').replaceChildren(
     el('div', { cls: 'ok-box' }, [el('b', { text: 'Scoring check, DraftKings: ' }), `week 1 best-ball points recomputed from nflverse match DraftKings' own week 1 score for ${pct(m.week1_check)} of all ${h.n_my + h.n_field} teams, to the cent. That checks the scoring rules, the lineup and every player-name match.`]),
-    el('div', { cls: 'ok-box' }, [el('b', { text: 'Scoring check, Underdog: ' }), `cumulative points through week 10 match Underdog's totals for ${m.ud_check} of the full-board Underdog teams (the miss has a pick missing from the export). The stand-in field used for Underdog estimates averages the same as the real opponents in your Underdog pods.`]),
+    el('div', { cls: 'ok-box' }, [el('b', { text: 'Scoring check, Underdog: ' }), `cumulative points through week ${m.ud_check_weeks} match Underdog's own totals for ${m.ud_check} of your Underdog teams, to the cent (the other ${m.ud_check_off} are 0.1 off from one Bo Nix stat correction). That includes the full-PPR and TE-premium tournaments and fumbles lost on returns, which nflverse files separately. Settled in each real pod with the tournament's number of advancing spots, every round 1 result matches bbmdb's list of teams alive in week 15.`]),
     ...(h.ud_known ? [el('div', { cls: h.ud_known_est > 0 ? 'ok-box' : 'warn-box' }, [el('b', { text: 'Underdog estimate vs bbmdb: ' }), `with the number advancing per pod taken from bbmdb (2 to 4 of 12 depending on the tournament), the estimate expected ${f1(h.ud_known_est)} of your ${h.ud_known} exported teams to reach week 15; ${h.ud_known_adv} did. The Underdog tab shows the real results.`])] : []),
     el('div', { cls: 'warn-box' }, [el('b', { text: 'Expectation model: ' }), `across the ${h.n_my + h.n_field - h.n_empty} completed teams in your pods it ranks teams better than chance (AUC ${h.auc}) but is over-confident: a calibration slope of ${h.cal_slope} means real differences between teams were about ${Math.round(h.cal_slope * 100)}% as large as the model predicted. Brier score ${h.brier} vs ${h.brier_base} for a flat 16.7%. That's why the calibrated rate is shown beside it.`]),
   );
@@ -1096,9 +1186,9 @@ async function boot() {
   document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => activate(b.dataset.tab)));
   const res = await fetch('data/site.json', { cache: 'no-cache' });
   D = await res.json();
-  $('sub').textContent = `${D.head.n_my} DraftKings teams · ${D.head.ud_teams} Underdog teams · stats through ${D.meta.stats_through}`;
+  $('sub').textContent = `${D.head.n_my} DraftKings teams · ${D.head.ud_pods || D.head.ud_teams} Underdog teams · stats through ${D.meta.stats_through}`;
   $('foot').textContent = `Built ${D.meta.built}. Data: your DraftKings / Underdog exports, nflverse, bbmdb.com. Opponents are shown anonymously.`;
-  const start = (location.hash || '#overview').slice(1);
+  const start = (location.hash || '#overview').slice(1).split('/')[0];   // #teams/P012-03 opens the Teams tab on that team
   activate(TABS[start] ? start : 'overview');
 }
 boot();

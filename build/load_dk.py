@@ -12,6 +12,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import RAW, PROC, norm_name  # noqa: E402
+from dk_w15 import round1_source  # noqa: E402
 
 
 def newest_dk_export():
@@ -25,7 +26,8 @@ def newest_dk_export():
 
 
 def main():
-    path, d = newest_dk_export()
+    # the newest book whose lineups still point at round-1 contests (a week-15 sync re-points them)
+    path, d = round1_source() or newest_dk_export()
     print('DK export:', os.path.basename(path), d['exported_at'])
     pmap = d['dk_player_map']
     # real position per player name (slot ids carry FLEX / BN)

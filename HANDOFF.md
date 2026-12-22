@@ -15,6 +15,8 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 
 ## Pipeline (`build/`, run in this order by `run_all.py`)
 
+`ud.py` reads bbmdb's field tables (teams per pod reaching week 15, per tournament), so `fetch_bbmdb.py` runs before it.
+
 | Step | Output (`data/processed/`) | Notes |
 |------|----------------------------|-------|
 | `load_dk.py` | dk_pods, dk_rosters, dk_layout | Newest milly export with `dk_boards`. Rosters with fewer than 20 picks are abandoned entries (28) |
@@ -22,8 +24,8 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 | `enrich_dk.py` | dk_rosters_enriched, dk_pods_enriched | ADP on each draft date (latest snapshot on or before it), team, position. Lineups match the roster exports by 20-player set (402 of 483) for pick, contest, fee and seat |
 | `score_dk.py` | dk_teams, dk_team_weeks.npy, … | Actual weekly best ball, weeks 1-15; standings after week 14; top 2 advance |
 | `sim.py` | dk_sim_teams, dk_sim_my_adv_dist.npy | Draft-day xAdv. Each player's season is drawn from the K=40 nearest-ADP historical comps at his position. A Gaussian copula with NFL-team correlation 0.15 is shared across pods. 2,000 seasons. Takes about 7 minutes |
-| `ud.py` | ud_* | Scores the full-board Underdog pods exactly. Estimates the exposure-export teams against stand-in opponents: DraftKings field teams re-scored with Underdog rules, keeping their first 18 or 20 picks |
 | `fetch_bbmdb.py` | `data/external/bbmdb_players.json`, `bbmdb_portfolio.json` | bbmdb.com is a Plotly Dash app with no API: it POSTs to `/_dash-update-component` the same callbacks its pages call (Players `nfl-players-store.data`; Portfolio `pf-contest-filter`, `refresh_portfolio_btn`, `portfolio-teams-display` with view mode `teams`; pod view `leaderboard-pod-view-open` with `tournament_entry_id` = the team's `v2:` id; Exposures `nfl-exposures-store.data`). Underdog only, current round (stage) only. Honest User-Agent, 2 s between requests, about 20 s per pod. Pods are stored raw; `--resume` reuses pods fetched in the last 6 hours |
+| `ud.py` | ud_* | Scores the full-board Underdog pods exactly. Estimates the exposure-export teams against stand-in opponents: DraftKings field teams re-scored with Underdog rules, keeping their first 18 or 20 picks |
 | `ud_bbmdb.py` | `ud_real.json` | Parses the pods (`fetch_bbmdb.parse_pod`), drops usernames, matches each alive team to an exported roster (85%+ of players), and marks exported teams advanced/out. Also checks the 11 full-board pods against bbmdb |
 | `analyze.py` | `docs/data/site.json` | Everything the page shows. Logistic calibration of xAdv. Counterfactual carried/cost. Week-15 table |
 

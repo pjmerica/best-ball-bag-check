@@ -24,7 +24,7 @@ SOURCES = {
         f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{SEASON}.csv',
     'games.csv': 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
 }
-STEPS = ['load_dk', 'history', 'enrich_dk', 'score_dk', 'sim', 'ud', 'fetch_bbmdb', 'ud_bbmdb', 'analyze']
+STEPS = ['load_dk', 'history', 'enrich_dk', 'score_dk', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb', 'analyze']
 
 
 def download():

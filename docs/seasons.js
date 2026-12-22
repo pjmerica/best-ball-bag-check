@@ -220,6 +220,23 @@ function buildRows(builds) {
   return rows;
 }
 
+// an Underdog team's real result: the tracker's marks (how far it went) or Underdog's own files
+function udResult(v) {
+  if (!v) return '–';
+  if (v.src === 'tracker') {
+    if (!v.adv) return el('span', { cls: 'down', text: 'out after week 14' });
+    const where = v.reached === 17 ? 'reached the final' : v.reached === 16 ? 'reached week 16' : 'reached week 15';
+    return el('span', { cls: 'up', text: `${where}; ${v.later.map(f1).join(' / ')} pts` });
+  }
+  return el('span', { cls: v.adv ? 'up' : 'down', text: v.adv ? `advanced; next round ${v.later.map(f1).join(', ')} pts, out` : 'out' });
+}
+// "3 of 7" with the rate against a base, for the why tables' real results
+const realCols = (base) => [
+  { k: 'my_adv', label: 'Yours advanced', num: true, fmt: (v, r) => (r.my_known ? `${v} of ${r.my_known}` : '–'), sortVal: (r) => (r.my_known ? r.my_adv : -1),
+    title: 'Your teams with him (or with this build) that really reached week 15: your tracker sheet' },
+  { k: 'my_rate', label: 'Your rate', num: true, fmt: (v) => (isNum(v) ? rateCell(v, base) : '–'), sortVal: (r) => (isNum(r.my_rate) ? r.my_rate : -1),
+    title: `Against all your teams with a known result, ${pct(base * 100, 1)}` }];
+
 function drawUdSeasons(U, box) {
   const S = U.seasons;
   const past = S.filter((s) => !s.current);
@@ -232,14 +249,17 @@ function drawUdSeasons(U, box) {
   box.append(el('h2', { cls: 'site-head', text: 'Underdog' }),
     el('p', { cls: 'lead', text: 'Underdog has no contest history to download, and publishes results only for Best Ball Mania and a few playoff contests. ' +
       'So 2024 and 2025 are rebuilt from your old exposure exports: every roster scored week by week from that season\'s stats, and its chance to reach week 15 ' +
-      'measured against that season\'s real Best Ball Mania pods (Underdog\'s public files). Those are estimates, except the teams Underdog\'s own files show. ' +
+      'measured against that season\'s real Best Ball Mania pods (Underdog\'s public files). The chances are estimates; the results are real for 2025 ' +
+      '(your tracker sheet\'s marks: which teams reached weeks 15, 16 and 17) and for the teams Underdog\'s own files show. ' +
       (cur ? `${cur.season} comes from your real pods (bbmdb).` : '') }));
   box.append(tilesOf([
     ['Teams 2024-25', String(sum(past, (s) => s.teams)), past.map((s) => `${s.season}: ${s.teams}`).join(' · ') + (T.length > reg.length ? ` · + ${T.length - reg.length} playoff` : '')],
     ['Expected to reach week 15', f1(sum(past, (s) => s.expected)), `equal odds ${f1(sum(past, (s) => s.even))}`],
     ['Entry fees 2024-25', usd0(sum(past, (s) => s.fees)), 'winnings unknown: Underdog does not publish them'],
     ['Best shot', best ? P100(best.p, 0) : '–', best ? `${best.code}, ${best.tournament} (${best.season}), ${f1(best.pts)} pts` : ''],
-    ['In Underdog\'s own files', String(known.length), known.length ? `${known.filter((t) => t.known.adv).length} advanced` : 'none of your contests'],
+    ['Real results', String(known.length), known.length ? `${known.filter((t) => t.known.adv).length} reached week 15` +
+      (known.some((t) => t.known.src === 'tracker') ? ` · ${known.filter((t) => t.known.src === 'tracker').length} from your tracker, ${known.filter((t) => t.known.src !== 'tracker').length} from Underdog's files` : '')
+      : 'none of your contests'],
   ]));
 
   // ---------------------------------------------- season table
@@ -248,13 +268,14 @@ function drawUdSeasons(U, box) {
     'Percentile: where the median team\'s points sit among that season\'s Best Ball Mania teams (50% = the middle).');
   table(c1.appendChild(el('div')), {
     rows: S.map((s) => ({ ...s, order: s.season })), sort: 'order', desc: false, cols: [
-      { k: 'season', label: 'Season', fmt: (v, r) => (r.current ? `${v} (real pods)` : `${v} (estimate)`), sortVal: (r) => r.order },
+      { k: 'season', label: 'Season', fmt: (v, r) => (r.current ? `${v} (real pods)` : r.known && r.known === r.teams ? `${v} (real results)` : `${v} (estimate)`), sortVal: (r) => r.order },
       { k: 'teams', label: 'Teams', num: true }, { k: 'fees', label: 'Entry fees', num: true, fmt: usd0 },
       { k: 'avg_pts', label: 'Avg pts wks 1-14', num: true, fmt: f1 },
       { k: 'median_pctile', label: 'Percentile', num: true, fmt: (v) => P100(v, 0), title: 'Median team vs that season\'s Best Ball Mania teams' },
       { k: 'expected', label: 'Expected week 15', num: true, fmt: (v, r) => (r.current ? `${f1(v)}†` : f1(v)) },
       { k: 'even', label: 'Equal odds', num: true, fmt: f1 },
-      { k: 'known', label: 'Actual', num: true, fmt: (v, r) => (r.current ? `${r.known_adv} of ${v} advanced` : v ? `${r.known_adv} of ${v} (Underdog's files)` : '–') }],
+      { k: 'known', label: 'Actual', num: true, fmt: (v, r) => (r.current ? `${r.known_adv} of ${v} advanced`
+        : v ? `${r.known_adv} of ${v}` + ((r.known_src || []).includes('tracker') ? ' (your tracker)' : ' (Underdog\'s files)') : '–') }],
     foot: cur ? `† ${cur.season}: ${cur.note}.` : '',
   });
   box.append(c1);
@@ -264,10 +285,13 @@ function drawUdSeasons(U, box) {
   const cA = cardOf('How good a shot each team had', 'Your 2024 and 2025 teams by their chance to reach week 15. A pod-average team has about 17% (2 of 12).');
   const cvA = el('div', { cls: 'chart' });
   cA.append(legendOf(past.map((s) => ({ name: String(s.season), color: seasonColor(s.season) }))), cvA);
-  const cB = cardOf('Expected against equal odds', `Teams expected to reach week 15 from their points, against equal odds${cur ? `; ${cur.season} also shows what really advanced` : ''}.`);
+  const allKnown = (s) => s.current || (s.known && s.known === s.teams);
+  const actYears = S.filter(allKnown).map((s) => s.season);
+  const cB = cardOf('Expected against equal odds', `Teams expected to reach week 15 from their points, against equal odds` +
+    (actYears.length ? `; ${actYears.join(' and ')} also show${actYears.length === 1 ? 's' : ''} what really advanced` : '') + '.');
   const cvB = el('div', { cls: 'chart' });
   const colB = { exp: cssVar('--s1'), even: cssVar('--s3'), act: cssVar('--s2') };
-  cB.append(legendOf([{ name: 'Expected', color: colB.exp }, { name: 'Equal odds', color: colB.even }].concat(cur ? [{ name: 'Advanced', color: colB.act }] : [])), cvB);
+  cB.append(legendOf([{ name: 'Expected', color: colB.exp }, { name: 'Equal odds', color: colB.even }].concat(actYears.length ? [{ name: 'Advanced', color: colB.act }] : [])), cvB);
   g.append(cA, cB);
   box.append(g);
   const bands = Array.from({ length: 10 }, (_, i) => `${i * 10}-${i * 10 + 10}%`);
@@ -279,9 +303,27 @@ function drawUdSeasons(U, box) {
   columns(cvB, {
     cats, aria: 'Expected and equal-odds week 15 teams by season', tipTitle: (i) => `${cats[i]}: ${S[i].teams} teams`,
     series: [{ name: 'Expected', color: colB.exp, values: S.map((s) => s.expected) }, { name: 'Equal odds', color: colB.even, values: S.map((s) => s.even) }]
-      .concat(cur ? [{ name: 'Advanced', color: colB.act, values: S.map((s) => (s.current ? s.known_adv : null)) }] : []),
+      .concat(actYears.length ? [{ name: 'Advanced', color: colB.act, values: S.map((s) => (allKnown(s) ? s.known_adv : null)) }] : []),
     fmt: (v) => (isNum(v) ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : '–'),
   });
+
+  // ---------------------------------------------- the chance against what happened (seasons with every result known)
+  for (const s of past.filter((x) => x.calib && x.known === x.teams)) {
+    const Ts = reg.filter((t) => t.season === s.season && t.known);
+    const avg = (a) => (a.length ? a.reduce((x, t) => x + t.p, 0) / a.length : null);
+    const yes = Ts.filter((t) => t.known.adv), no = Ts.filter((t) => !t.known.adv);
+    const cC = cardOf(`${s.season}: the chance against what happened`,
+      `Every ${s.season} team's estimated chance to reach week 15, against your tracker sheet's marks. Expected ${f1(s.known_exp)}, reached ${s.known_adv} ` +
+      `(equal odds ${f1(s.known_even)}); ${s.known_w16} went on to week 16 and ${s.known_w17} to the week 17 final. ` +
+      `The teams that advanced had an average chance of ${P100(avg(yes), 0)}; the rest ${P100(avg(no), 0)}.`);
+    table(cC.appendChild(el('div')), {
+      rows: s.calib.map((b, i) => ({ ...b, order: i, rate: b.adv / b.n, exp_rate: b.exp / b.n })), sort: 'order', desc: false, cols: [
+        { k: 'band', label: 'Chance to reach week 15', sortVal: (r) => r.order }, { k: 'n', label: 'Teams', num: true },
+        { k: 'exp', label: 'Expected', num: true, fmt: f1 }, { k: 'adv', label: 'Reached week 15', num: true },
+        { k: 'rate', label: 'Rate', num: true, fmt: (v, r) => `${pct(v * 100, 0)} (expected ${pct(r.exp_rate * 100, 0)})` }],
+    });
+    box.append(cC);
+  }
 
   // ---------------------------------------------- tournaments and teams, one season at a time
   const opts = [];
@@ -293,7 +335,8 @@ function drawUdSeasons(U, box) {
   const cT = cardOf('By tournament', 'Teams entered, the advancing spots used, average points and the teams expected to advance. ' + SPOTS_TIP);
   const tb = el('div');
   const cX = cardOf('Every team', 'Points scored with Underdog\'s rules from that season\'s stats, the percentile among that season\'s Best Ball Mania teams, ' +
-    'and the chance those points reach week 15 in a real pod. Result: only where Underdog\'s own files have the team. Top scorers: points that counted in the lineup.');
+    'and the chance those points reach week 15 in a real pod. Result: your tracker sheet\'s marks (2025) or Underdog\'s own files, with the points in each later week ' +
+    '(scored the same way; the place in the pod is not known). Top scorers: points that counted in the lineup.');
   const xb = el('div');
   cT.append(el('div', { cls: 'controls' }, [sel]), tb);
   cX.append(xb);
@@ -315,12 +358,15 @@ function drawUdSeasons(U, box) {
     if (!W) { cY.append(el('h3', { text: 'Why: your players against the field' }), el('p', { cls: 'cap', text: 'No field data for this season.' })); cZ.style.display = 'none'; return; }
     cZ.style.display = '';
     const base = W.base, d = W.pick_rate - base;
+    const real = W.my_known > 0;
     const verdict = Math.abs(d) < 0.0025 ? 'the same as' : d > 0 ? `${pct(d * 100, 1)} points better than` : `${pct(-d * 100, 1)} points worse than`;
     cY.append(el('h3', { text: 'Why: your players against the field' }),
       el('p', { cls: 'cap', text: `All ${W.field_teams.toLocaleString()} ${W.field} teams, by the players they held: how many took him (Field %), where (ADP), ` +
         `the points he counted for them, and how often those teams reached ${o.playoff ? 'the next round' : 'week 15'} (Field advance %; every team: ${pct(base * 100, 1)}). ` +
         `Teams holding the players you drafted advanced ${pct(W.pick_rate * 100, 1)} of the time, ${verdict} the average pick. ` +
-        'Your chance: the average estimated chance of your teams holding him.' }));
+        'Your chance: the average estimated chance of your teams holding him.' +
+        (real ? ` Yours advanced: how many of your teams holding him really reached week 15 (your tracker; all ${W.my_known} of your teams: ` +
+          `${pct(W.my_base * 100, 1)}, against an average chance of ${pct(W.my_exp * 100, 1)}).` : '') }));
     const bt = el('div');
     cY.append(bt);
     table(bt, {
@@ -340,19 +386,21 @@ function drawUdSeasons(U, box) {
         { k: 'my_pick', label: 'Your pick', num: true, fmt: f1, title: 'Your average overall pick' }, { k: 'adp', label: 'ADP', num: true, fmt: f1 },
         { k: 'pts', label: 'Pts counted', num: true, fmt: f1, title: 'Average points he counted in the lineup of field teams holding him' },
         { k: 'rate', label: 'Field advance %', num: true, fmt: (v) => rateCell(v, base) },
-        { k: 'my_p', label: 'Your chance', num: true, fmt: (v) => P100(v, 1), title: 'Average estimated chance of your teams holding him' }],
+        { k: 'my_p', label: 'Your chance', num: true, fmt: (v) => P100(v, 1), title: 'Average estimated chance of your teams holding him' }]
+        .concat(real ? realCols(W.my_base) : []),
       foot: 'Untick "Only players on my teams" to add the field\'s regulars (taken in a quarter of drafts or more) you never took.',
     });
     cZ.append(el('h3', { text: 'Why: your builds against the field' }),
       el('p', { cls: 'cap', text: `How ${W.field} teams were built (${W.early_rounds} first picks = "early"), how often each build advanced, and your teams with that build. ` +
-        'Your chance: their average estimated chance, so a build can look weak in the field and still have worked for you.' }));
+        'Your chance: their average estimated chance, so a build can look weak in the field and still have worked for you.' +
+        (real ? ' Yours advanced: how many of them really reached week 15 (your tracker).' : '') }));
     table(cZ.appendChild(el('div')), {
       rows: buildRows(W.builds), sort: 'order', desc: false, maxH: 640, cols: [
         { k: 'build', label: 'Build', sortVal: (r) => r.order },
         { k: 'field_pct', label: 'Field teams', num: true, fmt: (v) => pct(v, 1) },
         { k: 'rate', label: 'Field advance %', num: true, fmt: (v) => rateCell(v, base) },
         { k: 'n', label: 'Your teams', num: true }, { k: 'my_pct', label: 'Your %', num: true, fmt: (v) => pct(v, 1) },
-        { k: 'my_p', label: 'Your chance', num: true, fmt: (v) => P100(v, 1) }],
+        { k: 'my_p', label: 'Your chance', num: true, fmt: (v) => P100(v, 1) }].concat(real ? realCols(W.my_base) : []),
     });
   };
   const draw = () => {
@@ -367,7 +415,9 @@ function drawUdSeasons(U, box) {
         { k: 'k', label: 'Advance', num: true, title: SPOTS_TIP, fmt: (v, r) => `${v} of ${po ? 6 : 12}${r.k_src.startsWith('assumed') ? '*' : ''}` },
         { k: 'avg_pts', label: 'Avg pts', num: true, fmt: f1 }, { k: 'expected', label: 'Expected', num: true, fmt: (v) => v.toFixed(2) },
         { k: 'even', label: 'Equal odds', num: true, fmt: (v) => v.toFixed(2) },
-        { k: 'best_p', label: 'Best chance', num: true, fmt: (v, r) => `${P100(v, 0)} (${r.best})` }],
+        { k: 'best_p', label: 'Best chance', num: true, fmt: (v, r) => `${P100(v, 0)} (${r.best})` },
+        { k: 'adv', label: 'Reached week 15', num: true, fmt: (v, r) => (r.known ? `${v} of ${r.known}` : '–'), sortVal: (r) => (r.known ? r.adv : -1),
+          title: 'Real results: your tracker sheet (2025) or Underdog\'s own files' }],
     });
     table(xb, {
       rows: T.filter((t) => t.season === o.season && t.playoff === po), sort: 'p', maxH: 620, cols: [
@@ -375,10 +425,9 @@ function drawUdSeasons(U, box) {
         { k: 'pts', label: po ? 'Wild-card pts' : 'Pts wks 1-14', num: true, fmt: f1 },
         { k: 'pctile', label: 'Percentile', num: true, fmt: (v) => P100(v, 0) },
         { k: 'p', label: po ? 'Chance to advance' : 'Chance week 15', num: true, fmt: (v) => P100(v, 1) },
-        { k: 'known', label: 'Result', fmt: (v) => (v ? el('span', { cls: v.adv ? 'up' : 'down',
-          text: v.adv ? `advanced; next round ${v.later.map(f1).join(', ')} pts, out` : 'out' }) : '–'),
-          title: 'From Underdog\'s own files: reached the next round or not, and the points there',
-          sortVal: (r) => (r.known ? 1 + r.known.adv : 0) },
+        { k: 'known', label: 'Result', fmt: (v) => udResult(v),
+          title: 'Your tracker sheet (2025) or Underdog\'s own files: how far the team went, and its points in each later week',
+          sortVal: (r) => (r.known ? 1 + (r.known.reached ? r.known.reached - 14 : r.known.adv) : 0) },
         { k: 'top', label: 'Top scorers', fmt: (v) => v.map((x) => `${x.name} ${f1(x.pts)}`).join(', '), sortVal: (r) => (r.top[0] ? r.top[0].pts : 0) }],
     });
   };
@@ -409,7 +458,11 @@ function drawUdSeasons(U, box) {
   }
   if (ck.yours) items.push(`Your ${ck.yours.teams} teams in Underdog's files: our points ` +
     (ck.yours.max_abs < 0.005 ? 'equal Underdog\'s to the cent for every one.' : `differ from Underdog's by at most ${ck.yours.max_abs.toFixed(2)}.`));
-  items.push('Not known for 2024-25: your actual pods and winnings. The field is Best Ball Mania\'s; smaller tournaments may have been softer, so these chances may run a little low.');
+  if (ck.marks) items.push(`2025 results: your tracker sheet's "Adv. to W15 / W16 / W17" marks, matched to your exports by draft id (${ck.marks.found} of ${ck.marks.rosters}, ` +
+    `${ck.marks.same_players === ck.marks.found ? 'every one with the same players' : `${ck.marks.same_players} with the same players`}). A blank counts as not advanced. ` +
+    'The same sheet\'s marks agree with DraftKings\' entry history on all 377 DraftKings teams. Weeks 15-17 points are scored from the stats; the place in the pod is not known.');
+  items.push('Not known: your actual pods and winnings (Underdog does not publish them), and 2024\'s results beyond Underdog\'s files. The field is Best Ball Mania\'s; ' +
+    'smaller tournaments may have been softer, so the chances may run a little low.');
   const cM = cardOf('How this was worked out');
   cM.append(el('ul', { cls: 'notes' }, items.map((t) => el('li', { text: t }))));
   box.append(cM);
@@ -430,7 +483,9 @@ function drawDk2025(D, box) {
       `Each was scored week by week with DraftKings' rules and found in your entry history by its points to the cent in all 14 weeks: ` +
       `${D.matched} of ${D.entries} entries matched` + (D.unmatched ? ` (${D.unmatched} rosters did not)` : '') + ', so these are real results. ' +
       'Weeks 15-17 are found the same way, each row of the history going to one roster only. ' +
-      'One stat differs from DraftKings\' (Caleb Williams, week 6: 0.5 less) and is corrected.' }));
+      'One stat differs from DraftKings\' (Caleb Williams, week 6: 0.5 less) and is corrected.' +
+      (D.marks && D.marks.teams ? ` Your tracker sheet's "Adv. to W15 / W16 / W17" marks agree with these results on ${D.marks.agree} of ${D.marks.teams} teams` +
+        (T.some((t) => t.r2 && t.r2.by_mark) ? '; where two rosters had the same week-15 score, the marks say which one advanced.' : '.') : '') }));
   sec.append(tilesOf([
     ['Rosters matched', `${D.matched}`, `of ${D.entries} entries in ${D.season}`],
     ['Reached week 15', cnt(D.adv), D.matched === D.entries ? `${pct(base * 100, 1)} of your ${D.season} entries · equal odds 16.7%`
@@ -461,7 +516,8 @@ function drawDk2025(D, box) {
         `the history can't tell which. Each counts as ${m.share} in the totals.`,
         text: `maybe: ${txt}, or ${m.with.join(' / ')} (same ${wk})` + (last.cash ? `; won ${usd(last.cash)} if it was this one` : '') });
     }
-    const tip = last.places ? `Rosters with the same ${wk} in this tournament took these places; which was which is not in the history.` : '';
+    const tip = last.places ? `Rosters with the same ${wk} in this tournament took these places; which was which is not in the history.`
+      : last.by_mark ? `Another roster had the same ${wk} in this tournament; your tracker sheet's marks say it was this one.` : '';
     return el('span', { cls: 'up', title: tip, text: txt + (t.won ? `, won ${usd(t.won)}` : '') });
   };
   table(cX.appendChild(el('div')), {
@@ -506,17 +562,54 @@ TABS.fame = () => withSeasons($('fame-body'), drawFame);
 function drawFame(J) {
   const box = $('fame-body');
   const F = J.fame.slice().sort((a, b) => b.season - a.season || a.place - b.place);
+  const UF = J.ud ? J.ud.teams.filter((t) => t.roster && t.known && t.known.reached === 17) : [];
   const won = F.reduce((a, f) => a + (f.won || 0), 0);
   const best = F.slice().sort((a, b) => (b.prize || 0) - (a.prize || 0))[0];
   box.append(tilesOf([
-    ['Week 17 finals', String(F.length), F.length ? [...new Set(F.map((f) => f.season))].sort().map((y) => `${y}: ${F.filter((f) => f.season === y).length}`).join(' · ') : 'none yet'],
+    ['Week 17 finals', String(F.length + UF.length), (F.length ? [...new Set(F.map((f) => f.season))].sort().map((y) => `DraftKings ${y}: ${F.filter((f) => f.season === y).length}`).join(' · ') : 'none yet') +
+      (UF.length ? ` · Underdog ${[...new Set(UF.map((t) => t.season))].join(', ')}: ${UF.length}` : '')],
     ['Won in finals', usd0(won), F.length ? `from ${usd0(F.reduce((a, f) => a + (f.fee || 0), 0))} in entry fees` : ''],
     ['Biggest prize', best ? usd0(best.prize) : '–', best ? `${ordinal(best.place)} of ${best.size.toLocaleString()}, ${best.season} ${best.contest}` : ''],
     ['Final seats', usd0(F.reduce((a, f) => a + (f.seat || 0), 0)), 'what the tickets into those finals were worth'],
   ]));
   if (!F.length) box.append(el('p', { cls: 'cap', text: 'No DraftKings team has reached a week 17 final yet.' }));
   for (const f of F) fameCard(f, box);
+  for (const t of UF) udFameCard(t, box);
   if (J.alive && J.alive.length) box.append(aliveCard(J));
+}
+
+// an Underdog finalist: how far it went from the owner's tracker marks, its points from the stats (place and prize not published)
+function udFameCard(t, parent) {
+  const c = el('div', { cls: 'card fame' });
+  parent.append(c);
+  const L = t.known.later;
+  c.append(el('h3', { text: `${t.season} · Underdog · ${t.tournament} · ${t.code}` }),
+    el('div', { cls: 'fame-result' }, [el('span', { cls: 'fame-place', text: 'Reached the week 17 final' }),
+      el('span', { cls: 'pill', text: 'place and prize not known' })]),
+    el('p', { cls: 'cap', text: `Drafted ${t.date} for a ${usd(t.fee)} entry. Your tracker sheet marks it through week 17. Underdog does not publish this ` +
+      'tournament\'s results, so the place and prize are not known; the points are scored with Underdog\'s rules from nflverse stats.' }));
+  const path = el('div', { cls: 'path' });
+  const steps = [['Round 1 (wks 1-14)', `${f1(t.pts)} pts`, `chance to reach week 15 ${P100(t.p, 0)} · ${P100(t.pctile, 0)} percentile of Best Ball Mania`],
+    ['Week 15', `${f1(L[0])} pts`, 'advanced'], ['Week 16', `${f1(L[1])} pts`, 'advanced'], ['Final (week 17)', `${f1(L[2])} pts`, 'place not known']];
+  for (const [r, v, d] of steps) path.append(el('div', { cls: 'step' }, [el('div', { cls: 'step-r', text: r }), el('div', { cls: 'step-v', text: v }), el('div', { cls: 'step-d', text: d })]));
+  c.append(path);
+  const W = t.weeks.concat(L);
+  const cv = el('div', { cls: 'chart' });
+  c.append(el('h4', { text: 'Points each week', style: 'margin:12px 0 4px' }), cv);
+  columns(cv, {
+    cats: W.map((_, i) => String(i + 1)), height: 180, xLabel: 'Week (15-17: the playoff rounds)', aria: 'Points each week',
+    series: [{ name: 'Points', color: cssVar('--s1'), values: W }], tipTitle: (i) => `Week ${i + 1}`, fmt: (v) => (isNum(v) ? v.toFixed(2) : '–'),
+  });
+  const tbl = el('div', { style: 'margin-top:10px' });
+  c.append(el('h4', { text: 'The roster', style: 'margin:12px 0 4px' }), tbl);
+  const wk = (k, ck) => ({ k, label: `Wk ${k.slice(1)}`, num: true, fmt: (v, r) => el('span', { cls: r[ck] ? 'hof-used' : 'hof-bench', text: isNum(v) ? v.toFixed(1) : '–' }) });
+  table(tbl, {
+    rows: t.roster, sort: 'w17', maxH: 2000, cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' },
+      wk('w15', 'c15'), wk('w16', 'c16'), wk('w17', 'c17'),
+      { k: 'season_pts', label: 'Wks 1-14 pts', num: true, fmt: f1 },
+      { k: 'r1_used', label: 'Counted wks 1-14', num: true, title: 'Weeks in round 1 his points counted in the best-ball lineup' }],
+    foot: 'Bold: in the lineup that counted that week. Underdog scoring (half PPR' + (/TEP|PPR/.test(t.tournament) ? ', this tournament\'s variant' : '') + ') from nflverse stats.',
+  });
 }
 
 // the card goes on the page before its chart is drawn (a chart sizes itself to its box)

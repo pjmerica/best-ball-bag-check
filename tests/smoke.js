@@ -238,7 +238,9 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         if (sb.all().filter((n) => n.tagName === 'SVG').length < 3) errors.push('seasons tab: fewer than 3 charts');
         if (sb.all().filter((n) => n.tagName === 'TR').length < seasons.seasons.length * 2) errors.push('seasons tab: too few table rows');
         const cards = fb.all().filter((n) => n.matches('div.fame'));
-        if (cards.length !== seasons.fame.length) errors.push(`hall of fame: ${cards.length} cards for ${seasons.fame.length} finalists`);
+        const udFinal = udSeasons ? udSeasons.teams.filter((t) => t.roster && t.known && t.known.reached === 17) : [];
+        if (cards.length !== seasons.fame.length + udFinal.length) errors.push(`hall of fame: ${cards.length} cards for ${seasons.fame.length + udFinal.length} finalists`);
+        for (const t of udFinal) if (!/Reached the week 17 final/.test(fb.textContent) || t.roster.length < 18) errors.push(`hall of fame ${t.code}: Underdog finalist card incomplete`);
         for (const f of seasons.fame) {
           const b = ctx.__S.fameCard(f);
           if (f.roster && b.all().filter((n) => n.tagName === 'TR').length < f.roster.length + 1) errors.push(`hall of fame ${f.season} ${f.contest}: roster rows missing`);
@@ -264,6 +266,8 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
           if (/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(us)) errors.push('ud_seasons.json carries an Underdog id');
           if (/username|user_id|draft_entry|"entry"/i.test(us)) errors.push('ud_seasons.json carries a user or entry field');
           for (const t of udSeasons.teams) if (!(t.p >= 0 && t.p <= 1) || !(t.pts >= 0)) { errors.push(`Underdog ${t.code}: bad chance or points`); break; }
+          for (const s of udSeasons.seasons) if (s.known && s.known_adv > s.known) errors.push(`Underdog ${s.season}: more advanced than known`);
+          for (const t of udSeasons.teams) if (t.known && t.known.src === 'tracker' && t.known.later.length !== t.known.reached - 14) { errors.push(`Underdog ${t.code}: later weeks do not match how far it went`); break; }
           // why: players and builds against the field, for every season in the picker
           if (udSeasons.why && usel) for (const o of usel.options) {
             usel.value = o.value; usel.dispatch('change');
@@ -271,6 +275,7 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
             if (w && !/Why: your players against the field/.test(sb.textContent)) errors.push(`Underdog ${o.value}: no players-against-the-field card`);
             if (w && !(w.pick_rate > 0 && w.pick_rate < 1 && w.matched > 0.95 * w.picks)) errors.push(`Underdog ${o.value}: bad field rates (${w.matched} of ${w.picks} picks found)`);
             if (w && w.players.filter((p) => p.n > 0).length < 20) errors.push(`Underdog ${o.value}: too few players`);
+            if (w && w.my_known && !/Yours advanced/.test(sb.textContent)) errors.push(`Underdog ${o.value}: real results known but no "Yours advanced" column`);
           }
         }
         // DraftKings 2025 from DraftKings' exposure exports: real results, no ids

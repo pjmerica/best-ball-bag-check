@@ -1,7 +1,9 @@
-"""The owner's 2025 Best Ball Exposures Tracker (a Google Sheet; Michael Dubner's template), reduced to two files.
+"""The owner's 2025 Best Ball Exposures Tracker (a Google Sheet; Michael Dubner's template), reduced to three files.
 
 The sheet's address is private: it is read from data/external/ud_sheet_2025/source.txt (gitignored), never kept in
-the repo. The sheet is downloaded as .xlsx to data/external/ud_sheet_2025/sheet.xlsx (--fetch downloads it again).
+the repo (a shared /edit link is turned into its .xlsx export). The sheet is downloaded to
+data/external/ud_sheet_2025/sheet.xlsx (--fetch downloads it again). The copy shared first (no results marked) is
+kept in first_link/ there.
 
 Writes, in the same private folder:
   structures.csv   every 2025 tournament the template lists: platform, name, format, and how many teams per pod
@@ -10,12 +12,16 @@ Writes, in the same private folder:
                    position, and whether the roster has all 20 picks. Two tabs hold them: "Roster Metadata" (names by
                    round, every roster) and "DK CSV Import" (DraftKings' own export, positions); the union is used.
                    Rosters still being drafted when the sheet was last filled in are incomplete.
+  rosters.csv      every roster block of the "Rosters" tab, all platforms: platform, tournament, draft id, fee, draft
+                   date, draft slot, the owner's "Adv. to W15 / W16 / W17" marks (1 = Yes; a blank counts as no: the
+                   owner marked the teams that advanced), round, overall pick, player, position.
 
-The sheet's result columns (place, advanced, profit) are empty, so results come from DraftKings' entry history
-(build/dk_2025.py) and Underdog's public files (build/ud_seasons.py).
+The owner's marks are their own record. DraftKings' results come from its entry history (build/dk_2025.py), which
+the marks agree with; for Underdog 2025 the marks are the results (build/ud_seasons.py).
 """
 import argparse
 import os
+import re
 import sys
 import urllib.request
 
@@ -33,6 +39,9 @@ DK_POS = {1: 'QB', 2: 'RB', 3: 'WR', 4: 'TE'}
 
 def fetch():
     url = open(SRC, encoding='utf-8').read().strip()
+    m = re.match(r'(https://docs\.google\.com/spreadsheets/d/[A-Za-z0-9_-]+)', url)
+    if m:
+        url = m.group(1) + '/export?format=xlsx'
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=120) as r, open(XLSX, 'wb') as fh:
         fh.write(r.read())
@@ -127,6 +136,36 @@ def dk_rosters(wb):
           f'{int(u.pos.isna().sum())} picks without a position; last draft {c.drafted.max()}')
 
 
+def rosters(wb):
+    """Every roster block of the Rosters tab (21 rows: labels in A/B, the picks in C-F), with the owner's marks."""
+    rows = list(wb['Rosters'].iter_rows(max_col=6, values_only=True))
+    yes = lambda v: int(str(v).strip().lower() == 'yes')  # noqa: E731
+    num = lambda v: str(int(v)) if isinstance(v, float) else ('' if v is None else str(v).strip())  # noqa: E731
+    rec = []
+    for i, r in enumerate(rows):
+        if r[0] != 'Metadata':
+            continue
+        lab = {rr[0]: rr[1] for rr in rows[i + 1:i + 21] if isinstance(rr[0], str)}
+        if not lab.get('Fantasy Platform'):
+            continue
+        d = lab.get('Draft Start Date')
+        base = dict(platform=lab['Fantasy Platform'], tournament=str(lab.get('Tournament') or '').strip(),
+                    draft=num(lab.get('Draft ID (Required)')), fee=lab.get('Entry Fee'),
+                    drafted=d.strftime('%Y-%m-%d') if hasattr(d, 'strftime') else str(d or '')[:10],
+                    slot=lab.get('Draft Pick'), adv_w15=yes(lab.get('Adv. to W15')), adv_w16=yes(lab.get('Adv. to W16')),
+                    adv_w17=yes(lab.get('Adv. to W17')))
+        for rr in rows[i + 1:i + 21]:
+            if rr[4]:
+                pos = re.sub(r'\d+$', '', str(rr[5] or ''))
+                rec.append({**base, 'round': int(rr[2]) if rr[2] else None, 'pick': int(rr[3]) if rr[3] else None,
+                            'player': str(rr[4]).strip(), 'pos': pos or None})
+    u = pd.DataFrame(rec)
+    u.to_csv(os.path.join(DIR, 'rosters.csv'), index=False)
+    c = u.drop_duplicates(['platform', 'draft'])
+    print(f'rosters tab: {len(c)} rosters ({c.platform.value_counts().to_dict()}); marked to week 15 / 16 / 17: '
+          + ', '.join(f'{p} {int(g.adv_w15.sum())} / {int(g.adv_w16.sum())} / {int(g.adv_w17.sum())}' for p, g in c.groupby('platform')))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--fetch', action='store_true', help='download the sheet again')
@@ -140,6 +179,7 @@ def main():
     wb = openpyxl.load_workbook(XLSX, read_only=True, data_only=True)
     structures(wb)
     dk_rosters(wb)
+    rosters(wb)
 
 
 if __name__ == '__main__':

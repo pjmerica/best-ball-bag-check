@@ -32,6 +32,7 @@ from ud_seasons import BUILD_DIMS, build_of  # noqa: E402
 SEASON = 2025
 EXPORTS = os.path.join(RAW, 'dk_exposure_past')
 ROSTERS = os.path.join(ROOT, 'data', 'external', 'ud_sheet_2025', 'dk_rosters.csv')
+MARKS = os.path.join(ROOT, 'data', 'external', 'ud_sheet_2025', 'rosters.csv')     # the owner's Adv. to W15/16/17
 OUT = os.path.join(DOCS, 'data', 'dk_2025.json')
 DK_POS = {1: 'QB', 2: 'RB', 3: 'WR', 4: 'TE'}
 # DraftKings' points where its stats differ from nflverse's (stat corrections). Found from the rosters themselves:
@@ -67,18 +68,30 @@ def load_rosters():
     return None, None, []
 
 
+def load_marks(platform='DraftKings'):
+    """The owner's tracker marks per draft id: (week 15, week 16, week 17), 1 = marked Yes (build/sheet_2025.py)."""
+    if not os.path.exists(MARKS):
+        return {}
+    m = pd.read_csv(MARKS, dtype={'draft': str})
+    m = m[m.platform == platform].drop_duplicates('draft')
+    return {d: (int(a), int(b), int(c)) for d, a, b, c in zip(m.draft, m.adv_w15, m.adv_w16, m.adv_w17)}
+
+
 def cnt(v):
     """A count that may hold shares: a whole number as an int, else 2 decimals."""
     v = round(float(v), 2)
     return int(v) if v == int(v) else v
 
 
-def later_rounds(teams, X):
+def later_rounds(teams, X, marks=None):
     """Weeks 15-17: each round-2/3/4 row of the entry history goes to at most one roster. A row is found by its
     tournament and that week's points; rosters with the same tournament and points share the rows that have them.
     As many rows as rosters: each reached the round (places listed as a range when the rows differ). Fewer rows than
     rosters: the history can't tell which reached it, so each gets an equal share (`maybe`), and the counts add up to
-    the history's. Sets t['r2'..'r4'], t['adv'] (1, 0 or the share) and t['won'] (cash, times the share)."""
+    the history's, unless the owner's tracker marks say which (as many of them marked for that week as there are
+    rows: those get the rows, `by_mark`). Sets t['r2'..'r4'], t['adv'] (1, 0 or the share) and t['won'] (cash,
+    times the share)."""
+    marks = marks or {}
     alive = list(teams)
     for rnd in (2, 3, 4):
         rows = X[X['round'] == rnd]
@@ -91,6 +104,11 @@ def later_rounds(teams, X):
             if not len(m):
                 continue
             k = len(m)
+            by_mark = False
+            if len(ts) > k and all(t['_draft'] in marks for t in ts):
+                yes = [t for t in ts if marks[t['_draft']][rnd - 2]]
+                if len(yes) == k:
+                    ts, by_mark = yes, True
             places = sorted(int(p) for p in m.Place)
             cash = float(m.cash.mean())
             for t in ts:
@@ -101,6 +119,8 @@ def later_rounds(teams, X):
                     r['places'] = [places[0], places[-1]]
                 if len(ts) > k:
                     r['maybe'] = {'share': round(k / len(ts), 4), 'rows': k, 'with': [u['code'] for u in ts if u is not t]}
+                if by_mark:
+                    r['by_mark'] = True
                 t[f'r{rnd}'] = r
                 nxt.append(t)
         alive = nxt
@@ -156,7 +176,23 @@ def main():
     teams.sort(key=lambda t: (t['drafted'], t['tournament']))
     for i, t in enumerate(teams, 1):
         t['code'] = f'D25-{i:03d}'
-    later_rounds(teams, X)
+    marks = load_marks()
+    later_rounds(teams, X, marks)
+    # the owner's tracker marks against the history's results, week by week
+    chk = {'teams': 0, 'agree': 0, 'differ': []}
+    for t in teams:
+        mk = marks.get(t['_draft'])
+        if mk is None:
+            continue
+        got = tuple(int(f'r{k}' in t and 'maybe' not in t[f'r{k}']) for k in (2, 3, 4))
+        chk['teams'] += 1
+        if got == mk or any('maybe' in t.get(f'r{k}', {}) for k in (2, 3, 4)):
+            chk['agree'] += got == mk
+        if got != mk:
+            chk['differ'].append({'code': t['code'], 'history': list(got), 'marked': list(mk)})
+    if marks:
+        print(f"tracker marks: {chk['teams']} rosters, {chk['agree']} agree with the history in weeks 15-17; "
+              f"differ: {chk['differ'] or 'none'}")
     n, adv = len(teams), cnt(sum(t['adv'] for t in teams))
     base = adv / n if n else 0
     # players on the matched teams and their real advance rate
@@ -194,6 +230,7 @@ def main():
            'unmatched': len(unmatched), 'dropped': len(dropped),
            'entries': entries, 'entries_adv': int((X['round'] == 2).sum()), 'through': str(R.drafted.max()),
            'adv': adv, 'base': round(base, 4), 'won': r2(sum(t['won'] for t in teams)), 'fees': r2(sum(t['fee'] for t in teams)),
+           'marks': chk if marks else None,
            'teams': teams, 'players': players, 'builds': builds, 'tours': sorted(tours, key=lambda t: -t['teams'])}
     txt = json.dumps(out, separators=(',', ':'))
     with open(OUT, 'w', encoding='utf-8') as f:

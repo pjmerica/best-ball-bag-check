@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-22 (late night): the owner's marks, Underdog 2025 real results
+
+- **The owner's second tracker sheet** (the copy with the marks) replaces the first as `data/external/ud_sheet_2025/`
+  (the first is kept in `first_link/`). `sheet_2025.py` now also writes `rosters.csv`: every roster block with the
+  owner's "Adv. to W15 / W16 / W17" marks. 593 rosters: DraftKings 377 (marked 88 / 7 / 3), Underdog 216 (47 / 7 / 2).
+- **DraftKings:** the marks agree with the entry history on all 377 teams, weeks 15-17. They settle the one tie the
+  history couldn't: D25-103 advanced, not D25-242 (both 157.7 in week 15, $1.5M Play-Action). No "maybe" left.
+- **Underdog 2025 has real results** (`ud_seasons.py`): all 216 rosters found in the exports by draft id, every one
+  with the same players. 47 reached week 15 (expected 43.1, equal odds 40.3), 7 week 16, 2 the week-17 final. The
+  chances hold up (teams that advanced averaged 70%, the rest 6%): new card "2025: the chance against what happened".
+  Every team shows how far it went and its points in weeks 15-17 (scored from the stats; places not known); the
+  tournament table has "Reached week 15"; the why tables add "Yours advanced" and "Your rate" for players and builds.
+- **Hall of fame:** the 2 Underdog finalists (U25-035, The Little Board; U25-194, Flock Community Contest 9), with
+  their rosters and weekly points; place and prize not known (Underdog does not publish them).
+- One mark to check with the owner: U25-098 (The Schnauzer 2, 1375.6 pts, ~0% chance) is marked as advancing while
+  U25-097 (1715.1 pts, 91%) is not.
+
 ## 2026-12-22 (night): every 2025 DraftKings team matched
 
 - **DraftKings 2025 rosters now come from DraftKings' own exposure exports** (`dk_exposure*.csv` in Downloads,

@@ -1,13 +1,57 @@
 /* Teams tab: one team at a time, DraftKings and Underdog. Loaded after app.js; uses its helpers and
    D (site.json); Underdog boards come from data/ud_pods.json (loadUdBoards). Deep link: #teams/P012-03 or #teams/U045.
-   Teams are shown by the site's own codes only; the real DraftKings / Underdog ids stay in the owner's
-   private data/advancing_teams_ids.csv. */
+   Teams go by the site's own codes. The teams advancing now also show their real DraftKings / Underdog ids,
+   from data/team_ids.json (the owner asked for them on the site, 2026-12-21; build/teams.py). */
 'use strict';
 
 const TEAM_HASH = (location.hash.match(/^#teams\/([A-Z]\d{3}(?:-\d{2})?)$/) || [])[1] || null;
 let TL = null;          // the team list
 let teamSel = null;     // code of the team on screen
 let teamsRedraw = null; // redraws the team list (to mark the selected row)
+let TIDS = null;        // data/team_ids.json: { fields: {site: [[key, label]]}, teams: {code: {key: id}} }
+
+function loadTeamIds() {
+  if (!TIDS) TIDS = fetch('data/team_ids.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { TIDS = j; return j; });
+  return Promise.resolve(TIDS);
+}
+const idsOf = (code) => (TIDS && TIDS.teams && TIDS.teams[code]) || null;
+const entryId = (t) => { const x = idsOf(t.code); return x ? (t.site === 'DraftKings' ? x.contest_entry_key : x.draft_entry_id) : null; };
+
+function copyText(text, btn) {
+  const done = () => { const was = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = was; }, 1200); };
+  if (typeof navigator !== 'undefined' && navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(() => {});
+}
+
+function downloadIds() {
+  return loadTeamIds().then((J) => {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return;
+    const keys = [...new Set(Object.values(J.fields).flat().map(([k]) => k))];
+    const label = Object.fromEntries(Object.values(J.fields).flat());
+    const q = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+    const lines = [['team', 'site', 'contest', 'drafted'].concat(keys.map((k) => label[k])).map(q).join(',')];
+    for (const t of teamList()) {
+      const x = J.teams[t.code];
+      if (x) lines.push([t.code, t.site, t.contest, t.date].concat(keys.map((k) => x[k])).map(q).join(','));
+    }
+    const a = el('a', { href: URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/csv' })), download: 'advancing_team_ids.csv' });
+    document.body.append(a); a.click(); a.remove();
+  }).catch(() => {});
+}
+
+function drawIds(box, t) {
+  if (!t.adv) return;
+  const wrap = el('div', { cls: 'id-box' });
+  box.append(wrap);
+  loadTeamIds().then((J) => {
+    const x = J.teams[t.code];
+    if (!x) { wrap.append(el('span', { cls: 'cap', text: 'No ids saved for this team.' })); return; }
+    for (const [k, label] of J.fields[t.site]) {
+      const btn = el('button', { type: 'button', text: 'Copy', 'aria-label': 'Copy ' + label });
+      btn.addEventListener('click', () => copyText(x[k], btn));
+      wrap.append(el('span', { cls: 'id-label', text: label }), el('span', { cls: 'id-val', text: x[k] }), btn);
+    }
+  }).catch((e) => { wrap.append(el('span', { cls: 'cap', text: 'Could not load the ids (' + e.message + ').' })); });
+}
 
 function teamList() {
   if (TL) return TL;
@@ -23,15 +67,17 @@ function teamList() {
 TABS.teams = () => {
   const L = teamList();
   let siteF = 'all', resF = 'adv';
-  const inp = searchBox('teams-ctl', 'Search team code, contest or player', () => drawList(), [
+  const inp = searchBox('teams-ctl', 'Search team code, entry ID, contest or player', () => drawList(), [
     el('select', { 'aria-label': 'Site', onchange: (e) => { siteF = e.target.value; drawList(); } },
       [['all', 'DraftKings + Underdog'], ['DraftKings', 'DraftKings'], ['Underdog', 'Underdog']].map(([v, t]) => el('option', { value: v, text: t }))),
     el('select', { 'aria-label': 'Result', onchange: (e) => { resF = e.target.value; drawList(); } },
       [['adv', 'Advanced to week 15'], ['out', 'Missed'], ['all', 'All teams']].map(([v, t]) => el('option', { value: v, text: t }))),
+    el('button', { type: 'button', text: 'Download all IDs (CSV)', onclick: () => downloadIds() }),
   ]);
   const nAdv = L.filter((t) => t.adv === true);
   $('teams-lead').textContent = `${nAdv.length} of your ${L.length} teams advanced to week 15: ${nAdv.filter((t) => t.site === 'DraftKings').length} DraftKings, ${nAdv.filter((t) => t.site === 'Underdog').length} Underdog. ` +
     'Pick a team for its season: the roster week by week, its place in the pod, who carried it, and its week 15. Each team keeps a link of its own (#teams/code).';
+  const idHit = (t, q) => { const x = idsOf(t.code); return !!x && Object.values(x).some((v) => norm(v).includes(q)); };
   const playerHit = (t, q) => {
     if (t.site === 'DraftKings') { const pod = podOf(t.code); const me = pod && pod.teams.find((x) => x.id === t.code); return me && me.p.some((i) => norm(D.players[i].name).includes(q)); }
     const B = (typeof UDB === 'object' && UDB && UDB.pods) ? UDB : null;
@@ -41,7 +87,7 @@ TABS.teams = () => {
   const visible = () => {
     const q = norm(inp.value);
     return L.filter((t) => (siteF === 'all' || t.site === siteF) && (resF === 'all' || (resF === 'adv' ? t.adv === true : t.adv === false)) &&
-      (!q || norm(t.code).includes(q) || norm(t.contest).includes(q) || (q.length > 2 && playerHit(t, q))));
+      (!q || norm(t.code).includes(q) || norm(t.contest).includes(q) || (q.length > 3 && idHit(t, q)) || (q.length > 2 && playerHit(t, q))));
   };
   const drawList = () => {
     const rows = visible();
@@ -52,10 +98,12 @@ TABS.teams = () => {
         { k: 'fee', label: 'Fee', num: true, fmt: money }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 },
         { k: 'rank', label: 'Place', num: true, fmt: (v, r) => `${v} of 12` }, { k: 'margin', label: 'Margin', num: true, fmt: (v) => signCell(v) },
         { k: 'adv', label: 'Round 1', fmt: (v) => (v == null ? '–' : advCell(v)), sortVal: (r) => (r.adv == null ? null : +r.adv) },
-        { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
+        { k: 'w15', label: 'Wk 15', num: true, fmt: f1 },
+        { k: 'eid', label: 'Entry ID', fmt: (v, r) => entryId(r) || '', cls: () => 'id-val', sortVal: (r) => entryId(r) }],
     });
   };
   drawList();
+  loadTeamIds().then(() => drawList()).catch(() => {});
   teamsRedraw = drawList;
   // the UD boards also feed the player search; redraw once they arrive
   loadUdBoards().then(() => { if (norm(inp.value).length > 2) drawList(); }).catch(() => {});
@@ -89,6 +137,7 @@ function showTeam(code, scroll) {
   box.append(nav, el('h3', { text: `${t.code} · ${t.site} · ${t.contest}`, style: 'margin-top:8px' }),
     el('p', { cls: 'cap', text: `Drafted ${t.date}` + (isNum(t.fee) ? ` · ${money(t.fee)} entry` : '') + (t.seat ? ` · seat ${t.seat}` : '') +
       (t.site === 'Underdog' ? ` · ${t.p.fmt} · ${t.p.slate || ''}` : ` · ${t.t.family}`) }));
+  drawIds(box, t);
   if (t.site === 'DraftKings') drawDkTeam(t, box);
   else {
     const wait = el('p', { cls: 'cap', text: 'Loading the pod…' });

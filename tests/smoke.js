@@ -10,6 +10,7 @@ const data = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'site.json'), 'ut
 const seasonPath = path.join(dir, 'data', 'season.json');
 const season = fs.existsSync(seasonPath) ? JSON.parse(fs.readFileSync(seasonPath, 'utf8')) : null;
 const udBoards = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'ud_pods.json'), 'utf8'));
+const teamIds = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'team_ids.json'), 'utf8'));
 
 // every id in the page must be unique (two tabs sharing one id draw into the wrong tab)
 {
@@ -108,7 +109,7 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async (u) => ({ json: async () => (String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : data) }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -119,7 +120,7 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   catch (e) { errors.push('load: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'dk_w15.js'), 'utf8') + '\n;globalThis.__DK = { openDkW15, drawDkW15 };', ctx, { filename: 'dk_w15.js' }); }
   catch (e) { errors.push('load dk_w15: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
-  try { vm.runInContext(fs.readFileSync(path.join(dir, 'teams.js'), 'utf8') + '\n;globalThis.__TM = { teamList, showTeam, drawDkTeam, drawUdTeam };', ctx, { filename: 'teams.js' }); }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'teams.js'), 'utf8') + '\n;globalThis.__TM = { teamList, showTeam, drawDkTeam, drawUdTeam, drawIds, loadTeamIds };', ctx, { filename: 'teams.js' }); }
   catch (e) { errors.push('load teams.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (fs.existsSync(path.join(dir, 'season.js'))) { try { vm.runInContext(fs.readFileSync(path.join(dir, 'season.js'), 'utf8'), ctx, { filename: 'season.js' }); } catch (e) { errors.push('load season.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); } }
   await new Promise((r) => setImmediate(r));
@@ -166,6 +167,23 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
       run('every DK team page', () => L.filter((t) => t.site === 'DraftKings').forEach((t) => { box.replaceChildren(); ctx.__TM.drawDkTeam(t, box); if (box.all().length < 30) errors.push('team page ' + t.code + ' is almost empty'); }));
       run('every UD team page', () => L.filter((t) => t.site === 'Underdog').forEach((t) => { box.replaceChildren(); ctx.__TM.drawUdTeam(t, udBoards, box); if (box.all().length < 30) errors.push('team page ' + t.code + ' is almost empty'); }));
       run('team page navigation', () => { ctx.__TM.showTeam(L[0].code, true); ctx.__TM.showTeam(L[L.length - 1].code, false); });
+      // ids: exactly the advancing teams, only the id fields, and each team page shows all of them
+      const advCodes = L.filter((t) => t.adv === true).map((t) => t.code).sort();
+      if (JSON.stringify(Object.keys(teamIds.teams).sort()) !== JSON.stringify(advCodes)) errors.push('team_ids.json does not list exactly the advancing teams');
+      const okKeys = new Set(Object.values(teamIds.fields).flat().map(([k]) => k));
+      for (const [code, x] of Object.entries(teamIds.teams)) for (const [k, v] of Object.entries(x)) {
+        if (!okKeys.has(k)) errors.push(`team_ids.json ${code}: unexpected field ${k}`);
+        if (!v) errors.push(`team_ids.json ${code}: empty ${k}`);
+      }
+      await ctx.__TM.loadTeamIds();
+      for (const t of L.filter((x) => x.adv === true)) {
+        const b = new Node_('div');
+        ctx.__TM.drawIds(b, t);
+        await new Promise((r) => setImmediate(r));
+        const txt = b.textContent;
+        for (const v of Object.values(teamIds.teams[t.code] || {})) if (!txt.includes(v)) errors.push(`team page ${t.code} does not show id ${v}`);
+      }
+      if (JSON.stringify(data).includes(Object.values(Object.values(teamIds.teams)[0])[0])) errors.push('site.json carries a team id');
     } else errors.push('teams.js did not load');
     const dk = data.dk_w15;
     if (dk && dk.available) {

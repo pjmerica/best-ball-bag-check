@@ -5,9 +5,13 @@
 - **Teams tab**: every one of your 855 teams on its own (filtered to the advancers by default): roster week by week
   with the counted players in bold, place in the pod after each week against the advancing line, the players who
   carried it or cost it, the pod's standings, and its week 15 (Underdog: the real bbmdb pod and what is still to
-  play). Deep links `#teams/<code>`; search by team code, contest or player.
+  play). Deep links `#teams/<code>`; search by team code, entry ID, contest or player.
 - **Advancing teams' ids saved** in the private `data/advancing_teams_ids.csv` (`build/teams.py`): the real DraftKings and
   Underdog ids beside the site's team codes. Rows from earlier runs are kept.
+- **And shown on the site** (owner's request): each advancing team's page lists its ids with copy buttons (DraftKings
+  entry ID, lineup ID, round 1 contest key, draft group; Underdog draft entry, draft and tournament IDs), the team list
+  has an Entry ID column, and "Download all IDs (CSV)" saves them all. Public file `docs/data/team_ids.json`: ids only,
+  teams advancing now only. The smoke test checks every advancing team shows its ids and that no other file has them.
 - `site.json` gains each DraftKings team's carried / cost players; the Underdog boards gain your players' weekly points
   and counted weeks.
 - Fixed: the header counted 362 Underdog teams (the exposure exports) instead of all 372; the sweat table's "Size"

@@ -155,3 +155,11 @@ footer { color: var(--ink-3); font-size: 12px; text-align: center; padding: 20px
 .pod-roster li.out { opacity: 0.5; }
 .pod-roster li.pending span:first-child { text-decoration: underline dotted; text-underline-offset: 3px; }
 .pod-roster .num { font-variant-numeric: tabular-nums; }
+
+/* Teams tab: the team's real DraftKings / Underdog ids */
+.id-box { display: grid; grid-template-columns: max-content minmax(0, max-content) max-content; gap: 6px 14px; align-items: center;
+  margin: 10px 0 4px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; width: fit-content; max-width: 100%; }
+.id-box .id-label { color: var(--ink-2); font-size: 13px; }
+.id-val { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; user-select: all; overflow-wrap: anywhere; }
+.id-box button { font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--ring); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.id-box button:hover { color: var(--ink); }

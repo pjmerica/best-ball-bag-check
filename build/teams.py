@@ -1,9 +1,10 @@
 """The real DraftKings / Underdog ids of every team that advanced, next to the site's own team codes.
 
-Private: writes data/advancing_teams_ids.csv (data/ is gitignored, never published). The site itself
-shows only its own codes (P012-03, U045), so a row here links a team page to the team in the
-DraftKings or Underdog app. Rows are kept from earlier runs too (a team stays listed once it has
-advanced, even after the books move on), keyed by site, code and id.
+Writes two files:
+- data/advancing_teams_ids.csv, private (data/ is gitignored): every column below. Rows are kept from earlier
+  runs too (a team stays listed once it has advanced, even after the books move on), keyed by site, code and id.
+- docs/data/team_ids.json, PUBLIC: the ids alone of the teams advancing now, keyed by the site's team code, for
+  the Teams tab. The owner asked for them on the site (2026-12-21). Nothing else in docs/ carries an id.
 
 Columns: site, code (the site's team code), contest, entry_fee, drafted, seat, pts_1_14, margin,
 round1 (advanced in round 1), week15 (Underdog: holding an advancing spot when bbmdb was read),
@@ -12,6 +13,7 @@ Underdog draft_entry_id, draft_id, tournament_id.
 """
 import json
 import os
+import re
 import sys
 
 import pandas as pd
@@ -22,6 +24,20 @@ from load_dk import newest_dk_export  # noqa: E402
 from dk_w15 import round1_source  # noqa: E402
 
 OUT = os.path.join(ROOT, 'data', 'advancing_teams_ids.csv')
+PUBLIC = os.path.join(DOCS, 'data', 'team_ids.json')
+# what the Teams tab shows, in order: (column, label)
+ID_FIELDS = {'DraftKings': [('contest_entry_key', 'Entry ID (contest entry key)'), ('lineup_id', 'Lineup ID'),
+                            ('round1_contest_key', 'Round 1 contest key'), ('draft_group_id', 'Draft group ID')],
+             'Underdog': [('draft_entry_id', 'Draft entry ID'), ('draft_id', 'Draft ID'), ('tournament_id', 'Tournament ID')]}
+
+
+def id_text(v):
+    """an id as text: 123 not 123.0, nothing for a missing one"""
+    if v is None or (isinstance(v, float) and v != v) or str(v) in ('', 'nan', 'None'):
+        return None
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
+    return str(v)
 
 
 def main():
@@ -66,13 +82,28 @@ def main():
                          lineup_id='', contest_entry_key='', round1_contest_key='', draft_group_id='',
                          draft_entry_id=x.entry, draft_id=x.draft_id, tournament_id=tour.get(x.draft_id)))
 
-    new = pd.DataFrame(rows)
+    # ids as plain text in both files (DraftKings' lineup ids arrive as floats: 5649812867.0)
+    id_cols = [c for f in ID_FIELDS.values() for c, _ in f]
+    for r in rows:
+        for c in id_cols:
+            r[c] = id_text(r[c]) or ''
+    new = pd.DataFrame(rows).astype(str).replace({'None': '', 'nan': ''})
+    # the public copy: this run's advancing teams only (codes from earlier runs may name other teams now)
+    pub = {}
+    for r in rows:
+        ids = {c: r[c] for c, _ in ID_FIELDS[r['site']]}
+        assert all(ids.values()), f"{r['code']} is missing an id: {ids}"
+        pub[r['code']] = ids
+    json.dump(dict(fields=ID_FIELDS, teams=pub), open(PUBLIC, 'w', encoding='utf-8'), separators=(',', ':'))
     if os.path.exists(OUT):        # keep teams listed by earlier runs; this run's values win
-        old = pd.read_csv(OUT, dtype=str)
-        key = lambda df: df.site + '|' + df.code.astype(str) + '|' + df.lineup_id.fillna('').astype(str) + df.draft_entry_id.fillna('').astype(str)  # noqa: E731
-        new = pd.concat([new.astype(str).replace({'None': '', 'nan': ''}), old[~key(old).isin(key(new.astype(str).replace({'None': '', 'nan': ''})))]])
+        old = pd.read_csv(OUT, dtype=str, keep_default_na=False)
+        for c in id_cols:          # earlier runs wrote some ids as 123.0
+            old[c] = old[c].map(lambda v: v[:-2] if re.fullmatch(r'\d+\.0', v) else v)
+        key = lambda df: df.site + '|' + df.code + '|' + df.lineup_id + df.draft_entry_id  # noqa: E731
+        new = pd.concat([new, old[~key(old).isin(key(new))]])
     new.to_csv(OUT, index=False)
     print(f"{(new.site == 'DraftKings').sum()} DraftKings and {(new.site == 'Underdog').sum()} Underdog advancing teams -> {OUT}")
+    print(f"{len(pub)} teams' ids -> {PUBLIC}")
 
 
 if __name__ == '__main__':

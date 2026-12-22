@@ -19,7 +19,7 @@ Live site: https://pjmerica.github.io/best-ball-bag-check/
 | Season story | The DraftKings season week by week: the weeks that decided pods, who filled your lineups, close calls, zero-point weeks, stacks, exposure by draft month, and Underdog |
 | Week 15 | Who you're sweating in the games left (props-based simulation of every live pod); DraftKings advancers against the other advancers from the same pods, and real round-2 groups once a Milly Metrics sync has them |
 | Exposures | DraftKings, Underdog or both, against the field |
-| Teams | One team at a time, DraftKings and Underdog: roster week by week (counted or bench), place in the pod after each week, who carried it, the pod, and its week 15. Filter to the teams that advanced; each team has its own link (`#teams/P012-03`, `#teams/U045`) |
+| Teams | One team at a time, DraftKings and Underdog: roster week by week (counted or bench), place in the pod after each week, who carried it, the pod, and its week 15. Filter to the teams that advanced; each team has its own link (`#teams/P012-03`, `#teams/U045`). Advancing teams show their real DraftKings / Underdog ids |
 | My teams & pods | Every DraftKings team. Click to open its pod: standings, anonymous opponents, week-by-week lineups |
 | Underdog | Your real week-15 pods from bbmdb.com; every round-1 pod settled exactly (cut line, margin, your weekly place, who carried you); player rates against your pod opponents; week-15 exposure |
 | Method | How everything is computed, a glossary, and limits |
@@ -61,6 +61,8 @@ None of these are committed: `data/` is gitignored.
 ## Privacy
 
 The real DraftKings and Underdog ids of every team that advanced (lineup id, contest entry key, contest key, draft group; Underdog draft entry, draft and tournament ids) are saved next to the site's team codes in `data/advancing_teams_ids.csv` by `build/teams.py`. That file is private (gitignored) and keeps every team that has ever been listed.
+
+At the owner's request the same ids are also on the site: each advancing team's page on the Teams tab shows them (with copy buttons), the team list has an Entry ID column, and "Download all IDs (CSV)" saves them. They come from `docs/data/team_ids.json`, which holds only the ids of the teams advancing now. Opponents' ids are never published.
 
 
 The raw exports contain other users' DraftKings and Underdog names and the owner's user keys. The build replaces every opponent with an anonymous id (`P001-01`, …), and drops the usernames in bbmdb's pods (opponents show as "Opponent 1" …). Nothing in the build contacts DraftKings. Only `docs/` is published, and none of the export's user names or keys appear in it.

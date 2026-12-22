@@ -377,6 +377,18 @@ def main():
     ud_pp = pd.read_parquet(os.path.join(PROC, 'ud_pod_picks.parquet'))
     ud_t = pd.read_parquet(os.path.join(PROC, 'ud_teams.parquet'))
     ud_p = pd.read_parquet(os.path.join(PROC, 'ud_picks.parquet'))
+    real_path = os.path.join(PROC, 'ud_real.json')
+    real = json.load(open(real_path, encoding='utf-8')) if os.path.exists(real_path) else None
+    if real:
+        tracked = set(real['contests'])
+        adv_set = set(real['r1']['adv_entries'])
+        ud_t['tracked'] = ud_t.tournament.isin(tracked)
+        ud_t['adv_real'] = np.where(ud_t.tracked, ud_t.entry.isin(adv_set), np.nan)
+        alive_idx = {t['entry']: i for i, t in enumerate(real['teams']) if t.get('entry')}
+    else:
+        ud_t['tracked'] = False
+        ud_t['adv_real'] = np.nan
+        alive_idx = {}
     ud_pods_out = []
     for _, p in ud_pods.iterrows():
         pt = ud_pt[ud_pt.pod_id == p.pod_id].sort_values('rank')
@@ -389,27 +401,38 @@ def main():
                                        cnt=r(x.counted_1_14)) for x in picks.itertuples()]))
         ud_pods_out.append(dict(id=p.pod_id, contest=p.contest, slate=p.slate, fmt=p.fmt, date=p.draft_date,
                                 check=bool(p.scoring_check), n_picks=int(p.my_n_picks), teams=tl))
-    ud_exp = ud_p.merge(ud_t[['entry', 'p_adv_est', 'slate']], on='entry')
+    ud_exp = ud_p.merge(ud_t[['entry', 'p_adv_est', 'slate', 'adv_real']], on='entry')
     n_ud = len(ud_t)
     up = (ud_exp.groupby('key').agg(player=('player', 'first'), pos=('pos', 'first'), team=('team', 'last'),
                                      n=('entry', 'size'), pick=('pick', 'mean'), pts=('pts_1_14', 'first'),
-                                     counted=('counted_1_14', 'mean'), est=('p_adv_est', 'mean'), w15=('w15', 'first'))
+                                     counted=('counted_1_14', 'mean'), est=('p_adv_est', 'mean'), w15=('w15', 'first'),
+                                     n_known=('adv_real', 'count'), n_adv=('adv_real', 'sum'))
           .sort_values('n', ascending=False).reset_index())
+    ud_known = int(ud_t.adv_real.notna().sum())
+    ud_known_adv = int(np.nansum(ud_t.adv_real))
     ud_players = [dict(name=x.player, pos=x.pos, team=x.team, n=int(x.n), exp=r(100 * x.n / n_ud), pick=r(x.pick),
                        pts=r(x.pts), counted=r(x.counted), est=r(100 * x.est), w15=r(x.w15),
+                       n_known=int(x.n_known), n_adv=int(x.n_adv) if x.n_known else None,
+                       rate=r(100 * x.n_adv / x.n_known) if x.n_known else None,
+                       lift=r(100 * (x.n_adv / x.n_known - (ud_known_adv - x.n_adv) / max(ud_known - x.n_known, 1)))
+                       if x.n_known else None,
                        dk_exp=r(100 * pl.my_exp.get(x.key, 0)),
                        bbm7_rate=r(bbm7[x.key]['advancing_pct']) if x.key in bbm7 else None)
                   for x in up.itertuples()]
     ud_by_t = (ud_t.groupby(['slate', 'tournament']).agg(n=('entry', 'size'), fee=('fee', 'first'), pts=('total', 'mean'),
-                                                          est=('p_adv_est', 'sum'))
+                                                          est=('p_adv_est', 'sum'), known=('adv_real', 'count'),
+                                                          adv=('adv_real', 'sum'), base=('field_alive_rate', 'first'),
+                                                          k=('k_adv', 'first'))
                .reset_index().sort_values('n', ascending=False))
     ud_teams_out = [dict(tournament=x.tournament, slate=x.slate, date=x.draft_date, fee=r(x.fee, 0), seat=int(x.seat),
-                         tot=r(x.total), pctile=r(100 * x.field_pctile), est=r(100 * x.p_adv_est), w15=r(x.w15))
+                         tot=r(x.total), pctile=r(100 * x.field_pctile), est=r(100 * x.p_adv_est), w15=r(x.w15),
+                         adv=None if pd.isna(x.adv_real) else bool(x.adv_real), alive=alive_idx.get(x.entry))
                     for x in ud_t.sort_values('total', ascending=False).itertuples()]
     bb_tables = {}
     if bbmdb:
+        show = set(ud_t.tournament.value_counts().head(8).index) | {'Best Ball Mania VII'}
         for tname, tv in bbmdb['tournaments'].items():
-            if 'rows' not in tv:
+            if 'rows' not in tv or tname not in show:
                 continue
             rows = sorted(tv['rows'], key=lambda x: -x['rostered_teams'])
             bb_tables[tname] = dict(stage=tv.get('stage'), rows=[dict(name=x['player'], pos=x['position'], team=x['team'],
@@ -418,6 +441,28 @@ def main():
                                                                      adp=x['closing_adp'], pts=x['season_points'])
                                                                 for x in rows])
 
+    ud_real_out = None
+    if real:
+        alive = real['teams']
+        ex = real.get('exposures') or {}
+        ud_real_out = dict(
+            fetched=real['fetched_at'], stage=real['stage'], contests=len(real['contests']),
+            teams=[dict(t=x['t'], d=x['d'], pts=x['pts'], adv=x['adv'], exp=x['exp'], ev=x['ev'], behind=x['behind'],
+                        now=x['now'], pod=x['pod'], rank=x['rank'], size=x['size'], slots=x['slots'],
+                        in_export=bool(x.get('entry')), milly_pod=x.get('milly_pod')) for x in alive],
+            pods=real['pods'],
+            exposures=dict(total=ex.get('total_teams'), opp=ex.get('opponent_teams'),
+                           rows=[dict(name=x['player'], pos=x['position'], team=x['team'], n=x['teams'], pct=r(x['teams_pct']),
+                                      adv=x['advancing'], adv_pct=r(x['advancing_pct']), opp=x['opponent_teams'],
+                                      opp_pct=r(x['opponent_pct']), pods=x['pods'], pods_pct=r(x['pods_pct']))
+                                 for x in ex.get('rows', [])]),
+            calib=real['r1']['calib'], pod_check=real['pod_check'],
+            by_tournament=[dict(t=x['tournament_name'], n=x['teams'], now=x['advancing'], exp=r(x['expected_advancing']),
+                                fees=x['total_entry_fees'], base=r(x['baseline']), best=x['best_score'], best_rank=x['best_rank'])
+                           for x in real['by_tournament_bbmdb']],
+        )
+
+    ud_valid = ud_t[ud_t.adv_real.notna() & ud_t.field_alive_rate.between(0.03, 0.5)]
     # ------------------------------------------------ headline
     exp_adv = float(mine.xadv.sum())
     head = dict(
@@ -437,12 +482,23 @@ def main():
         exp_w15_top2=r(sum(x['p_top2'] for x in w15_rows) / 100, 1),
         ud_teams=n_ud, ud_est_adv=r(ud_t.p_adv_est.sum()), ud_est_rate=r(100 * ud_t.p_adv_est.mean()),
         ud_pods=len(ud_pods), ud_pod_adv=int(ud_pt[ud_pt.is_me].advanced.sum()),
+        ud_known=ud_known, ud_known_adv=ud_known_adv, ud_known_rate=r(100 * ud_known_adv / ud_known) if ud_known else None,
+        ud_known_est=r(ud_t[ud_t.adv_real.notna()].p_adv_est.sum()),
+        ud_base_n=int(ud_valid.shape[0]), ud_base_adv=int(ud_valid.adv_real.sum()),
+        ud_base_exp=r(ud_valid.field_alive_rate.sum()),
+        ud_base_rate=r(100 * ud_valid.field_alive_rate.mean()) if len(ud_valid) else None,
+        ud_alive=len(real['teams']) if real else None,
+        ud_alive_not_export=real['r1']['n_alive_not_in_export'] if real else None,
+        ud_now=sum(1 for x in real['teams'] if x['now']) if real else None,
+        ud_w15_exp=r(sum((x['adv'] or 0) for x in real['teams']) / 100) if real else None,
+        ud_ev=r(sum((x['ev'] or 0) for x in real['teams']), 0) if real else None,
     )
     meta = dict(built=datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
                 stats_through='2026 week 15 (' + ('Monday night pending: ' + ', '.join(pending) if pending else 'complete') + ')',
                 dk_export='bbc-extension export 2026-11-05 (483 DK lineups, every 12-team board)',
                 week1_check=r(100 * teams.week1_check.mean()),
                 n_sims=int(len(my_adv_dist) / 1), bbmdb_fetched=bbmdb['fetched_at'] if bbmdb else None,
+                bbmdb_pf_fetched=real['fetched_at'] if real else None,
                 ud_check=f"{int(ud_pods.scoring_check.sum())} of {len(ud_pods)}")
 
     site = dict(meta=meta, head=head, weekly=weekly, players=p_out, pods=pod_out, my_teams=my_teams,
@@ -459,7 +515,11 @@ def main():
                                   for k, x in w15_players.iterrows()]),
                 ud=dict(pods=ud_pods_out, players=ud_players, teams=ud_teams_out,
                         by_tournament=[dict(slate=x.slate, tournament=x.tournament, n=int(x.n), fee=r(x.fee, 0),
-                                            pts=r(x.pts), est=r(x.est)) for x in ud_by_t.itertuples()],
+                                            pts=r(x.pts), est=r(x.est), known=int(x.known),
+                                            base=r(100 * x.base) if 0.03 <= (x.base if x.base == x.base else -1) <= 0.5 else None,
+                                            k=int(x.k),
+                                            adv=int(x.adv) if x.known else None) for x in ud_by_t.itertuples()],
+                        real=ud_real_out,
                         ref_stats=dict(n=int(len(np.load(os.path.join(PROC, 'ud_ref_18.npy')))))),
                 bbmdb=bb_tables)
     os.makedirs(os.path.join(DOCS, 'data'), exist_ok=True)

@@ -9,6 +9,7 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 - **Commits:** plain, with no Claude co-author line. This follows the owner's rule for their repos in `Documents\AGENTS.md`.
 - **Python:** run it as `py`.
 - **Publishing:** Pages serves `docs/` on `master`. Publish only `docs/`. `data/` holds other users' names and the owner's user keys, and is gitignored.
+- **bbmdb username:** the owner approved using their Underdog username (`pjmerica`) on bbmdb.com on 2026-12-21. That covers bbmdb only.
 - **Opponents stay anonymous.** Pods are `P001`…, teams are `P001-01`… in order of first appearance. Never put a DraftKings or Underdog username into `docs/`.
 - **Smoke test:** run `node tests/smoke.js docs` before every push (`run_all.py` does it).
 
@@ -22,7 +23,8 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 | `score_dk.py` | dk_teams, dk_team_weeks.npy, … | Actual weekly best ball, weeks 1-15; standings after week 14; top 2 advance |
 | `sim.py` | dk_sim_teams, dk_sim_my_adv_dist.npy | Draft-day xAdv. Each player's season is drawn from the K=40 nearest-ADP historical comps at his position. A Gaussian copula with NFL-team correlation 0.15 is shared across pods. 2,000 seasons. Takes about 7 minutes |
 | `ud.py` | ud_* | Scores the full-board Underdog pods exactly. Estimates the exposure-export teams against stand-in opponents: DraftKings field teams re-scored with Underdog rules, keeping their first 18 or 20 picks |
-| `fetch_bbmdb.py` | `data/external/bbmdb_players.json` | bbmdb.com is a Plotly Dash app with no API. It POSTs to `/_dash-update-component`, output `nfl-players-store.data`. Underdog tournaments only. Honest User-Agent, 2 s between requests |
+| `fetch_bbmdb.py` | `data/external/bbmdb_players.json`, `bbmdb_portfolio.json` | bbmdb.com is a Plotly Dash app with no API: it POSTs to `/_dash-update-component` the same callbacks its pages call (Players `nfl-players-store.data`; Portfolio `pf-contest-filter`, `refresh_portfolio_btn`, `portfolio-teams-display` with view mode `teams`; pod view `leaderboard-pod-view-open` with `tournament_entry_id` = the team's `v2:` id; Exposures `nfl-exposures-store.data`). Underdog only, current round (stage) only. Honest User-Agent, 2 s between requests, about 20 s per pod. Pods are stored raw; `--resume` reuses pods fetched in the last 6 hours |
+| `ud_bbmdb.py` | `ud_real.json` | Parses the pods (`fetch_bbmdb.parse_pod`), drops usernames, matches each alive team to an exported roster (85%+ of players), and marks exported teams advanced/out. Also checks the 11 full-board pods against bbmdb |
 | `analyze.py` | `docs/data/site.json` | Everything the page shows. Logistic calibration of xAdv. Counterfactual carried/cost. Week-15 table |
 
 `common.py` holds:
@@ -45,11 +47,13 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 - **"Carried":** an advancing team would have missed the cut if that player had scored his ADP expectation each week.
 - **"Cost":** a non-advancing team would have advanced if that player had met his ADP expectation.
 - **Week 15:** DraftKings round-2 groups are not in the exports or on any public site. Each advancer is compared with the 966 other advancers from the owner's pods, and P(win pod) = F^11. Players in a pending game count at their ADP expectation.
+- **Underdog round 1 is real only where bbmdb shows it:** every team bbmdb lists in week 15 advanced; exported teams in tournaments bbmdb tracks for the owner and not among them are out. Teams from slates the exposure exports don't cover (the Superflex contests) appear only if they advanced.
+- **bbmdb's "Behind"** is points behind the advancing line; negative for a team in an advancing spot (its lead over the first team out). Advancing spots per pod are inferred from the pod's advance chances, which add up to the number of spots.
 - **Excluded:** the Downloads file `player-exposure-sack.csv` is someone else's exposure (its percentages don't match this portfolio).
 - **Unlabelled contests:** 26 DraftKings lineups not in any roster export show as "Weekly Contest [contest not in roster export]".
 
 ## Open
 
 - **Real week-15 pods:** re-export with the extension while week 15 or 16 is live. If the export then carries round-2 boards, `load_dk.py` needs a reader for them.
-- **Underdog advancement from bbmdb:** bbmdb can filter by username, which would give real Underdog advancement and week-15 pods. Sending the owner's username to bbmdb needs the owner's OK first.
-- **After week 15 finishes (Monday night, KC and NE):** run `py build/run_all.py` and push to finalize the week-15 numbers.
+- **After week 15 finishes (Monday night, KC and NE):** run `py build/run_all.py` and push to finalize the week-15 numbers. bbmdb then moves to the next round (stage 16), and the week-15 pods will no longer be served: keep a copy of `data/external/bbmdb_portfolio.json` from week 15 if the week-15 view should stay.
+- **Milly Metrics:** the owner has it open in Chrome. This session had no browser tools. A re-export from the extension while a round is live may carry DraftKings round-2 boards.

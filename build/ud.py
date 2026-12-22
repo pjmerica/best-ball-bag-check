@@ -12,6 +12,7 @@ Writes data/processed/ud_*.parquet.
 """
 import glob
 import json
+import math
 import os
 import sys
 
@@ -19,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import POS_CODE, PROC, RAW, SKILL, best_ball, load_weekly_2026, norm_name  # noqa: E402
+from common import POS_CODE, PROC, RAW, ROOT, SKILL, best_ball, load_weekly_2026, norm_name  # noqa: E402
 
 N_WEEKS = 15
 
@@ -107,6 +108,7 @@ def main():
         pos = g.Position.tolist()
         wk, S, used = score_team(keys, pos, pts, 'ud')
         rows.append(dict(entry=entry, tournament=g['Tournament Title'].iloc[0], fee=g['Tournament Entry Fee'].iloc[0],
+                         t_size=int(g['Tournament Size'].iloc[0]),
                          slate=g.slate.iloc[0], draft_date=str(g['Picked At'].min())[:10], n_picks=len(g),
                          seat=int(g['Pick Number'].min()), **{f'w{k + 1}': wk[k] for k in range(N_WEEKS)}))
         for j, r in enumerate(g.itertuples()):
@@ -137,14 +139,29 @@ def main():
     print('stand-in opponents (18 picks) mean/sd', ref[18].mean().round(1), ref[18].std().round(1),
           '| real UD standard-pod opponents', real_opp.total.mean().round(1), real_opp.total.std().round(1), len(real_opp))
 
-    def p_adv(x, n_picks):
+    # how many teams per 12-team pod reach week 15, per tournament, from bbmdb's field tables:
+    # every alive team rosters n_picks players, so alive teams = rostered slots / n_picks.
+    ut['field_alive_rate'] = np.nan
+    bb_path = os.path.join(ROOT, 'data', 'external', 'bbmdb_players.json')
+    if os.path.exists(bb_path):
+        bb = json.load(open(bb_path, encoding='utf-8'))['tournaments']
+        for t, g in ut.groupby('tournament'):
+            v = bb.get(t) or {}
+            if v.get('sum_rostered') and v.get('stage') == 15:
+                ut.loc[g.index, 'field_alive_rate'] = v['sum_rostered'] / g.n_picks.max() / g.t_size.iloc[0]
+    # a rate above 1/2 means week 15 is not past an elimination round for that contest (or it didn't fill)
+    ut['k_adv'] = np.where(ut.field_alive_rate.between(0.03, 0.5), np.round(12 * ut.field_alive_rate), 2).astype(int)
+
+    def p_adv(x, n_picks, k):
         r = ref[n_picks]
         F = np.searchsorted(r, x, side='left') / len(r)
-        return F ** 11 + 11 * (1 - F) * F ** 10, F
+        # P(at most k-1 of the 11 opponents score more)
+        return sum(math.comb(11, j) * (1 - F) ** j * F ** (11 - j) for j in range(k)), F
 
-    pa, F = zip(*[p_adv(x, n) for x, n in zip(ut.total, ut.n_picks)])
+    pa, F = zip(*[p_adv(x, n, k) for x, n, k in zip(ut.total, ut.n_picks, ut.k_adv)])
     ut['p_adv_est'] = pa
     ut['field_pctile'] = F
+    print('advancing per pod (from bbmdb):', ut.groupby('k_adv').tournament.nunique().to_dict(), 'tournaments')
     ut.to_parquet(os.path.join(PROC, 'ud_teams.parquet'), index=False)
     pd.DataFrame(prow).to_parquet(os.path.join(PROC, 'ud_picks.parquet'), index=False)
     np.save(os.path.join(PROC, 'ud_ref_18.npy'), ref.get(18, np.array([])))

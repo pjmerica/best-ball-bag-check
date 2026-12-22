@@ -179,6 +179,7 @@
 <section class="tab" id="tab-w15">
   <h2>Week 15 (round 2)</h2>
   <div class="warn-box" id="w15-warn"></div>
+  <div class="ok-box" id="w15-ud"></div>
   <div class="tiles" id="tiles-w15"></div>
   <div class="grid2">
     <div class="card">
@@ -250,18 +251,36 @@
 <!-- ============================================================ UNDERDOG -->
 <section class="tab" id="tab-ud">
   <h2>Underdog</h2>
-  <p class="lead">The Underdog exposure exports have your rosters but not your pods, so their advance chances are <b>estimates</b>. Each team's weeks 1-14 score is compared with stand-in opponents: the field teams from your DraftKings pods, re-scored with Underdog rules. The 11 Underdog drafts in the milly export do include full pods; those are settled exactly below.</p>
+  <p class="lead" id="ud-lead"></p>
   <div class="tiles" id="tiles-ud"></div>
-  <div class="card">
-    <h3>Underdog pods with full boards (milly export)</h3>
-    <p class="cap" id="cap-udpods"></p>
-    <div id="tb-udpods"></div>
-    <div id="ud-pod-detail"></div>
+  <div class="card" id="card-udw15">
+    <h3>Your week 15 pods (real, from bbmdb)</h3>
+    <p class="cap" id="cap-udw15"></p>
+    <div class="controls" id="udw15-ctl"></div>
+    <div id="tb-udw15"></div>
+    <div id="udw15-pod"></div>
+  </div>
+  <div class="grid2">
+    <div class="card" id="card-udr1">
+      <h3>Reaching week 15: real vs the estimate and the field</h3>
+      <p class="cap" id="cap-udr1"></p>
+      <div class="legend" id="lg-udcal"></div>
+      <div class="chart" id="ch-udcal"></div>
+      <div id="tb-udt"></div>
+    </div>
+    <div class="card" id="card-udexp">
+      <h3>Week 15: your players vs your pod opponents</h3>
+      <p class="cap" id="cap-udexp"></p>
+      <div class="controls" id="udexp-ctl"></div>
+      <div id="tb-udexp"></div>
+    </div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h3>Estimated advances by tournament</h3>
-      <div id="tb-udt"></div>
+      <h3>Players on your exported Underdog teams</h3>
+      <p class="cap" id="cap-udpl"></p>
+      <div class="controls" id="udpl-ctl"></div>
+      <div id="tb-udpl"></div>
     </div>
     <div class="card">
       <h3>bbmdb: Underdog field, week 15 round</h3>
@@ -271,7 +290,14 @@
     </div>
   </div>
   <div class="card">
-    <h3>Every Underdog team (estimated)</h3>
+    <h3>Underdog pods with full boards (milly export)</h3>
+    <p class="cap" id="cap-udpods"></p>
+    <div id="tb-udpods"></div>
+    <div id="ud-pod-detail"></div>
+  </div>
+  <div class="card">
+    <h3>Every exported Underdog team</h3>
+    <p class="cap" id="cap-udteams"></p>
     <div id="tb-udteams"></div>
   </div>
 </section>
@@ -289,7 +315,8 @@
       <li><b>2026 stats and schedule:</b> nflverse player stats by week and the nflverse schedule.</li>
       <li><b>History for the expectation:</b> 2020-2025 closing best-ball ADP (FantasyPros consensus, the last snapshot by Sep 7) with each player's real weekly stats (FF Starters data).</li>
       <li><b>Underdog:</b> the exposure exports of 2026-09-09 (2026 Season slate, 288 teams) and 2026-08-21 (pre-NFL-draft slate, 74 teams), plus the 11 Underdog drafts with full boards in the 2026-11-18 milly export.</li>
-      <li><b>bbmdb.com:</b> its public Players table (one request per tournament, no user information sent). It covers Underdog only and shows each tournament's current round.</li>
+      <li><b>bbmdb.com:</b> its public Players table (one request per tournament, no username), and your own portfolio by your Underdog username: every team still alive in week 15, bbmdb's advance chance and expected payout for it, your exposure against your week-15 opponents, and every week-15 pod with each team's roster. bbmdb covers Underdog only and shows each tournament's current round. Opponents are shown here without their usernames.</li>
+      <li><b>Underdog round 1, real:</b> every team bbmdb lists in week 15 advanced. Each one is matched to an exported roster by its players (85% or more the same), so exported teams in tournaments bbmdb tracks for you are marked advanced or out. Alive teams with no exported roster are from slates the exposure exports don't cover (the Superflex contests).</li>
     </ul>
   </div>
   <div class="card">
@@ -305,6 +332,7 @@
       <dt>Lift</dt><dd>Your advance rate on teams with the player minus your rate on teams without him.</dd>
       <dt>Builds</dt><dd>From each team's picks ordered by ADP (opponents' pick numbers aren't in the export): RBs in its first six = 0 Zero RB, 1 Hero RB, 2, 3+ Robust RB. Early QB = a QB with ADP 60 or better. Early TE = a TE among its first four.</dd>
       <dt>Stack</dt><dd>The team's highest-ADP QB plus WR/TE from the same NFL team.</dd>
+      <dt>Underdog week 15 (bbmdb)</dt><dd>Points are Underdog's live week-15 points. "Adv %" is bbmdb's simulated chance that the team advances from its pod; "Exp pts" its expected final week-15 score; "EV" its expected payout; "Behind" points behind the advancing line: for a team in an advancing spot it is negative, its lead over the first team out. Advancing spots per pod are inferred from the pod's advance chances, which add up to the number of spots.</dd>
       <dt>Week 15 chance</dt><dd>Share of the other advancers from your pods that your week 15 score beats, raised to the 11th power (beat all 11 others). Players in the pending game are counted at their ADP expectation for the week.</dd>
     </dl>
   </div>

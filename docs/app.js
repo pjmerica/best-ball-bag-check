@@ -411,7 +411,8 @@ TABS.overview = () => {
     ['Advances above expectation', sgn(h.adv_over_exp), `${h.my_adv} actual vs ${f1(h.exp_adv)} expected`],
     ['Avg points, weeks 1-14', f0(h.my_pts), `field ${f0(h.field_pts)} · expected ${f0(h.my_exp)}`],
     ['Week 15: expected pod wins', f1(h.exp_w15_wins), `of ${h.my_adv} advancers · top 2: ${f1(h.exp_w15_top2)}`],
-    ['Underdog (estimated)', pct(h.ud_est_rate), `${f1(h.ud_est_adv)} of ${h.ud_teams} teams`],
+    h.ud_known ? ['Underdog: reached week 15', pct(h.ud_known_rate), `${h.ud_known_adv} of ${h.ud_known} exported teams · field ${pct(h.ud_base_rate)}`]
+      : ['Underdog (estimated)', pct(h.ud_est_rate), `${f1(h.ud_est_adv)} of ${h.ud_teams} teams`],
     ['Entry fees (known)', money(h.fees), `${h.fees_known} of ${h.n_my} DraftKings teams`],
   ];
   const T = $('tiles');
@@ -667,9 +668,16 @@ TABS.w15 = () => {
   const h = D.head, w = D.w15;
   const C = { me: cssVar('--s1'), field: cssVar('--s2') };
   $('w15-warn').replaceChildren(
-    el('b', { text: 'Real week 15 pods are not public. ' }),
+    el('b', { text: 'Real DraftKings week 15 pods are not public. ' }),
     `DraftKings shows round 2 groups only inside your account, and neither the exports nor public sites carry them. Below, each advancing team is compared with the ${w.n_field_adv + h.my_adv} advancers from your own pods, a sample of the same week 15 field. ` +
     (w.pending.length ? `Stats run through Sunday; ${w.pending.join(' and ')} play Monday night, so their players count at their ADP expectation for now.` : 'Week 15 is complete.'));
+  const udBox = $('w15-ud');
+  if (h.ud_alive) {
+    udBox.style.display = '';
+    udBox.replaceChildren(el('b', { text: 'Underdog week 15 pods are real. ' }),
+      `bbmdb has every Underdog pod: ${h.ud_alive} of your teams are alive, ${h.ud_now} hold an advancing spot right now, and bbmdb expects ${f1(h.ud_w15_exp)} to advance (expected payout ${money(h.ud_ev)}). `,
+      el('a', { href: '#ud', text: 'Open them on the Underdog tab', onclick: (e) => { e.preventDefault(); activate('ud'); } }), '.');
+  } else udBox.style.display = 'none';
   const tiles = [
     ['Teams alive in week 15', String(h.my_adv), `${pct(h.my_rate)} of ${h.n_my}`],
     ['Expected pod wins', f1(h.exp_w15_wins), '12-team pods, 1 advances'],
@@ -866,25 +874,63 @@ TABS.pods = () => {
 
 // ------------------------------------------------------------------ UNDERDOG
 TABS.ud = () => {
-  const h = D.head, U = D.ud;
-  const tiles = [
-    ['Underdog teams (exposure exports)', String(h.ud_teams), '2026 Season + pre-NFL-draft slates'],
-    ['Estimated advance rate', pct(h.ud_est_rate), `${f1(h.ud_est_adv)} estimated advances`],
-    ['Full-board UD pods', String(h.ud_pods), `${h.ud_pod_adv} of your teams advanced`],
-  ];
-  $('tiles-ud').replaceChildren(...tiles.map(([l, v, d]) => el('div', { cls: 'tile' }, [el('div', { cls: 'label', text: l }), el('div', { cls: 'value', text: v }), el('div', { cls: 'delta', text: d })])));
-  $('cap-udpods').textContent = `Scoring checked against Underdog's own totals through week 10: ${D.meta.ud_check} match to the cent (one Field General team is missing a pick in the export). Superflex lineup: QB, 2 RB, 2 WR, TE, FLEX, SUPERFLEX. Click a pod for its board.`;
-  const podRows = U.pods.map((p) => { const me = p.teams.find((t) => t.me); return { id: p.id, contest: p.contest, fmt: p.fmt, date: p.date, rank: me.rank, tot: me.tot, adv: me.adv, w15: me.w15, cut: p.teams.find((t) => t.rank === 2).tot, p }; });
-  table('tb-udpods', {
-    rows: podRows, sort: 'date', desc: false, onRow: (r) => drawUdPod(r.p),
-    cols: [{ k: 'contest', label: 'Contest' }, { k: 'fmt', label: 'Format' }, { k: 'date', label: 'Drafted' }, { k: 'tot', label: 'Your pts 1-14', num: true, fmt: f1 },
-      { k: 'cut', label: '2nd place', num: true, fmt: f1 }, { k: 'rank', label: 'Rank', num: true }, { k: 'adv', label: 'Result', fmt: advCell }, { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
-  });
+  const h = D.head, U = D.ud, R = U.real;
+  const C = { me: cssVar('--s1'), field: cssVar('--s2'), exp: cssVar('--s3') };
+  const tile = ([l, v, d]) => el('div', { cls: 'tile' }, [el('div', { cls: 'label', text: l }), el('div', { cls: 'value', text: v }), el('div', { cls: 'delta', text: d })]);
+  if (R) {
+    $('ud-lead').textContent = `Real Underdog results from bbmdb.com (fetched ${R.fetched.replace('T', ' ').replace('Z', ' UTC')}): your ${h.ud_alive} teams still alive in the week 15 round, with their real pods, plus the round 1 result for every exported team. Underdog doesn't show pods in its exports, so before this the page could only estimate them.`;
+    $('tiles-ud').replaceChildren(...[
+      ['Alive in week 15', String(h.ud_alive), `${h.ud_alive - h.ud_alive_not_export} in your exposure exports, ${h.ud_alive_not_export} from other slates`],
+      ['Reached week 15 (exported teams)', pct(h.ud_known_rate), `${h.ud_known_adv} of ${h.ud_known} · field in the same tournaments ${pct(h.ud_base_rate)}`],
+      ['Above the field', sgn(h.ud_base_adv - h.ud_base_exp), `${h.ud_base_adv} vs ${f1(h.ud_base_exp)} at the field's rate`],
+      ['Advancing right now (wk 15)', String(h.ud_now), `of ${h.ud_alive} · bbmdb expects ${f1(h.ud_w15_exp)}`],
+      ['Week 15 expected payout', money(h.ud_ev), `bbmdb EV, summed over alive teams`],
+      ['Full-board UD pods', String(h.ud_pods), `${h.ud_pod_adv} of your teams advanced`],
+    ].map(tile));
+    drawUdW15(R);
+    // round 1 calibration
+    const cb = R.calib.filter((c) => c.n >= 5);
+    legend('lg-udcal', [{ name: 'Estimate said', color: C.exp }, { name: 'Actually advanced', color: C.me }]);
+    hbars('ch-udcal', {
+      cats: cb.map((c) => `est ${c.b.replace(/[[\])]/g, '').split(', ').map((x) => Math.round(100 * x)).join('-')}% (${c.n})`), labelW: 130,
+      series: [{ name: 'Estimate said', color: C.exp, values: cb.map((c) => 100 * c.est) }, { name: 'Actually advanced', color: C.me, values: cb.map((c) => 100 * c.real) }],
+      fmt: (v) => pct(v), tickFmt: (v) => v + '%',
+    });
+    $('cap-udr1').textContent = `Your ${h.ud_known} exported teams, grouped by the estimate made before bbmdb's results: each team's weeks 1-14 score against stand-in opponents, with the number advancing per pod taken from bbmdb (it varies from 2 to 4 of 12). ` +
+      `"Field %" is the share of all entries in the tournament that reached week 15.`;
+  } else {
+    $('ud-lead').textContent = 'The Underdog exports have your rosters but not your pods, so advance chances here are estimates.';
+    $('tiles-ud').replaceChildren(...[
+      ['Underdog teams (exposure exports)', String(h.ud_teams), '2026 Season + pre-NFL-draft slates'],
+      ['Estimated advance rate', pct(h.ud_est_rate), `${f1(h.ud_est_adv)} estimated advances`],
+      ['Full-board UD pods', String(h.ud_pods), `${h.ud_pod_adv} of your teams advanced`],
+    ].map(tile));
+    ['card-udw15', 'card-udexp'].forEach((id) => { $(id).style.display = 'none'; });
+  }
   table('tb-udt', {
-    rows: U.by_tournament, sort: 'n', maxH: 420,
-    cols: [{ k: 'tournament', label: 'Tournament' }, { k: 'slate', label: 'Slate' }, { k: 'n', label: 'Teams', num: true }, { k: 'fee', label: 'Fee', num: true, fmt: money },
-      { k: 'pts', label: 'Avg pts', num: true, fmt: f0 }, { k: 'est', label: 'Est. advances', num: true, fmt: f1 }],
+    rows: U.by_tournament.map((x) => Object.assign({ rate: x.known ? 100 * x.adv / x.known : null }, x)), sort: 'n', maxH: 360,
+    cols: [{ k: 'tournament', label: 'Tournament' }, { k: 'n', label: 'Teams', num: true }, { k: 'fee', label: 'Fee', num: true, fmt: money },
+      { k: 'k', label: 'Adv / 12', num: true, title: 'Teams per 12-team pod that reach week 15 (from bbmdb)' },
+      { k: 'adv', label: 'Reached', num: true }, { k: 'rate', label: 'Your %', num: true, fmt: (v) => pct(v) }, { k: 'base', label: 'Field %', num: true, fmt: (v) => pct(v) },
+      { k: 'est', label: 'Estimate', num: true, fmt: f1 }],
   });
+  // players on exported teams
+  let posF = 'All';
+  const inp = searchBox('udpl-ctl', 'Search players', () => drawPl(), [posSelect((e) => { posF = e.target.value; drawPl(); })]);
+  $('cap-udpl').textContent = R
+    ? `Your ${h.ud_teams} exported teams. "Adv %" is the real round 1 rate of your teams with the player (${h.ud_known} teams with a known result; your overall rate ${pct(h.ud_known_rate)}); "Lift" is that minus your rate without him.`
+    : 'Your exported Underdog teams.';
+  const drawPl = () => {
+    const q = norm(inp.value);
+    table('tb-udpl', {
+      rows: U.players.filter((p) => (posF === 'All' || p.pos === posF) && (!q || norm(p.name).includes(q))), sort: 'n', maxH: 420,
+      cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' }, { k: 'n', label: 'Teams', num: true },
+        { k: 'exp', label: 'UD %', num: true, fmt: (v) => pct(v) }, { k: 'dk_exp', label: 'DK %', num: true, fmt: (v) => pct(v) },
+        { k: 'n_adv', label: 'Advanced', num: true }, { k: 'rate', label: 'Adv %', num: true, fmt: (v) => pct(v) },
+        { k: 'lift', label: 'Lift', num: true, fmt: (v) => signCell(v) }, { k: 'est', label: 'Est. %', num: true, fmt: (v) => pct(v) }],
+    });
+  };
+  drawPl();
   const bs = $('bb-select');
   const names = Object.keys(D.bbmdb);
   if (!bs.options.length) bs.replaceChildren(...names.map((n) => el('option', { value: n, text: `${n} (round ${D.bbmdb[n].stage})` })));
@@ -901,13 +947,104 @@ TABS.ud = () => {
   };
   bs.onchange = drawBB;
   drawBB();
+  const chk = R ? R.pod_check.filter((x) => x.tracked) : [];
+  const agree = chk.filter((x) => x.mine_adv === x.bbmdb_adv).length;
+  $('cap-udpods').textContent = `Scoring checked against Underdog's own totals through week 10: ${D.meta.ud_check} match to the cent (one Field General team is missing a pick in the export).` +
+    (chk.length ? ` bbmdb agrees with the settlement for ${agree} of ${chk.length}.` : '') + ' Superflex lineup: QB, 2 RB, 2 WR, TE, FLEX, SUPERFLEX. Click a pod for its board.';
+  const podRows = U.pods.map((p) => {
+    const me = p.teams.find((t) => t.me);
+    const c = chk.find((x) => x.pod === p.id);
+    return { id: p.id, contest: p.contest, fmt: p.fmt, date: p.date, rank: me.rank, tot: me.tot, adv: me.adv, w15: me.w15, cut: p.teams.find((t) => t.rank === 2).tot,
+      bb: c ? (c.bbmdb_adv ? 'alive' : 'not listed') : '–', p };
+  });
+  table('tb-udpods', {
+    rows: podRows, sort: 'date', desc: false, onRow: (r) => drawUdPod(r.p),
+    cols: [{ k: 'contest', label: 'Contest' }, { k: 'fmt', label: 'Format' }, { k: 'date', label: 'Drafted' }, { k: 'tot', label: 'Your pts 1-14', num: true, fmt: f1 },
+      { k: 'cut', label: '2nd place', num: true, fmt: f1 }, { k: 'rank', label: 'Rank', num: true }, { k: 'adv', label: 'Result', fmt: advCell },
+      { k: 'bb', label: 'On bbmdb wk 15' }, { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
+  });
+  $('cap-udteams').textContent = R
+    ? '"Result" is real (bbmdb) where bbmdb tracks the tournament for you. "Est. adv %" is the page\'s earlier estimate. Click an advanced team to open its week 15 pod.'
+    : '"Est. adv %" is estimated against stand-in opponents.';
   table('tb-udteams', {
-    rows: U.teams, sort: 'est', maxH: 460,
+    rows: U.teams, sort: 'tot', maxH: 460,
+    onRow: R ? (r) => { if (isNum(r.alive)) { openUdW15(R, r.alive); const cw = $('card-udw15'); if (cw.scrollIntoView) cw.scrollIntoView({ behavior: 'smooth' }); } } : null,
     cols: [{ k: 'tournament', label: 'Tournament' }, { k: 'slate', label: 'Slate' }, { k: 'date', label: 'Drafted' }, { k: 'fee', label: 'Fee', num: true, fmt: money },
       { k: 'seat', label: 'Seat', num: true }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'pctile', label: 'Beats % of field', num: true, fmt: (v) => pct(v, 0) },
+      { k: 'adv', label: 'Result', fmt: (v) => (v == null ? '–' : advCell(v)), sortVal: (r) => (r.adv == null ? null : +r.adv) },
       { k: 'est', label: 'Est. adv %', num: true, fmt: (v) => pct(v) }, { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
   });
 };
+
+function drawUdW15(R) {
+  const h = D.head;
+  $('cap-udw15').textContent = `${h.ud_alive} teams in ${new Set(R.teams.map((t) => t.t)).size} tournaments. "Adv %" is bbmdb's chance the team wins an advancing spot in its pod, "EV" its expected payout, "Behind" ` +
+    'its points behind the advancing line (negative = its lead over the first team out). Points are live; Monday night is still to play. Click a row for the pod.';
+  let mode = 'all';
+  const inp = searchBox('udw15-ctl', 'Search tournament or player', () => draw(), [
+    el('select', { 'aria-label': 'Filter', onchange: (e) => { mode = e.target.value; draw(); } },
+      [['all', 'All alive teams'], ['now', 'Advancing right now'], ['out', 'Not advancing right now']].map(([v, t]) => el('option', { value: v, text: t }))),
+  ]);
+  const rows = R.teams.map((t, i) => Object.assign({ i, place: t.rank ? `${t.rank} of ${t.size}` : '–', spots: t.slots }, t));
+  const draw = () => {
+    const q = norm(inp.value);
+    const hit = (t) => !q || norm(t.t).includes(q) || (isNum(t.pod) && R.pods[t.pod].cards.some((c) => c.me && c.p.some((p) => norm(p[0]).includes(q))));
+    table('tb-udw15', {
+      rows: rows.filter((t) => hit(t) && (mode === 'all' || (mode === 'now') === t.now)), sort: 'adv', maxH: 460, onRow: (r) => openUdW15(R, r.i),
+      cols: [{ k: 't', label: 'Tournament' }, { k: 'd', label: 'Drafted' }, { k: 'pts', label: 'Wk 15 pts', num: true, fmt: f1 },
+        { k: 'place', label: 'Place', sortVal: (r) => r.rank }, { k: 'spots', label: 'Spots', num: true, title: 'Advancing spots in the pod (inferred)' },
+        { k: 'now', label: 'Now', fmt: (v) => el('span', { cls: v ? 'adv-yes' : 'adv-no', text: v ? '✓ in' : '✗ out' }), sortVal: (r) => +r.now },
+        { k: 'adv', label: 'Adv %', num: true, fmt: (v) => pct(v, 0) }, { k: 'exp', label: 'Exp pts', num: true, fmt: f1 },
+        { k: 'ev', label: 'EV', num: true, fmt: money }, { k: 'behind', label: 'Behind', num: true, fmt: (v) => sgn(v, 1) },
+        { k: 'in_export', label: 'In export', fmt: (v) => (v ? 'yes' : 'no') }],
+    });
+  };
+  draw();
+  // exposure vs opponents
+  const ex = R.exposures;
+  $('cap-udexp').textContent = `Across your ${ex.total} alive teams and the ${ex.opp} opponent teams in their pods (bbmdb). "Your %" and "Opp %" are shares of those teams; "Adv now" is how many of your teams with him are in an advancing spot right now.`;
+  let posF = 'All';
+  const inp2 = searchBox('udexp-ctl', 'Search players', () => drawEx(), [posSelect((e) => { posF = e.target.value; drawEx(); })]);
+  const drawEx = () => {
+    const q = norm(inp2.value);
+    table('tb-udexp', {
+      rows: ex.rows.filter((x) => (posF === 'All' || x.pos === posF) && (!q || norm(x.name).includes(q))).map((x) => Object.assign({ edge: x.pct - x.opp_pct }, x)),
+      sort: 'n', maxH: 420,
+      cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' }, { k: 'n', label: 'Your teams', num: true },
+        { k: 'pct', label: 'Your %', num: true, fmt: (v) => pct(v) }, { k: 'opp_pct', label: 'Opp %', num: true, fmt: (v) => pct(v) },
+        { k: 'edge', label: 'You − opp', num: true, fmt: (v) => signCell(v) }, { k: 'adv', label: 'Adv now', num: true },
+        { k: 'adv_pct', label: 'Adv now %', num: true, fmt: (v) => pct(v, 0) }],
+    });
+  };
+  drawEx();
+}
+
+function openUdW15(R, i) {
+  const t = R.teams[i];
+  const box = $('udw15-pod');
+  box.replaceChildren();
+  if (!isNum(t.pod)) { box.append(el('p', { cls: 'cap', text: 'No pod data for this team.' })); return; }
+  const pod = R.pods[t.pod];
+  box.append(el('h3', { text: `${t.t} · drafted ${t.d} · week 15 pod (${t.size} teams, ${t.slots} advancing)`, style: 'margin-top:14px' }));
+  const grid = el('div', { cls: 'pod-grid' });
+  pod.cards.forEach((c, k) => {
+    const card = el('div', { cls: 'pod-card' + (c.sel ? ' me' : c.me ? ' mine' : '') + (k < t.slots ? ' adv' : '') });
+    card.append(el('div', { cls: 'pod-head' }, [
+      el('b', { text: `${k + 1}. ${c.sel ? 'You' : c.me ? 'You (another team)' : c.label}` }),
+      el('span', { text: `${f1(c.pts)} pts · exp ${f1(c.exp)} · ${pct(c.adv, 0)}` }),
+    ]));
+    const ul = el('ul', { cls: 'pod-roster' });
+    for (const [name, pos, pts, used, out, st] of c.p) {
+      const li = el('li', { cls: (used ? 'used' : '') + (out ? ' out' : '') + (st !== 'final' && st !== 'nogame' ? ' pending' : '') });
+      li.append(el('span', { text: `${name}${pos ? ' ' + pos : ''}` }), el('span', { cls: 'num', text: st === 'nogame' ? '–' : f1(pts), title: st === 'final' ? 'final' : st === 'nogame' ? 'no game' : `to play: ${st}` }));
+      ul.append(li);
+    }
+    card.append(ul);
+    grid.append(card);
+  });
+  box.append(grid, el('p', { cls: 'cap', text: 'Bold = counted in the best-ball lineup now. Dimmed = no game this week. Underlined = game still to play. Cards are in order of points now; shaded cards hold an advancing spot.' }));
+}
+
 function drawUdPod(p) {
   const box = $('ud-pod-detail');
   box.replaceChildren(el('h3', { text: `${p.contest} · ${p.date} · ${p.fmt}`, style: 'margin-top:14px' }));
@@ -937,6 +1074,7 @@ TABS.method = () => {
   $('method-checks').replaceChildren(
     el('div', { cls: 'ok-box' }, [el('b', { text: 'Scoring check, DraftKings: ' }), `week 1 best-ball points recomputed from nflverse match DraftKings' own week 1 score for ${pct(m.week1_check)} of all ${h.n_my + h.n_field} teams, to the cent. That checks the scoring rules, the lineup and every player-name match.`]),
     el('div', { cls: 'ok-box' }, [el('b', { text: 'Scoring check, Underdog: ' }), `cumulative points through week 10 match Underdog's totals for ${m.ud_check} of the full-board Underdog teams (the miss has a pick missing from the export). The stand-in field used for Underdog estimates averages the same as the real opponents in your Underdog pods.`]),
+    ...(h.ud_known ? [el('div', { cls: h.ud_known_est > 0 ? 'ok-box' : 'warn-box' }, [el('b', { text: 'Underdog estimate vs bbmdb: ' }), `with the number advancing per pod taken from bbmdb (2 to 4 of 12 depending on the tournament), the estimate expected ${f1(h.ud_known_est)} of your ${h.ud_known} exported teams to reach week 15; ${h.ud_known_adv} did. The Underdog tab shows the real results.`])] : []),
     el('div', { cls: 'warn-box' }, [el('b', { text: 'Expectation model: ' }), `across the ${h.n_my + h.n_field - h.n_empty} completed teams in your pods it ranks teams better than chance (AUC ${h.auc}) but is over-confident: a calibration slope of ${h.cal_slope} means real differences between teams were about ${Math.round(h.cal_slope * 100)}% as large as the model predicted. Brier score ${h.brier} vs ${h.brier_base} for a flat 16.7%. That's why the calibrated rate is shown beside it.`]),
   );
 };

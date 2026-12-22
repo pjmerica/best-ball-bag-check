@@ -2,7 +2,7 @@
 
     py build/run_all.py                 # full rebuild
     py build/run_all.py --no-download   # use the nflverse files already in data/nflverse
-    py build/run_all.py --no-bbmdb      # skip the bbmdb.com fetch (keeps the last copy)
+    py build/run_all.py --no-bbmdb      # skip the bbmdb.com fetch (keeps the last copy; ~10 min for all pods)
     py build/run_all.py --copy-downloads  # first copy new milly / roster exports from Downloads
 
 Writes docs/data/site.json. Commit and push docs/ afterwards.
@@ -24,7 +24,7 @@ SOURCES = {
         f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{SEASON}.csv',
     'games.csv': 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
 }
-STEPS = ['load_dk', 'history', 'enrich_dk', 'score_dk', 'sim', 'ud', 'fetch_bbmdb', 'analyze']
+STEPS = ['load_dk', 'history', 'enrich_dk', 'score_dk', 'sim', 'ud', 'fetch_bbmdb', 'ud_bbmdb', 'analyze']
 
 
 def download():

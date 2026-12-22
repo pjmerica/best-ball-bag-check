@@ -19,7 +19,7 @@ Live site: https://pjmerica.github.io/best-ball-bag-check/
 | Week 15 | Advancing teams scored against the other advancers from the same pods (real week-15 pods aren't public) |
 | Exposures | DraftKings, Underdog or both, against the field |
 | My teams & pods | Every DraftKings team. Click to open its pod: standings, anonymous opponents, week-by-week lineups |
-| Underdog | 11 full-board Underdog pods settled exactly. 362 exposure-export teams estimated. bbmdb.com week-15 field tables |
+| Underdog | Your real week-15 pods from bbmdb.com (every team alive, every pod's rosters), real round-1 results for exported teams, the 11 full-board pods settled exactly, week-15 exposure vs your pod opponents |
 | Method | How everything is computed, a glossary, and limits |
 
 ## Rebuilding
@@ -33,7 +33,7 @@ The run downloads the latest nflverse weekly stats and schedule, runs every buil
 | Flag | Effect |
 |------|--------|
 | `--copy-downloads` | Copies new `milly_portfolio*.json` and `dk_bb_my_rosters_*.csv` files from Downloads first |
-| `--no-bbmdb` | Keeps the last bbmdb copy |
+| `--no-bbmdb` | Keeps the last bbmdb copy (the bbmdb fetch takes 30-45 minutes: one request per week-15 pod, about 20 s each) |
 | `--no-download` | Keeps the current nflverse files |
 
 The simulation (`build/sim.py`) takes about 7 minutes at 2,000 seasons. Set `N_SIMS` for a quicker or larger run.
@@ -51,7 +51,8 @@ None of these are committed: `data/` is gitignored.
 | `data/nflverse/` | nflverse `stats_player_week_2026.csv` and nfldata `games.csv` (byes) |
 | `../FF Starters/data/` | 2020-2025 closing ADP and weekly stats, from the separate FF Starters project; this is the history the simulation draws from |
 | `data/external/bbmdb_players.json` | bbmdb.com player tables (Underdog only), fetched by `build/fetch_bbmdb.py` |
+| `data/external/bbmdb_portfolio.json` | The owner's bbmdb portfolio by username: alive teams, exposures, every week-15 pod as bbmdb sends it (other users' names included, so never published) |
 
 ## Privacy
 
-The raw exports contain other users' DraftKings and Underdog names and the owner's user keys. The build replaces every opponent with an anonymous id (`P001-01`, …). Only `docs/` is published, and none of the export's user names or keys appear in it.
+The raw exports contain other users' DraftKings and Underdog names and the owner's user keys. The build replaces every opponent with an anonymous id (`P001-01`, …), and drops the usernames in bbmdb's pods (opponents show as "Opponent 1" …). Only `docs/` is published, and none of the export's user names or keys appear in it.

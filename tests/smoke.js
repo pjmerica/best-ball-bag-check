@@ -105,7 +105,7 @@ vm.createContext(ctx);
 const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
 
 (async () => {
-  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawUdPod, rendered };', ctx, { filename: 'app.js' }); }
+  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawUdPod, openUdW15, rendered };', ctx, { filename: 'app.js' }); }
   catch (e) { errors.push('load: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   await new Promise((r) => setImmediate(r));
   await new Promise((r) => setImmediate(r));
@@ -131,6 +131,16 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
     for (const b of segExp.children) run('exposure mode ' + b.dataset.v, () => b.click());
     run('all DK pods', () => { for (const p of data.pods) T.openPod(p.id); });
     run('all UD pods', () => { for (const p of data.ud.pods) T.drawUdPod(p); });
+    if (data.ud.real) {
+      run('all UD week 15 pods', () => { data.ud.real.teams.forEach((t, i) => T.openUdW15(data.ud.real, i)); });
+      const box = byId['udw15-pod'];
+      if (data.ud.real.teams.some((t) => t.pod != null) && box && box.all().length < 20) errors.push('UD week 15 pod rendered almost nothing');
+      // every pod must have exactly one selected card and no usernames
+      data.ud.real.pods.forEach((p, i) => {
+        if (p.cards.filter((c) => c.sel).length !== 1) errors.push(`UD pod ${i}: ${p.cards.filter((c) => c.sel).length} selected cards`);
+        for (const c of p.cards) if (Object.keys(c).some((k) => k === 'user')) errors.push(`UD pod ${i}: a card carries a username`);
+      });
+    }
   } else errors.push('app did not expose its functions');
   console.log(JSON.stringify({ errors, counts }, null, 1));
   if (errors.length) { console.error('SMOKE TEST FAILED'); process.exit(1); }

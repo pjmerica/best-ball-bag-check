@@ -180,6 +180,19 @@ def main():
     lab = me[me.contest.fillna('').str.contains('not in roster export') | me.contest.isna()].copy()
     tk_r2 = dict(zip(r2.team_id, r2.tk))
     lab['tk_new'] = lab.tk_hist.fillna(lab.team_id.map(tk_r2))
+    # a lineup whose week-1 row tied with another of yours stays unlabelled; by elimination, when the week-1 rows of
+    # exactly one tournament outnumber the lineups labelled with it by the number still unlabelled (P464-10: Millionaire)
+    w1n = r1[r1.week == 1].tk.value_counts()
+    lab_tk = me.set_index('team_id').tk.copy()
+    lab_tk.update(lab.set_index('team_id').tk_new.dropna())
+    left = lab[lab.tk_new.isna()]
+    gap = w1n - lab_tk.value_counts().reindex(w1n.index).fillna(0)
+    gap = gap[gap > 0]
+    if len(left) and len(gap) == 1 and gap.iat[0] == len(left):
+        lab.loc[left.index, 'tk_new'] = gap.index[0]
+        print(f'labelled by elimination (week-1 rows per tournament): {left.team_id.tolist()} -> {gap.index[0]}')
+    elif len(left):
+        print(f'still unlabelled: {left.team_id.tolist()}; week-1 rows over labelled lineups: {gap.to_dict()}')
     known = pods.dropna(subset=['contest']).copy()
     known = known[~known.contest.str.contains('not in roster export')]
     known['tk'] = known.contest.map(tkey)

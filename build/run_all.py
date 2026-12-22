@@ -24,13 +24,19 @@ SOURCES = {
         f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{SEASON}.csv',
     'games.csv': 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
 }
+# finished seasons (the Seasons tab and hall of fame score their finalists): downloaded once
+PAST = {f'stats_player_week_{y}.csv':
+        f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{y}.csv'
+        for y in (2024, 2025)}
 STEPS = ['milly_store', 'load_dk', 'history', 'enrich_dk', 'score_dk', 'dk_history', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb',
-         'dk_w15', 'sweat', 'analyze', 'season', 'week15', 'teams']
+         'dk_w15', 'sweat', 'analyze', 'season', 'week15', 'teams', 'seasons']
 
 
 def download():
     os.makedirs(NFLVERSE, exist_ok=True)
-    for name, url in SOURCES.items():
+    todo = dict(SOURCES)
+    todo.update({n: u for n, u in PAST.items() if not os.path.exists(os.path.join(NFLVERSE, n))})
+    for name, url in todo.items():
         req = urllib.request.Request(url, headers={'User-Agent': UA})
         with urllib.request.urlopen(req, timeout=120) as r:
             data = r.read()
@@ -59,6 +65,14 @@ def copy_downloads():
         import time
         day = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(src)))
         dst = os.path.join(RAW, 'dk_entry_history', f'draftkings-contest-entry-history_{day}.csv')
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+            shutil.copy2(src, dst)
+            n += 1
+            print('copied', os.path.basename(dst))
+    # DraftKings contest standings exports (a contest's page > Export Lineups): the finals' rosters for the hall of fame
+    for src in glob.glob(os.path.join(DOWNLOADS, 'contest-standings-*.csv')):
+        dst = os.path.join(RAW, 'dk_standings', os.path.basename(src))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
             shutil.copy2(src, dst)

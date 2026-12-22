@@ -1,6 +1,30 @@
 # Changelog
 
-## 2026-12-22
+## 2026-12-22 (afternoon)
+
+- **Seasons 2024-26 tab** (`build/seasons.py`, `docs/seasons.js`, `docs/data/seasons.json`): every NFL best-ball season in
+  DraftKings' entry history, side by side. For each season:
+  - teams drafted and how many reached week 15: 2024 216 → 22 (10.2%), 2025 377 → 88 (23.3%), 2026 483 → 137 (28.4%),
+    against 2 in 12 at equal odds;
+  - fees, cash and net;
+  - round 2, round 3 and the final (group wins, tickets, average place and points);
+  - the average weekly place in the pod, week by week;
+  - every tournament;
+  - the January playoff best-ball contests, kept separate.
+- **Hall of fame tab**: every lineup that reached a week-17 final, with its winnings. Three so far, all 2025:
+  - $15M Millionaire 2 of 2: 156th of 1,021, $5,000;
+  - $15M Millionaire 1 of 2: 958th of 1,021, $1,000;
+  - $25K Tuddy XIII: 10th of 14, $400.
+
+  Each card shows the path (round 1 week by week, the round-2 and round-3 group wins, the final), weekly points and the
+  20-man roster, with the counted players in bold. The rosters come from the finals' standings exports
+  (`data/raw/dk_standings/`, private) and are scored from nflverse. Every week-17 score and every round-1 week matches
+  DraftKings to the cent. The 2026 teams still alive are listed with links to their team pages.
+- `run_all.py` downloads nflverse's 2024 and 2025 weekly stats once, and `--copy-downloads` also copies
+  `contest-standings-*.csv` exports.
+- **Fixed: one $20M Millionaire lineup (P464-10) was unlabelled.** `dk_history.py` now labels a lineup by elimination
+  when one tournament's week-1 rows outnumber its labelled lineups by exactly the unlabelled count. The Millionaire now
+  has 150 lineups, as the history's 150 week-1 entries at $25 say (was 149).
 
 - **Week 15 recorded, both sites.** New "Week 15 results" section at the top of the Week 15 tab (`build/week15.py`,
   `docs/w15_results.js`, `docs/data/week15.json`): what happened, where every DraftKings team finished in its group,

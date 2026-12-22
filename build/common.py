@@ -148,7 +148,12 @@ def ud_variant(*titles):
 
 
 def load_weekly_2026():
-    w = pd.read_csv(os.path.join(NFLVERSE, f'stats_player_week_{SEASON}.csv'), low_memory=False)
+    return load_weekly(SEASON)
+
+
+def load_weekly(season):
+    """One season's nflverse weekly stats (regular season), keyed by normalized name, with each site's points."""
+    w = pd.read_csv(os.path.join(NFLVERSE, f'stats_player_week_{season}.csv'), low_memory=False)
     w = w[w.season_type == 'REG'].copy()
     w['key'] = w.player_display_name.map(norm_name)
     # Keep every position (Travis Hunter is listed at CB), but when a name is

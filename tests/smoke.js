@@ -13,6 +13,8 @@ const udBoards = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'ud_pods.json
 const teamIds = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'team_ids.json'), 'utf8'));
 const w15Path = path.join(dir, 'data', 'week15.json');
 const week15 = fs.existsSync(w15Path) ? JSON.parse(fs.readFileSync(w15Path, 'utf8')) : null;
+const seasPath = path.join(dir, 'data', 'seasons.json');
+const seasons = fs.existsSync(seasPath) ? JSON.parse(fs.readFileSync(seasPath, 'utf8')) : null;
 
 // every id in the page must be unique (two tabs sharing one id draw into the wrong tab)
 {
@@ -113,7 +115,7 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async (u) => ({ json: async () => (String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -129,6 +131,9 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'teams.js'), 'utf8') + '\n;globalThis.__TM = { teamList, showTeam, drawDkTeam, drawUdTeam, drawIds, loadTeamIds };', ctx, { filename: 'teams.js' }); }
   catch (e) { errors.push('load teams.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (fs.existsSync(path.join(dir, 'season.js'))) { try { vm.runInContext(fs.readFileSync(path.join(dir, 'season.js'), 'utf8'), ctx, { filename: 'season.js' }); } catch (e) { errors.push('load season.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); } }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'seasons.js'), 'utf8') + '\n;globalThis.__S = { loadSeasons, fameCard, drawSeasons, drawFame };', ctx, { filename: 'seasons.js' }); }
+  catch (e) { errors.push('load seasons.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+  if (ctx.__S && seasons) await ctx.__S.loadSeasons();     // so the Seasons / Hall of fame tabs draw at once
   await new Promise((r) => setImmediate(r));
   await new Promise((r) => setImmediate(r));
   const T = ctx.__T;
@@ -221,6 +226,30 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         if (!/Week 15: (went on|out)/.test(b.textContent)) errors.push('team page has no week 15 result line');
       }
     } else if (!week15) errors.push('no week15.json');
+    // seasons and the hall of fame: every season, every finalist with its whole roster, no ids
+    if (seasons && ctx.__S) {
+      const sb = byId['seasons-body'], fb = byId['fame-body'];
+      if (!sb || !fb) errors.push('index.html lacks seasons-body / fame-body');
+      else {
+        if (sb.all().filter((n) => n.tagName === 'SVG').length < 3) errors.push('seasons tab: fewer than 3 charts');
+        if (sb.all().filter((n) => n.tagName === 'TR').length < seasons.seasons.length * 2) errors.push('seasons tab: too few table rows');
+        const cards = fb.all().filter((n) => n.matches('div.fame'));
+        if (cards.length !== seasons.fame.length) errors.push(`hall of fame: ${cards.length} cards for ${seasons.fame.length} finalists`);
+        for (const f of seasons.fame) {
+          const b = ctx.__S.fameCard(f);
+          if (f.roster && b.all().filter((n) => n.tagName === 'TR').length < f.roster.length + 1) errors.push(`hall of fame ${f.season} ${f.contest}: roster rows missing`);
+          if (f.roster && f.roster.length < 18) errors.push(`hall of fame ${f.season} ${f.contest}: only ${f.roster.length} players`);
+          if (f.path && f.path.some((p) => p.missing)) errors.push(`hall of fame ${f.season} ${f.contest}: a round not found`);
+          if (f.check_final === false) errors.push(`hall of fame ${f.season} ${f.contest}: week 17 score does not match DraftKings`);
+        }
+        const sel = sb.all().find((n) => n.tagName === 'SELECT');
+        if (sel) for (const o of sel.options) run('seasons select ' + o.value, () => { sel.value = o.value; sel.dispatch('change'); });
+      }
+      const ss = JSON.stringify(seasons);
+      if (/\d{9,}/.test(ss)) errors.push('seasons.json carries a 9+ digit number (an id?)');
+      if (/entry_key|contest_key|Entry_Key|Contest_Key|EntryName|EntryId|"user"/i.test(ss)) errors.push('seasons.json carries an id field');
+      for (const s of seasons.seasons) if (s.r2.n > s.teams || s.r3.n > s.r2.n || s.r4.n > s.r3.n) errors.push(`season ${s.season}: rounds do not narrow`);
+    } else if (!seasons) errors.push('no seasons.json');
     const dk = data.dk_w15;
     if (dk && dk.available) {
       run('all DK week 15 groups', () => dk.pods.forEach((p, i) => ctx.__DK.openDkW15(dk, i)));

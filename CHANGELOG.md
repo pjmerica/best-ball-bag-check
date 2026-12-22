@@ -1,6 +1,30 @@
 # Changelog
 
-## 2026-12-22 (evening)
+## 2026-12-22 (late evening): the owner's 2025 tracker sheet, and why teams advanced
+
+- **The owner's 2025 Best Ball Exposures Tracker** (a shared Google Sheet; Michael Dubner's template) is read by
+  `build/sheet_2025.py`. The sheet's address lives in `data/external/ud_sheet_2025/source.txt` (private), never in
+  the repo. The sheet holds no results: its place / advanced / profit columns are empty, and its 81 Underdog teams
+  were all in the exports already. Two things in it were new:
+  - **Every 2025 tournament's advancing spots** (`structures.csv`). Underdog 2025 now uses them; 2024 uses the same
+    tournament's 2025 spots. Several had been wrong: Flock Community Contests advance 1 of 12 (were assumed 2),
+    The Little Board 3 (was 2, from 2026), The Pomeranian and The Hound Dog 2 (were 4), The Mini Golden 1 (was 4).
+    Assumed spots: 103 teams → 2. Underdog expected to reach week 15: 2024 13.1 (equal odds 24.2), 2025 43.1 (40.3).
+  - **222 DraftKings 2025 rosters** (`dk_rosters.csv`; 165 complete, the rest were still drafting when the sheet was
+    last filled in, Jul 24, 2025).
+- **DraftKings 2025 with real results** (`build/dk_2025.py`, `docs/data/dk_2025.json`, Seasons tab under the
+  DraftKings tables). Each complete roster is scored with DraftKings' rules and found in the entry history by its
+  points to the cent in all 14 weeks, then week 15/16/17. 164 of 165 match (one roster scores like none of the
+  owner's lineups). One stat correction found from the rosters themselves: Caleb Williams week 6, DraftKings 0.5
+  lower than nflverse (5 rosters miss by exactly that; none of the matched ones holds him). 44 of the 164 reached
+  week 15 (26.8%; all 377 2025 entries: 23.3%). The tab shows every team (weekly place, top-2 weeks, how far it went),
+  the players on them with their real advance rate, and the builds.
+- **Why, for Underdog 2024-25: the whole field** (`fetch_ud_public.py` `:players` keys, `ud_seasons.py` `why`).
+  Every pick of all 672,672 Best Ball Mania teams per season (and all Way Too Early Wild Card teams) reduced to each
+  player's share of teams, ADP, points counted and how often teams holding him advanced; and the same by build
+  (early RBs/WRs, QB and TE counts, round of the first QB/TE). Aggregates only. On the tab, per season: the field's
+  advance rate of the players you drafted (2024 15.9% vs 16.7% for the average pick; 2025 16.7%, exactly average),
+  by band of rounds, every player with your exposure against the field's, and your builds against the field's.
 
 - **Underdog 2024 and 2025 on the Seasons tab** (`build/fetch_ud_public.py`, `build/ud_seasons.py`,
   `docs/data/ud_seasons.json`). Underdog has no results download, so the seasons are rebuilt from the owner's old

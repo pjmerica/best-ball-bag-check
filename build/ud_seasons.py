@@ -188,16 +188,33 @@ def kmap_2026():
     return u.groupby('tournament').k_adv.first().astype(int).to_dict()
 
 
-def k_for(t, k26):
+def kmap_2025():
+    """Advancing spots of the 2025 tournaments, from the owner's 2025 tracker sheet (build/sheet_2025.py)."""
+    p = os.path.join(ROOT, 'data', 'external', 'ud_sheet_2025', 'structures.csv')
+    if not os.path.exists(p):
+        return {}
+    s = pd.read_csv(p)
+    s = s[(s.platform == 'Underdog') & s.adv_w15.notna()]
+    return {str(t).strip(): int(k) for t, k in zip(s.tournament, s.adv_w15)}
+
+
+def family(t):
+    return re.sub(r'\s+\d+$', '', t)
+
+
+def k_for(t, season, k26, k25):
+    """Advancing spots per 12-team pod: Best Ball Mania 2; else the 2025 tracker's (for 2024 the nearest known
+    season), by name, then by family (The Puppy 4 -> The Puppy) when the family agrees; else 2026's; else 2."""
     if t.startswith('Best Ball Mania'):
         return 2, "Best Ball Mania: 2 of 12 (Underdog's data)"
-    if t in k26:
-        return k26[t], f'{k26[t]} of 12, as in 2026'
-    base = re.sub(r'\s+\d+$', '', t)
-    ks = {v for name, v in k26.items() if re.sub(r'\s+\d+$', '', name) == base}
-    if len(ks) == 1:
-        k = ks.pop()
-        return k, f'{k} of 12, as {base} in 2026'
+    tag = 'your 2025 tracker' if season == 2025 else 'as in 2025 (your tracker)'
+    for src, label in ((k25, tag), (k26, 'as in 2026')):
+        if t in src:
+            return src[t], f'{src[t]} of 12, {label}'
+        ks = {v for name, v in src.items() if family(name) == family(t)}
+        if len(ks) == 1:
+            k = ks.pop()
+            return k, f'{k} of 12, {label} ({family(t)})'
     return 2, 'assumed 2 of 12'
 
 
@@ -217,10 +234,123 @@ def season_2026():
                      f"{h['ud_teams']} exported teams (the Underdog tab's estimate); equal odds for the {h['ud_base_n']} settled teams")}
 
 
+# ------------------------------------------------------------------ why: your players and builds against the field's
+WHY_FIELD = {(2024, False): 'bbm5_rd1', (2025, False): 'bbm6_rd1', (2024, True): 'wtewc_rd1'}
+EARLY = 5                    # the same "early" as fetch_ud_public.py: the team's first 5 picks
+BUILD_DIMS = ('rb_early', 'wr_early', 'qb', 'te', 'qb_first', 'te_first')
+
+
+def nkey(name):
+    return norm_name(name).replace(' ', '')
+
+
+def bucket_round(r):         # as in fetch_ud_public.py
+    return 'none' if r is None else ('1-3' if r <= 3 else '4-6' if r <= 6 else '7-9' if r <= 9 else '10-12' if r <= 12 else '13+')
+
+
+def build_of(pos):
+    """The team's build from its positions in pick order, in the buckets the field file uses."""
+    rnd = range(1, len(pos) + 1)
+    first = lambda q: next((r for p, r in zip(pos, rnd) if p == q), None)  # noqa: E731
+    early = lambda q: sum(1 for p, r in zip(pos, rnd) if p == q and r <= EARLY)  # noqa: E731
+    return {'rb_early': str(min(early('RB'), 4)), 'wr_early': str(min(early('WR'), 4)), 'qb': str(min(pos.count('QB'), 4)),
+            'te': str(min(pos.count('TE'), 4)), 'qb_first': bucket_round(first('QB')), 'te_first': bucket_round(first('TE'))}
+
+
+def load_field_players(key):
+    f, b = os.path.join(PUB, f'{key}_players.csv'), os.path.join(PUB, f'{key}_builds.json')
+    if not (os.path.exists(f) and os.path.exists(b)):
+        return None, None
+    p = pd.read_csv(f)
+    p['k'] = p.player_name.map(nkey)
+    p['pos'] = p.position.replace({'FB': 'RB'})
+    p['adp_s'], p['pts_s'] = p.adp * p.teams, p.counted_pts * p.teams
+    g = p.groupby(['k', 'pos']).agg(name=('player_name', 'first'), teams=('teams', 'sum'), adp_s=('adp_s', 'sum'),
+                                    pts_s=('pts_s', 'sum'), adv=('advanced', 'sum'))
+    g['adp'], g['pts'], g['rate'] = g.adp_s / g.teams, g.pts_s / g.teams, g.adv / g.teams
+    return g, json.load(open(b))
+
+
+def round_band(r, n_picks):
+    lo = 3 * ((r - 1) // 3) + 1
+    return f'{lo}-{min(lo + 2, n_picks)}' if lo < n_picks else str(lo)
+
+
+def build_why(d, teams, fields):
+    """Per season: the players you drafted against the whole field's (exposure, ADP, how often teams holding them
+    advanced), how your picks in each band of rounds did, and your builds against the field's builds."""
+    out = {}
+    for (season, playoff), key in WHY_FIELD.items():
+        T = [t for t in teams if t['season'] == season and t['playoff'] == playoff]
+        G, B = load_field_players(key)
+        if not T or G is None:
+            continue
+        pod = 6 if playoff else 12
+        N, base = B['teams'], B['advanced'] / B['teams']
+        p_of = {t['_entry']: t['p'] for t in T}
+        x = d[d['Draft Entry'].isin(p_of)].sort_values(['Draft Entry', 'Pick Number']).copy()
+        x['k'] = x.name.map(nkey)
+        x['pos'] = x.Position.replace({'FB': 'RB'})
+        x['rnd'] = x.groupby('Draft Entry').cumcount() + 1
+        x['p'] = x['Draft Entry'].map(p_of)
+        x = x.join(G[['rate']], on=['k', 'pos'])
+        # a player listed under another position in the field file: take the name alone (his most-drafted row)
+        Gk = G.reset_index().sort_values('teams').drop_duplicates('k', keep='last').set_index('k')
+        miss = x.rate.isna()
+        x.loc[miss, 'rate'] = x.loc[miss, 'k'].map(Gk.rate)
+        n_my = len(T)
+        # players: everyone you drafted, plus the field's regulars (in 25%+ of drafts) you never took
+        mine = x.groupby(['k', 'pos']).agg(name=('name', 'first'), n=('Draft Entry', 'nunique'), my_pick=('Pick Number', 'mean'),
+                                           my_p=('p', 'mean'))
+        rows = []
+        mine_k = {k for k, _ in mine.index}
+        keys = set(mine.index) | {k for k in G.index[G.teams >= 0.25 * N / pod] if k[0] not in mine_k}
+        for k in keys:
+            m = mine.loc[k] if k in mine.index else None
+            f = G.loc[k] if k in G.index else (Gk.loc[k[0]] if k[0] in Gk.index else None)
+            rows.append({'name': (m['name'] if m is not None else f['name']), 'pos': k[1],
+                         'n': int(m['n']) if m is not None else 0,
+                         'my_pct': round(100 * m['n'] / n_my, 1) if m is not None else 0.0,
+                         'my_pick': round(float(m['my_pick']), 1) if m is not None else None,
+                         'my_p': round(float(m['my_p']), 4) if m is not None else None,
+                         'field_pct': round(100 * f['teams'] / N, 2) if f is not None else None,
+                         'adp': round(float(f['adp']), 1) if f is not None else None,
+                         'rate': round(float(f['rate']), 4) if f is not None else None,
+                         'pts': round(float(f['pts']), 1) if f is not None else None})
+        rows.sort(key=lambda r: (-r['n'], r['adp'] if r['adp'] is not None else 999))
+        # picks by band of rounds: the field's advance rate for the players you took there (every band's field
+        # average is the base rate: each field team has one pick in every round)
+        n_picks = 10 if playoff else 18
+        xb = x[x.rnd <= n_picks].copy()
+        xb['band'] = [round_band(r, n_picks) for r in xb.rnd]
+        bands = [{'band': b, 'picks': int(len(g)), 'matched': int(g.rate.notna().sum()), 'rate': round(float(g.rate.mean()), 4)}
+                 for b, g in xb.groupby('band', sort=False)]
+        bands.sort(key=lambda r: int(r['band'].split('-')[0]))
+        # builds: yours against the field's
+        tb = {e: build_of(g.pos.tolist()[:n_picks]) for e, g in x.groupby('Draft Entry')}
+        builds = {}
+        for dim in BUILD_DIMS:
+            vals = []
+            for v, fb in B['builds'][dim].items():
+                my = [p_of[e] for e, b in tb.items() if b[dim] == v]
+                vals.append({'v': v, 'field_n': fb['teams'], 'field_pct': round(100 * fb['teams'] / N, 2),
+                             'rate': round(fb['advanced'] / fb['teams'], 4), 'field_pts': fb['avg_pts'],
+                             'n': len(my), 'my_pct': round(100 * len(my) / n_my, 1),
+                             'my_p': round(float(np.mean(my)), 4) if my else None})
+            builds[dim] = vals
+        out[f'{season}{"p" if playoff else ""}'] = {
+            'field': fields[f'{season}_playoff' if playoff else season]['contest'], 'field_teams': N, 'base': round(base, 4),
+            'pod': pod, 'teams': n_my, 'early_rounds': EARLY, 'picks': int(len(x)), 'matched': int(x.rate.notna().sum()),
+            'pick_rate': round(float(x.rate.mean()), 4), 'bands': bands, 'players': rows, 'builds': builds}
+        print(f'why {season}{" playoffs" if playoff else ""}: {len(x)} picks ({int(x.rate.notna().sum())} found in {key}); '
+              f'field advance rate of your players {x.rate.mean():.4f} vs base {base:.4f}; {len(rows)} player rows')
+    return out
+
+
 # ------------------------------------------------------------------ main
 def main():
     E, d = load_exports()
-    k26 = kmap_2026()
+    k26, k25 = kmap_2026(), kmap_2025()
     print(f'{len(E)} Underdog entries in {sorted(E.season.unique())}: '
           f'{E.groupby(["season", "playoff"]).size().to_dict()} (season, playoff)')
     mine = {}
@@ -260,7 +390,7 @@ def main():
                 wk, S, used, miss = score(list(zip(g.key, g.Position)), tabs[VARIANT(r.tournament)])
                 for k in miss:
                     missing_all[k] = missing_all.get(k, 0) + 1
-                k, ksrc = k_for(r.tournament, k26)
+                k, ksrc = k_for(r.tournament, season, k26, k25)
                 x = float(wk.sum())
                 # the field is 18-player Best Ball Mania teams; a 20-player team (The Little Board) is measured on
                 # its first 18 picks, since its opponents had the same 2 extra players
@@ -310,6 +440,8 @@ def main():
         print(f'your teams in the public files: {len(own)}, our points vs Underdog\'s: max diff {max(diff):.2f}')
         checks['yours'] = {'teams': len(own), 'max_abs': round(max(diff), 2)}
 
+    why = build_why(d, teams, fields)
+
     # codes, in draft order
     teams.sort(key=lambda t: (t['season'], t['playoff'], t['date']))
     n_by = {}
@@ -343,7 +475,7 @@ def main():
                       'expected': round(float(g.p.sum()), 2), 'even': round(float(g.even.sum()), 2),
                       'best_p': round(float(g.p.max()), 4), 'best': g.loc[g.p.idxmax(), 'code']})
     out = {'built': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'seasons': seasons, 'fields': fields,
-           'checks': checks, 'tours': tours, 'teams': teams}
+           'checks': checks, 'tours': tours, 'teams': teams, 'why': why}
     txt = json.dumps(out, separators=(',', ':'), default=lambda o: o.item() if hasattr(o, 'item') else str(o))
     assert not UUID.search(txt), 'an id would be published'
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

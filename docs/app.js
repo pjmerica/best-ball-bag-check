@@ -1187,7 +1187,7 @@ async function boot() {
   const res = await fetch('data/site.json', { cache: 'no-cache' });
   D = await res.json();
   $('sub').textContent = `${D.head.n_my} DraftKings teams · ${D.head.ud_pods || D.head.ud_teams} Underdog teams · stats through ${D.meta.stats_through}`;
-  $('foot').textContent = `Built ${D.meta.built}. Data: your DraftKings / Underdog exports, nflverse, bbmdb.com. Opponents are shown anonymously.`;
+  $('foot').textContent = `Built ${D.meta.built}. Data: your DraftKings / Underdog exports and 2025 tracker sheet, Underdog's public pick files, nflverse, bbmdb.com. Opponents are shown anonymously.`;
   const start = (location.hash || '#overview').slice(1).split('/')[0];   // #teams/P012-03 opens the Teams tab on that team
   activate(TABS[start] ? start : 'overview');
 }

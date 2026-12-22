@@ -17,6 +17,8 @@ const seasPath = path.join(dir, 'data', 'seasons.json');
 const seasons = fs.existsSync(seasPath) ? JSON.parse(fs.readFileSync(seasPath, 'utf8')) : null;
 const udSeasPath = path.join(dir, 'data', 'ud_seasons.json');
 const udSeasons = fs.existsSync(udSeasPath) ? JSON.parse(fs.readFileSync(udSeasPath, 'utf8')) : null;
+const dk25Path = path.join(dir, 'data', 'dk_2025.json');
+const dk25 = fs.existsSync(dk25Path) ? JSON.parse(fs.readFileSync(dk25Path, 'utf8')) : null;
 
 // every id in the page must be unique (two tabs sharing one id draw into the wrong tab)
 {
@@ -117,7 +119,7 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async (u) => ({ json: async () => (String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('dk_2025.json') ? (dk25 || Promise.reject(new Error('no dk_2025.json'))) : String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -262,6 +264,24 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
           if (/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(us)) errors.push('ud_seasons.json carries an Underdog id');
           if (/username|user_id|draft_entry|"entry"/i.test(us)) errors.push('ud_seasons.json carries a user or entry field');
           for (const t of udSeasons.teams) if (!(t.p >= 0 && t.p <= 1) || !(t.pts >= 0)) { errors.push(`Underdog ${t.code}: bad chance or points`); break; }
+          // why: players and builds against the field, for every season in the picker
+          if (udSeasons.why && usel) for (const o of usel.options) {
+            usel.value = o.value; usel.dispatch('change');
+            const w = udSeasons.why[o.value];
+            if (w && !/Why: your players against the field/.test(sb.textContent)) errors.push(`Underdog ${o.value}: no players-against-the-field card`);
+            if (w && !(w.pick_rate > 0 && w.pick_rate < 1 && w.matched > 0.95 * w.picks)) errors.push(`Underdog ${o.value}: bad field rates (${w.matched} of ${w.picks} picks found)`);
+            if (w && w.players.filter((p) => p.n > 0).length < 20) errors.push(`Underdog ${o.value}: too few players`);
+          }
+        }
+        // DraftKings 2025 from the tracker sheet: real results, no ids
+        if (dk25) {
+          if (!/your rosters, with their real results/.test(sb.textContent)) errors.push('seasons tab: no DraftKings 2025 roster section');
+          const ds = JSON.stringify(dk25);
+          if (/\d{9,}/.test(ds)) errors.push('dk_2025.json carries a 9+ digit number (a draft id?)');
+          if (/"draft(_?id)?"|"entry(_?id|_key)?"|contest_?key|username|"user"/i.test(ds)) errors.push('dk_2025.json carries an id field');
+          if (dk25.matched < 0.9 * dk25.complete) errors.push(`dk_2025: only ${dk25.matched} of ${dk25.complete} complete rosters matched`);
+          for (const t of dk25.teams) if (t.found !== 14 || !(t.pts > 0)) { errors.push(`dk_2025 ${t.code}: not fully matched`); break; }
+          if (dk25.adv !== dk25.teams.filter((t) => t.adv).length) errors.push('dk_2025: advance count does not add up');
         }
       }
       const ss = JSON.stringify(seasons);

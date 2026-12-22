@@ -184,3 +184,4 @@ h2.site-head { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--
 #seasons-body > h2.site-head:first-child { margin-top: 4px; padding-top: 0; border-top: 0; }
 ul.notes { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); max-width: 980px; }
 ul.notes li { margin: 5px 0; }
+h3.sub-head { margin: 28px 0 4px; font-size: 1.12rem; }

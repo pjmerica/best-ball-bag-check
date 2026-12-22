@@ -7,9 +7,10 @@ let SEAS = null;
 function loadSeasons() {
   if (!SEAS) {
     const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json());
-    // data/ud_seasons.json (build/ud_seasons.py): Underdog 2024-25 rebuilt from the exposure exports; optional
-    SEAS = Promise.all([get('data/seasons.json'), get('data/ud_seasons.json').catch(() => null)])
-      .then(([j, ud]) => { j.ud = ud; SEAS = j; return j; });
+    // data/ud_seasons.json (build/ud_seasons.py): Underdog 2024-25 rebuilt from the exposure exports; optional.
+    // data/dk_2025.json (build/dk_2025.py): DraftKings 2025 rosters from the owner's tracker sheet with real results; optional.
+    SEAS = Promise.all([get('data/seasons.json'), get('data/ud_seasons.json').catch(() => null), get('data/dk_2025.json').catch(() => null)])
+      .then(([j, ud, dk25]) => { j.ud = ud; j.dk25 = dk25; SEAS = j; return j; });
   }
   return Promise.resolve(SEAS);
 }
@@ -174,6 +175,7 @@ function drawSeasons(J) {
   sel.value = String(S[S.length - 1].season);
   sel.addEventListener('change', drawT);
   drawT();
+  if (J.dk25) drawDk2025(J.dk25, box);
 
   // ---------------------------------------------- January playoff contests
   if (J.playoffs && J.playoffs.length) {
@@ -198,7 +200,25 @@ const P100 = (v, d = 1) => {
   if (v < lim) return `<${(10 ** -d).toFixed(d)}%`;
   return pct(v * 100, d);
 };
-const SPOTS_TIP = 'How many of each pod reach week 15. Best Ball Mania: from Underdog\'s data. Others: the same tournament in 2026 (bbmdb), else assumed 2 of 12 (marked *).';
+const SPOTS_TIP = 'How many of each pod reach week 15. Best Ball Mania: from Underdog\'s data. Others: your 2025 tracker sheet (2024 teams: the same tournament in 2025), ' +
+  'else the same tournament in 2026 (bbmdb), else assumed 2 of 12 (marked *).';
+
+// a rate against its base: green above, red below
+const rateCell = (v, base) => el('span', { cls: !isNum(v) ? '' : v > base + 5e-4 ? 'up' : v < base - 5e-4 ? 'down' : '', text: isNum(v) ? pct(v * 100, 1) : '–' });
+// builds (build/ud_seasons.py BUILD_DIMS), one row per value, in a fixed order
+const BUILD_LABEL = { rb_early: 'RBs in the first 5 picks', wr_early: 'WRs in the first 5 picks', qb: 'QBs on the roster', te: 'TEs on the roster',
+  qb_first: 'Round of the first QB', te_first: 'Round of the first TE' };
+const ROUND_ORDER = ['1-3', '4-6', '7-9', '10-12', '13+', 'none'];
+function buildRows(builds) {
+  const rows = [];
+  const ord = (v) => (ROUND_ORDER.includes(v) ? ROUND_ORDER.indexOf(v) : Number(v));
+  Object.keys(BUILD_LABEL).forEach((dim, di) => {
+    (builds[dim] || []).slice().sort((a, b) => ord(a.v) - ord(b.v)).forEach((b, i) => rows.push({
+      ...b, order: di * 100 + i,
+      build: `${BUILD_LABEL[dim]}: ${dim.endsWith('_first') ? (b.v === 'none' ? 'none' : `rounds ${b.v}`) : (b.v === '4' ? '4+' : b.v)}` }));
+  });
+  return rows;
+}
 
 function drawUdSeasons(U, box) {
   const S = U.seasons;
@@ -278,9 +298,67 @@ function drawUdSeasons(U, box) {
   cT.append(el('div', { cls: 'controls' }, [sel]), tb);
   cX.append(xb);
   box.append(cT, cX);
+  // why: your players and builds against the whole field (Underdog's public files), same season picker
+  const cY = el('div', { cls: 'card' }), cZ = el('div', { cls: 'card' });
+  box.append(cY, cZ);
+  let posF = 'All', mineOnly = true, q = '', W = null, pt = null;
+  const ps = posSelect(() => { posF = ps.value; if (pt) pt.redraw(whyRows()); });
+  const cbx = el('input', { type: 'checkbox', checked: 'checked' });
+  cbx.addEventListener('change', () => { mineOnly = cbx.checked; if (pt) pt.redraw(whyRows()); });
+  const inp = el('input', { type: 'search', placeholder: 'Search players', 'aria-label': 'Search players' });
+  inp.addEventListener('input', () => { q = norm(inp.value); if (pt) pt.redraw(whyRows()); });
+  const whyRows = () => (W ? W.players.filter((p) => (posF === 'All' || p.pos === posF) && (!mineOnly || p.n > 0) && (!q || norm(p.name).includes(q))) : []);
+  const drawWhy = (o) => {
+    W = (U.why || {})[o.v];
+    cY.replaceChildren();
+    cZ.replaceChildren();
+    if (!W) { cY.append(el('h3', { text: 'Why: your players against the field' }), el('p', { cls: 'cap', text: 'No field data for this season.' })); cZ.style.display = 'none'; return; }
+    cZ.style.display = '';
+    const base = W.base, d = W.pick_rate - base;
+    const verdict = Math.abs(d) < 0.0025 ? 'the same as' : d > 0 ? `${pct(d * 100, 1)} points better than` : `${pct(-d * 100, 1)} points worse than`;
+    cY.append(el('h3', { text: 'Why: your players against the field' }),
+      el('p', { cls: 'cap', text: `All ${W.field_teams.toLocaleString()} ${W.field} teams, by the players they held: how many took him (Field %), where (ADP), ` +
+        `the points he counted for them, and how often those teams reached ${o.playoff ? 'the next round' : 'week 15'} (Field advance %; every team: ${pct(base * 100, 1)}). ` +
+        `Teams holding the players you drafted advanced ${pct(W.pick_rate * 100, 1)} of the time, ${verdict} the average pick. ` +
+        'Your chance: the average estimated chance of your teams holding him.' }));
+    const bt = el('div');
+    cY.append(bt);
+    table(bt, {
+      rows: W.bands.map((b, i) => ({ ...b, order: i })), sort: 'order', desc: false, cols: [
+        { k: 'band', label: 'Your picks in rounds', sortVal: (r) => r.order }, { k: 'picks', label: 'Picks', num: true },
+        { k: 'rate', label: 'Field advance % of those players', num: true, fmt: (v) => rateCell(v, base),
+          title: `How often field teams holding the players you took in these rounds advanced; every round's average is ${pct(base * 100, 1)}` }],
+    });
+    cY.append(el('div', { cls: 'controls', style: 'margin-top:12px' }, [inp, ps, el('label', {}, [cbx, 'Only players on my teams'])]));
+    const pb = el('div');
+    cY.append(pb);
+    pt = table(pb, {
+      rows: whyRows(), sort: 'n', maxH: 560, cols: [
+        { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' },
+        { k: 'n', label: 'Your teams', num: true }, { k: 'my_pct', label: 'Your %', num: true, fmt: (v) => pct(v, 1) },
+        { k: 'field_pct', label: 'Field %', num: true, fmt: (v) => pct(v, 1), title: `Share of all ${W.field} teams holding him (a player taken in every draft: ${pct(100 / W.pod, 1)})` },
+        { k: 'my_pick', label: 'Your pick', num: true, fmt: f1, title: 'Your average overall pick' }, { k: 'adp', label: 'ADP', num: true, fmt: f1 },
+        { k: 'pts', label: 'Pts counted', num: true, fmt: f1, title: 'Average points he counted in the lineup of field teams holding him' },
+        { k: 'rate', label: 'Field advance %', num: true, fmt: (v) => rateCell(v, base) },
+        { k: 'my_p', label: 'Your chance', num: true, fmt: (v) => P100(v, 1), title: 'Average estimated chance of your teams holding him' }],
+      foot: 'Untick "Only players on my teams" to add the field\'s regulars (taken in a quarter of drafts or more) you never took.',
+    });
+    cZ.append(el('h3', { text: 'Why: your builds against the field' }),
+      el('p', { cls: 'cap', text: `How ${W.field} teams were built (${W.early_rounds} first picks = "early"), how often each build advanced, and your teams with that build. ` +
+        'Your chance: their average estimated chance, so a build can look weak in the field and still have worked for you.' }));
+    table(cZ.appendChild(el('div')), {
+      rows: buildRows(W.builds), sort: 'order', desc: false, maxH: 640, cols: [
+        { k: 'build', label: 'Build', sortVal: (r) => r.order },
+        { k: 'field_pct', label: 'Field teams', num: true, fmt: (v) => pct(v, 1) },
+        { k: 'rate', label: 'Field advance %', num: true, fmt: (v) => rateCell(v, base) },
+        { k: 'n', label: 'Your teams', num: true }, { k: 'my_pct', label: 'Your %', num: true, fmt: (v) => pct(v, 1) },
+        { k: 'my_p', label: 'Your chance', num: true, fmt: (v) => P100(v, 1) }],
+    });
+  };
   const draw = () => {
     const o = opts.find((x) => x.v === sel.value) || opts[0];
     if (!o) return;
+    drawWhy(o);
     const po = o.playoff;
     table(tb, {
       rows: U.tours.filter((t) => t.season === o.season && t.playoff === po), sort: 'teams', maxH: 520, cols: [
@@ -318,6 +396,11 @@ function drawUdSeasons(U, box) {
       `within a point for ${P100(c.within_1, 0)} (average miss ${c.mean_abs.toFixed(2)}).`);
     if (s.assumed_k) items.push(`${s.season}: ${s.assumed_k} team${s.assumed_k === 1 ? '' : 's'} in tournaments with no known advancing spots, counted as 2 of 12 (*).`);
   }
+  items.push('Advancing spots: your 2025 tracker sheet lists every 2025 tournament\'s (Flock Community Contests 1 of 12, The Little Board 3, ...). ' +
+    '2024 teams use the same tournament\'s 2025 spots, the nearest known season; a tournament it does not list falls back to 2026 (bbmdb).');
+  if (U.why) items.push('Why tables: every pick of every Best Ball Mania team in Underdog\'s public files (and every Way Too Early Wild Card team), ' +
+    'reduced to each player\'s share of teams, ADP, points counted and how often teams holding him advanced; builds the same way. ' +
+    'Your teams were mostly in smaller tournaments, so the field is a stand-in.');
   const pk = Object.keys(U.fields).find((k) => k.endsWith('_playoff'));
   if (pk) {
     const F = U.fields[pk], c = ck[pk];
@@ -330,6 +413,76 @@ function drawUdSeasons(U, box) {
   const cM = cardOf('How this was worked out');
   cM.append(el('ul', { cls: 'notes' }, items.map((t) => el('li', { text: t }))));
   box.append(cM);
+}
+
+// ------------------------------------------------------------------ DRAFTKINGS 2025: rosters from the tracker sheet, real results
+function drawDk2025(D, box) {
+  const T = D.teams, base = D.base;
+  const allRate = D.entries ? D.entries_adv / D.entries : null;
+  const sec = el('div');
+  box.append(sec);
+  sec.append(el('h3', { cls: 'sub-head', text: `${D.season}: your rosters, with their real results` }),
+    el('p', { cls: 'cap', text: `Your ${D.season} tracker sheet has ${D.sheet_drafts} DraftKings rosters, drafted through ${D.sheet_through}; ${D.complete} were complete ` +
+      `(the rest were still drafting when the sheet was last filled in). Each was scored week by week with DraftKings' rules and found in your entry history ` +
+      `by its points to the cent in all 14 weeks: ${D.matched} matched, so these are real results for ${D.matched} of your ${D.entries} entries. ` +
+      'One stat differs from DraftKings\' (Caleb Williams, week 6: 0.5 less) and is corrected.' }));
+  sec.append(tilesOf([
+    ['Rosters matched', `${D.matched}`, `of ${D.entries} entries in ${D.season}`],
+    ['Reached week 15', `${D.adv}`, `${pct(base * 100, 1)} · all ${D.season} entries ${pct(allRate * 100, 1)} · equal odds 16.7%`],
+    ['Fees on these teams', usd0(D.fees), `cash won by them ${usd0(D.won)}`],
+    ['Best team', T.length ? f1(Math.max(...T.map((t) => t.pts))) + ' pts' : '–', 'weeks 1-14'],
+  ]));
+  const cT = cardOf('By tournament', 'Your matched rosters per tournament, how many reached week 15, and the same for all your entries in it (the entry history).');
+  table(cT.appendChild(el('div')), {
+    rows: D.tours, sort: 'teams', maxH: 420, cols: [
+      { k: 'tournament', label: 'Tournament' }, { k: 'teams', label: 'Rosters', num: true }, { k: 'entries', label: 'All entries', num: true },
+      { k: 'fee', label: 'Fee', num: true, fmt: usd }, { k: 'avg_pts', label: 'Avg pts', num: true, fmt: f1 },
+      { k: 'adv', label: 'Reached week 15', num: true, fmt: (v, r) => `${v} of ${r.teams}` },
+      { k: 'all_adv', label: 'All entries', num: true, fmt: (v, r) => `${v} of ${r.entries}`, title: 'Every entry of yours in the tournament, matched or not' }],
+  });
+  const cX = cardOf('Every team', 'Points weeks 1-14 with DraftKings\' rules (equal to DraftKings\' own), the average place in the pod week by week (that week\'s points only; 6.5 is the middle), ' +
+    'weeks with a top-2 score, and how far it went.');
+  const res = (t) => {
+    if (!t.adv) return el('span', { cls: 'down', text: 'out after week 14' });
+    const last = t.r4 || t.r3 || t.r2;
+    const where = t.r4 ? 'final' : t.r3 ? 'week 16' : 'week 15';
+    const txt = last.place ? `${where}: ${ordinal(last.place)} of ${last.size.toLocaleString()}, ${f1(last.pts)} pts` : `${where}`;
+    return el('span', { cls: 'up', text: txt + (t.won ? `, won ${usd(t.won)}` : '') });
+  };
+  table(cX.appendChild(el('div')), {
+    rows: T, sort: 'pts', maxH: 620, cols: [
+      { k: 'code', label: 'Team' }, { k: 'tournament', label: 'Tournament' }, { k: 'drafted', label: 'Drafted' },
+      { k: 'pts', label: 'Pts wks 1-14', num: true, fmt: f1 },
+      { k: 'avg_place', label: 'Avg weekly place', num: true, fmt: (v) => (isNum(v) ? v.toFixed(2) : '–') },
+      { k: 'top2', label: 'Top-2 weeks', num: true },
+      { k: 'adv', label: 'Result', fmt: (v, r) => res(r), sortVal: (r) => (r.r4 ? 4 : r.r3 ? 3 : r.r2 ? 2 : 1) * 1e5 + r.pts },
+      { k: 'top', label: 'Top scorers', fmt: (v) => v.map((x) => `${x.name} ${f1(x.pts)}`).join(', '), sortVal: (r) => (r.top[0] ? r.top[0].pts : 0) }],
+  });
+  const cP = cardOf('Why: the players on these teams', `Every player on your ${D.matched} matched rosters and how often those teams really reached week 15 ` +
+    `(all of them: ${pct(base * 100, 1)}). Pts counted: his average points in the lineup, weeks 1-14. Small counts swing a lot: pick a minimum.`);
+  let minN = 3, posF = 'All';
+  const rowsP = () => D.players.filter((p) => p.n >= minN && (posF === 'All' || p.pos === posF));
+  const mn = el('select', { 'aria-label': 'Minimum teams' }, [1, 3, 5, 10].map((n) => el('option', { value: String(n), text: n === 1 ? 'Every player' : `On ${n}+ teams` })));
+  mn.value = '3';
+  const ps = posSelect(() => { posF = ps.value; t.redraw(rowsP()); });
+  mn.addEventListener('change', () => { minN = Number(mn.value); t.redraw(rowsP()); });
+  cP.append(el('div', { cls: 'controls' }, [mn, ps]));
+  const t = table(cP.appendChild(el('div')), {
+    rows: rowsP(), sort: 'n', maxH: 560, cols: [
+      { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'n', label: 'Teams', num: true },
+      { k: 'my_pct', label: 'Your %', num: true, fmt: (v) => pct(v, 1) }, { k: 'pick', label: 'Avg pick', num: true, fmt: f1 },
+      { k: 'counted', label: 'Pts counted', num: true, fmt: f1 },
+      { k: 'adv', label: 'Reached week 15', num: true, fmt: (v, r) => `${v} of ${r.n}` },
+      { k: 'rate', label: 'Rate', num: true, fmt: (v) => rateCell(v, base), title: `Against all your matched teams, ${pct(base * 100, 1)}` }],
+  });
+  const cB = cardOf('Why: how the teams were built', 'Your matched rosters by build (the first 5 picks = "early") and how often each build really reached week 15.');
+  table(cB.appendChild(el('div')), {
+    rows: buildRows(D.builds), sort: 'order', desc: false, maxH: 640, cols: [
+      { k: 'build', label: 'Build', sortVal: (r) => r.order },
+      { k: 'n', label: 'Teams', num: true }, { k: 'adv', label: 'Reached week 15', num: true },
+      { k: 'rate', label: 'Rate', num: true, fmt: (v) => rateCell(v, base) }],
+  });
+  sec.append(cT, cX, cP, cB);
 }
 
 // ------------------------------------------------------------------ HALL OF FAME

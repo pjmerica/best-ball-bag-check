@@ -48,7 +48,11 @@ header.top { background: var(--surface); border-bottom: 1px solid var(--grid); p
 h1 { font-size: 20px; margin: 0; font-weight: 650; }
 .sub { color: var(--ink-2); font-size: 13px; }
 .theme-btn { margin-left: auto; background: none; border: 1px solid var(--grid); color: var(--ink-2); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
-nav.tabs { display: flex; gap: 2px; overflow-x: auto; margin-top: 10px; scrollbar-width: thin; }
+nav.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: 10px; }
+nav.tabs .tab-set { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-right: 10px; margin-right: 8px; border-right: 1px solid var(--grid); }
+nav.tabs .tab-set:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+nav.tabs .tab-group { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); padding-right: 4px; white-space: nowrap; }
+@media (max-width: 720px) { nav.tabs, nav.tabs .tab-set { flex-wrap: nowrap; } nav.tabs { overflow-x: auto; scrollbar-width: thin; } }
 nav.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 12px 10px; font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
 nav.tabs button:hover { color: var(--ink); }
 nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--s1); font-weight: 600; }
@@ -64,7 +68,16 @@ p.lead { color: var(--ink-2); margin: 0 0 14px; max-width: 900px; }
 .card .cap { color: var(--ink-2); font-size: 13px; margin: 0 0 10px; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 0 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0 16px; }
+.grid-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 20px; align-items: start; }
+.grid-split.rev { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+@media (max-width: 900px) { .grid-split, .grid-split.rev { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+/* a caption's method detail, folded away: "How this was worked out" */
+.cap details.more { display: inline; }
+.cap details.more summary { display: inline; cursor: pointer; color: var(--s1); font-size: 12px; margin-left: 4px; list-style: none; }
+.cap details.more summary::-webkit-details-marker { display: none; }
+.cap details.more[open] summary { color: var(--ink-3); }
+.cap details.more .more-body { display: block; margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--grid); }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 10px 0 6px; }
 .tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 12px 14px; }

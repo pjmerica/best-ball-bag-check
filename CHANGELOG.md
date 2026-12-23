@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-22 (evening): readability, week 15 final everywhere, Underdog results kept
+
+- **Tabs:** all 13 show at once, in three groups: 2026 (Overview, Week 15 next to it, then the rest), Every season
+  (Seasons 2024-26, Hall of fame) and About (Method). The last two were cut off at laptop width. Phones still scroll
+  the row.
+- **Week 15 is final on every tab:** the Overview's week-15 tile is now "Alive in week 16" (DraftKings 8 of 137,
+  Underdog 16 of 127) and its finding gives the real result next to the projection (5 group wins and 18 2nd places
+  against 10.2 and 21.5 projected). The Underdog tab says "played week 15" / "reached week 16" instead of "alive" /
+  "right now", its filter reads "Went on to week 16 / Out in week 15", and bbmdb's table no longer calls the week
+  provisional. The Week 15 tab's Underdog note gives the result.
+- **Wide tables no longer clipped:** the Underdog tab's four half-width cards are full width (the estimate chart and
+  its tournament table side by side), and a pod's standings get 3/5 of the card beside the race chart.
+- **Shorter captions:** the longest ones (DraftKings 2025 rosters, Underdog players, Underdog round 1 pods) keep one
+  sentence and fold the method under "How this was worked out".
+- **Underdog results kept for later seasons:** new `build/ud_freeze.py` (in `run_all.py` after `week15`) saves each
+  team's real result to the private `data/external/ud_results/2026.csv`, because bbmdb and the Milly Metrics book
+  hold only the current season. 2026: 372 teams, round 1 known for 365 (127 reached week 15), 16 reached week 16.
+
 ## 2026-12-22 (later still): U25-070 added
 
 - **U25-070 (The Puppy, 1719.1 pts, 93% chance) now counts as reaching week 15**, on the owner's word ("I would

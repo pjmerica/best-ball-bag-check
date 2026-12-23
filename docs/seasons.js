@@ -481,14 +481,15 @@ function drawDk2025(D, box) {
   const sec = el('div');
   box.append(sec);
   sec.append(el('h3', { cls: 'sub-head', text: `${D.season}: your rosters, with their real results` }),
-    el('p', { cls: 'cap', text: `Your ${D.rosters} ${D.season} DraftKings rosters, all 20 picks each, come from your ${D.source}` +
+    capMore(el('div', { cls: 'cap' }), `Your ${D.rosters} ${D.season} DraftKings rosters, each tied to its real result: ${D.matched} of ${D.entries} entries in your history matched` +
+      (D.unmatched ? ` (${D.unmatched} rosters did not).` : '.'),
+      `The rosters (all 20 picks each) come from your ${D.source}` +
       (D.dropped ? ` (${D.dropped} more drafts appear only in older exports: DraftKings dropped them, so they never had an entry)` : '') + '. ' +
-      `Each was scored week by week with DraftKings' rules and found in your entry history by its points to the cent in all 14 weeks: ` +
-      `${D.matched} of ${D.entries} entries matched` + (D.unmatched ? ` (${D.unmatched} rosters did not)` : '') + ', so these are real results. ' +
+      `Each was scored week by week with DraftKings' rules and found in your entry history by its points to the cent in all 14 weeks. ` +
       'Weeks 15-17 are found the same way, each row of the history going to one roster only. ' +
       'One stat differs from DraftKings\' (Caleb Williams, week 6: 0.5 less) and is corrected.' +
       (D.marks && D.marks.teams ? ` Your tracker sheet's "Adv. to W15 / W16 / W17" marks agree with these results on ${D.marks.agree} of ${D.marks.teams} teams` +
-        (T.some((t) => t.r2 && t.r2.by_mark) ? '; where two rosters had the same week-15 score, the marks say which one advanced.' : '.') : '') }));
+        (T.some((t) => t.r2 && t.r2.by_mark) ? '; where two rosters had the same week-15 score, the marks say which one advanced.' : '.') : '')));
   sec.append(tilesOf([
     ['Rosters matched', `${D.matched}`, `of ${D.entries} entries in ${D.season}`],
     ['Reached week 15', cnt(D.adv), D.matched === D.entries ? `${pct(base * 100, 1)} of your ${D.season} entries · equal odds 16.7%`

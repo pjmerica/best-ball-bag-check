@@ -15,19 +15,22 @@
       <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
+      <span class="tab-set" role="presentation"><span class="tab-group">2026</span>
       <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-tab="w15">Week 15</button>
       <button role="tab" data-tab="why">Why we advanced</button>
       <button role="tab" data-tab="field">Vs the field</button>
       <button role="tab" data-tab="expected">Expected vs actual</button>
-      <button role="tab" data-tab="w15">Week 15</button>
       <button role="tab" data-tab="exposures">Exposures</button>
       <button role="tab" data-tab="season">Season story</button>
-      <button role="tab" data-tab="seasons">Seasons 2024-26</button>
-      <button role="tab" data-tab="fame">Hall of fame</button>
       <button role="tab" data-tab="teams">Teams</button>
       <button role="tab" data-tab="pods">My teams &amp; pods</button>
-      <button role="tab" data-tab="ud">Underdog</button>
-      <button role="tab" data-tab="method">Method</button>
+      <button role="tab" data-tab="ud">Underdog</button></span>
+      <span class="tab-set" role="presentation"><span class="tab-group">Every season</span>
+      <button role="tab" data-tab="seasons">Seasons 2024-26</button>
+      <button role="tab" data-tab="fame">Hall of fame</button></span>
+      <span class="tab-set" role="presentation"><span class="tab-group">About</span>
+      <button role="tab" data-tab="method">Method</button></span>
     </nav>
   </div>
 </header>
@@ -385,7 +388,7 @@
       <label>Pod <select id="pod-select"></select></label>
       <span class="note" id="pod-meta"></span>
     </div>
-    <div class="grid2">
+    <div class="grid-split">
       <div>
         <h3>Standings after week 14</h3>
         <div id="tb-pod"></div>
@@ -414,38 +417,39 @@
     <div id="tb-udw15"></div>
     <div id="udw15-pod"></div>
   </div>
-  <div class="grid2">
-    <div class="card" id="card-udr1">
-      <h3>Reaching week 15: real vs the estimate and the field</h3>
-      <p class="cap" id="cap-udr1"></p>
-      <div class="legend" id="lg-udcal"></div>
-      <div class="chart" id="ch-udcal"></div>
+  <!-- full-width cards: their tables are too wide for half the page -->
+  <div class="card" id="card-udr1">
+    <h3>Reaching week 15: real vs the estimate and the field</h3>
+    <p class="cap" id="cap-udr1"></p>
+    <div class="grid-split rev">
+      <div>
+        <div class="legend" id="lg-udcal"></div>
+        <div class="chart" id="ch-udcal"></div>
+      </div>
       <div id="tb-udt"></div>
     </div>
-    <div class="card" id="card-udexp">
-      <h3>Week 15: your players vs your pod opponents</h3>
-      <p class="cap" id="cap-udexp"></p>
-      <div class="controls" id="udexp-ctl"></div>
-      <div id="tb-udexp"></div>
-    </div>
   </div>
-  <div class="grid2">
-    <div class="card">
-      <h3>Players on your exported Underdog teams</h3>
-      <p class="cap" id="cap-udpl"></p>
-      <div class="controls" id="udpl-ctl"></div>
-      <div id="tb-udpl"></div>
-    </div>
-    <div class="card">
-      <h3>bbmdb: Underdog field, week 15 round</h3>
-      <p class="cap">Public bbmdb player table: teams in the tournament's current round holding each player and how many of them are advancing.</p>
-      <div class="controls"><label>Tournament <select id="bb-select"></select></label></div>
-      <div id="tb-bb"></div>
-    </div>
+  <div class="card" id="card-udexp">
+    <h3>Week 15: your players vs your pod opponents</h3>
+    <p class="cap" id="cap-udexp"></p>
+    <div class="controls" id="udexp-ctl"></div>
+    <div id="tb-udexp"></div>
+  </div>
+  <div class="card">
+    <h3>Players on your exported Underdog teams</h3>
+    <div class="cap" id="cap-udpl"></div>
+    <div class="controls" id="udpl-ctl"></div>
+    <div id="tb-udpl"></div>
+  </div>
+  <div class="card">
+    <h3>bbmdb: Underdog field, week 15 round</h3>
+    <p class="cap">Public bbmdb player table: teams in the tournament's current round holding each player and how many of them are advancing.</p>
+    <div class="controls"><label>Tournament <select id="bb-select"></select></label></div>
+    <div id="tb-bb"></div>
   </div>
   <div class="card">
     <h3>Round 1: every Underdog pod, settled</h3>
-    <p class="cap" id="cap-udpods"></p>
+    <div class="cap" id="cap-udpods"></div>
     <div class="controls" id="udpods-ctl"></div>
     <div id="tb-udpods"></div>
     <div id="ud-pod-detail"></div>

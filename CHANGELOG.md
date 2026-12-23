@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-23: Playoffs tab
+
+- **New tab "Playoffs"** (Every season group), from `build/playoffs.py` → `docs/data/playoffs.json` and `docs/playoffs.js`.
+  - DraftKings: every playoff lineup since January 2024 from the entry history. Shown per January (lineups, fees, cash, net, groups won against equal odds, the Super Bowl final), per format and round, per tournament, and every lineup that won its first group with its later rounds.
+  - The 12 January 2026 rosters in the Dec 10, 2025 exposure export: scored with DraftKings' playoff lineup (QB, RB, 2 WR, TE, FLEX), all 12 matched to the cent. Each roster opens with its players' points by round and how far their NFL teams went, followed by a players table.
+  - Underdog: the 25 teams of 2024-25 with their chance and Underdog's published results.
+  - A box at the top says what is on file for the coming January.
+- **Fix: January 2024's playoff money.** Its round-2 and round-3 contests put "Round 2" in the name, not "(Round 2)" at the end, so they were read as new entries and $170.37 of ticket entries counted as fees. January 2024 is −$133.00, not −$303.37. Playoff best ball since 2024 is −$765.76, not −$936.13, and everything on DraftKings since 2021 is −$3,072.21, not −$3,242.58. Season-long numbers are unchanged.
+- `run_all.py --copy-downloads` now also copies exposure exports that contain playoff drafts, whatever their year.
+
 ## 2026-12-22 (evening): readability, week 15 final everywhere, Underdog results kept
 
 - **Tabs:** all 13 show at once, in three groups: 2026 (Overview, Week 15 next to it, then the rest), Every season

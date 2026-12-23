@@ -19,6 +19,8 @@ const udSeasPath = path.join(dir, 'data', 'ud_seasons.json');
 const udSeasons = fs.existsSync(udSeasPath) ? JSON.parse(fs.readFileSync(udSeasPath, 'utf8')) : null;
 const dk25Path = path.join(dir, 'data', 'dk_2025.json');
 const dk25 = fs.existsSync(dk25Path) ? JSON.parse(fs.readFileSync(dk25Path, 'utf8')) : null;
+const poPath = path.join(dir, 'data', 'playoffs.json');
+const playoffs = fs.existsSync(poPath) ? JSON.parse(fs.readFileSync(poPath, 'utf8')) : null;
 
 // every id in the page must be unique (two tabs sharing one id draw into the wrong tab)
 {
@@ -119,7 +121,7 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async (u) => ({ json: async () => (String(u).includes('dk_2025.json') ? (dk25 || Promise.reject(new Error('no dk_2025.json'))) : String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('playoffs.json') ? (playoffs || Promise.reject(new Error('no playoffs.json'))) : String(u).includes('dk_2025.json') ? (dk25 || Promise.reject(new Error('no dk_2025.json'))) : String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -138,6 +140,9 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'seasons.js'), 'utf8') + '\n;globalThis.__S = { loadSeasons, fameCard, drawSeasons, drawFame };', ctx, { filename: 'seasons.js' }); }
   catch (e) { errors.push('load seasons.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__S && seasons) await ctx.__S.loadSeasons();     // so the Seasons / Hall of fame tabs draw at once
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'playoffs.js'), 'utf8') + '\n;globalThis.__PO = { loadPlayoffs, drawPlayoffs, poRoster };', ctx, { filename: 'playoffs.js' }); }
+  catch (e) { errors.push('load playoffs.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+  if (ctx.__PO && playoffs) await ctx.__PO.loadPlayoffs();
   await new Promise((r) => setImmediate(r));
   await new Promise((r) => setImmediate(r));
   const T = ctx.__T;
@@ -295,6 +300,25 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
       if (/entry_key|contest_key|Entry_Key|Contest_Key|EntryName|EntryId|"user"/i.test(ss)) errors.push('seasons.json carries an id field');
       for (const s of seasons.seasons) if (s.r2.n > s.teams || s.r3.n > s.r2.n || s.r4.n > s.r3.n) errors.push(`season ${s.season}: rounds do not narrow`);
     } else if (!seasons) errors.push('no seasons.json');
+    // playoff best ball: no ids, the numbers add up, every roster draws
+    if (playoffs && ctx.__PO) {
+      const ps = JSON.stringify(playoffs);
+      if (/\d{9,}/.test(ps)) errors.push('playoffs.json carries a 9+ digit number (an id?)');
+      if (/[0-9a-f]{8}-[0-9a-f]{4}-/i.test(ps) || /entry_key|contest_key|draft_?id|username|"user"/i.test(ps)) errors.push('playoffs.json carries an id');
+      for (const s of playoffs.seasons) {
+        const C = playoffs.contests.filter((c) => c.season === s.season);
+        if (C.reduce((a, c) => a + c.lineups, 0) !== s.lineups) errors.push(`playoffs ${s.label}: tournaments do not add up to the lineups`);
+        if (Math.abs(C.reduce((a, c) => a + c.fees, 0) - s.fees) > 0.01) errors.push(`playoffs ${s.label}: tournament fees do not add up`);
+        const sp = seasons && (seasons.playoffs || []).find((x) => x.season === s.season);
+        if (sp && (Math.abs(sp.fees - s.fees) > 0.01 || Math.abs(sp.cash - s.cash) > 0.01)) errors.push(`playoffs ${s.label}: money differs from the Seasons tab`);
+      }
+      for (const r of playoffs.rosters) {
+        run('playoff roster ' + r.code, () => ctx.__PO.poRoster(r, playoffs.stage_names));
+        if (r.matched === false) errors.push(`playoff roster ${r.code}: not found in the history`);
+      }
+      const pb = byId['tab-playoffs'];
+      if (pb && pb.all().filter((n) => n.tagName === 'TR').length < 20) errors.push('playoffs tab: almost no table rows');
+    } else if (byId['tab-playoffs']) errors.push('playoffs tab without playoffs.json or playoffs.js');
     const dk = data.dk_w15;
     if (dk && dk.available) {
       run('all DK week 15 groups', () => dk.pods.forEach((p, i) => ctx.__DK.openDkW15(dk, i)));

@@ -1,0 +1,6556 @@
+{
+ "built": "2026-12-23T15:24:39Z",
+ "history_through": "2026-12-16",
+ "stage_names": {
+  "WC": "Wild card",
+  "DIV": "Divisional",
+  "CON": "Conference",
+  "SB": "Super Bowl"
+ },
+ "start_names": {
+  "WC": "Wild card start (groups of 6)",
+  "DIV": "Divisional start (groups of 4)"
+ },
+ "seasons": [
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "months": [
+    "Feb 2024",
+    "Jan 2024"
+   ],
+   "lineups": 55,
+   "wc": 0,
+   "div": 55,
+   "contests": 3,
+   "fees": 200.0,
+   "cash": 67.0,
+   "net": -133.0,
+   "roi": -66.5,
+   "r1": {
+    "n": 55,
+    "wins": 10,
+    "exp": 13.75,
+    "cash": 0.0,
+    "pts": 110.9
+   },
+   "later": {
+    "n": 10,
+    "wins": 1,
+    "exp": 1.25,
+    "cash": 52.0,
+    "pts": 79.39
+   },
+   "finals": 1,
+   "best_final": {
+    "place": 518,
+    "size": 619,
+    "cash": 15.0
+   },
+   "rounds": [
+    {
+     "start": "DIV",
+     "round": 1,
+     "stage": "DIV",
+     "n": 55,
+     "wins": 10,
+     "exp": 13.75,
+     "cash": 0.0,
+     "pts": 110.9,
+     "sizes": [
+      4
+     ]
+    },
+    {
+     "start": "DIV",
+     "round": 2,
+     "stage": "CON",
+     "n": 10,
+     "wins": 1,
+     "exp": 1.25,
+     "cash": 52.0,
+     "pts": 79.39,
+     "sizes": [
+      8
+     ]
+    },
+    {
+     "start": "DIV",
+     "round": 3,
+     "stage": "SB",
+     "n": 1,
+     "wins": 0,
+     "exp": 0.0,
+     "cash": 15.0,
+     "pts": 18.3,
+     "sizes": [
+      619
+     ]
+    }
+   ]
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "months": [
+    "Jan 2025"
+   ],
+   "lineups": 111,
+   "wc": 71,
+   "div": 40,
+   "contests": 21,
+   "fees": 724.0,
+   "cash": 206.5,
+   "net": -517.5,
+   "roi": -71.48,
+   "r1": {
+    "n": 111,
+    "wins": 14,
+    "exp": 21.83,
+    "cash": 0.0,
+    "pts": 89.08
+   },
+   "later": {
+    "n": 16,
+    "wins": 1,
+    "exp": 2.21,
+    "cash": 206.5,
+    "pts": 59.66
+   },
+   "finals": 0,
+   "best_final": null,
+   "rounds": [
+    {
+     "start": "WC",
+     "round": 1,
+     "stage": "WC",
+     "n": 71,
+     "wins": 4,
+     "exp": 11.83,
+     "cash": 0.0,
+     "pts": 79.04,
+     "sizes": [
+      6
+     ]
+    },
+    {
+     "start": "WC",
+     "round": 2,
+     "stage": "DIV",
+     "n": 4,
+     "wins": 1,
+     "exp": 0.67,
+     "cash": 54.5,
+     "pts": 79.75,
+     "sizes": [
+      6
+     ]
+    },
+    {
+     "start": "WC",
+     "round": 3,
+     "stage": "CON",
+     "n": 1,
+     "wins": 0,
+     "exp": 0.17,
+     "cash": 25.0,
+     "pts": 81.1,
+     "sizes": [
+      6
+     ]
+    },
+    {
+     "start": "DIV",
+     "round": 1,
+     "stage": "DIV",
+     "n": 40,
+     "wins": 10,
+     "exp": 10.0,
+     "cash": 0.0,
+     "pts": 106.89,
+     "sizes": [
+      4
+     ]
+    },
+    {
+     "start": "DIV",
+     "round": 2,
+     "stage": "CON",
+     "n": 11,
+     "wins": 0,
+     "exp": 1.38,
+     "cash": 127.0,
+     "pts": 50.4,
+     "sizes": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "months": [
+    "Feb 2026",
+    "Jan 2026"
+   ],
+   "lineups": 57,
+   "wc": 38,
+   "div": 19,
+   "contests": 16,
+   "fees": 335.0,
+   "cash": 219.74,
+   "net": -115.26,
+   "roi": -34.41,
+   "r1": {
+    "n": 57,
+    "wins": 16,
+    "exp": 11.08,
+    "cash": 0.0,
+    "pts": 101.75
+   },
+   "later": {
+    "n": 16,
+    "wins": 1,
+    "exp": 2.54,
+    "cash": 181.5,
+    "pts": 54.16
+   },
+   "finals": 1,
+   "best_final": {
+    "place": 87,
+    "size": 367,
+    "cash": 38.24
+   },
+   "rounds": [
+    {
+     "start": "WC",
+     "round": 1,
+     "stage": "WC",
+     "n": 38,
+     "wins": 13,
+     "exp": 6.33,
+     "cash": 0.0,
+     "pts": 107.47,
+     "sizes": [
+      6
+     ]
+    },
+    {
+     "start": "WC",
+     "round": 2,
+     "stage": "DIV",
+     "n": 13,
+     "wins": 0,
+     "exp": 2.17,
+     "cash": 156.5,
+     "pts": 49.06,
+     "sizes": [
+      6
+     ]
+    },
+    {
+     "start": "DIV",
+     "round": 1,
+     "stage": "DIV",
+     "n": 19,
+     "wins": 3,
+     "exp": 4.75,
+     "cash": 0.0,
+     "pts": 90.32,
+     "sizes": [
+      4
+     ]
+    },
+    {
+     "start": "DIV",
+     "round": 2,
+     "stage": "CON",
+     "n": 3,
+     "wins": 1,
+     "exp": 0.38,
+     "cash": 25.0,
+     "pts": 76.23,
+     "sizes": [
+      8
+     ]
+    },
+    {
+     "start": "DIV",
+     "round": 3,
+     "stage": "SB",
+     "n": 1,
+     "wins": 0,
+     "exp": 0.0,
+     "cash": 38.24,
+     "pts": 72.08,
+     "sizes": [
+      367
+     ]
+    }
+   ]
+  }
+ ],
+ "contests": [
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$100K Front Four",
+   "start": "DIV",
+   "fee": 4.0,
+   "lineups": 20,
+   "group": 4,
+   "wins": 4,
+   "exp": 5.0,
+   "r2": 4,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 136.6,
+   "fees": 80.0,
+   "cash": 24.0,
+   "net": -56.0
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$50K Front Four",
+   "start": "DIV",
+   "fee": 4.0,
+   "lineups": 15,
+   "group": 4,
+   "wins": 3,
+   "exp": 3.75,
+   "r2": 3,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 135.6,
+   "fees": 60.0,
+   "cash": 18.0,
+   "net": -42.0
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$50K Play-Action",
+   "start": "DIV",
+   "fee": 3.0,
+   "lineups": 20,
+   "group": 4,
+   "wins": 3,
+   "exp": 5.0,
+   "r2": 3,
+   "r3": 1,
+   "r4": 0,
+   "final": "518 of 619",
+   "best_pts": 146.36,
+   "fees": 60.0,
+   "cash": 25.0,
+   "net": -35.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$200K Play-Action",
+   "start": "WC",
+   "fee": 3.0,
+   "lineups": 20,
+   "group": 6,
+   "wins": 0,
+   "exp": 3.33,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 103.2,
+   "fees": 60.0,
+   "cash": 0.0,
+   "net": -60.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$200K Playoff Special",
+   "start": "WC",
+   "fee": 20.0,
+   "lineups": 2,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.33,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 98.22,
+   "fees": 40.0,
+   "cash": 0.0,
+   "net": -40.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$20K Fair Catch",
+   "start": "WC",
+   "fee": 12.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.17,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 90.18,
+   "fees": 12.0,
+   "cash": 0.0,
+   "net": -12.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$20K Five Wide",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 5,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.83,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 92.78,
+   "fees": 25.0,
+   "cash": 0.0,
+   "net": -25.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$20K Five Wide II",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 5,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.83,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 102.88,
+   "fees": 25.0,
+   "cash": 0.0,
+   "net": -25.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$2M Playoff Special",
+   "start": "WC",
+   "fee": 20.0,
+   "lineups": 5,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.83,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 115.48,
+   "fees": 100.0,
+   "cash": 30.0,
+   "net": -70.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$40K Five Wide",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 5,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.83,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 83.04,
+   "fees": 25.0,
+   "cash": 0.0,
+   "net": -25.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$40K Five Wide II",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 5,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.83,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 76.92,
+   "fees": 25.0,
+   "cash": 0.0,
+   "net": -25.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$40K Five Wide III",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 3,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.5,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 84.9,
+   "fees": 15.0,
+   "cash": 0.0,
+   "net": -15.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$40K Five Wide IV",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 3,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.5,
+   "r2": 1,
+   "r3": 1,
+   "r4": 0,
+   "final": null,
+   "best_pts": 111.78,
+   "fees": 15.0,
+   "cash": 25.0,
+   "net": 10.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$40K Five Wide V",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 3,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.5,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 80.44,
+   "fees": 15.0,
+   "cash": 0.0,
+   "net": -15.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$50K Fair Catch",
+   "start": "WC",
+   "fee": 12.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.17,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 116.6,
+   "fees": 12.0,
+   "cash": 20.0,
+   "net": 8.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$50K Play-Action",
+   "start": "WC",
+   "fee": 3.0,
+   "lineups": 2,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.33,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 117.68,
+   "fees": 6.0,
+   "cash": 4.5,
+   "net": -1.5
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$60K Chain-Mover",
+   "start": "WC",
+   "fee": 10.0,
+   "lineups": 2,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.33,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 90.4,
+   "fees": 20.0,
+   "cash": 0.0,
+   "net": -20.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$80K Play-Action",
+   "start": "WC",
+   "fee": 3.0,
+   "lineups": 9,
+   "group": 6,
+   "wins": 0,
+   "exp": 1.5,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 108.88,
+   "fees": 27.0,
+   "cash": 0.0,
+   "net": -27.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$150K Play-Action",
+   "start": "DIV",
+   "fee": 3.0,
+   "lineups": 20,
+   "group": 4,
+   "wins": 3,
+   "exp": 5.0,
+   "r2": 4,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 132.2,
+   "fees": 60.0,
+   "cash": 20.0,
+   "net": -40.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$25K Fair Catch",
+   "start": "DIV",
+   "fee": 12.0,
+   "lineups": 1,
+   "group": 4,
+   "wins": 0,
+   "exp": 0.25,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 97.16,
+   "fees": 12.0,
+   "cash": 0.0,
+   "net": -12.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$25K Five Wide",
+   "start": "DIV",
+   "fee": 5.0,
+   "lineups": 5,
+   "group": 4,
+   "wins": 2,
+   "exp": 1.25,
+   "r2": 2,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 142.46,
+   "fees": 25.0,
+   "cash": 16.0,
+   "net": -9.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$25K Five Wide II",
+   "start": "DIV",
+   "fee": 5.0,
+   "lineups": 5,
+   "group": 4,
+   "wins": 2,
+   "exp": 1.25,
+   "r2": 2,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 127.26,
+   "fees": 25.0,
+   "cash": 16.0,
+   "net": -9.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$300K Divisional Special",
+   "start": "DIV",
+   "fee": 20.0,
+   "lineups": 8,
+   "group": 4,
+   "wins": 3,
+   "exp": 2.0,
+   "r2": 3,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 126.92,
+   "fees": 160.0,
+   "cash": 75.0,
+   "net": -85.0
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$50K Divisional Special",
+   "start": "DIV",
+   "fee": 20.0,
+   "lineups": 1,
+   "group": 4,
+   "wins": 0,
+   "exp": 0.25,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 107.78,
+   "fees": 20.0,
+   "cash": 0.0,
+   "net": -20.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$150K Play-Action",
+   "start": "WC",
+   "fee": 3.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.17,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 96.44,
+   "fees": 3.0,
+   "cash": 0.0,
+   "net": -3.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$150K Play-Action II",
+   "start": "WC",
+   "fee": 3.0,
+   "lineups": 3,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.5,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 136.12,
+   "fees": 9.0,
+   "cash": 4.5,
+   "net": -4.5
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$200K Playoff Special",
+   "start": "WC",
+   "fee": 20.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.17,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 127.44,
+   "fees": 20.0,
+   "cash": 30.0,
+   "net": 10.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$20K Fair Catch",
+   "start": "WC",
+   "fee": 12.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.17,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 142.72,
+   "fees": 12.0,
+   "cash": 20.0,
+   "net": 8.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$20K Fair Catch II",
+   "start": "WC",
+   "fee": 12.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.17,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 120.92,
+   "fees": 12.0,
+   "cash": 0.0,
+   "net": -12.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "fee": 3.0,
+   "lineups": 14,
+   "group": 6,
+   "wins": 4,
+   "exp": 2.33,
+   "r2": 4,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 129.58,
+   "fees": 42.0,
+   "cash": 20.0,
+   "net": -22.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$30K Fair Catch",
+   "start": "WC",
+   "fee": 12.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.17,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 109.96,
+   "fees": 12.0,
+   "cash": 20.0,
+   "net": 8.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$3M Playoff Millionaire",
+   "start": "WC",
+   "fee": 20.0,
+   "lineups": 3,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.5,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 149.38,
+   "fees": 60.0,
+   "cash": 30.0,
+   "net": -30.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Fair Catch",
+   "start": "WC",
+   "fee": 12.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.17,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 103.62,
+   "fees": 12.0,
+   "cash": 0.0,
+   "net": -12.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Huddle",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 5,
+   "group": 6,
+   "wins": 2,
+   "exp": 0.83,
+   "r2": 2,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 131.62,
+   "fees": 25.0,
+   "cash": 16.0,
+   "net": -9.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Nickel",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 2,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.33,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 147.62,
+   "fees": 10.0,
+   "cash": 8.0,
+   "net": -2.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Nickel II",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 3,
+   "group": 6,
+   "wins": 1,
+   "exp": 0.5,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 125.54,
+   "fees": 15.0,
+   "cash": 8.0,
+   "net": -7.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Nickel III",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.17,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 101.12,
+   "fees": 5.0,
+   "cash": 0.0,
+   "net": -5.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Nickel IV",
+   "start": "WC",
+   "fee": 5.0,
+   "lineups": 1,
+   "group": 6,
+   "wins": 0,
+   "exp": 0.17,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 104.34,
+   "fees": 5.0,
+   "cash": 0.0,
+   "net": -5.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$150K Play-Action",
+   "start": "DIV",
+   "fee": 3.0,
+   "lineups": 12,
+   "group": 4,
+   "wins": 1,
+   "exp": 3.0,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 104.46,
+   "fees": 36.0,
+   "cash": 5.0,
+   "net": -31.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$25K Fair Catch",
+   "start": "DIV",
+   "fee": 12.0,
+   "lineups": 1,
+   "group": 4,
+   "wins": 1,
+   "exp": 0.25,
+   "r2": 1,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 117.02,
+   "fees": 12.0,
+   "cash": 20.0,
+   "net": 8.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$400K Divisional Special",
+   "start": "DIV",
+   "fee": 20.0,
+   "lineups": 1,
+   "group": 4,
+   "wins": 0,
+   "exp": 0.25,
+   "r2": 0,
+   "r3": 0,
+   "r4": 0,
+   "final": null,
+   "best_pts": 102.86,
+   "fees": 20.0,
+   "cash": 0.0,
+   "net": -20.0
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Nickel",
+   "start": "DIV",
+   "fee": 5.0,
+   "lineups": 5,
+   "group": 4,
+   "wins": 1,
+   "exp": 1.25,
+   "r2": 1,
+   "r3": 1,
+   "r4": 0,
+   "final": "87 of 367",
+   "best_pts": 107.76,
+   "fees": 25.0,
+   "cash": 38.24,
+   "net": 13.24
+  }
+ ],
+ "runs": [
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Nickel",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 1,
+     "size": 8,
+     "pts": 108.14,
+     "cash": 0.0,
+     "ticket": 80.24
+    },
+    {
+     "stage": "SB",
+     "place": 87,
+     "size": 367,
+     "pts": 72.08,
+     "cash": 38.24,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 38.24,
+   "depth": 3,
+   "last": "SB"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$40K Five Wide IV",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 1,
+     "size": 6,
+     "pts": 110.7,
+     "cash": 0.0,
+     "ticket": 111.52
+    },
+    {
+     "stage": "CON",
+     "place": 3,
+     "size": 6,
+     "pts": 81.1,
+     "cash": 25.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 25.0,
+   "depth": 3,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$50K Play-Action",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 1,
+     "size": 8,
+     "pts": 127.78,
+     "cash": 0.0,
+     "ticket": 45.78
+    },
+    {
+     "stage": "SB",
+     "place": 518,
+     "size": 619,
+     "pts": 18.3,
+     "cash": 15.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 15.0,
+   "depth": 3,
+   "last": "SB"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$2M Playoff Special",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 2,
+     "size": 6,
+     "pts": 94.0,
+     "cash": 30.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 30.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$200K Playoff Special",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 2,
+     "size": 6,
+     "pts": 74.36,
+     "cash": 30.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 30.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$3M Playoff Millionaire",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 6,
+     "size": 6,
+     "pts": 23.3,
+     "cash": 30.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 30.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$300K Divisional Special",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 2,
+     "size": 8,
+     "pts": 119.44,
+     "cash": 25.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 25.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$300K Divisional Special",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 6,
+     "size": 8,
+     "pts": 70.1,
+     "cash": 25.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 25.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$300K Divisional Special",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 8,
+     "size": 8,
+     "pts": 52.5,
+     "cash": 25.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 25.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$50K Fair Catch",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 5,
+     "size": 6,
+     "pts": 52.6,
+     "cash": 20.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 20.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$20K Fair Catch",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 4,
+     "size": 6,
+     "pts": 53.42,
+     "cash": 20.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 20.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$30K Fair Catch",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 4,
+     "size": 6,
+     "pts": 65.06,
+     "cash": 20.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 20.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$25K Fair Catch",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 7,
+     "size": 8,
+     "pts": 14.1,
+     "cash": 20.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 20.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$25K Five Wide",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 5,
+     "size": 8,
+     "pts": 76.3,
+     "cash": 8.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 8.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$25K Five Wide",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 7,
+     "size": 8,
+     "pts": 15.2,
+     "cash": 8.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 8.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$25K Five Wide II",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 7,
+     "size": 8,
+     "pts": 59.5,
+     "cash": 8.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 8.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$25K Five Wide II",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 8,
+     "size": 8,
+     "pts": 48.9,
+     "cash": 8.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 8.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Huddle",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 6,
+     "size": 6,
+     "pts": 39.72,
+     "cash": 8.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 8.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Huddle",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 6,
+     "size": 6,
+     "pts": 0.0,
+     "cash": 8.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 8.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Nickel",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 6,
+     "size": 6,
+     "pts": 53.02,
+     "cash": 8.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 8.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Nickel II",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 3,
+     "size": 6,
+     "pts": 77.18,
+     "cash": 8.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 8.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$100K Front Four",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 2,
+     "size": 8,
+     "pts": 117.44,
+     "cash": 6.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 6.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$100K Front Four",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 3,
+     "size": 8,
+     "pts": 93.24,
+     "cash": 6.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 6.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$100K Front Four",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 6,
+     "size": 8,
+     "pts": 67.68,
+     "cash": 6.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 6.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$100K Front Four",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 8,
+     "size": 8,
+     "pts": 48.2,
+     "cash": 6.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 6.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$50K Front Four",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 2,
+     "size": 8,
+     "pts": 109.54,
+     "cash": 6.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 6.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$50K Front Four",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 5,
+     "size": 8,
+     "pts": 80.84,
+     "cash": 6.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 6.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$50K Front Four",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 7,
+     "size": 8,
+     "pts": 38.78,
+     "cash": 6.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 6.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$50K Play-Action",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 4,
+     "size": 8,
+     "pts": 99.04,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2023,
+   "label": "Jan 2024",
+   "tournament": "$50K Play-Action",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 8,
+     "size": 8,
+     "pts": 11.4,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$150K Play-Action",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 7,
+     "size": 8,
+     "pts": 50.0,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$150K Play-Action",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 7,
+     "size": 8,
+     "pts": 26.4,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$150K Play-Action",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 8,
+     "size": 8,
+     "pts": 0.0,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$150K Play-Action",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 8,
+     "size": 8,
+     "pts": 36.1,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 4,
+     "size": 6,
+     "pts": 54.46,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 5,
+     "size": 6,
+     "pts": 53.98,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 5,
+     "size": 6,
+     "pts": 35.62,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 6,
+     "size": 6,
+     "pts": 46.98,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$150K Play-Action",
+   "start": "DIV",
+   "path": [
+    {
+     "stage": "DIV",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "CON",
+     "place": 3,
+     "size": 8,
+     "pts": 106.44,
+     "cash": 5.0,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 5.0,
+   "depth": 2,
+   "last": "CON"
+  },
+  {
+   "season": 2024,
+   "label": "Jan 2025",
+   "tournament": "$50K Play-Action",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 5,
+     "size": 6,
+     "pts": 61.68,
+     "cash": 4.5,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 4.5,
+   "depth": 2,
+   "last": "DIV"
+  },
+  {
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$150K Play-Action II",
+   "start": "WC",
+   "path": [
+    {
+     "stage": "WC",
+     "won": true,
+     "place": 1
+    },
+    {
+     "stage": "DIV",
+     "place": 5,
+     "size": 6,
+     "pts": 60.72,
+     "cash": 4.5,
+     "ticket": 0.0
+    }
+   ],
+   "cash": 4.5,
+   "depth": 2,
+   "last": "DIV"
+  }
+ ],
+ "rosters": [
+  {
+   "code": "D25P-01",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "drafted": "2025-12-05",
+   "fee": 3.0,
+   "matched": true,
+   "weeks": [
+    27.7,
+    32.1,
+    33.0,
+    0.0
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 6,
+     "size": 6,
+     "pts": 27.7,
+     "cash": 0.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Davante Adams",
+     "pos": "WR",
+     "pick": 5,
+     "team": "LA",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      12.2,
+      4.4,
+      18.9,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 35.5,
+     "counted": 35.5
+    },
+    {
+     "name": "Kyren Williams",
+     "pos": "RB",
+     "pick": 8,
+     "team": "LA",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      15.5,
+      27.7,
+      14.1,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 57.3,
+     "counted": 57.3
+    },
+    {
+     "name": "Rashee Rice",
+     "pos": "WR",
+     "pick": 17,
+     "team": "KC",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Patrick Mahomes",
+     "pos": "QB",
+     "pick": 20,
+     "team": "KC",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Bucky Irving",
+     "pos": "RB",
+     "pick": 29,
+     "team": "TB",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Travis Kelce",
+     "pos": "TE",
+     "pick": 32,
+     "team": "KC",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Zay Flowers",
+     "pos": "WR",
+     "pick": 41,
+     "team": "BAL",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Baker Mayfield",
+     "pos": "QB",
+     "pick": 44,
+     "team": "TB",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Xavier Worthy",
+     "pos": "WR",
+     "pick": 53,
+     "team": "KC",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Mike Evans",
+     "pos": "WR",
+     "pick": 56,
+     "team": "TB",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Chris Godwin Jr.",
+     "pos": "WR",
+     "pick": 65,
+     "team": "TB",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Cade Otton",
+     "pos": "TE",
+     "pick": 68,
+     "team": "TB",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    }
+   ],
+   "cash": 0.0
+  },
+  {
+   "code": "D25P-02",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "drafted": "2025-12-06",
+   "fee": 3.0,
+   "matched": true,
+   "weeks": [
+    122.02,
+    35.62,
+    3.9,
+    0.0
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 1,
+     "size": 6,
+     "pts": 122.02,
+     "cash": 0.0,
+     "ticket": 15.15,
+     "tie": null,
+     "places_differ": false
+    },
+    {
+     "stage": "DIV",
+     "place": 5,
+     "size": 6,
+     "pts": 35.62,
+     "cash": 5.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Josh Allen",
+     "pos": "QB",
+     "pick": 2,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      30.22,
+      25.92,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 56.14,
+     "counted": 56.14
+    },
+    {
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "pick": 11,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 19.1,
+     "counted": 19.1
+    },
+    {
+     "name": "A.J. Brown",
+     "pos": "WR",
+     "pick": 14,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      5.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 5.5,
+     "counted": 0.0
+    },
+    {
+     "name": "DeVonta Smith",
+     "pos": "WR",
+     "pick": 23,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 15.0,
+     "counted": 15.0
+    },
+    {
+     "name": "Dallas Goedert",
+     "pos": "TE",
+     "pick": 26,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "total": 19.4,
+     "counted": 19.4
+    },
+    {
+     "name": "Bo Nix",
+     "pos": "QB",
+     "pick": 35,
+     "team": "DEN",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      0.0,
+      25.06,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 25.06,
+     "counted": 0.0
+    },
+    {
+     "name": "Troy Franklin",
+     "pos": "WR",
+     "pick": 38,
+     "team": "DEN",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Evan Engram",
+     "pos": "TE",
+     "pick": 47,
+     "team": "DEN",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      0.0,
+      1.7,
+      3.9,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      false
+     ],
+     "total": 5.6,
+     "counted": 5.6
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "pos": "RB",
+     "pick": 50,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      22.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 22.6,
+     "counted": 22.6
+    },
+    {
+     "name": "Keon Coleman",
+     "pos": "WR",
+     "pick": 59,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      4.6,
+      8.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      false,
+      false
+     ],
+     "total": 12.6,
+     "counted": 8.0
+    },
+    {
+     "name": "Jayden Reed",
+     "pos": "WR",
+     "pick": 62,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.7,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 15.7,
+     "counted": 15.7
+    },
+    {
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "pick": 71,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.2,
+     "counted": 0.0
+    }
+   ],
+   "cash": 5.0
+  },
+  {
+   "code": "D25P-03",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Huddle",
+   "start": "WC",
+   "drafted": "2025-12-06",
+   "fee": 5.0,
+   "matched": true,
+   "weeks": [
+    57.42,
+    111.26,
+    88.44,
+    55.78
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 4,
+     "size": 6,
+     "pts": 57.42,
+     "cash": 0.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Jaxon Smith-Njigba",
+     "pos": "WR",
+     "pick": 6,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      10.9,
+      34.3,
+      6.7
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 51.9,
+     "counted": 51.9
+    },
+    {
+     "name": "James Cook III",
+     "pos": "RB",
+     "pick": 7,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      7.1,
+      18.1,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 25.2,
+     "counted": 25.2
+    },
+    {
+     "name": "Dalton Kincaid",
+     "pos": "TE",
+     "pick": 18,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      11.8,
+      20.3,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      false,
+      false
+     ],
+     "total": 32.1,
+     "counted": 32.1
+    },
+    {
+     "name": "Khalil Shakir",
+     "pos": "WR",
+     "pick": 19,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      20.2,
+      14.5,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 34.7,
+     "counted": 34.7
+    },
+    {
+     "name": "Kenneth Walker III",
+     "pos": "RB",
+     "pick": 30,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      38.5,
+      21.1,
+      21.1
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 80.7,
+     "counted": 80.7
+    },
+    {
+     "name": "Jalen Hurts",
+     "pos": "QB",
+     "pick": 31,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      12.12,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 12.12,
+     "counted": 12.12
+    },
+    {
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "pick": 42,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      8.96,
+      29.74,
+      12.58
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 51.28,
+     "counted": 51.28
+    },
+    {
+     "name": "Zach Charbonnet",
+     "pos": "RB",
+     "pick": 43,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      2.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.0,
+     "counted": 0.0
+    },
+    {
+     "name": "AJ Barner",
+     "pos": "TE",
+     "pick": 54,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      0.2,
+      3.3,
+      15.4
+     ],
+     "used": [
+      false,
+      false,
+      true,
+      true
+     ],
+     "total": 18.9,
+     "counted": 18.7
+    },
+    {
+     "name": "Troy Franklin",
+     "pos": "WR",
+     "pick": 55,
+     "team": "DEN",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Ladd McConkey",
+     "pos": "WR",
+     "pick": 66,
+     "team": "LAC",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      6.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 6.2,
+     "counted": 6.2
+    },
+    {
+     "name": "Omarion Hampton",
+     "pos": "RB",
+     "pick": 67,
+     "team": "LAC",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      -0.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": -0.1,
+     "counted": 0.0
+    }
+   ],
+   "cash": 0.0
+  },
+  {
+   "code": "D25P-04",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Huddle",
+   "start": "WC",
+   "drafted": "2025-12-07",
+   "fee": 5.0,
+   "matched": true,
+   "weeks": [
+    131.62,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 1,
+     "size": 6,
+     "pts": 131.62,
+     "cash": 0.0,
+     "ticket": 25.25,
+     "tie": null,
+     "places_differ": false
+    },
+    {
+     "stage": "DIV",
+     "place": 6,
+     "size": 6,
+     "pts": 0.0,
+     "cash": 8.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Jonathan Taylor",
+     "pos": "RB",
+     "pick": 6,
+     "team": "IND",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "pick": 7,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 19.1,
+     "counted": 19.1
+    },
+    {
+     "name": "Tyler Warren",
+     "pos": "TE",
+     "pick": 18,
+     "team": "IND",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "DeVonta Smith",
+     "pos": "WR",
+     "pick": 19,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 15.0,
+     "counted": 15.0
+    },
+    {
+     "name": "Dallas Goedert",
+     "pos": "TE",
+     "pick": 30,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 19.4,
+     "counted": 19.4
+    },
+    {
+     "name": "Michael Pittman Jr.",
+     "pos": "WR",
+     "pick": 31,
+     "team": "IND",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Daniel Jones",
+     "pos": "QB",
+     "pick": 42,
+     "team": "IND",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Alec Pierce",
+     "pos": "WR",
+     "pick": 43,
+     "team": "IND",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Jordan Love",
+     "pos": "QB",
+     "pick": 54,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      33.02,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 33.02,
+     "counted": 33.02
+    },
+    {
+     "name": "Romeo Doubs",
+     "pos": "WR",
+     "pick": 55,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      29.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 29.4,
+     "counted": 29.4
+    },
+    {
+     "name": "Jayden Reed",
+     "pos": "WR",
+     "pick": 66,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.7,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 15.7,
+     "counted": 15.7
+    },
+    {
+     "name": "Mike Evans",
+     "pos": "WR",
+     "pick": 67,
+     "team": "TB",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    }
+   ],
+   "cash": 8.0
+  },
+  {
+   "code": "D25P-05",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Huddle",
+   "start": "WC",
+   "drafted": "2025-12-07",
+   "fee": 5.0,
+   "matched": true,
+   "weeks": [
+    111.72,
+    140.92,
+    74.94,
+    55.78
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 2,
+     "size": 6,
+     "pts": 111.72,
+     "cash": 0.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Josh Allen",
+     "pos": "QB",
+     "pick": 3,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      30.22,
+      25.92,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      false,
+      false
+     ],
+     "total": 56.14,
+     "counted": 56.14
+    },
+    {
+     "name": "Kyren Williams",
+     "pos": "RB",
+     "pick": 10,
+     "team": "LA",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      15.5,
+      27.7,
+      14.1,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 57.3,
+     "counted": 57.3
+    },
+    {
+     "name": "Khalil Shakir",
+     "pos": "WR",
+     "pick": 15,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      20.2,
+      14.5,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 34.7,
+     "counted": 34.7
+    },
+    {
+     "name": "Dalton Kincaid",
+     "pos": "TE",
+     "pick": 22,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      11.8,
+      20.3,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      false,
+      false
+     ],
+     "total": 32.1,
+     "counted": 32.1
+    },
+    {
+     "name": "Stefon Diggs",
+     "pos": "WR",
+     "pick": 27,
+     "team": "NE",
+     "out": "Super Bowl",
+     "champ": false,
+     "pts": [
+      3.6,
+      14.0,
+      6.7,
+      6.7
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 31.0,
+     "counted": 27.4
+    },
+    {
+     "name": "Emeka Egbuka",
+     "pos": "WR",
+     "pick": 34,
+     "team": "TB",
+     "out": null,
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Kenneth Walker III",
+     "pos": "RB",
+     "pick": 39,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      38.5,
+      21.1,
+      21.1
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 80.7,
+     "counted": 80.7
+    },
+    {
+     "name": "Zach Charbonnet",
+     "pos": "RB",
+     "pick": 46,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      2.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "pick": 51,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      8.96,
+      29.74,
+      12.58
+     ],
+     "used": [
+      false,
+      false,
+      true,
+      true
+     ],
+     "total": 51.28,
+     "counted": 42.32
+    },
+    {
+     "name": "Keon Coleman",
+     "pos": "WR",
+     "pick": 58,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      4.6,
+      8.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 12.6,
+     "counted": 4.6
+    },
+    {
+     "name": "AJ Barner",
+     "pos": "TE",
+     "pick": 63,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      0.2,
+      3.3,
+      15.4
+     ],
+     "used": [
+      false,
+      false,
+      true,
+      true
+     ],
+     "total": 18.9,
+     "counted": 18.7
+    },
+    {
+     "name": "Romeo Doubs",
+     "pos": "WR",
+     "pick": 70,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      29.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 29.4,
+     "counted": 29.4
+    }
+   ],
+   "cash": 0.0
+  },
+  {
+   "code": "D25P-06",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "drafted": "2025-12-08",
+   "fee": 3.0,
+   "matched": true,
+   "weeks": [
+    129.58,
+    54.46,
+    64.64,
+    44.5
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 1,
+     "size": 6,
+     "pts": 129.58,
+     "cash": 0.0,
+     "ticket": 15.15,
+     "tie": null,
+     "places_differ": false
+    },
+    {
+     "stage": "DIV",
+     "place": 4,
+     "size": 6,
+     "pts": 54.46,
+     "cash": 5.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Puka Nacua",
+     "pos": "WR",
+     "pick": 1,
+     "team": "LA",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      37.5,
+      11.2,
+      34.9,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 83.6,
+     "counted": 83.6
+    },
+    {
+     "name": "Drake Maye",
+     "pos": "QB",
+     "pick": 12,
+     "team": "NE",
+     "out": "Super Bowl",
+     "champ": false,
+     "pts": [
+      19.32,
+      17.16,
+      15.94,
+      20.5
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 72.92,
+     "counted": 53.6
+    },
+    {
+     "name": "Josh Jacobs",
+     "pos": "RB",
+     "pick": 13,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      6.8,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 6.8,
+     "counted": 0.0
+    },
+    {
+     "name": "Stefon Diggs",
+     "pos": "WR",
+     "pick": 24,
+     "team": "NE",
+     "out": "Super Bowl",
+     "champ": false,
+     "pts": [
+      3.6,
+      14.0,
+      6.7,
+      6.7
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 31.0,
+     "counted": 27.4
+    },
+    {
+     "name": "DeVonta Smith",
+     "pos": "WR",
+     "pick": 25,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 15.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "pos": "RB",
+     "pick": 36,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      22.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 22.6,
+     "counted": 22.6
+    },
+    {
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "pick": 37,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.2,
+     "counted": 0.0
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "pos": "RB",
+     "pick": 48,
+     "team": "NE",
+     "out": "Super Bowl",
+     "champ": false,
+     "pts": [
+      15.8,
+      12.1,
+      7.1,
+      17.3
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 52.3,
+     "counted": 52.3
+    },
+    {
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "pick": 49,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      21.38,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 21.38,
+     "counted": 21.38
+    },
+    {
+     "name": "Brenton Strange",
+     "pos": "TE",
+     "pick": 60,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.9,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 2.9,
+     "counted": 2.9
+    },
+    {
+     "name": "Brian Thomas Jr.",
+     "pos": "WR",
+     "pick": 61,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      10.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 10.1,
+     "counted": 0.0
+    },
+    {
+     "name": "Romeo Doubs",
+     "pos": "WR",
+     "pick": 72,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      29.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 29.4,
+     "counted": 29.4
+    }
+   ],
+   "cash": 5.0
+  },
+  {
+   "code": "D25P-07",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "drafted": "2025-12-08",
+   "fee": 3.0,
+   "matched": true,
+   "weeks": [
+    109.24,
+    74.9,
+    55.4,
+    27.8
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 2,
+     "size": 6,
+     "pts": 109.24,
+     "cash": 0.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Jaxon Smith-Njigba",
+     "pos": "WR",
+     "pick": 3,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      10.9,
+      34.3,
+      6.7
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 51.9,
+     "counted": 51.9
+    },
+    {
+     "name": "Jalen Hurts",
+     "pos": "QB",
+     "pick": 10,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      12.12,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 12.12,
+     "counted": 0.0
+    },
+    {
+     "name": "DeVonta Smith",
+     "pos": "WR",
+     "pick": 15,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "total": 15.0,
+     "counted": 15.0
+    },
+    {
+     "name": "Dallas Goedert",
+     "pos": "TE",
+     "pick": 22,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "total": 19.4,
+     "counted": 19.4
+    },
+    {
+     "name": "Khalil Shakir",
+     "pos": "WR",
+     "pick": 27,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      20.2,
+      14.5,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 34.7,
+     "counted": 34.7
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "pos": "RB",
+     "pick": 34,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      22.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 22.6,
+     "counted": 22.6
+    },
+    {
+     "name": "Kenneth Walker III",
+     "pos": "RB",
+     "pick": 39,
+     "team": "SEA",
+     "out": "Super Bowl",
+     "champ": true,
+     "pts": [
+      0.0,
+      38.5,
+      21.1,
+      21.1
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 80.7,
+     "counted": 80.7
+    },
+    {
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "pick": 46,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      21.38,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 21.38,
+     "counted": 21.38
+    },
+    {
+     "name": "Brian Thomas Jr.",
+     "pos": "WR",
+     "pick": 51,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      10.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 10.1,
+     "counted": 0.0
+    },
+    {
+     "name": "Jauan Jennings",
+     "pos": "WR",
+     "pick": 58,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      10.66,
+      4.3,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      false,
+      false
+     ],
+     "total": 14.96,
+     "counted": 14.96
+    },
+    {
+     "name": "Troy Franklin",
+     "pos": "WR",
+     "pick": 63,
+     "team": "DEN",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "Dalton Schultz",
+     "pos": "TE",
+     "pick": 70,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      4.2,
+      6.7,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      false,
+      false
+     ],
+     "total": 10.9,
+     "counted": 6.7
+    }
+   ],
+   "cash": 0.0
+  },
+  {
+   "code": "D25P-08",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$50K Huddle",
+   "start": "WC",
+   "drafted": "2025-12-09",
+   "fee": 5.0,
+   "matched": true,
+   "weeks": [
+    124.88,
+    37.4,
+    3.7,
+    13.6
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 2,
+     "size": 6,
+     "pts": 124.88,
+     "cash": 0.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "James Cook III",
+     "pos": "RB",
+     "pick": 5,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      7.1,
+      18.1,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 25.2,
+     "counted": 18.1
+    },
+    {
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "pick": 8,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 19.1,
+     "counted": 19.1
+    },
+    {
+     "name": "TreVeyon Henderson",
+     "pos": "RB",
+     "pick": 17,
+     "team": "NE",
+     "out": "Super Bowl",
+     "champ": false,
+     "pts": [
+      4.6,
+      3.3,
+      0.5,
+      7.5
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 15.9,
+     "counted": 11.3
+    },
+    {
+     "name": "Khalil Shakir",
+     "pos": "WR",
+     "pick": 20,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      20.2,
+      14.5,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 34.7,
+     "counted": 34.7
+    },
+    {
+     "name": "Dallas Goedert",
+     "pos": "TE",
+     "pick": 29,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 19.4,
+     "counted": 19.4
+    },
+    {
+     "name": "Hunter Henry",
+     "pos": "TE",
+     "pick": 32,
+     "team": "NE",
+     "out": "Super Bowl",
+     "champ": false,
+     "pts": [
+      15.4,
+      1.5,
+      3.2,
+      6.1
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 26.2,
+     "counted": 26.2
+    },
+    {
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "pick": 41,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 2.2,
+     "counted": 0.0
+    },
+    {
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "pick": 44,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      21.38,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 21.38,
+     "counted": 21.38
+    },
+    {
+     "name": "Brian Thomas Jr.",
+     "pos": "WR",
+     "pick": 53,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      10.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 10.1,
+     "counted": 0.0
+    },
+    {
+     "name": "Brenton Strange",
+     "pos": "TE",
+     "pick": 56,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.9,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.9,
+     "counted": 0.0
+    },
+    {
+     "name": "Romeo Doubs",
+     "pos": "WR",
+     "pick": 65,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      29.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 29.4,
+     "counted": 29.4
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "pos": "RB",
+     "pick": 68,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      5.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 5.1,
+     "counted": 0.0
+    }
+   ],
+   "cash": 0.0
+  },
+  {
+   "code": "D25P-09",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$3M Playoff Millionaire",
+   "start": "WC",
+   "drafted": "2025-12-09",
+   "fee": 20.0,
+   "matched": true,
+   "weeks": [
+    84.48,
+    55.18,
+    0.0,
+    0.0
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 3,
+     "size": 6,
+     "pts": 84.48,
+     "cash": 0.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "James Cook III",
+     "pos": "RB",
+     "pick": 6,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      7.1,
+      18.1,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 25.2,
+     "counted": 25.2
+    },
+    {
+     "name": "Jalen Hurts",
+     "pos": "QB",
+     "pick": 7,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      12.12,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "total": 12.12,
+     "counted": 12.12
+    },
+    {
+     "name": "George Kittle",
+     "pos": "TE",
+     "pick": 18,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      1.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      true,
+      true
+     ],
+     "total": 1.6,
+     "counted": 0.0
+    },
+    {
+     "name": "DeVonta Smith",
+     "pos": "WR",
+     "pick": 19,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "total": 15.0,
+     "counted": 15.0
+    },
+    {
+     "name": "Nico Collins",
+     "pos": "WR",
+     "pick": 30,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      5.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      true,
+      true
+     ],
+     "total": 5.1,
+     "counted": 0.0
+    },
+    {
+     "name": "Dallas Goedert",
+     "pos": "TE",
+     "pick": 31,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "total": 19.4,
+     "counted": 19.4
+    },
+    {
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "pick": 42,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.2,
+     "counted": 0.0
+    },
+    {
+     "name": "Woody Marks",
+     "pos": "RB",
+     "pick": 43,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      20.2,
+      4.6,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      false,
+      false
+     ],
+     "total": 24.8,
+     "counted": 24.8
+    },
+    {
+     "name": "C.J. Stroud",
+     "pos": "QB",
+     "pick": 54,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      11.0,
+      9.58,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      false,
+      false
+     ],
+     "total": 20.58,
+     "counted": 9.58
+    },
+    {
+     "name": "Jauan Jennings",
+     "pos": "WR",
+     "pick": 55,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      10.66,
+      4.3,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      false,
+      false
+     ],
+     "total": 14.96,
+     "counted": 14.96
+    },
+    {
+     "name": "Dalton Schultz",
+     "pos": "TE",
+     "pick": 66,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      4.2,
+      6.7,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      false,
+      false
+     ],
+     "total": 10.9,
+     "counted": 6.7
+    },
+    {
+     "name": "Jayden Higgins",
+     "pos": "WR",
+     "pick": 67,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      6.9,
+      11.9,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      false,
+      false
+     ],
+     "total": 18.8,
+     "counted": 11.9
+    }
+   ],
+   "cash": 0.0
+  },
+  {
+   "code": "D25P-10",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$3M Playoff Millionaire",
+   "start": "WC",
+   "drafted": "2025-12-09",
+   "fee": 20.0,
+   "matched": true,
+   "weeks": [
+    149.38,
+    23.3,
+    42.0,
+    17.3
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 1,
+     "size": 6,
+     "pts": 149.38,
+     "cash": 0.0,
+     "ticket": 102.12,
+     "tie": null,
+     "places_differ": false
+    },
+    {
+     "stage": "DIV",
+     "place": 6,
+     "size": 6,
+     "pts": 23.3,
+     "cash": 30.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Puka Nacua",
+     "pos": "WR",
+     "pick": 3,
+     "team": "LA",
+     "out": "Conference",
+     "champ": false,
+     "pts": [
+      37.5,
+      11.2,
+      34.9,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 83.6,
+     "counted": 83.6
+    },
+    {
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "pick": 10,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 19.1,
+     "counted": 19.1
+    },
+    {
+     "name": "A.J. Brown",
+     "pos": "WR",
+     "pick": 15,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      5.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 5.5,
+     "counted": 0.0
+    },
+    {
+     "name": "Jalen Hurts",
+     "pos": "QB",
+     "pick": 22,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      12.12,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 12.12,
+     "counted": 0.0
+    },
+    {
+     "name": "Dallas Goedert",
+     "pos": "TE",
+     "pick": 27,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 19.4,
+     "counted": 19.4
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "pos": "RB",
+     "pick": 34,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      22.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 22.6,
+     "counted": 22.6
+    },
+    {
+     "name": "Brian Thomas Jr.",
+     "pos": "WR",
+     "pick": 39,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      10.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 10.1,
+     "counted": 0.0
+    },
+    {
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "pick": 46,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      21.38,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 21.38,
+     "counted": 21.38
+    },
+    {
+     "name": "Brenton Strange",
+     "pos": "TE",
+     "pick": 51,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.9,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.9,
+     "counted": 0.0
+    },
+    {
+     "name": "Jayden Reed",
+     "pos": "WR",
+     "pick": 58,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.7,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 15.7,
+     "counted": 0.0
+    },
+    {
+     "name": "Romeo Doubs",
+     "pos": "WR",
+     "pick": 63,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      29.4,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 29.4,
+     "counted": 29.4
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "pos": "RB",
+     "pick": 70,
+     "team": "NE",
+     "out": "Super Bowl",
+     "champ": false,
+     "pts": [
+      15.8,
+      12.1,
+      7.1,
+      17.3
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 52.3,
+     "counted": 36.5
+    }
+   ],
+   "cash": 30.0
+  },
+  {
+   "code": "D25P-11",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "drafted": "2025-12-09",
+   "fee": 3.0,
+   "matched": true,
+   "weeks": [
+    100.74,
+    46.98,
+    6.7,
+    6.7
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 1,
+     "size": 6,
+     "pts": 100.74,
+     "cash": 0.0,
+     "ticket": 15.15,
+     "tie": null,
+     "places_differ": false
+    },
+    {
+     "stage": "DIV",
+     "place": 6,
+     "size": 6,
+     "pts": 46.98,
+     "cash": 5.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Christian McCaffrey",
+     "pos": "RB",
+     "pick": 3,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      29.4,
+      12.4,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 41.8,
+     "counted": 41.8
+    },
+    {
+     "name": "George Kittle",
+     "pos": "TE",
+     "pick": 10,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      1.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 1.6,
+     "counted": 0.0
+    },
+    {
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "pick": 15,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      19.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      true,
+      true
+     ],
+     "total": 19.1,
+     "counted": 0.0
+    },
+    {
+     "name": "DeVonta Smith",
+     "pos": "WR",
+     "pick": 22,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "total": 15.0,
+     "counted": 15.0
+    },
+    {
+     "name": "Stefon Diggs",
+     "pos": "WR",
+     "pick": 27,
+     "team": "NE",
+     "out": "Super Bowl",
+     "champ": false,
+     "pts": [
+      3.6,
+      14.0,
+      6.7,
+      6.7
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 31.0,
+     "counted": 27.4
+    },
+    {
+     "name": "Brock Purdy",
+     "pos": "QB",
+     "pick": 34,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      18.88,
+      7.3,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "total": 26.18,
+     "counted": 18.88
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "pos": "RB",
+     "pick": 39,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      22.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 22.6,
+     "counted": 22.6
+    },
+    {
+     "name": "Jauan Jennings",
+     "pos": "WR",
+     "pick": 46,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      10.66,
+      4.3,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      false,
+      false
+     ],
+     "total": 14.96,
+     "counted": 14.96
+    },
+    {
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "pick": 51,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.2,
+     "counted": 0.0
+    },
+    {
+     "name": "Ricky Pearsall",
+     "pos": "WR",
+     "pick": 58,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    },
+    {
+     "name": "C.J. Stroud",
+     "pos": "QB",
+     "pick": 63,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      11.0,
+      9.58,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      false,
+      false
+     ],
+     "total": 20.58,
+     "counted": 9.58
+    },
+    {
+     "name": "Dalton Schultz",
+     "pos": "TE",
+     "pick": 70,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      4.2,
+      6.7,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      false,
+      false
+     ],
+     "total": 10.9,
+     "counted": 10.9
+    }
+   ],
+   "cash": 5.0
+  },
+  {
+   "code": "D25P-12",
+   "season": 2025,
+   "label": "Jan 2026",
+   "tournament": "$300K Play-Action",
+   "start": "WC",
+   "drafted": "2025-12-09",
+   "fee": 3.0,
+   "matched": true,
+   "weeks": [
+    113.48,
+    42.28,
+    0.0,
+    0.0
+   ],
+   "stages": [
+    "WC",
+    "DIV",
+    "CON",
+    "SB"
+   ],
+   "path": [
+    {
+     "stage": "WC",
+     "place": 2,
+     "size": 6,
+     "pts": 113.48,
+     "cash": 0.0,
+     "ticket": 0.0,
+     "tie": null,
+     "places_differ": false
+    }
+   ],
+   "players": [
+    {
+     "name": "Christian McCaffrey",
+     "pos": "RB",
+     "pick": 3,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      29.4,
+      12.4,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 41.8,
+     "counted": 41.8
+    },
+    {
+     "name": "Josh Jacobs",
+     "pos": "RB",
+     "pick": 10,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      6.8,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 6.8,
+     "counted": 0.0
+    },
+    {
+     "name": "A.J. Brown",
+     "pos": "WR",
+     "pick": 15,
+     "team": "PHI",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      5.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 5.5,
+     "counted": 0.0
+    },
+    {
+     "name": "Christian Watson",
+     "pos": "WR",
+     "pick": 22,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      12.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 12.6,
+     "counted": 12.6
+    },
+    {
+     "name": "Dalton Kincaid",
+     "pos": "TE",
+     "pick": 27,
+     "team": "BUF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      11.8,
+      20.3,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "total": 32.1,
+     "counted": 32.1
+    },
+    {
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "pick": 34,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.2,
+     "counted": 0.0
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "pos": "RB",
+     "pick": 39,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      22.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 22.6,
+     "counted": 22.6
+    },
+    {
+     "name": "Jayden Reed",
+     "pos": "WR",
+     "pick": 46,
+     "team": "GB",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      15.7,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 15.7,
+     "counted": 15.7
+    },
+    {
+     "name": "C.J. Stroud",
+     "pos": "QB",
+     "pick": 51,
+     "team": "HOU",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      11.0,
+      9.58,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "total": 20.58,
+     "counted": 9.58
+    },
+    {
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "pick": 58,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      21.38,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "total": 21.38,
+     "counted": 21.38
+    },
+    {
+     "name": "Brenton Strange",
+     "pos": "TE",
+     "pick": 63,
+     "team": "JAX",
+     "out": "Wild card",
+     "champ": false,
+     "pts": [
+      2.9,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 2.9,
+     "counted": 0.0
+    },
+    {
+     "name": "Ricky Pearsall",
+     "pos": "WR",
+     "pick": 70,
+     "team": "SF",
+     "out": "Divisional",
+     "champ": false,
+     "pts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "used": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "total": 0.0,
+     "counted": 0.0
+    }
+   ],
+   "cash": 0.0
+  }
+ ],
+ "players": [
+  {
+   "name": "DeVonta Smith",
+   "pos": "WR",
+   "team": "PHI",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 6,
+   "adv": 4,
+   "counted": 75.0,
+   "total": 15.0,
+   "avg_pick": 20.5
+  },
+  {
+   "name": "Dallas Goedert",
+   "pos": "TE",
+   "team": "PHI",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 6,
+   "adv": 3,
+   "counted": 116.4,
+   "total": 19.4,
+   "avg_pick": 27.5
+  },
+  {
+   "name": "Travis Etienne Jr.",
+   "pos": "RB",
+   "team": "JAX",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 6,
+   "adv": 4,
+   "counted": 135.6,
+   "total": 22.6,
+   "avg_pick": 38.67
+  },
+  {
+   "name": "Jakobi Meyers",
+   "pos": "WR",
+   "team": "JAX",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 6,
+   "adv": 3,
+   "counted": 0.0,
+   "total": 2.2,
+   "avg_pick": 46.0
+  },
+  {
+   "name": "Saquon Barkley",
+   "pos": "RB",
+   "team": "PHI",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 5,
+   "adv": 4,
+   "counted": 76.4,
+   "total": 19.1,
+   "avg_pick": 10.2
+  },
+  {
+   "name": "Trevor Lawrence",
+   "pos": "QB",
+   "team": "JAX",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 5,
+   "adv": 2,
+   "counted": 106.9,
+   "total": 21.38,
+   "avg_pick": 48.6
+  },
+  {
+   "name": "Romeo Doubs",
+   "pos": "WR",
+   "team": "GB",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 5,
+   "adv": 3,
+   "counted": 147.0,
+   "total": 29.4,
+   "avg_pick": 65.0
+  },
+  {
+   "name": "Jalen Hurts",
+   "pos": "QB",
+   "team": "PHI",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 4,
+   "adv": 1,
+   "counted": 24.24,
+   "total": 12.12,
+   "avg_pick": 17.5
+  },
+  {
+   "name": "Khalil Shakir",
+   "pos": "WR",
+   "team": "BUF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 4,
+   "adv": 0,
+   "counted": 138.8,
+   "total": 34.7,
+   "avg_pick": 20.25
+  },
+  {
+   "name": "Brian Thomas Jr.",
+   "pos": "WR",
+   "team": "JAX",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 4,
+   "adv": 2,
+   "counted": 0.0,
+   "total": 10.1,
+   "avg_pick": 51.0
+  },
+  {
+   "name": "Brenton Strange",
+   "pos": "TE",
+   "team": "JAX",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 4,
+   "adv": 2,
+   "counted": 2.9,
+   "total": 2.9,
+   "avg_pick": 57.5
+  },
+  {
+   "name": "Jayden Reed",
+   "pos": "WR",
+   "team": "GB",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 4,
+   "adv": 3,
+   "counted": 47.1,
+   "total": 15.7,
+   "avg_pick": 58.0
+  },
+  {
+   "name": "James Cook III",
+   "pos": "RB",
+   "team": "BUF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 3,
+   "adv": 0,
+   "counted": 68.5,
+   "total": 25.2,
+   "avg_pick": 6.0
+  },
+  {
+   "name": "A.J. Brown",
+   "pos": "WR",
+   "team": "PHI",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 3,
+   "adv": 2,
+   "counted": 0.0,
+   "total": 5.5,
+   "avg_pick": 14.67
+  },
+  {
+   "name": "Dalton Kincaid",
+   "pos": "TE",
+   "team": "BUF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 3,
+   "adv": 0,
+   "counted": 96.3,
+   "total": 32.1,
+   "avg_pick": 22.33
+  },
+  {
+   "name": "Stefon Diggs",
+   "pos": "WR",
+   "team": "NE",
+   "out": "Super Bowl",
+   "champ": false,
+   "rosters": 3,
+   "adv": 2,
+   "counted": 82.2,
+   "total": 31.0,
+   "avg_pick": 26.0
+  },
+  {
+   "name": "Kenneth Walker III",
+   "pos": "RB",
+   "team": "SEA",
+   "out": "Super Bowl",
+   "champ": true,
+   "rosters": 3,
+   "adv": 0,
+   "counted": 242.1,
+   "total": 80.7,
+   "avg_pick": 36.0
+  },
+  {
+   "name": "Troy Franklin",
+   "pos": "WR",
+   "team": "DEN",
+   "out": "Conference",
+   "champ": false,
+   "rosters": 3,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 52.0
+  },
+  {
+   "name": "Jauan Jennings",
+   "pos": "WR",
+   "team": "SF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 3,
+   "adv": 1,
+   "counted": 44.88,
+   "total": 14.96,
+   "avg_pick": 53.0
+  },
+  {
+   "name": "C.J. Stroud",
+   "pos": "QB",
+   "team": "HOU",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 3,
+   "adv": 1,
+   "counted": 28.74,
+   "total": 20.58,
+   "avg_pick": 56.0
+  },
+  {
+   "name": "Dalton Schultz",
+   "pos": "TE",
+   "team": "HOU",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 3,
+   "adv": 1,
+   "counted": 24.3,
+   "total": 10.9,
+   "avg_pick": 68.67
+  },
+  {
+   "name": "Puka Nacua",
+   "pos": "WR",
+   "team": "LA",
+   "out": "Conference",
+   "champ": false,
+   "rosters": 2,
+   "adv": 2,
+   "counted": 167.2,
+   "total": 83.6,
+   "avg_pick": 2.0
+  },
+  {
+   "name": "Josh Allen",
+   "pos": "QB",
+   "team": "BUF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 2,
+   "adv": 1,
+   "counted": 112.28,
+   "total": 56.14,
+   "avg_pick": 2.5
+  },
+  {
+   "name": "Christian McCaffrey",
+   "pos": "RB",
+   "team": "SF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 2,
+   "adv": 1,
+   "counted": 83.6,
+   "total": 41.8,
+   "avg_pick": 3.0
+  },
+  {
+   "name": "Jaxon Smith-Njigba",
+   "pos": "WR",
+   "team": "SEA",
+   "out": "Super Bowl",
+   "champ": true,
+   "rosters": 2,
+   "adv": 0,
+   "counted": 103.8,
+   "total": 51.9,
+   "avg_pick": 4.5
+  },
+  {
+   "name": "Kyren Williams",
+   "pos": "RB",
+   "team": "LA",
+   "out": "Conference",
+   "champ": false,
+   "rosters": 2,
+   "adv": 0,
+   "counted": 114.6,
+   "total": 57.3,
+   "avg_pick": 9.0
+  },
+  {
+   "name": "Josh Jacobs",
+   "pos": "RB",
+   "team": "GB",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 2,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 6.8,
+   "avg_pick": 11.5
+  },
+  {
+   "name": "George Kittle",
+   "pos": "TE",
+   "team": "SF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 2,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 1.6,
+   "avg_pick": 14.0
+  },
+  {
+   "name": "Zach Charbonnet",
+   "pos": "RB",
+   "team": "SEA",
+   "out": "Super Bowl",
+   "champ": true,
+   "rosters": 2,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 2.0,
+   "avg_pick": 44.5
+  },
+  {
+   "name": "Sam Darnold",
+   "pos": "QB",
+   "team": "SEA",
+   "out": "Super Bowl",
+   "champ": true,
+   "rosters": 2,
+   "adv": 0,
+   "counted": 93.6,
+   "total": 51.28,
+   "avg_pick": 46.5
+  },
+  {
+   "name": "Keon Coleman",
+   "pos": "WR",
+   "team": "BUF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 2,
+   "adv": 1,
+   "counted": 12.6,
+   "total": 12.6,
+   "avg_pick": 58.5
+  },
+  {
+   "name": "AJ Barner",
+   "pos": "TE",
+   "team": "SEA",
+   "out": "Super Bowl",
+   "champ": true,
+   "rosters": 2,
+   "adv": 0,
+   "counted": 37.4,
+   "total": 18.9,
+   "avg_pick": 58.5
+  },
+  {
+   "name": "Rhamondre Stevenson",
+   "pos": "RB",
+   "team": "NE",
+   "out": "Super Bowl",
+   "champ": false,
+   "rosters": 2,
+   "adv": 2,
+   "counted": 88.8,
+   "total": 52.3,
+   "avg_pick": 59.0
+  },
+  {
+   "name": "Mike Evans",
+   "pos": "WR",
+   "team": "TB",
+   "out": null,
+   "champ": false,
+   "rosters": 2,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 61.5
+  },
+  {
+   "name": "Ricky Pearsall",
+   "pos": "WR",
+   "team": "SF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 2,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 64.0
+  },
+  {
+   "name": "Davante Adams",
+   "pos": "WR",
+   "team": "LA",
+   "out": "Conference",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 35.5,
+   "total": 35.5,
+   "avg_pick": 5.0
+  },
+  {
+   "name": "Jonathan Taylor",
+   "pos": "RB",
+   "team": "IND",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 6.0
+  },
+  {
+   "name": "Drake Maye",
+   "pos": "QB",
+   "team": "NE",
+   "out": "Super Bowl",
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 53.6,
+   "total": 72.92,
+   "avg_pick": 12.0
+  },
+  {
+   "name": "Rashee Rice",
+   "pos": "WR",
+   "team": "KC",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 17.0
+  },
+  {
+   "name": "TreVeyon Henderson",
+   "pos": "RB",
+   "team": "NE",
+   "out": "Super Bowl",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 11.3,
+   "total": 15.9,
+   "avg_pick": 17.0
+  },
+  {
+   "name": "Tyler Warren",
+   "pos": "TE",
+   "team": "IND",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 18.0
+  },
+  {
+   "name": "Patrick Mahomes",
+   "pos": "QB",
+   "team": "KC",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 20.0
+  },
+  {
+   "name": "Christian Watson",
+   "pos": "WR",
+   "team": "GB",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 12.6,
+   "total": 12.6,
+   "avg_pick": 22.0
+  },
+  {
+   "name": "Bucky Irving",
+   "pos": "RB",
+   "team": "TB",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 29.0
+  },
+  {
+   "name": "Nico Collins",
+   "pos": "WR",
+   "team": "HOU",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 5.1,
+   "avg_pick": 30.0
+  },
+  {
+   "name": "Michael Pittman Jr.",
+   "pos": "WR",
+   "team": "IND",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 31.0
+  },
+  {
+   "name": "Travis Kelce",
+   "pos": "TE",
+   "team": "KC",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 32.0
+  },
+  {
+   "name": "Hunter Henry",
+   "pos": "TE",
+   "team": "NE",
+   "out": "Super Bowl",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 26.2,
+   "total": 26.2,
+   "avg_pick": 32.0
+  },
+  {
+   "name": "Emeka Egbuka",
+   "pos": "WR",
+   "team": "TB",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 34.0
+  },
+  {
+   "name": "Brock Purdy",
+   "pos": "QB",
+   "team": "SF",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 18.88,
+   "total": 26.18,
+   "avg_pick": 34.0
+  },
+  {
+   "name": "Bo Nix",
+   "pos": "QB",
+   "team": "DEN",
+   "out": "Conference",
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 25.06,
+   "avg_pick": 35.0
+  },
+  {
+   "name": "Zay Flowers",
+   "pos": "WR",
+   "team": "BAL",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 41.0
+  },
+  {
+   "name": "Daniel Jones",
+   "pos": "QB",
+   "team": "IND",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 42.0
+  },
+  {
+   "name": "Alec Pierce",
+   "pos": "WR",
+   "team": "IND",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 43.0
+  },
+  {
+   "name": "Woody Marks",
+   "pos": "RB",
+   "team": "HOU",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 24.8,
+   "total": 24.8,
+   "avg_pick": 43.0
+  },
+  {
+   "name": "Baker Mayfield",
+   "pos": "QB",
+   "team": "TB",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 44.0
+  },
+  {
+   "name": "Evan Engram",
+   "pos": "TE",
+   "team": "DEN",
+   "out": "Conference",
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 5.6,
+   "total": 5.6,
+   "avg_pick": 47.0
+  },
+  {
+   "name": "Xavier Worthy",
+   "pos": "WR",
+   "team": "KC",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 53.0
+  },
+  {
+   "name": "Jordan Love",
+   "pos": "QB",
+   "team": "GB",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 1,
+   "adv": 1,
+   "counted": 33.02,
+   "total": 33.02,
+   "avg_pick": 54.0
+  },
+  {
+   "name": "Chris Godwin Jr.",
+   "pos": "WR",
+   "team": "TB",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 65.0
+  },
+  {
+   "name": "Ladd McConkey",
+   "pos": "WR",
+   "team": "LAC",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 6.2,
+   "total": 6.2,
+   "avg_pick": 66.0
+  },
+  {
+   "name": "Omarion Hampton",
+   "pos": "RB",
+   "team": "LAC",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": -0.1,
+   "avg_pick": 67.0
+  },
+  {
+   "name": "Jayden Higgins",
+   "pos": "WR",
+   "team": "HOU",
+   "out": "Divisional",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 11.9,
+   "total": 18.8,
+   "avg_pick": 67.0
+  },
+  {
+   "name": "Cade Otton",
+   "pos": "TE",
+   "team": "TB",
+   "out": null,
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 0.0,
+   "avg_pick": 68.0
+  },
+  {
+   "name": "Bhayshul Tuten",
+   "pos": "RB",
+   "team": "JAX",
+   "out": "Wild card",
+   "champ": false,
+   "rosters": 1,
+   "adv": 0,
+   "counted": 0.0,
+   "total": 5.1,
+   "avg_pick": 68.0
+  }
+ ],
+ "upcoming": {
+  "season": 2026,
+  "label": "Jan 2027",
+  "lineups": 0,
+  "rosters": 0
+ }
+}

@@ -30,7 +30,7 @@ PAST = {f'stats_player_week_{y}.csv':
         f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{y}.csv'
         for y in (2024, 2025)}
 STEPS = ['milly_store', 'load_dk', 'history', 'enrich_dk', 'score_dk', 'dk_history', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb',
-         'dk_w15', 'sweat', 'analyze', 'season', 'week15', 'ud_freeze', 'teams', 'seasons', 'sheet_2025', 'dk_2025',
+         'dk_w15', 'sweat', 'analyze', 'season', 'week15', 'ud_freeze', 'teams', 'seasons', 'playoffs', 'sheet_2025', 'dk_2025',
          'fetch_ud_public', 'ud_seasons']
 
 
@@ -51,9 +51,12 @@ def download():
         print(f'downloaded {name} ({len(data) / 1e6:.1f} MB)')
 
 
+PLAYOFF_RE = re.compile(r'\((?:Playoff|Divisional-Super Bowl) Tournament\)')
+
+
 def copy_dk_exposure_past():
     """DraftKings exposure exports of finished seasons (Downloads/dk_exposure*.csv: draftId, pick, player, position):
-    every roster of a past season. Each draft counts from the newest export that has it, and only those exports are
+    every roster of a past season, and every playoff draft. Each draft counts from the newest export that has it, and only those exports are
     copied, to data/raw/dk_exposure_past/dk_exposure_{file date}.csv. Returns how many were copied."""
     import csv
     import filecmp
@@ -62,11 +65,14 @@ def copy_dk_exposure_past():
     for src in sorted(glob.glob(os.path.join(DOWNLOADS, 'dk_exposure*.csv')), key=os.path.getmtime):
         try:
             with open(src, newline='', encoding='utf-8-sig') as fh:
-                drafts = {r['draftId']: r['timestamp'][:7] for r in csv.DictReader(fh) if r.get('draftId') and r.get('timestamp')}
+                drafts = {r['draftId']: (r['timestamp'][:7], PLAYOFF_RE.search(r.get('contestName') or '') is not None)
+                          for r in csv.DictReader(fh) if r.get('draftId') and r.get('timestamp')}
         except (OSError, KeyError, csv.Error, UnicodeDecodeError):
             continue
-        for d, ym in drafts.items():
-            if int(ym[:4]) < SEASON:    # drafted before this season's year (December playoff drafts belong to that year)
+        for d, (ym, playoff) in drafts.items():
+            # drafted before this season's year (December playoff drafts belong to that year), or a playoff draft of
+            # any year (build/playoffs.py: this December's drafts for the January contests)
+            if int(ym[:4]) < SEASON or playoff:
                 newest[d] = src
     n, used = 0, set()
     for src in sorted(set(newest.values()), key=os.path.getmtime):

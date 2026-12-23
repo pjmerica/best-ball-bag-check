@@ -78,7 +78,10 @@ def load():
     h['playoff'] = (h.Game_Type.eq('Playoff Best Ball')
                     | h.Entry.str.contains(r'Playoff|Divisional|Wild Card|Super Bowl|Conference', regex=True)
                     | (h.day > h.season.map(end).fillna('9999')))
-    h['round'] = h.Entry.str.extract(r'\((?:Early Bird )?Round (\d)\)')[0].fillna('1').astype(int)
+    # "(Round 2)" at the end; January 2024's playoff contests put it in the name instead ("$50K Play Action Round 2
+    # [20 Entry Max] (Divisional-Super Bowl Tournament)"), and read as round 1 they counted ticket entries as fees
+    rnd = h.Entry.str.extract(r'\((?:Early Bird )?Round (\d)\)')[0]
+    h['round'] = rnd.fillna(h.Entry.str.extract(r'\bRound (\d)\b')[0]).fillna('1').astype(int)
     h['tk'] = h.Entry.map(tname)
     h['suffix'] = h.Entry.str.extract(r'\((\d+/\d+)\)\s*$')[0]
     weeks = []

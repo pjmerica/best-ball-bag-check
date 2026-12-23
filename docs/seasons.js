@@ -179,7 +179,9 @@ function drawSeasons(J) {
 
   // ---------------------------------------------- January playoff contests
   if (J.playoffs && J.playoffs.length) {
-    const cP = cardOf('Playoff best ball (January)', 'Separate contests drafted for the NFL playoffs, counted under the season they belong to and left out of everything above.');
+    const cP = cardOf('Playoff best ball (January)');
+    cP.append(el('p', { cls: 'cap' }, ['Separate contests drafted for the NFL playoffs, counted under the season they belong to and left out of everything above. Round by round, tournament by tournament and the rosters: ',
+      el('a', { href: '#playoffs', text: 'the Playoffs tab', onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); activate('playoffs'); } }), '.']));
     table(cP.appendChild(el('div')), {
       rows: J.playoffs, sort: 'season', desc: false, cols: [
         { k: 'season', label: 'Season', fmt: (v, r) => `${v} (${r.months.join(', ')})` }, { k: 'entries', label: 'Entries', num: true },

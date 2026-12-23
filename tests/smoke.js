@@ -21,6 +21,8 @@ const dk25Path = path.join(dir, 'data', 'dk_2025.json');
 const dk25 = fs.existsSync(dk25Path) ? JSON.parse(fs.readFileSync(dk25Path, 'utf8')) : null;
 const poPath = path.join(dir, 'data', 'playoffs.json');
 const playoffs = fs.existsSync(poPath) ? JSON.parse(fs.readFileSync(poPath, 'utf8')) : null;
+const w16Path = path.join(dir, 'data', 'week16.json');
+const week16 = fs.existsSync(w16Path) ? JSON.parse(fs.readFileSync(w16Path, 'utf8')) : null;
 
 // every id in the page must be unique (two tabs sharing one id draw into the wrong tab)
 {
@@ -121,7 +123,7 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async (u) => ({ json: async () => (String(u).includes('playoffs.json') ? (playoffs || Promise.reject(new Error('no playoffs.json'))) : String(u).includes('dk_2025.json') ? (dk25 || Promise.reject(new Error('no dk_2025.json'))) : String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('playoffs.json') ? (playoffs || Promise.reject(new Error('no playoffs.json'))) : String(u).includes('week16.json') ? (week16 || Promise.reject(new Error('no week16.json'))) : String(u).includes('dk_2025.json') ? (dk25 || Promise.reject(new Error('no dk_2025.json'))) : String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -143,6 +145,9 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'playoffs.js'), 'utf8') + '\n;globalThis.__PO = { loadPlayoffs, drawPlayoffs, poRoster, udRoster };', ctx, { filename: 'playoffs.js' }); }
   catch (e) { errors.push('load playoffs.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__PO && playoffs) await ctx.__PO.loadPlayoffs();
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'w16.js'), 'utf8') + '\n;globalThis.__W16 = { loadW16, drawW16, w16Pod, w16Dk };', ctx, { filename: 'w16.js' }); }
+  catch (e) { errors.push('load w16.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+  if (ctx.__W16 && week16) await ctx.__W16.loadW16();
   await new Promise((r) => setImmediate(r));
   await new Promise((r) => setImmediate(r));
   const T = ctx.__T;
@@ -330,6 +335,25 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         run('underdog roster ' + t.code, () => ctx.__PO.udRoster({ code: t.code, pub: t }, playoffs.stage_names));
       }
       if (UP.points_check && UP.points_check[0] !== UP.points_check[1]) errors.push(`underdog playoff points: ${UP.points_check[0]} of ${UP.points_check[1]} equal nflverse`);
+      // week 16: no ids or names, every pod and lineup draws, the tab has its tables
+      if (week16 && ctx.__W16) {
+        const s16 = JSON.stringify(week16);
+        if (/\d{9,}/.test(s16)) errors.push('week16.json carries a 9+ digit number (an id?)');
+        if (/[0-9a-f]{8}-[0-9a-f]{4}-/i.test(s16) || /entry_?id|draft_?id|"user"|username|pjmerica/i.test(s16)) errors.push('week16.json carries an id or a user name');
+        for (const t of week16.ud.teams) {
+          run('week 16 pod ' + t.code, () => ctx.__W16.w16Pod(t, week16.ud.pods[t.pod], true));
+          const pod = week16.ud.pods[t.pod];
+          if (!pod || pod.cards.filter((c) => c.sel).length !== 1) errors.push(`week 16 pod of ${t.code}: not exactly one selected team`);
+          if (pod && pod.cards.some((c) => !c.me && !/^Opponent \d+$/.test(c.label))) errors.push(`week 16 pod of ${t.code}: an opponent is not anonymous`);
+        }
+        for (const t of week16.dk.teams) {
+          run('week 16 lineup ' + t.code, () => ctx.__W16.w16Dk(t));
+          if (t.roster.length < 18) errors.push(`week 16 lineup ${t.code}: only ${t.roster.length} players`);
+          if (t.group && t.group.filter((c) => c.me).length !== 1) errors.push(`week 16 group of ${t.code}: not exactly one of your lineups`);
+        }
+        const wb = byId['tab-w16'];
+        if (wb && wb.all().filter((n) => n.tagName === 'TR').length < 20) errors.push('week 16 tab: almost no table rows');
+      } else if (byId['tab-w16']) errors.push('week 16 tab without week16.json or w16.js');
       const pb = byId['tab-playoffs'];
       if (pb && pb.all().filter((n) => n.tagName === 'TR').length < 20) errors.push('playoffs tab: almost no table rows');
     } else if (byId['tab-playoffs']) errors.push('playoffs tab without playoffs.json or playoffs.js');

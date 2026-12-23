@@ -30,7 +30,7 @@ PAST = {f'stats_player_week_{y}.csv':
         f'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{y}.csv'
         for y in (2024, 2025)}
 STEPS = ['milly_store', 'load_dk', 'history', 'enrich_dk', 'score_dk', 'dk_history', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb',
-         'dk_w15', 'sweat', 'analyze', 'season', 'week15', 'ud_freeze', 'teams', 'seasons', 'playoffs', 'sheet_2025', 'dk_2025',
+         'dk_w15', 'dk_groups', 'sweat', 'analyze', 'season', 'week15', 'week16', 'ud_freeze', 'teams', 'seasons', 'playoffs', 'sheet_2025', 'dk_2025',
          'fetch_ud_public', 'ud_seasons']
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23: Week 16 tab
+
+- **New tab "Week 16"** (`build/week16.py` → `docs/data/week16.json`, `docs/w16.js`): your 16 Underdog teams in their real week-16 pods (bbmdb) and your 8 DraftKings lineups still alive, each with its chance to reach week 17; who you're sweating in the games left (props projections, 6,000 simulations, each player's effect on your expected advances and group wins). Click a pod for every team's players and projections, or a DraftKings lineup for its roster.
+- **DraftKings groups:** `build/dk_groups.py` reads a group's standings export (or, once the format is known, a pasted group); until then each lineup is measured against a stand-in field in a group of 12.
+- **bbmdb's later rounds no longer touch the week-15 data.** `ud_bbmdb.py` writes `ud_real_s{stage}.json` and keeps `ud_real.json` as the week-15 view; `fetch_bbmdb.py` keeps the field tables per stage. The first week-16 fetch had overwritten the week-15 field tables (`bbmdb_players.json`, which sets each Underdog tournament's advancing spots); they were rebuilt from the outputs built with them, and a rebuild reproduces the published `site.json` exactly.
+- `sweat.py` runs for the week bbmdb serves (`sweat_w16.json`); week 15's `sweat.json` and the Week 15 tab are unchanged.
+- Once week 16 is final, `week16.py` saves bbmdb's final read (`ud_week16_final.json`), so `ud_freeze.py` records who reached week 17.
+
 ## 2026-12-23: Underdog playoff teams from Underdog's published results
 
 - **Your Underdog teams found by username** in Underdog's public pick-by-pick files (owner's OK: "yeah go search for them"). `fetch_ud_public.py user:{key}` streams all four rounds of each published playoff contest (2024-25: Way Too Early Wild Card, Mitten, Big Mitten, Bigger Mitten, Gauntlet; 2025-26: Mitten, Gauntlet) and Best Ball Mania V / VI; the username is compared on this computer only and is not written anywhere.

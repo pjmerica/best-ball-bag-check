@@ -2,7 +2,10 @@
 
 Two parts, both written under data/external/ (gitignored: they hold other users' names):
 
-1. bbmdb_players.json: field-wide player tables per tournament (no username).
+1. bbmdb_players.json: field-wide player tables per tournament (no username), as bbmdb served them in week 15.
+   ud.py takes each tournament's advancing spots from them and analyze.py the field tables, so a later round
+   never overwrites it: week 16 on goes to bbmdb_players_s{stage}.json. (The week-15 file was rebuilt on
+   2026-12-23 from the outputs built with it, after the first week-16 fetch had overwritten it.)
 2. bbmdb_portfolio.json: the owner's own portfolio. The owner approved using
    their username here on 2026-12-21. It holds:
    - the per-tournament summary;
@@ -234,7 +237,14 @@ def main():
         except Exception as e:  # keep going; record the failure
             out['tournaments'][t] = {'error': str(e)}
             print(t, 'FAILED', e)
-    json.dump(out, open(OUT_PLAYERS, 'w', encoding='utf-8'))
+    stages = {str(v.get('stage')) for v in out['tournaments'].values() if 'stage' in v}
+    stage = max((int(x) for x in stages if x.isdigit()), default=15)
+    dest = OUT_PLAYERS if stage == 15 else OUT_PLAYERS.replace('.json', f'_s{stage}.json')
+    json.dump(out, open(dest, 'w', encoding='utf-8'))
+    arch = os.path.join(EXT, 'archive')
+    os.makedirs(arch, exist_ok=True)
+    shutil.copy2(dest, os.path.join(arch, f"bbmdb_players_stage{stage}_{out['fetched_at'][:16].replace(':', '')}.json"))
+    print(f'field tables (stage {stage}) -> {os.path.basename(dest)}')
 
     if '--players-only' in sys.argv:
         return

@@ -7,7 +7,10 @@ matched to an exported roster by its players, so exported teams get a real
 `advanced` flag instead of the estimate. Opponents are reduced to anonymous
 cards: no usernames leave this step.
 
-Writes data/processed/ud_real.json.
+Writes data/processed/ud_real_s{stage}.json for every stage bbmdb serves, and data/processed/ud_real.json only while
+bbmdb serves week 15. Every reader of ud_real.json (analyze, season, dk_w15, week15, sweat for week 15) wants the
+round-1 view: "listed in the current round" means "advanced from round 1" only in week 15. From week 16 on bbmdb
+lists just the teams still alive, so ud_real.json stays the week-15 copy (ud_week15_final.json has the same final read).
 """
 import json
 import os
@@ -22,6 +25,7 @@ from fetch_bbmdb import parse_pod  # noqa: E402
 
 SRC = os.path.join(ROOT, 'data', 'external', 'bbmdb_portfolio.json')
 OUT = os.path.join(PROC, 'ud_real.json')
+FIRST_STAGE = 15
 MIN_OVERLAP = 0.85   # share of the bbmdb roster that must match an exported roster
 
 
@@ -162,7 +166,14 @@ def main():
                 adv_entries=sorted(matched)),
         pod_check=pod_check, color_pos=color_pos,
     )
-    json.dump(res, open(OUT, 'w', encoding='utf-8'), default=float)
+    stage = int(pf.get('stage') or FIRST_STAGE)
+    json.dump(res, open(os.path.join(PROC, f'ud_real_s{stage}.json'), 'w', encoding='utf-8'), default=float)
+    if stage == FIRST_STAGE:
+        json.dump(res, open(OUT, 'w', encoding='utf-8'), default=float)
+    else:
+        print(f'bbmdb serves week {stage}: wrote ud_real_s{stage}.json; ud_real.json keeps the week-{FIRST_STAGE} view')
+        print(f'{len(teams)} alive teams in week {stage}, {len(pods)} pods')
+        return
     print(f'{len(teams)} alive teams, {len(pods)} pods; matched to exports {len(matched)}, '
           f'not in export {len(unmatched)}')
     print(f'round 1 (exported, tracked): {res["r1"]["adv"]} of {res["r1"]["n"]} advanced; estimate was {res["r1"]["est"]:.1f}')

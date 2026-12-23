@@ -13,10 +13,17 @@ prize, and a ticket for the lineups that went on to week 16. The rows carry no l
   * round 2: each row is matched to a lineup that finished top 2 in its pod (then 3rd: wildcard
     spots), by week-15 points to the cent and tournament. If a stat correction moved a score,
     the nearest unmatched advancer in the same tournament within 5 points is taken ('approx').
+  * round 3 (week 16) and the final (week 17): each row is matched to a lineup that won a ticket in the round
+    before (link_round): by the contest's standings export when one is on file (its EntryId is the row's
+    Entry_Key, its lineup names the players), else by tournament when only one such lineup played it, else by
+    that week's points to the cent once every game of the week has stats. A row none of these settles stays
+    'unresolved' (three Play-Action lineups mid-week, say) and is reported.
 
 Writes (private: they hold entry and contest keys)
   data/processed/dk_hist_weeks.parquet   every 2026 round-1 row with its lineup where it is certain
   data/processed/dk_round2.parquet       every round-2 row with its lineup, place, prize, ticket
+  data/processed/dk_round3.parquet       every round-3 row (week 16), the same columns plus `settled`
+  data/processed/dk_round4.parquet       every final row (week 17)
 and fills `contest` / `contest_short` / `entry_fee` in dk_pods_enriched.parquet for the pods the
 roster exports did not label (contest_src = 'dk_history').
 Other seasons in the file are counted and left alone (to-do in HANDOFF.md).
@@ -30,12 +37,16 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import NFLVERSE, PROC, RAW, SEASON  # noqa: E402
+from common import NFLVERSE, PROC, RAW, ROUND_WEEK, SEASON, dk_week_points, load_weekly_2026, norm_name, week_complete  # noqa: E402
+from dk_groups import parse_lineup  # noqa: E402
 
 SRC_DIR = os.path.join(RAW, 'dk_entry_history')
 OUT_WEEKS = os.path.join(PROC, 'dk_hist_weeks.parquet')
 OUT_R2 = os.path.join(PROC, 'dk_round2.parquet')
+OUT_LATE = {3: os.path.join(PROC, 'dk_round3.parquet'), 4: os.path.join(PROC, 'dk_round4.parquet')}
+STAND = os.path.join(RAW, 'dk_standings')
 APPROX_PTS = 5.0
+MIN_OVERLAP = 0.85
 
 
 def newest_history():
@@ -49,7 +60,7 @@ def tkey(s):
     if not isinstance(s, str):
         return None
     s = s.replace('NFL Best Ball ', '')
-    s = re.sub(r'\((?:Early Bird )?Tournament\)|\(Round \d\)', '', s)
+    s = re.sub(r'\((?:Early Bird )?Tournament\)|\(Round \d\)|\(\d+/\d+\)', '', s)
     s = re.sub(r'\[[^\]]*\]', '', s)
     s = re.sub(r'\bRound \d\b|\bWeek \d+\b', '', s)
     s = s.replace('Play Action', 'Play-Action')
@@ -73,6 +84,103 @@ def nfl_week(dates):
     return out
 
 
+def standings_lineups(entry_keys):
+    """{Entry_Key: set of player keys} for the owner's entries found in any standings export on file
+    (data/raw/dk_standings/contest-standings-{Contest_Key}.csv; its EntryId is the history's Entry_Key)"""
+    want, out = set(entry_keys), {}
+    for f in sorted(glob.glob(os.path.join(STAND, 'contest-standings-*.csv'))):
+        try:
+            x = pd.read_csv(f, usecols=lambda c: c in ('EntryId', 'Lineup'), dtype=str)
+        except (ValueError, KeyError):
+            continue
+        if 'EntryId' not in x:
+            continue
+        for r in x[x.EntryId.isin(want) & x.Lineup.notna()].itertuples():
+            out[r.EntryId] = {norm_name(n) for n, _ in parse_lineup(r.Lineup, {})}
+    return out
+
+
+def link_round(rnd, R, pool, tk_of, w):
+    """Give each history row of round `rnd` (3: week 16, 4: the final) one of the lineups in `pool` (those holding
+    a ticket to it). In order: the contest's standings export ('standings export'); the only lineup of the pool in
+    that tournament ('tournament'); that week's points to the cent once the week's stats are complete ('exact');
+    the nearest within APPROX_PTS ('approx'). Returns {row index: (team_id, how)} and the week's points."""
+    week = ROUND_WEEK[rnd]
+    done = week_complete(week)
+    pts = dk_week_points(pool, week, w) if done else {}
+    lay = pd.read_parquet(os.path.join(PROC, 'dk_layout.parquet'))
+    keys = {t: set(lay.key[(lay.team_id == t) & (lay.slot_order >= 0)]) for t in pool}
+    std = standings_lineups(R.Entry_Key)
+    assign = {}
+
+    def free(r):
+        taken = {t for t, _ in assign.values()}
+        return [t for t in pool if t not in taken and (pd.isna(tk_of.get(t)) or tk_of.get(t) == r.tk)]
+
+    for r in R.itertuples():
+        got = std.get(r.Entry_Key)
+        if got:
+            hit = [t for t in pool if keys[t] and len(got & keys[t]) / len(keys[t]) >= MIN_OVERLAP]
+            if len(hit) == 1:
+                assign[r.Index] = (hit[0], 'standings export')
+    changed = True
+    while changed:
+        changed = False
+        for r in R.itertuples():
+            if r.Index in assign:
+                continue
+            c = free(r)
+            if len(c) == 1:
+                assign[r.Index], changed = (c[0], 'tournament'), True
+            elif pts:
+                c = [t for t in c if round(pts.get(t, -1) * 100) == round(r.Points * 100)]
+                if len(c) == 1:
+                    assign[r.Index], changed = (c[0], 'exact'), True
+    if pts:
+        for r in R.itertuples():
+            if r.Index in assign:
+                continue
+            d = {t: abs(pts[t] - r.Points) for t in free(r) if t in pts}
+            if d and min(d.values()) <= APPROX_PTS:
+                t = min(d, key=d.get)
+                assign[r.Index] = (t, f'approx ({pts[t] - r.Points:+.2f})')
+    return assign, pts, done
+
+
+def late_round(rnd, h, pool, tk_of, w):
+    """round 3 or the final: the rows, their lineups and results, written to OUT_LATE[rnd]. Returns the table."""
+    R = h[h['round'] == rnd].copy()
+    if R.empty:
+        print(f'round {rnd} (week {ROUND_WEEK[rnd]}): no rows in this history yet'
+              + (f'; {len(pool)} lineups hold a ticket to it' if pool else ''))
+        return None
+    assign, pts, done = link_round(rnd, R, pool, tk_of, w)
+    R['team_id'] = pd.Series({i: t for i, (t, _) in assign.items()}, dtype=object)
+    R['match'] = pd.Series({i: m for i, (_, m) in assign.items()}, dtype=object).reindex(R.index).fillna('unresolved')
+    R['our_points'] = R.team_id.map(pts)
+    R['cash'] = money(R.Winnings_Non_Ticket)
+    R['ticket'] = money(R.Winnings_Ticket)
+    R['advanced'] = R.ticket > 0
+    R['fee'] = money(R.Entry_Fee)
+    R['settled'] = done or bool((R.cash > 0).any() or R.advanced.any())
+    lost = sorted(set(pool) - set(R.team_id.dropna()))
+    print(f'round {rnd} (week {ROUND_WEEK[rnd]}): {len(R)} entries; {R.match.value_counts().to_dict()}; '
+          f'{"settled" if R.settled.iat[0] else "not settled yet (live places)"}; '
+          f'places {R.Place.value_counts().sort_index().to_dict()}; cash ${R.cash.sum():,.2f}, tickets ${R.ticket.sum():,.2f}'
+          + (f'; ticket holders without a row: {lost}' if lost else ''))
+    if (R.match == 'unresolved').any():
+        print('  unresolved:', R.loc[R.match == 'unresolved', 'tk'].value_counts().to_dict(),
+              '(several of your lineups in one tournament: settled by points once the week has stats, or by a standings export)')
+    assert R.team_id.dropna().is_unique, f'a lineup matched two round-{rnd} rows'
+    keep = ['team_id', 'tk', 'Entry', 'Entry_Key', 'Contest_Key', 'Contest_Date_EST', 'Points', 'our_points', 'match',
+            'Place', 'Contest_Entries', 'cash', 'ticket', 'advanced', 'fee', 'settled']
+    out = R[keep].rename(columns={'tk': 'tournament', 'Entry': 'contest_name', 'Entry_Key': 'entry_key',
+                                  'Contest_Key': 'contest_key', 'Contest_Date_EST': 'contest_date', 'Points': 'points',
+                                  'Place': 'place', 'Contest_Entries': 'group_size'})
+    out.to_parquet(OUT_LATE[rnd], index=False)
+    return out
+
+
 def main():
     src = newest_history()
     if not src:
@@ -87,7 +195,8 @@ def main():
     h = bb[(bb.Contest_Date_EST >= f'{SEASON}-08-01') & (bb.Contest_Date_EST < f'{SEASON + 1}-03-01')].copy()
     h['round'] = np.where(h.Entry.str.contains(r'\(Round \d\)'), h.Entry.str.extract(r'\(Round (\d)\)')[0].fillna(1), 1).astype(int)
     h['week'] = nfl_week(h.Contest_Date_EST)
-    h.loc[h['round'] == 2, 'week'] = 15
+    for rnd, wk in ROUND_WEEK.items():
+        h.loc[h['round'] == rnd, 'week'] = wk
     h['tk'] = h.Entry.map(tkey)
 
     tw = np.load(os.path.join(PROC, 'dk_team_weeks.npy'))
@@ -174,6 +283,17 @@ def main():
           f'cash ${r2.cash.sum():,.2f}, tickets ${r2.ticket.sum():,.2f}')
     assert miss == 0, f'{miss} round-2 rows not matched to a lineup'
     assert r2.team_id.is_unique, 'a lineup matched two round-2 rows'
+
+    # ------------------------------------------------------------ round 3 (week 16) and the final (week 17)
+    w = load_weekly_2026()
+    tk_of = dict(zip(me.team_id, me.tk))
+    pool = sorted(r2.team_id[r2.advanced_w16])
+    r3 = late_round(3, h, pool, tk_of, w)
+    if r3 is not None:
+        pool4 = sorted(r3.team_id[r3.advanced].dropna())
+        if (r3.advanced & r3.team_id.isna()).any():      # a ticket on a row not linked yet: any of its candidates
+            pool4 = sorted(set(pool4) | set(pool) - set(r3.team_id.dropna()))
+        late_round(4, h, pool4, tk_of, w)
 
     # ------------------------------------------------------------ labels for the unlabelled pods
     full = L.dropna(subset=['tk']).groupby('team_id').entry.first()

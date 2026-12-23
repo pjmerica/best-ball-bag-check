@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DOCS, NFLVERSE, POS_CODE, PROC, RAW, SEASON, best_ball, load_weekly, norm_name  # noqa: E402
+from common import DOCS, NFLVERSE, POS_CODE, PROC, RAW, SEASON, best_ball, load_weekly, norm_name, week_complete  # noqa: E402
 from dk_history import newest_history  # noqa: E402
 
 FIRST = 2024
@@ -283,19 +283,33 @@ def hall_of_fame(h):
 
 
 def alive_now(h):
-    """current-season lineups holding a ticket to a round not played yet"""
+    """current-season lineups still playing: while a round is being played (its week not over), its rows; once it
+    is over, the rows holding a ticket to the next round. Each with the round before's place and the seat's worth."""
     X = h[~h.playoff & (h.season == SEASON)]
     if X.empty:
         return []
     last = int(X['round'].max())
+    label = {}
+    for rnd in (2, 3, 4):
+        f = os.path.join(PROC, f'dk_round{rnd}.parquet')
+        if os.path.exists(f):
+            R = pd.read_parquet(f).dropna(subset=['team_id'])
+            label.update(dict(zip(R.entry_key.astype(str), R.team_id)))
+    if last >= 2 and not week_complete(ROUND_WEEK[last]):
+        prev = {label.get(r.Entry_Key): r for r in X[X['round'] == last - 1].itertuples() if label.get(r.Entry_Key)}
+        out = []
+        for r in X[X['round'] == last].itertuples():
+            team = label.get(r.Entry_Key)
+            p = prev.get(team)
+            out.append(dict(team=team, contest=r.tk, round=ROUND_NAME[last], last_round=ROUND_NAME[last - 1],
+                            ticket=r2(p.ticket) if p is not None else None,
+                            last_place=int(p.Place) if p is not None else None, last_size=int(p.Contest_Entries) if p is not None else None,
+                            last_pts=r2(p.Points) if p is not None else None))
+        return out
     if last >= 4:
         return []
     T = X[(X['round'] == last) & (X.ticket > 0)]
-    label = {}
-    if last == 2:
-        r2t = pd.read_parquet(os.path.join(PROC, 'dk_round2.parquet'))
-        label = dict(zip(r2t.entry_key.astype(str), r2t.team_id))
-    return [dict(team=label.get(r.Entry_Key), contest=r.tk, round=ROUND_NAME[last + 1], ticket=r2(r.ticket),
+    return [dict(team=label.get(r.Entry_Key), contest=r.tk, round=ROUND_NAME[last + 1], last_round=ROUND_NAME[last], ticket=r2(r.ticket),
                  last_place=int(r.Place), last_size=int(r.Contest_Entries), last_pts=r2(r.Points)) for r in T.itertuples()]
 
 

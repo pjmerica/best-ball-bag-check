@@ -676,13 +676,15 @@ function fameCard(f, parent) {
 }
 
 function aliveCard(J) {
+  const round = J.alive[0].round || '', last = J.alive[0].last_round || 'Round before';
+  const fin = /Final/.test(round);
   const c = cardOf('Still alive this season',
-    `These teams are playing round 3 in week 16; a group winner reaches the week 17 final and joins this page once DraftKings' history shows it.`);
+    fin ? 'These lineups are in the week 17 final.' : `These lineups are playing ${round.replace(/^Round 3/, 'round 3')}; a group winner reaches the week 17 final and joins the Hall of fame once DraftKings' history shows it. The Week 16 tab has their groups and chances.`);
   table(c.appendChild(el('div')), {
     rows: J.alive, sort: 'ticket', cols: [
       { k: 'team', label: 'Team', fmt: (v) => (v ? el('a', { href: '#teams/' + v, text: v, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); activate('teams'); showTeam(v, true); } }) : '–') },
       { k: 'contest', label: 'Tournament' }, { k: 'round', label: 'Playing' },
-      { k: 'last_place', label: 'Week 15', num: true, fmt: (v, r) => `${ordinal(v)} of ${r.last_size}, ${r.last_pts.toFixed(2)} pts` },
+      { k: 'last_place', label: last.replace(/^Round \d \((.*)\)$/, (m, w) => w.replace(/^w/, 'W')), num: true, fmt: (v, r) => (isNum(v) ? `${ordinal(v)} of ${r.last_size}, ${r.last_pts.toFixed(2)} pts` : '–') },
       { k: 'ticket', label: 'Seat worth', num: true, fmt: usd }],
   });
   return c;

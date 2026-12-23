@@ -15,7 +15,7 @@ function loadTeamIds() {
   return Promise.resolve(TIDS);
 }
 const idsOf = (code) => (TIDS && TIDS.teams && TIDS.teams[code]) || null;
-const entryId = (t) => { const x = idsOf(t.code); return x ? (t.site === 'DraftKings' ? x.round2_entry_key || x.contest_entry_key : x.draft_entry_id) : null; };
+const entryId = (t) => { const x = idsOf(t.code); return x ? (t.site === 'DraftKings' ? x.round4_entry_key || x.round3_entry_key || x.round2_entry_key || x.contest_entry_key : x.draft_entry_id) : null; };
 
 function copyText(text, btn) {
   const done = () => { const was = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = was; }, 1200); };

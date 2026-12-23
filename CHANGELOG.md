@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23 (evening): your real week-16 groups, DraftKings results after the week, Week 17
+
+- **Your 8 DraftKings week-16 groups** (the standings exports you downloaded) are on the Week 16 tab: every opponent's roster, anonymous, with the simulation's projection and chance to win the group. Against them your lineups are expected to win 0.48 groups (the stand-in field had said 0.71; equal odds 0.70): most of your opponents project higher.
+- **Questionable players:** a player the books have pulled props for, who hasn't been ruled out and played recently, plays in half the simulations instead of being counted out (Carnell Tate, Bucky Irving this week); his effect in the sweat table is him playing against him sitting.
+- **Results after the week:** `dk_history.py` ties each round-3 (week 16) and final row of a fresh entry history to its lineup (by its standings export, by being your only lineup in that tournament, or by its points to the cent). The Week 16 tab then shows place, points, cash and final seat beside the chance before kickoff (`sweat_w16_pre.json`), and the lineups keep showing after Monday night (they had dropped off).
+- **Week 17 tab** (hidden until week 17 is known): the finals, with each lineup's chance to win and expected place; a final's standings export puts it against the real field. `build/week16.py` is now `build/late_weeks.py` and builds both weeks.
+- Team pages show each lineup's week-16 entry and contest ids (and the final's, later). The Seasons tab's "Still alive" card keeps the lineups listed while a round is being played.
+
 ## 2026-12-23: Week 16 tab
 
 - **New tab "Week 16"** (`build/week16.py` → `docs/data/week16.json`, `docs/w16.js`): your 16 Underdog teams in their real week-16 pods (bbmdb) and your 8 DraftKings lineups still alive, each with its chance to reach week 17; who you're sweating in the games left (props projections, 6,000 simulations, each player's effect on your expected advances and group wins). Click a pod for every team's players and projections, or a DraftKings lineup for its roster.

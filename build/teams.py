@@ -9,7 +9,9 @@ Writes two files:
 Columns: site, code (the site's team code), contest, entry_fee, drafted, seat, pts_1_14, margin,
 round1 (advanced in round 1; DraftKings wildcards say so), week15 / week15_pts / week15_place / week15_prize (the final
 week 15 result, data/week15_results.csv from week15.py), and the ids: DraftKings lineup_id, round2_entry_key and
-round2_contest_key (week 15), contest_entry_key and round1_contest_key (the week-9 contest the Milly Metrics book
+round2_contest_key (week 15), round3_entry_key and round3_contest_key (week 16: the entry history's row, or your
+own row in the group's standings export until the history has it), round4_entry_key and round4_contest_key (the
+final), contest_entry_key and round1_contest_key (the week-9 contest the Milly Metrics book
 points at: DraftKings starts a new contest every week), draft_group_id; Underdog draft_entry_id, draft_id, tournament_id.
 """
 import json
@@ -28,11 +30,14 @@ OUT = os.path.join(ROOT, 'data', 'advancing_teams_ids.csv')
 W15 = os.path.join(ROOT, 'data', 'week15_results.csv')
 PUBLIC = os.path.join(DOCS, 'data', 'team_ids.json')
 # what the Teams tab shows, in order: (column, label)
-ID_FIELDS = {'DraftKings': [('round2_entry_key', 'Week 15 entry ID'), ('lineup_id', 'Lineup ID'),
+ID_FIELDS = {'DraftKings': [('round4_entry_key', 'Final (week 17) entry ID'), ('round4_contest_key', 'Final contest key'),
+                            ('round3_entry_key', 'Week 16 entry ID'), ('round3_contest_key', 'Week 16 contest key'),
+                            ('round2_entry_key', 'Week 15 entry ID'), ('lineup_id', 'Lineup ID'),
                             ('round2_contest_key', 'Week 15 contest key'), ('contest_entry_key', 'Week 9 entry ID'),
                             ('round1_contest_key', 'Week 9 contest key'), ('draft_group_id', 'Draft group ID')],
              'Underdog': [('draft_entry_id', 'Draft entry ID'), ('draft_id', 'Draft ID'), ('tournament_id', 'Tournament ID')]}
-OPTIONAL = {'round2_entry_key', 'round2_contest_key'}   # only once a team has played week 15
+OPTIONAL = {'round2_entry_key', 'round2_contest_key', 'round3_entry_key', 'round3_contest_key',
+            'round4_entry_key', 'round4_contest_key'}   # only once a team has played that round
 
 
 def id_text(v):
@@ -42,6 +47,27 @@ def id_text(v):
     if isinstance(v, float) and v.is_integer():
         return str(int(v))
     return str(v)
+
+
+LATE_KEYS = ('round3_entry_key', 'round3_contest_key', 'round4_entry_key', 'round4_contest_key')
+
+
+def late_ids():
+    """{lineup: {round3_entry_key, ...}} for the rounds after week 15: the entry history's rows (dk_history.py),
+    else your own row in a group's standings export (dk_groups.py)"""
+    out = {}
+    for rnd, week in ((3, 16), (4, 17)):
+        g = os.path.join(PROC, f'dk_groups_w{week}.json')
+        if os.path.exists(g):
+            for code, x in json.load(open(g, encoding='utf-8'))['groups'].items():
+                if x.get('my_entry_key'):
+                    out.setdefault(code, {}).update({f'round{rnd}_entry_key': x['my_entry_key'], f'round{rnd}_contest_key': x.get('contest_key')})
+        f = os.path.join(PROC, f'dk_round{rnd}.parquet')
+        if os.path.exists(f):
+            R = pd.read_parquet(f).dropna(subset=['team_id'])
+            for x in R.itertuples():
+                out.setdefault(x.team_id, {}).update({f'round{rnd}_entry_key': x.entry_key, f'round{rnd}_contest_key': x.contest_key})
+    return out
 
 
 def week15_cols(res):
@@ -68,6 +94,7 @@ def main():
     if os.path.exists(r2p):
         r2 = pd.read_parquet(r2p)
         wild = set(r2.team_id[r2.wildcard])
+    late = late_ids()
     for t in site['my_teams']:
         if not t['adv'] and t['team'] not in wild:
             continue
@@ -80,7 +107,8 @@ def main():
                          round1='advanced' if t['adv'] else 'advanced (wildcard: 3rd in its pod)',
                          **week15_cols(res),
                          lineup_id=lu.get('LineupId'), round2_entry_key=res.get('round2_entry_key'),
-                         round2_contest_key=res.get('round2_contest_key'), contest_entry_key=lu.get('ContestEntryKey'),
+                         round2_contest_key=res.get('round2_contest_key'), **dict(dict.fromkeys(LATE_KEYS, ''), **late.get(t['team'], {})),
+                         contest_entry_key=lu.get('ContestEntryKey'),
                          round1_contest_key=ck, draft_group_id=lu.get('ContestDraftGroupId'),
                          draft_entry_id='', draft_id='', tournament_id=''))
 
@@ -103,7 +131,8 @@ def main():
                          round1='advanced' + (' (bbmdb)' if p.get('src') == 'bbmdb' else ''),
                          **(week15_cols(w15[('Underdog', p['id'])]) if ('Underdog', p['id']) in w15 else
                             dict(week15='' if alive is None else ('advancing now' if alive['now'] else 'not advancing now'))),
-                         lineup_id='', round2_entry_key='', round2_contest_key='', contest_entry_key='', round1_contest_key='',
+                         lineup_id='', round2_entry_key='', round2_contest_key='', round3_entry_key='', round3_contest_key='',
+                         round4_entry_key='', round4_contest_key='', contest_entry_key='', round1_contest_key='',
                          draft_group_id='',
                          draft_entry_id=x.entry, draft_id=x.draft_id, tournament_id=tour.get(x.draft_id)))
 

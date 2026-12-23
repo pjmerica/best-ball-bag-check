@@ -1,4 +1,5 @@
 """Shared helpers: paths, name matching, DK / UD scoring, best-ball lineups."""
+import json
 import os
 import re
 import unicodedata
@@ -178,3 +179,72 @@ def bye_weeks():
         byes = [w for w in range(1, 19) if w not in played]
         out[t] = byes[0] if byes else None
     return out
+
+
+ROUND_WEEK = {2: 15, 3: 16, 4: 17}     # DraftKings' playoff rounds: round 2 = week 15, round 3 = week 16, the final = week 17
+
+
+def week_complete(week, season=SEASON):
+    """every game of the week has a final score (games.csv) and its player stats (the season's nflverse stats file)"""
+    g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'), usecols=['season', 'week', 'game_type', 'game_id', 'home_score'])
+    g = g[(g.season == season) & (g.week == week) & (g.game_type == 'REG')]
+    if g.empty or g.home_score.isna().any():
+        return False
+    f = os.path.join(NFLVERSE, f'stats_player_week_{season}.csv')
+    if not os.path.exists(f):
+        return False
+    w = pd.read_csv(f, usecols=['week', 'game_id'], low_memory=False)
+    return set(g.game_id) <= set(w.game_id[w.week == week])
+
+
+def dk_week_points(team_ids, week, w=None):
+    """{team_id: DraftKings best-ball points in that week} for lineups in dk_layout, from the week's nflverse stats
+    (whatever games have stats so far: check week_complete before treating them as final)"""
+    w = load_weekly_2026() if w is None else w
+    pts = w[w.week == week].groupby('key').dk.sum()
+    lay = pd.read_parquet(os.path.join(PROC, 'dk_layout.parquet'))
+    L = lay[lay.team_id.isin(set(team_ids)) & (lay.slot_order >= 0)]
+    out = {}
+    for tid, t in L.groupby('team_id'):
+        s = np.array([pts.get(k, 0.0) for k in t.key])
+        p = np.array([POS_CODE.get(x, -1) for x in t.pos])
+        out[tid] = float(best_ball(s, p, 'dk'))
+    return out
+
+
+def dk_round(rnd):
+    """the entry history's rows of a DraftKings playoff round with their lineups (dk_history.py), or None if the
+    history on file has none yet (private: entry and contest keys)"""
+    f = os.path.join(PROC, f'dk_round{rnd}.parquet')
+    return pd.read_parquet(f) if os.path.exists(f) else None
+
+
+def dk_alive(week):
+    """The owner's DraftKings lineups playing `week`: [{code, contest, prev_place, prev_size, prev_pts}].
+    Week 16: the week-15 group winners (week15.json). Week 17: the round-3 rows that won a ticket (dk_round3.parquet).
+    None while it is not known yet (no settled round-3 rows in the history on file)."""
+    W = json.load(open(os.path.join(DOCS, 'data', 'week15.json'), encoding='utf-8'))
+    name = {t['team']: t['contest'] for t in W['dk']['teams']}
+    if week == 16:
+        return [dict(code=t['team'], contest=t['contest'], prev_place=t['place'], prev_size=t['size'], prev_pts=t['pts'])
+                for t in W['dk']['teams'] if t.get('adv')]
+    if week == 17:
+        r3 = dk_round(3)
+        if r3 is None or not r3.settled.all():
+            return None
+        if (r3.advanced & r3.team_id.isna()).any():
+            print('  a round-3 ticket is on a row not linked to a lineup yet (see dk_history.py): left out of week 17')
+        won = r3[r3.advanced & r3.team_id.notna()]
+        return [dict(code=x.team_id, contest=name.get(x.team_id, x.tournament), prev_place=int(x.place),
+                     prev_size=int(x.group_size), prev_pts=round(float(x.points), 2)) for x in won.itertuples()]
+    return []
+
+
+def week_over_at(week, season=SEASON):
+    """when the week's last game ended (UTC: last kickoff + 4.5 hours), or None while a game has no final score"""
+    g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'), usecols=['season', 'week', 'game_type', 'gameday', 'gametime', 'away_score'])
+    g = g[(g.season == season) & (g.week == week) & (g.game_type == 'REG')]
+    if g.empty or g.away_score.isna().any():
+        return None
+    kick = pd.to_datetime(g.gameday + ' ' + g.gametime).max().tz_localize('America/New_York')
+    return (kick + pd.Timedelta(hours=4.5)).tz_convert('UTC')

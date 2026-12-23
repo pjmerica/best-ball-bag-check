@@ -1,0 +1,187 @@
+"""Weeks 16 and 17 (round 3 and the final): the "Week 16" and "Week 17" tabs. Writes docs/data/week16.json and,
+once week 17 is known, docs/data/week17.json.
+
+  * Underdog: bbmdb's pods of that week (ud_real_s{week}.json, ud_bbmdb.py), opponents anonymous, each of your
+    teams with bbmdb's chance and the simulation's (sweat_w{week}.json). Week 17 waits for bbmdb to serve it.
+  * DraftKings: your lineups playing that week (common.dk_alive: week 16 the week-15 group winners; week 17 the
+    round-3 ticket holders in the entry history), each with its roster and, where the owner has given it, its real
+    group (dk_groups_w{week}.json, dk_groups.py); otherwise the simulation measures it against a stand-in field.
+    Results come from the entry history (dk_round3 / dk_round4.parquet, dk_history.py): place, points, cash,
+    ticket, and how the row was tied to the lineup.
+  * Who you're sweating: sweat_w{week}.json (sweat.py); what was expected before the first game:
+    sweat_w{week}_pre.json.
+
+Once every game of the week is final and bbmdb was read after the last one, the read is frozen as
+data/processed/ud_week{week}_final.json, so ud_freeze.py can record who reached the next week (bbmdb then moves on).
+Refuses to write a user name or an id.
+"""
+import json
+import os
+import re
+import shutil
+import sys
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import (DOCS, NFLVERSE, POS_CODE, PROC, SEASON, best_ball, dk_alive, dk_round, load_weekly_2026,  # noqa: E402
+                    norm_name, week_over_at)
+
+WEEKS = (16, 17)
+ROUND = {16: 3, 17: 4}
+GROUP = 12            # the stand-in group size in week 16 (sweat.py)
+MAX_CARDS = 30        # a group's cards are published up to this size (a final can have a thousand)
+
+
+def r(x, n=2):
+    return None if x is None or (isinstance(x, float) and pd.isna(x)) else round(float(x), n)
+
+
+def load(path):
+    return json.load(open(path, encoding='utf-8')) if os.path.exists(path) else None
+
+
+def games(week):
+    g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'), usecols=['season', 'week', 'game_type', 'away_team', 'home_team', 'home_score'])
+    g = g[(g.season == SEASON) & (g.week == week) & (g.game_type == 'REG')]
+    return len(g), [f'{a} at {h}' for a, h, s in zip(g.away_team, g.home_team, g.home_score) if pd.isna(s)]
+
+
+def freeze(week, R):
+    live, final = os.path.join(PROC, f'ud_real_s{week}.json'), os.path.join(PROC, f'ud_week{week}_final.json')
+    over = week_over_at(week)
+    if over is not None and pd.Timestamp(R['fetched_at']) >= over:
+        shutil.copy2(live, final)
+        print(f'froze the final week-{week} read (bbmdb {R["fetched_at"]}, last game ended ~{over:%Y-%m-%d %H:%M} UTC)')
+        return True
+    return os.path.exists(final)
+
+
+def underdog(week, R, S, PRE, proj):
+    W15 = load(os.path.join(DOCS, 'data', 'week15.json'))
+    w15_ud = {t['team']: t for t in W15['ud']['teams']}
+    final = freeze(week, R)
+    sim_pod = {p['pod']: p for p in S.get('ud_pods', [])}
+    teams = []
+    for x in R['teams']:
+        if x.get('pod') is None:
+            continue
+        pod = R['pods'][x['pod']]
+        me = ([c for c in pod['cards'] if c['sel']] or [c for c in pod['cards'] if c['me']])[0]
+        sp = sim_pod.get(x['pod'], {})
+        code = x.get('milly_pod')
+        teams.append(dict(code=code, t=x['t'], d=x['d'], w15=r((w15_ud.get(code) or {}).get('pts')), pts=r(x['pts']),
+                          rank=x['rank'], size=x['size'], slots=x['slots'], now=bool(x['now']), adv=r(x['adv'], 1),
+                          exp=r(x['exp'], 1), behind=r(x['behind'], 1), pod=x['pod'],
+                          p_sim=sp.get('p_adv'), share=sp.get('share'), exp_place=sp.get('exp_place'), sweat=sp.get('sweat', []),
+                          left=sum(1 for p in me['p'] if p[5] not in ('final', 'nogame') and not p[4])))
+    pre = {p['pod']: p for p in (PRE or {}).get('ud_pods', [])}
+    for t in teams:
+        t['p_pre'] = (pre.get(t['pod']) or {}).get('p_adv')
+    pods = []
+    for pod in R['pods']:
+        cards = []
+        for c in pod['cards']:
+            cards.append(dict(me=c['me'], sel=c['sel'], label=c['label'], pts=c['pts'], exp=c['exp'], adv=c['adv'],
+                              p=[[nm, pos, pts, used, out, st, r((proj.get(norm_name(nm)) or {}).get('m_ud'), 1)]
+                                 for nm, pos, pts, used, out, st in c['p']]))
+        pods.append(dict(t=pod['t'], cards=cards))
+    summ = R.get('summary') or {}
+    head = dict(alive=len(teams), now=sum(t['now'] for t in teams), slots=sum(t['slots'] or 0 for t in teams),
+                even=r(sum((t['slots'] or 0) / t['size'] for t in teams if t['size']), 2),
+                bbmdb_exp=summ.get('expected_teams_count-portfolio'), bbmdb_base=summ.get('baseline_teams_count-portfolio'),
+                sim=S.get('ud_expected'), p10=r(S.get('ud_p10'), 1), p90=r(S.get('ud_p90'), 1),
+                pre=(PRE or {}).get('ud_expected'), reached=sum(t['now'] for t in teams) if final else None)
+    return dict(fetched=R['fetched_at'], final=final, teams=teams, pods=pods, head=head)
+
+
+def draftkings(week, S, PRE, proj):
+    alive = dk_alive(week)
+    if alive is None:
+        return None
+    lay = pd.read_parquet(os.path.join(PROC, 'dk_layout.parquet'))
+    done = load_weekly_2026().pipe(lambda w: w[w.week == week]).groupby('key').dk.sum()
+    G = (load(os.path.join(PROC, f'dk_groups_w{week}.json')) or {}).get('groups', {})
+    sim = {x['code']: x for x in S.get('dk_teams', [])}
+    pre = {x['code']: x for x in (PRE or {}).get('dk_teams', [])}
+    rows = dk_round(ROUND[week])
+    res = {}
+    unlinked = []
+    if rows is not None:
+        for x in rows.itertuples():
+            d = dict(place=int(x.place), size=int(x.group_size), pts=r(x.points), cash=r(x.cash), ticket=r(x.ticket),
+                     adv=bool(x.advanced), settled=bool(x.settled), how=x.match)
+            if isinstance(x.team_id, str):
+                res[x.team_id] = d
+            else:
+                unlinked.append(dict(d, contest=x.tournament))
+    teams = []
+    for a in alive:
+        x = dict(a)
+        x.update({k: v for k, v in sim.get(a['code'], {}).items() if k not in x and k != 'cards'})
+        t = lay[(lay.team_id == a['code']) & (lay.slot_order >= 0)].sort_values('slot_order')
+        x['roster'] = [[p.player, p.pos, p.team, r(done.get(p.key), 2), r((proj.get(p.key) or {}).get('m_dk'), 1)] for p in t.itertuples()]
+        g = G.get(a['code'])
+        x['group'] = None
+        if g:
+            x['group_size'] = len(g['cards'])
+            if len(g['cards']) <= MAX_CARDS:
+                sc = sim.get(a['code'], {}).get('cards') or [{}] * len(g['cards'])
+                x['group'] = []
+                for c, cs in zip(g['cards'], sc):
+                    pts = [done.get(norm_name(n)) for n, _ in c['p']]
+                    now = best_ball(np.array([v or 0.0 for v in pts]), np.array([POS_CODE.get(p_, -1) for _, p_ in c['p']]), 'dk')
+                    x['group'].append(dict(me=c['me'], label=c['label'], now=r(now), proj=cs.get('proj'), p_first=cs.get('p_first'),
+                                           p=[[n, pos, r(v, 2), r((proj.get(norm_name(n)) or {}).get('m_dk'), 1)] for (n, pos), v in zip(c['p'], pts)]))
+        x['p_pre'] = (pre.get(a['code']) or {}).get('p_win')
+        x['res'] = res.get(a['code'])
+        teams.append(x)
+    sizes = [x.get('group_size') or x.get('size') or (GROUP if week == 16 else None) for x in teams]
+    R_ = [x['res'] for x in teams if x['res'] and x['res']['settled']]      # live places don't count as results
+    head = dict(alive=len(teams), groups=sum(1 for x in teams if x.get('group_size')), exp=S.get('dk_expected'),
+                p10=r(S.get('dk_p10'), 2), p90=r(S.get('dk_p90'), 2),
+                even=r(sum(1 / s for s in sizes if s), 2) if all(sizes) else None, pre=(PRE or {}).get('dk_expected'),
+                results=len(R_), settled=bool(R_) and all(d['settled'] for d in R_) and not unlinked,
+                won=sum(d['adv'] for d in R_), cash=r(sum(d['cash'] or 0 for d in R_ + unlinked)),
+                tickets=r(sum(d['ticket'] or 0 for d in R_ + unlinked)))
+    return dict(teams=teams, unlinked=unlinked, head=head)
+
+
+def build(week):
+    out = os.path.join(DOCS, 'data', f'week{week}.json')
+    R = load(os.path.join(PROC, f'ud_real_s{week}.json'))
+    S = load(os.path.join(PROC, f'sweat_w{week}.json')) or {}
+    if S.get('week') not in (None, week):
+        S = {}
+    PRE = load(os.path.join(PROC, f'sweat_w{week}_pre.json'))
+    proj = {norm_name(p['name']): p for p in S.get('players', [])}
+    ud = underdog(week, R, S, PRE, proj) if R else None
+    dk = draftkings(week, S, PRE, proj)
+    if ud is None and dk is None:
+        print(f'week {week}: bbmdb has not served it and the entry history does not show who reached it yet: nothing to write')
+        return
+    n_games, left = games(week)
+    J = dict(built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), week=week, final_round=week == 17,
+             n_games=n_games, games=left, props=(S.get('props') or {}).get('updated'), n_sim=S.get('n_sim'),
+             sweat_built=S.get('built'), pre_built=(PRE or {}).get('built'),
+             questionable=sorted(p['name'] for p in S.get('players', []) if p.get('src') == 'questionable'),
+             ud=ud, dk=dk, players=S.get('players', []) if left else [])
+    s = json.dumps(J, indent=1, default=str)
+    assert not re.search(r'\d{9,}', s), f'a 9+ digit number (an id?) in week{week}.json'
+    assert not re.search(r'[0-9a-f]{8}-[0-9a-f]{4}-', s), f'an id in week{week}.json'
+    assert 'pjmerica' not in s.lower(), f'a user name in week{week}.json'
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(s)
+    print(f'wrote {out}: Underdog {len(ud["teams"]) if ud else "not served"}, DraftKings {len(dk["teams"]) if dk else "not known"} lineups '
+          f'({dk["head"]["groups"] if dk else 0} real groups, {dk["head"]["results"] if dk else 0} results), {len(J["players"])} players to sweat')
+
+
+def main():
+    weeks = [int(a.split('=')[1]) for a in sys.argv if a.startswith('--week=')] or WEEKS
+    for w in weeks:
+        build(w)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23: Underdog playoff teams from Underdog's published results
+
+- **Your Underdog teams found by username** in Underdog's public pick-by-pick files (owner's OK: "yeah go search for them"). `fetch_ud_public.py user:{key}` streams all four rounds of each published playoff contest (2024-25: Way Too Early Wild Card, Mitten, Big Mitten, Bigger Mitten, Gauntlet; 2025-26: Mitten, Gauntlet) and Best Ball Mania V / VI; the username is compared on this computer only and is not written anywhere.
+- **Found:** 6 Mitten teams that no export had (4 in January 2025, 2 in January 2026); one each year reached round 2. None in the Gauntlet or the Big / Bigger Mitten. The search also finds exactly the Way Too Early Wild Card and Best Ball Mania V teams of the exports (and no Best Ball Mania VI team), so the season-long tabs don't change.
+- **Playoffs tab, Underdog:** a table per contest, round by round, against equal odds; every team's place in each round, by how much it made or missed round 2, and its chance from its points against the contest's real groups; click a team for its roster with each player's points by round (Underdog half PPR from nflverse, equal to Underdog's own number for all 78 counted player-rounds). Fees and prizes aren't in Underdog's files, so the Mitten teams show no fee.
+
 ## 2026-12-23: Playoffs tab
 
 - **New tab "Playoffs"** (Every season group), from `build/playoffs.py` → `docs/data/playoffs.json` and `docs/playoffs.js`.

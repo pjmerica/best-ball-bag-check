@@ -12,6 +12,7 @@ points and whether it advanced. The round-1 files are about 5 GB, so they are st
   data/external/ud_public/{key}_players.csv every player across the whole field: teams, ADP, points counted, teams
                                            that advanced (aggregates only)
   data/external/ud_public/{key}_builds.json advance counts by roster build (early RBs, QB/TE counts, first QB/TE)
+  data/external/ud_public/user_{key}.*      the owner's teams found by username in every round (search_user, below)
 
 Each file is fetched only if its outputs are missing (--force refetches). Nothing is sent but the file request.
 """
@@ -223,14 +224,116 @@ def players(key, rd2_path):
     print(f'{key}: {n:,} picks, {len(T):,} teams, {out["advanced"]:,} advanced, {len(P):,} players, {time.time() - t0:.0f} s')
 
 
+# The owner's teams found by username (owner's OK, 2026-12-23: "yeah go search for them"), for contests their
+# exports don't cover: Underdog's playoff contests after 2024-25's Way Too Early Wild Card, and Best Ball Mania
+# teams drafted after the newest export. The username is compared on this machine only: nothing is sent but the
+# file requests, and neither the username nor any user id is written. Each contest's four rounds give, in
+# data/external/ud_public/:
+#   user_{key}.csv    the owner's picks in every round (user id and username dropped)
+#   user_{key}.json   each round's field (teams, groups, group size, how many advance per group) and each of the
+#                     owner's teams round by round: group size, points, place in the group, the group's best points,
+#                     the last advancing team's points, the next team's
+#   user_{key}_field.csv  round 1: every team's group, points and whether it reached round 2 (no other ids)
+# In rounds 2-4 a file's draft_id is the team's group in that round; a team that advanced is in the next round's
+# file under the same tournament_entry_id.
+UD_USERNAME = os.environ.get('UD_USERNAME', 'pjmerica').casefold()
+
+
+def _rounds(d, f, rd1=None):
+    return [f'{d}/{rd1 if (r == 1 and rd1) else f"{f}_rd{r}.csv"}' for r in range(1, 5)]
+
+
+USER = {
+    'wtewc24': (2024, 'Way Too Early Wild Card', _rounds('2025_way_too_early_wild_card', 'way_too_early_wild_card')),
+    'mitten24': (2024, 'The Mitten', _rounds('2025_the_mitten', 'the_mitten')),
+    'bigmitten24': (2024, 'The Big Mitten', _rounds('2025_the_big_mitten', 'the_big_mitten')),
+    'biggermitten24': (2024, 'The Bigger Mitten', _rounds('2025_the_bigger_mitten', 'the_bigger_mitten')),
+    'gauntlet24': (2024, 'The Gauntlet', _rounds('2025_the_gauntlet', 'the_gauntlet')),
+    'mitten25': (2025, 'The Mitten', _rounds('2026_the_mitten', 'the_mitten_2025_26')),
+    'gauntlet25': (2025, 'The Gauntlet', _rounds('2026_the_gauntlet', 'the_gauntlet_2025_26',
+                                                  'the_gauntlet_2025_26_rd1%20(1).csv')),
+    'bbm5': (2024, 'Best Ball Mania V', _rounds('2025_Best_Ball_Mania_V', 'best_ball_mania_v')),
+    'bbm6': (2025, 'Best Ball Mania VI', _rounds('2025_best_ball_mania_vi', 'best_ball_mania_vi')),
+}
+
+
+def search_user(key):
+    season, name, paths = USER[key]
+    t0 = time.time()
+    rounds, mine_rows, keep = [], [], None
+    for r, path in enumerate(paths, 1):
+        teams = {}                              # tournament entry -> (group, points)
+        mine = set()
+        n = 0
+        for ix, row in stream(path):
+            n += 1
+            t = row[ix['tournament_entry_id']]
+            if t not in teams:
+                teams[t] = (row[ix['draft_id']], float(row[ix['roster_points']] or 0))
+            if row[ix['username']].casefold() == UD_USERNAME:
+                if keep is None:
+                    keep = [c for c in ix if c not in DROP]
+                mine.add(t)
+                mine_rows.append([r] + [row[ix[c]] for c in keep])
+        rounds.append((teams, mine))
+        print(f'  {key} round {r}: {n:,} picks, {len(teams):,} teams, {len(mine)} yours, {time.time() - t0:.0f} s', flush=True)
+    yours = set().union(*(m for _, m in rounds))
+    field, out_teams = [], {}
+    for r, (teams, _) in enumerate(rounds, 1):
+        groups = {}
+        for t, (g, p) in teams.items():
+            groups.setdefault(g, []).append((p, t))
+        nxt = rounds[r][0] if r < len(rounds) else {}
+        sizes = sorted(len(v) for v in groups.values())
+        adv_per = round(len(nxt) / len(groups), 3) if nxt and groups else None
+        field.append({'round': r, 'teams': len(teams), 'groups': len(groups), 'group_size': sizes[len(sizes) // 2] if sizes else None,
+                      'advance_per_group': adv_per})
+        for g, lst in groups.items():
+            if not any(t in yours for _, t in lst):
+                continue
+            lst.sort(reverse=True)
+            k = round(adv_per) if adv_per else None
+            for place, (p, t) in enumerate(lst, 1):
+                if t not in yours:
+                    continue
+                out_teams.setdefault(t, []).append({
+                    'round': r, 'pts': p, 'place': place, 'size': len(lst), 'best': lst[0][0],
+                    'last_in': lst[k - 1][0] if k and k <= len(lst) else None,
+                    'first_out': lst[k][0] if k and k < len(lst) else None,
+                    'advanced': t in nxt, 'ties': sum(1 for q, _ in lst if q == p) - 1})
+    if rounds:
+        r1, r2 = rounds[0][0], (rounds[1][0] if len(rounds) > 1 else {})
+        with open(os.path.join(OUT, f'user_{key}_field.csv'), 'w', newline='') as fh:
+            w = csv.writer(fh)
+            w.writerow(['draft_id', 'roster_points', 'advanced'])
+            w.writerows((g, p, int(t in r2)) for t, (g, p) in r1.items())
+    with open(os.path.join(OUT, f'user_{key}.csv'), 'w', newline='', encoding='utf-8') as fh:
+        w = csv.writer(fh)
+        w.writerow(['file_round'] + (keep or []))
+        w.writerows(mine_rows)
+    with open(os.path.join(OUT, f'user_{key}.json'), 'w') as fh:
+        json.dump({'season': season, 'contest': name, 'files': paths, 'field': field, 'teams': out_teams}, fh, indent=1)
+    print(f'{key} ({name}, {season}): {len(yours)} of your teams; ' +
+          ', '.join(f'round {f["round"]} {sum(1 for v in out_teams.values() for x in v if x["round"] == f["round"])}'
+                    for f in field) + f'; {time.time() - t0:.0f} s')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--force', action='store_true')
-    ap.add_argument('keys', nargs='*', default=list(FILES) + list(ROUND2) + [k + ':players' for k in PLAYERS])
+    ap.add_argument('keys', nargs='*', default=list(FILES) + list(ROUND2) + [k + ':players' for k in PLAYERS]
+                    + ['user:' + k for k in USER])
     a = ap.parse_args()
     mine_ids = my_entry_ids()
     print(f'{len(mine_ids)} draft entries in the exports ({PAST})')
     for key in a.keys:
+        if key.startswith('user:'):
+            k = key.split(':', 1)[1]
+            if os.path.exists(os.path.join(OUT, f'user_{k}.json')) and not a.force:
+                print(f'{key}: have it')
+                continue
+            search_user(k)
+            continue
         if key.endswith(':players'):
             k = key.split(':')[0]
             done = all(os.path.exists(os.path.join(OUT, f'{k}_{s}')) for s in ('players.csv', 'builds.json'))

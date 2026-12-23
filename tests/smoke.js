@@ -140,7 +140,7 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'seasons.js'), 'utf8') + '\n;globalThis.__S = { loadSeasons, fameCard, drawSeasons, drawFame };', ctx, { filename: 'seasons.js' }); }
   catch (e) { errors.push('load seasons.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__S && seasons) await ctx.__S.loadSeasons();     // so the Seasons / Hall of fame tabs draw at once
-  try { vm.runInContext(fs.readFileSync(path.join(dir, 'playoffs.js'), 'utf8') + '\n;globalThis.__PO = { loadPlayoffs, drawPlayoffs, poRoster };', ctx, { filename: 'playoffs.js' }); }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'playoffs.js'), 'utf8') + '\n;globalThis.__PO = { loadPlayoffs, drawPlayoffs, poRoster, udRoster };', ctx, { filename: 'playoffs.js' }); }
   catch (e) { errors.push('load playoffs.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__PO && playoffs) await ctx.__PO.loadPlayoffs();
   await new Promise((r) => setImmediate(r));
@@ -316,6 +316,20 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         run('playoff roster ' + r.code, () => ctx.__PO.poRoster(r, playoffs.stage_names));
         if (r.matched === false) errors.push(`playoff roster ${r.code}: not found in the history`);
       }
+      // Underdog teams found in its published results: each contest's count matches its teams, places fit, every roster draws
+      const UP = playoffs.underdog || { contests: [], teams: [] };
+      for (const c of UP.contests) {
+        const T = UP.teams.filter((t) => t.season === c.season && t.tournament === c.contest);
+        if (T.length !== c.yours) errors.push(`underdog ${c.contest} ${c.label}: ${c.yours} teams counted, ${T.length} listed`);
+        c.rounds.forEach((r, i) => { if (r.yours !== T.filter((t) => t.path.length > i).length) errors.push(`underdog ${c.contest} ${c.label}: round ${i + 1} count`); });
+      }
+      for (const t of UP.teams) {
+        if (t.path.some((p) => p.place < 1 || p.place > p.size)) errors.push(`underdog ${t.code}: a place outside its group`);
+        if (t.path.slice(0, -1).some((p) => !p.advanced)) errors.push(`underdog ${t.code}: plays on after going out`);
+        if (t.players.length < 8) errors.push(`underdog ${t.code}: only ${t.players.length} players`);
+        run('underdog roster ' + t.code, () => ctx.__PO.udRoster({ code: t.code, pub: t }, playoffs.stage_names));
+      }
+      if (UP.points_check && UP.points_check[0] !== UP.points_check[1]) errors.push(`underdog playoff points: ${UP.points_check[0]} of ${UP.points_check[1]} equal nflverse`);
       const pb = byId['tab-playoffs'];
       if (pb && pb.all().filter((n) => n.tagName === 'TR').length < 20) errors.push('playoffs tab: almost no table rows');
     } else if (byId['tab-playoffs']) errors.push('playoffs tab without playoffs.json or playoffs.js');

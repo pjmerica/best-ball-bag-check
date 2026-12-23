@@ -14,7 +14,10 @@ was taken: 12 of January 2026's 57 lineups (the export of Dec 10, 2025). Each is
 lineup, QB, RB, 2 WR, TE and FLEX (all 12 equal DraftKings' wild-card points to the cent with it), from the
 nflverse postseason stats, and found in the history by points to the cent.
 
-Underdog's playoff teams come from ud_seasons.json (build/ud_seasons.py); the page reads that file itself.
+Underdog: the teams in the owner's old exposure exports come from ud_seasons.json (build/ud_seasons.py; the page
+reads that file itself). The teams found in Underdog's public files by username (fetch_ud_public.py user:...) are
+read here (ud_public): every round's place in the group, a chance from the points against the real groups, and
+each player's Underdog points by round.
 
 Writes docs/data/playoffs.json: no entry or contest keys, no draft ids, no usernames.
 """
@@ -28,7 +31,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DOCS, LINEUPS, NFLVERSE, POS_CODE, RAW, best_ball, dk_points, norm_name  # noqa: E402
+from common import DOCS, LINEUPS, NFLVERSE, POS_CODE, RAW, ROOT, best_ball, dk_points, norm_name, ud_points  # noqa: E402
 from seasons import load, r2  # noqa: E402
 
 OUT = os.path.join(DOCS, 'data', 'playoffs.json')
@@ -296,6 +299,124 @@ def player_rows(R):
     return sorted(out, key=lambda q: (-q['rosters'], q['avg_pick']))
 
 
+# Underdog: the owner's playoff teams found in Underdog's public pick-by-pick files by username (owner's OK,
+# 2026-12-23), written by `fetch_ud_public.py user:{key}` to data/external/ud_public/user_{key}.*. Every round's
+# place in the group is Underdog's own (the files carry each team's points and group per round; a team that
+# advanced is in the next round's file). Fees and prizes are not in the files.
+UD_PUBLIC = os.path.join(ROOT, 'data', 'external', 'ud_public')
+UD_KEYS = {'wtewc24': 'W', 'mitten24': 'M', 'bigmitten24': 'B', 'biggermitten24': 'X', 'gauntlet24': 'G',
+           'mitten25': 'M', 'gauntlet25': 'G'}
+UD_POS = {'QB', 'RB', 'WR', 'TE'}
+
+
+def ud_post_stats(season):
+    """Underdog points per player and postseason week (half PPR), keyed by the name with spaces removed"""
+    f = os.path.join(NFLVERSE, f'stats_player_week_{season}.csv')
+    if not os.path.exists(f):
+        return None, None
+    w = pd.read_csv(f, low_memory=False)
+    team = {}
+    for k, t in zip(w.sort_values(['season_type', 'week']).player_display_name.map(norm_name), w.sort_values(['season_type', 'week']).team):
+        team[k.replace(' ', '')] = t
+    w = w[w.season_type == 'POST'].copy()
+    w['key'] = w.player_display_name.map(norm_name).str.replace(' ', '')
+    w['ud'] = ud_points(w)
+    return w.groupby(['key', 'week']).ud.sum().unstack(), team
+
+
+def ud_chance(G, pts, k):
+    """how often these points finish top k when they take a random team's place in one of the real groups G
+    (groups x size, each row sorted high to low)"""
+    n = G.shape[1]
+    return float(np.mean((k / n) * (pts > G[:, k]) + ((n - k) / n) * (pts > G[:, k - 1])))
+
+
+def ud_public():
+    seen = {}
+    f = os.path.join(DOCS, 'data', 'ud_seasons.json')
+    if os.path.exists(f):                       # the export teams already on the page keep their codes
+        for t in json.load(open(f, encoding='utf-8'))['teams']:
+            if t['playoff']:
+                seen[(t['season'], t['tournament'], round(t['pts'], 2))] = t['code']
+    cal, exits = playoff_calendar(), team_runs()
+    contests, teams, checks = [], [], []
+    for key, letter in UD_KEYS.items():
+        fj = os.path.join(UD_PUBLIC, f'user_{key}.json')
+        if not os.path.exists(fj):
+            continue
+        J = json.load(open(fj, encoding='utf-8'))
+        s, name, field = J['season'], J['contest'], J['field']
+        f1 = field[0]
+        n, k = f1['group_size'], int(round(f1['advance_per_group'] or 1))
+        fld = pd.read_csv(os.path.join(UD_PUBLIC, f'user_{key}_field.csv'))
+        grp = fld.groupby('draft_id').roster_points.apply(lambda v: sorted(v, reverse=True))
+        G = np.array([v for v in grp if len(v) == n])
+        allpts = np.sort(fld.roster_points.values)
+        picks = pd.read_csv(os.path.join(UD_PUBLIC, f'user_{key}.csv'), dtype=str)
+        pts_tab, team = ud_post_stats(s)
+        weeks = [wk for _, _, wk in cal.get(s, [])] or [19, 20, 21, 22]
+        mine = []
+        for tid, path in J['teams'].items():
+            x = picks[picks.tournament_entry_id == tid]
+            x1 = x[x.file_round == '1'].copy()
+            x1['tp'] = x1.team_pick_number.astype(int)
+            x1 = x1.sort_values('tp')
+            r1 = path[0]
+            players = []
+            for row in x1.itertuples():
+                kk = norm_name(row.player_name).replace(' ', '')
+                tm = (team or {}).get(kk)
+                ex = exits.get(s, {}).get(tm)
+                filepts = []
+                for p in path:
+                    y = x[(x.file_round == str(p['round'])) & (x.player_name == row.player_name)]
+                    filepts.append(float(y.pick_points.iat[0]) if len(y) else None)
+                nfl = [float(pts_tab.at[kk, wk]) if pts_tab is not None and kk in pts_tab.index and wk in pts_tab.columns
+                       and pd.notna(pts_tab.at[kk, wk]) else 0.0 for wk in weeks]
+                for i, v in enumerate(filepts):
+                    if v:                                       # counted: Underdog's points vs nflverse's
+                        checks.append(abs(v - nfl[i]) < 0.01)
+                players.append(dict(pick=int(row.tp), overall=int(row.overall_pick_number), name=row.player_name,
+                                    pos=row.position_name, team=tm, out=(STAGE_NAME[STAGES[ex[0]]] if ex else None),
+                                    champ=bool(ex and ex[1]), adp=r2(float(row.projection_adp)) if row.projection_adp not in ('', 'nan') else None,
+                                    pts=[r2(v) for v in nfl], counted=[bool(v) for v in filepts] + [False] * (len(weeks) - len(filepts)),
+                                    total=r2(sum(nfl))))
+            steps = []
+            for p in path:
+                fr = field[p['round'] - 1]
+                steps.append(dict(stage=STAGES[p['round'] - 1], place=p['place'], size=p['size'], pts=r2(p['pts']),
+                                  best=r2(p['best']), last_in=r2(p['last_in']) if p['last_in'] is not None else None,
+                                  first_out=r2(p['first_out']) if p['first_out'] is not None else None,
+                                  advanced=p['advanced'], ties=p['ties'],
+                                  k=int(round(fr['advance_per_group'])) if fr['advance_per_group'] else None))
+            drafted = str(x1.draft_completed_time.iat[0])[:10] if len(x1) else None
+            mine.append(dict(season=s, label='Jan ' + str(s + 1), tournament=name, drafted=drafted, src='underdog_files',
+                             path=steps, pts=r2(r1['pts']), chance=round(ud_chance(G, r1['pts'], k), 4), even=round(k / n, 4),
+                             pctile=round(float(np.searchsorted(allpts, r1['pts'], side='left') / len(allpts)), 4),
+                             margin=r2(r1['pts'] - (r1['last_in'] if not r1['advanced'] else r1['first_out'])),
+                             stages=STAGES[:len(weeks)], players=players))
+        mine.sort(key=lambda t: (t['drafted'] or '', t['pts']))
+        for i, t in enumerate(mine, 1):
+            t['code'] = seen.get((s, name, t['pts'])) or f'U{str(s)[2:]}{letter}-{i:02d}'
+            t['in_exports'] = (s, name, t['pts']) in seen
+        rounds = []
+        for j, fr in enumerate(field):
+            alive = [t for t in mine if len(t['path']) > j]
+            kk = int(round(fr['advance_per_group'])) if fr['advance_per_group'] else None
+            rounds.append(dict(stage=STAGES[j], teams=fr['teams'], groups=fr['groups'], size=fr['group_size'], k=kk,
+                               yours=len(alive), adv=sum(1 for t in alive if t['path'][j]['advanced']),
+                               even=round(len(alive) * kk / fr['group_size'], 2) if kk else None))
+        contests.append(dict(season=s, label='Jan ' + str(s + 1), contest=name, key=key, entries=f1['teams'], yours=len(mine),
+                             chance=round(sum(t['chance'] for t in mine), 2), rounds=rounds,
+                             deepest=max((len(t['path']) for t in mine), default=0)))
+        teams += mine
+        print(f'  Underdog {name} {s}: {len(mine)} of yours of {f1["teams"]:,}; round 1: {rounds[0]["adv"]} on '
+              f'(equal odds {rounds[0]["even"]}, from points {contests[-1]["chance"]})')
+    if checks:
+        print(f'  Underdog playoff points: {sum(checks)} of {len(checks)} counted players equal nflverse half PPR in their round')
+    return dict(contests=contests, teams=teams, points_check=[int(sum(checks)), len(checks)])
+
+
 def upcoming(h, R):
     """the January after the newest season-long season: entered yet? (DraftKings lists a contest once it starts)"""
     s = int(h[~h.playoff].season.max())
@@ -316,7 +437,8 @@ def main():
     R, _ = rosters(P)
     J = dict(built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), history_through=h.day.max(),
              stage_names=STAGE_NAME, start_names=START_NAME, seasons=seasons, contests=contest_rows(P), runs=runs(P),
-             rosters=R, players=player_rows([r for r in R if r['matched']]), upcoming=upcoming(h, R))
+             rosters=R, players=player_rows([r for r in R if r['matched']]), upcoming=upcoming(h, R),
+             underdog=ud_public())
     s = json.dumps(J, indent=1, default=str)
     assert not re.search(r'\d{9,}', s), 'a 9+ digit number (an entry, contest or draft key?) in playoffs.json'
     assert not re.search(r'[0-9a-f]{8}-[0-9a-f]{4}-', s), 'an id in playoffs.json'

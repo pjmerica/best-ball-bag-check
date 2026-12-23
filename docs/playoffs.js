@@ -1,6 +1,7 @@
 /* Playoff best ball (tab "Playoffs"): the January contests drafted for the NFL playoffs. Loaded after seasons.js;
    reads data/playoffs.json (build/playoffs.py: DraftKings' contest entry history since January 2024 and the playoff
-   rosters in DraftKings' exposure exports) and Underdog's playoff teams from data/ud_seasons.json (loadSeasons).
+   rosters in DraftKings' exposure exports; Underdog's teams found in its published results) and the Underdog teams
+   in the owner's old exports from data/ud_seasons.json (loadSeasons).
    No ids, no usernames. */
 'use strict';
 
@@ -167,8 +168,8 @@ function drawPlayoffs(J) {
   // ------------------------------------------------------------ Underdog
   box.append(el('h2', { cls: 'site-head', text: 'Underdog' }));
   const U = J.ud && J.ud.teams ? J.ud.teams.filter((t) => t.playoff) : [];
-  if (!U.length) box.append(el('p', { cls: 'cap', text: 'No Underdog playoff teams on file.' }));
-  else drawUdPlayoffs(J.ud, U, box);
+  if (!U.length && !(J.underdog && J.underdog.teams && J.underdog.teams.length)) box.append(el('p', { cls: 'cap', text: 'No Underdog playoff teams on file.' }));
+  else drawUdPlayoffs(J.ud, U, J.underdog, box, SN);
 }
 
 function drawPoRosters(J, R, box) {
@@ -255,35 +256,111 @@ function poRoster(r, SN) {
   return c;
 }
 
-function drawUdPlayoffs(UD, U, box) {
-  const seasons = [...new Set(U.map((t) => t.season))].sort();
-  const known = U.filter((t) => t.known);
-  const adv = known.filter((t) => t.known.adv).length;
-  const fees = U.reduce((a, t) => a + (t.fee || 0), 0);
-  const est = U.filter((t) => !t.known).reduce((a, t) => a + (t.p || 0), 0);
+// Underdog: the teams in your old exposure exports (ud_seasons.json) and the teams found in Underdog's public
+// files by username (playoffs.json "underdog"), one row per team; a team in both keeps the export's code.
+function drawUdPlayoffs(UD, U, PU, box, SN) {
+  const pubT = (PU && PU.teams) || [];
+  const byCode = Object.fromEntries(pubT.map((t) => [t.code, t]));
+  const rows = U.map((t) => ({ ...t, pub: byCode[t.code] || null }))
+    .concat(pubT.filter((t) => !t.in_exports).map((t) => ({ code: t.code, season: t.season, tournament: t.tournament, date: t.drafted,
+      fee: null, pts: t.pts, pctile: t.pctile, p: t.chance, even: t.even, pub: t })));
+  for (const r of rows) {
+    if (r.pub) { r.p = r.pub.chance; r.pctile = r.pub.pctile; r.even = r.pub.even; }
+    r.adv = r.pub ? (r.pub.path[0].advanced ? 1 : 0) : r.known ? r.known.adv : null;
+    r.depth = r.pub ? r.pub.path.length : r.known ? 1 + (r.known.adv ? 1 : 0) : 0;
+  }
+  const seasons = [...new Set(rows.map((t) => t.season))].sort();
+  const known = rows.filter((t) => t.adv !== null);
+  const adv = known.filter((t) => t.adv).length;
+  const fees = rows.reduce((a, t) => a + (t.fee || 0), 0);
+  const noFee = rows.filter((t) => t.fee == null).length;
+  const est = rows.filter((t) => t.adv === null).reduce((a, t) => a + (t.p || 0), 0);
   box.append(tilesOf([
-    ['Teams', String(U.length), seasons.map((s) => `${s}-${String(s + 1).slice(2)}: ${U.filter((t) => t.season === s).length}`).join(' · ')],
-    ['Entry fees', usd0(fees), ''],
-    ['Reached round 2', `${adv} of ${known.length}`, `the teams Underdog published · ${known.reduce((a, t) => a + (t.even || 0), 0).toFixed(1)} at equal odds`],
-    ['Estimated, the rest', `${est.toFixed(1)} of ${U.length - known.length}`, 'from their points against the published groups'],
+    ['Teams', String(rows.length), seasons.map((s) => `Jan ${s + 1}: ${rows.filter((t) => t.season === s).length}`).join(' · ')],
+    ['Entry fees', usd0(fees), noFee ? `plus ${noFee} found in Underdog's files, whose fees aren't in them` : ''],
+    ['Reached round 2', `${adv} of ${known.length}`, `the teams Underdog published · ${known.reduce((a, t) => a + (t.even || 0), 0).toFixed(1)} at equal odds, ` +
+      `${known.reduce((a, t) => a + (t.p || 0), 0).toFixed(1)} from their points`],
+    ['Estimated, the rest', `${est.toFixed(1)} of ${rows.length - known.length}`, 'from their points against the published groups'],
   ]));
-  const f = UD.fields && UD.fields[`${seasons[0]}_playoff`];
+
+  const C = ((PU && PU.contests) || []).filter((c) => c.yours);
+  const none = ((PU && PU.contests) || []).filter((c) => !c.yours);
+  if (C.length) {
+    const c = cardOf('Each Underdog contest, round by round');
+    const fmtOf = (x) => x.rounds.map((r, i) => (r.k ? `${i ? 'then ' : ''}groups of ${r.size}, top ${r.k}` : `a final of ${r.teams.toLocaleString()}`)).join(', ');
+    capMore(c.appendChild(el('div', { cls: 'cap' })),
+      'Your teams in Underdog\'s published results, found by your username on this computer. Each round: teams of yours that went on, of those playing it (equal odds in brackets).',
+      C.map((x) => `${x.contest} (${x.label}): ${x.entries.toLocaleString()} teams; ${fmtOf(x)}.`).join(' ') +
+      (none.length ? ' Searched, none of yours: ' + none.map((x) => `${x.contest} (${x.label})`).join(', ') + '.' : '') +
+      ' Underdog publishes the picks and points, not fees or prizes.');
+    table(c.appendChild(el('div')), {
+      rows: C, sort: 'season', desc: false, cols: [
+        { k: 'season', label: 'January', fmt: (v, x) => x.label }, { k: 'contest', label: 'Contest' },
+        { k: 'yours', label: 'Your teams', num: true, fmt: (v, x) => `${v} of ${x.entries.toLocaleString()}` },
+        ...PO_STAGES.map((st, i) => ({ k: 'r' + i, label: SN[st], sortVal: (x) => (x.rounds[i] ? x.rounds[i].adv : null),
+          fmt: (v, x) => { const r = x.rounds[i]; if (!r || !r.yours) return '–'; if (!r.k) return `${r.yours} in the final`;
+            return el('span', { cls: r.adv > r.even + 0.05 ? 'up' : r.adv < r.even - 0.05 ? 'down' : '', text: `${r.adv} of ${r.yours} (${r.even.toFixed(1)})` }); } })),
+        { k: 'chance', label: 'Round 1 from points', num: true, title: 'Expected teams through round 1 from their wild-card points against the real groups',
+          fmt: (v) => (isNum(v) ? v.toFixed(2) : '–') }],
+    });
+    box.append(c);
+  }
+
+  const f = UD && UD.fields && UD.fields[`${seasons[0]}_playoff`];
   const c = cardOf('Every Underdog playoff team');
   capMore(c.appendChild(el('div', { cls: 'cap' })),
-    'Rebuilt from your old Underdog exposure exports and scored on the wild-card round. Result: Underdog\'s published results where they exist (the Way Too Early Wild Card); chance: from the points alone.',
-    'Underdog\'s playoff lineup counts one QB and any 4 of RB/WR/TE. Chance: how often a team with these points finishes in the top 2 of 6 when it takes a random team\'s place in the real ' +
-    (f ? `${f.contest} groups (${f.pods.toLocaleString()} of them)` : 'published groups') + '. Underdog published no results for the Little Way Too Early Wild Card, and no Underdog playoff export of yours after 2024-25 is on file.');
-  table(c.appendChild(el('div')), {
-    rows: U, sort: 'p', maxH: 520, cols: [
-      { k: 'code', label: 'Team' }, { k: 'tournament', label: 'Tournament' }, { k: 'date', label: 'Drafted' },
+    'From your old Underdog exposure exports and from Underdog\'s published results (found by your username). Result: Underdog\'s own places, round by round, where published; chance: from the wild-card points alone. Click a published team for its roster.',
+    'Chance: how often a team with these points finishes in the top 2 of 6 when it takes a random team\'s place in the real round-1 groups of its contest ' +
+    (f ? `(for the export teams without published results, the ${f.contest}'s ${f.pods.toLocaleString()} groups)` : '') +
+    '. By: the wild-card points minus the last team that went on (missed) or minus the best team that didn\'t (made it). Underdog published no results for the Little Way Too Early Wild Card. ' +
+    'Underdog published 2024-25\'s Way Too Early Wild Card, Mitten, Big and Bigger Mitten and Gauntlet, and 2025-26\'s Mitten and Gauntlet. Teams in any other playoff contest are here only if one of your exports has them; your only Underdog playoff export has drafts through Nov 24, 2024.');
+  const tb = el('div'), det = el('div', { style: 'margin-top:12px' });
+  c.append(tb, det);
+  const show = (r) => { if (r.pub) det.replaceChildren(udRoster(r, SN)); };
+  table(tb, {
+    rows, sort: 'depth', maxH: 520, onRow: show, cols: [
+      { k: 'code', label: 'Team' }, { k: 'tournament', label: 'Tournament' },
+      { k: 'season', label: 'January', fmt: (v) => `Jan ${v + 1}` }, { k: 'date', label: 'Drafted' },
       { k: 'fee', label: 'Fee', num: true, fmt: usd },
       { k: 'pts', label: 'Wild card pts', num: true, fmt: (v) => (isNum(v) ? v.toFixed(2) : '–') },
-      { k: 'pctile', label: 'Vs the field', num: true, fmt: (v) => (isNum(v) ? `${ordinal(Math.round(v * 100))} pct` : '–'), title: 'Percentile of the points among every team in the published groups' },
+      { k: 'pctile', label: 'Vs the field', num: true, fmt: (v) => (isNum(v) ? `${ordinal(Math.round(v * 100))} pct` : '–'), title: 'Percentile of the points among every team in the contest\'s round 1' },
       { k: 'p', label: 'Chance', num: true, fmt: (v) => P100(v) },
-      { k: 'known', label: 'Result', sortVal: (t) => (t.known ? t.known.adv : null),
-        fmt: (v) => (v ? el('span', { cls: v.adv ? 'adv-yes' : 'adv-no', text: v.adv ? '✓ Round 2' : '✗ Out' }) : 'not published') },
-      { k: 'later', label: 'Round 2 pts', num: true, sortVal: (t) => (t.known && t.known.later.length ? t.known.later[0] : null),
-        fmt: (v, t) => (t.known && t.known.later.length ? t.known.later[0].toFixed(2) : '–') }],
+      { k: 'depth', label: 'Result', sortVal: (t) => (t.adv === null ? null : t.depth * 1000 - (t.pub ? t.pub.path[t.pub.path.length - 1].place : 0)),
+        fmt: (v, t) => (t.adv === null ? 'not published' : el('span', { cls: t.adv ? 'adv-yes' : 'adv-no',
+          text: (t.adv ? '✓ ' : '✗ ') + (t.pub ? t.pub.path.map((p) => `${ordinal(p.place)} of ${p.size}`).join(' → ') : t.adv ? 'Round 2' : 'Out') })) },
+      { k: 'margin', label: 'By', num: true, sortVal: (t) => (t.pub ? t.pub.margin : null), title: 'Wild-card points minus the last team that went on (missed) or the best team that didn\'t (made it)',
+        fmt: (v, t) => (t.pub && isNum(t.pub.margin) ? el('span', { cls: t.pub.margin >= 0 ? 'up' : 'down', text: (t.pub.margin >= 0 ? '+' : '') + t.pub.margin.toFixed(2) }) : '–') }],
   });
+  const first = rows.filter((r) => r.pub).sort((a, b) => b.depth - a.depth || b.season - a.season || b.pts - a.pts)[0];
+  if (first) show(first);
   box.append(c);
+}
+
+function udRoster(r, SN) {
+  const t = r.pub;
+  const c = el('div');
+  c.append(el('h4', { text: `${r.code} · ${t.tournament} (${t.label}) · drafted ${t.drafted}`, style: 'margin:4px 0' }));
+  const path = el('div', { cls: 'path' });
+  for (const p of t.path) {
+    const main = p.k ? `${ordinal(p.place)} of ${p.size.toLocaleString()}` + (p.advanced ? ' · went on' : '') : `${ordinal(p.place)} of ${p.size.toLocaleString()}`;
+    const det = `${p.pts.toFixed(2)} pts` + (p.k ? (p.advanced
+      ? (isNum(p.first_out) ? ` · next best ${p.first_out.toFixed(2)}` : '')
+      : (isNum(p.last_in) ? ` · top ${p.k} needed ${p.last_in.toFixed(2)}` : '')) : '') + (p.ties ? ` · tied with ${p.ties}` : '');
+    path.append(el('div', { cls: 'step' }, [el('div', { cls: 'step-r', text: SN[p.stage] || p.stage }), el('div', { cls: 'step-v', text: main }), el('div', { cls: 'step-d', text: det })]));
+  }
+  c.append(path);
+  const stages = t.stages || PO_STAGES;
+  const rows = t.players.map((p) => ({ ...p, ...Object.fromEntries(stages.map((st, i) => ['w' + i, p.pts[i]])) }));
+  const tb = el('div', { style: 'margin-top:8px' });
+  c.append(tb);
+  table(tb, {
+    rows, sort: 'pick', desc: false, maxH: 2000, cols: [
+      { k: 'pick', label: 'Round', num: true }, { k: 'overall', label: 'Pick', num: true }, { k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' },
+      { k: 'team', label: 'Team' }, { k: 'out', label: 'His team', fmt: (v, p) => teamRun(p) },
+      ...stages.map((st, i) => ({ k: 'w' + i, label: SN[st] || st, num: true,
+        fmt: (v, p) => el('span', { cls: p.counted[i] ? 'hof-used' : 'hof-bench', text: isNum(v) ? v.toFixed(1) : '–' }) })),
+      { k: 'total', label: 'Total', num: true, fmt: (v) => (isNum(v) ? v.toFixed(1) : '–') }],
+    foot: 'Bold: counted by Underdog in a round the team played (Underdog\'s file). Every round: Underdog\'s half PPR from nflverse stats, which equals Underdog\'s own number for every counted player.',
+  });
+  return c;
 }

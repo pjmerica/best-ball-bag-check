@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T15:24:39Z",
+ "built": "2026-12-23T17:02:13Z",
  "history_through": "2026-12-16",
  "stage_names": {
   "WC": "Wild card",
@@ -6552,5 +6552,3885 @@
   "label": "Jan 2027",
   "lineups": 0,
   "rosters": 0
+ },
+ "underdog": {
+  "contests": [
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "contest": "Way Too Early Wild Card",
+    "key": "wtewc24",
+    "entries": 22500,
+    "yours": 7,
+    "chance": 1.88,
+    "rounds": [
+     {
+      "stage": "WC",
+      "teams": 22500,
+      "groups": 3750,
+      "size": 6,
+      "k": 2,
+      "yours": 7,
+      "adv": 2,
+      "even": 2.33
+     },
+     {
+      "stage": "DIV",
+      "teams": 7500,
+      "groups": 750,
+      "size": 10,
+      "k": 2,
+      "yours": 2,
+      "adv": 0,
+      "even": 0.4
+     },
+     {
+      "stage": "CON",
+      "teams": 1500,
+      "groups": 150,
+      "size": 10,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "SB",
+      "teams": 150,
+      "groups": 1,
+      "size": 150,
+      "k": null,
+      "yours": 0,
+      "adv": 0,
+      "even": null
+     }
+    ],
+    "deepest": 2
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "contest": "The Mitten",
+    "key": "mitten24",
+    "entries": 112482,
+    "yours": 4,
+    "chance": 1.0,
+    "rounds": [
+     {
+      "stage": "WC",
+      "teams": 112482,
+      "groups": 18747,
+      "size": 6,
+      "k": 2,
+      "yours": 4,
+      "adv": 1,
+      "even": 1.33
+     },
+     {
+      "stage": "DIV",
+      "teams": 37500,
+      "groups": 3750,
+      "size": 10,
+      "k": 1,
+      "yours": 1,
+      "adv": 0,
+      "even": 0.1
+     },
+     {
+      "stage": "CON",
+      "teams": 3750,
+      "groups": 375,
+      "size": 10,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "SB",
+      "teams": 375,
+      "groups": 1,
+      "size": 375,
+      "k": null,
+      "yours": 0,
+      "adv": 0,
+      "even": null
+     }
+    ],
+    "deepest": 2
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "contest": "The Big Mitten",
+    "key": "bigmitten24",
+    "entries": 1104,
+    "yours": 0,
+    "chance": 0,
+    "rounds": [
+     {
+      "stage": "WC",
+      "teams": 1104,
+      "groups": 184,
+      "size": 6,
+      "k": 2,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "DIV",
+      "teams": 368,
+      "groups": 92,
+      "size": 4,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "CON",
+      "teams": 92,
+      "groups": 23,
+      "size": 4,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "SB",
+      "teams": 23,
+      "groups": 1,
+      "size": 23,
+      "k": null,
+      "yours": 0,
+      "adv": 0,
+      "even": null
+     }
+    ],
+    "deepest": 0
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "contest": "The Bigger Mitten",
+    "key": "biggermitten24",
+    "entries": 432,
+    "yours": 0,
+    "chance": 0,
+    "rounds": [
+     {
+      "stage": "WC",
+      "teams": 432,
+      "groups": 72,
+      "size": 6,
+      "k": 2,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "DIV",
+      "teams": 144,
+      "groups": 36,
+      "size": 4,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "CON",
+      "teams": 36,
+      "groups": 9,
+      "size": 4,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "SB",
+      "teams": 9,
+      "groups": 1,
+      "size": 9,
+      "k": null,
+      "yours": 0,
+      "adv": 0,
+      "even": null
+     }
+    ],
+    "deepest": 0
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "contest": "The Gauntlet",
+    "key": "gauntlet24",
+    "entries": 89988,
+    "yours": 0,
+    "chance": 0,
+    "rounds": [
+     {
+      "stage": "WC",
+      "teams": 89988,
+      "groups": 14998,
+      "size": 6,
+      "k": 2,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "DIV",
+      "teams": 30000,
+      "groups": 3000,
+      "size": 10,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "CON",
+      "teams": 3000,
+      "groups": 300,
+      "size": 10,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "SB",
+      "teams": 300,
+      "groups": 1,
+      "size": 300,
+      "k": null,
+      "yours": 0,
+      "adv": 0,
+      "even": null
+     }
+    ],
+    "deepest": 0
+   },
+   {
+    "season": 2025,
+    "label": "Jan 2026",
+    "contest": "The Mitten",
+    "key": "mitten25",
+    "entries": 112500,
+    "yours": 2,
+    "chance": 0.95,
+    "rounds": [
+     {
+      "stage": "WC",
+      "teams": 112500,
+      "groups": 18750,
+      "size": 6,
+      "k": 2,
+      "yours": 2,
+      "adv": 1,
+      "even": 0.67
+     },
+     {
+      "stage": "DIV",
+      "teams": 37500,
+      "groups": 3750,
+      "size": 10,
+      "k": 1,
+      "yours": 1,
+      "adv": 0,
+      "even": 0.1
+     },
+     {
+      "stage": "CON",
+      "teams": 3750,
+      "groups": 375,
+      "size": 10,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "SB",
+      "teams": 375,
+      "groups": 1,
+      "size": 375,
+      "k": null,
+      "yours": 0,
+      "adv": 0,
+      "even": null
+     }
+    ],
+    "deepest": 2
+   },
+   {
+    "season": 2025,
+    "label": "Jan 2026",
+    "contest": "The Gauntlet",
+    "key": "gauntlet25",
+    "entries": 89994,
+    "yours": 0,
+    "chance": 0,
+    "rounds": [
+     {
+      "stage": "WC",
+      "teams": 89994,
+      "groups": 14999,
+      "size": 6,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "DIV",
+      "teams": 15000,
+      "groups": 2500,
+      "size": 6,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "CON",
+      "teams": 2500,
+      "groups": 500,
+      "size": 5,
+      "k": 1,
+      "yours": 0,
+      "adv": 0,
+      "even": 0.0
+     },
+     {
+      "stage": "SB",
+      "teams": 500,
+      "groups": 1,
+      "size": 500,
+      "k": null,
+      "yours": 0,
+      "adv": 0,
+      "even": null
+     }
+    ],
+    "deepest": 0
+   }
+  ],
+  "teams": [
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "Way Too Early Wild Card",
+    "drafted": "2024-11-21",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 5,
+      "size": 6,
+      "pts": 43.58,
+      "best": 82.88,
+      "last_in": 82.08,
+      "first_out": 64.78,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 43.58,
+    "chance": 0.0002,
+    "even": 0.3333,
+    "pctile": 0.189,
+    "margin": -38.5,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 2,
+      "name": "Saquon Barkley",
+      "pos": "RB",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 1.68,
+      "pts": [
+       13.3,
+       37.2,
+       30.7,
+       12.7
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 93.9
+     },
+     {
+      "pick": 2,
+      "overall": 11,
+      "name": "Jalen Hurts",
+      "pos": "QB",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 9.02,
+      "pts": [
+       16.84,
+       18.12,
+       33.44,
+       29.04
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 97.44
+     },
+     {
+      "pick": 3,
+      "overall": 14,
+      "name": "Travis Kelce",
+      "pos": "TE",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 16.24,
+      "pts": [
+       0.0,
+       21.2,
+       2.9,
+       5.9
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 30.0
+     },
+     {
+      "pick": 4,
+      "overall": 23,
+      "name": "Isiah Pacheco",
+      "pos": "RB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 19.78,
+      "pts": [
+       0.0,
+       1.8,
+       3.4,
+       1.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 6.9
+     },
+     {
+      "pick": 5,
+      "overall": 26,
+      "name": "CJ Stroud",
+      "pos": "QB",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 35.42,
+      "pts": [
+       18.48,
+       14.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 32.48
+     },
+     {
+      "pick": 6,
+      "overall": 35,
+      "name": "Tank Dell",
+      "pos": "WR",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 37.57,
+      "pts": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 0.0
+     },
+     {
+      "pick": 7,
+      "overall": 38,
+      "name": "Dalton Schultz",
+      "pos": "TE",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 57.96,
+      "pts": [
+       3.3,
+       8.3,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 11.6
+     },
+     {
+      "pick": 8,
+      "overall": 47,
+      "name": "Jahan Dotson",
+      "pos": "WR",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 59.44,
+      "pts": [
+       7.6,
+       0.0,
+       0.0,
+       5.2
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 12.8
+     },
+     {
+      "pick": 9,
+      "overall": 50,
+      "name": "Hollywood Brown",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 58.93,
+      "pts": [
+       0.0,
+       0.0,
+       5.0,
+       2.5
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.5
+     },
+     {
+      "pick": 10,
+      "overall": 59,
+      "name": "Grant Calcaterra",
+      "pos": "TE",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 59.94,
+      "pts": [
+       0.9,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 0.9
+     }
+    ],
+    "code": "U24P-019",
+    "in_exports": true
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "Way Too Early Wild Card",
+    "drafted": "2024-11-21",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 5,
+      "size": 6,
+      "pts": 45.78,
+      "best": 84.48,
+      "last_in": 81.76,
+      "first_out": 67.32,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 45.78,
+    "chance": 0.0004,
+    "even": 0.3333,
+    "pctile": 0.214,
+    "margin": -35.98,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 3,
+      "name": "AmonRa St Brown",
+      "pos": "WR",
+      "team": "DET",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 2.01,
+      "pts": [
+       0.0,
+       17.7,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 17.7
+     },
+     {
+      "pick": 2,
+      "overall": 10,
+      "name": "David Montgomery",
+      "pos": "RB",
+      "team": "DET",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 9.1,
+      "pts": [
+       0.0,
+       3.6,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 3.6
+     },
+     {
+      "pick": 3,
+      "overall": 15,
+      "name": "Jared Goff",
+      "pos": "QB",
+      "team": "DET",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 13.76,
+      "pts": [
+       0.0,
+       12.22,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 12.22
+     },
+     {
+      "pick": 4,
+      "overall": 22,
+      "name": "Joe Mixon",
+      "pos": "RB",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 19.38,
+      "pts": [
+       16.4,
+       17.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 33.4
+     },
+     {
+      "pick": 5,
+      "overall": 27,
+      "name": "CJ Stroud",
+      "pos": "QB",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 35.42,
+      "pts": [
+       18.48,
+       14.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 32.48
+     },
+     {
+      "pick": 6,
+      "overall": 34,
+      "name": "Tank Dell",
+      "pos": "WR",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 37.57,
+      "pts": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 0.0
+     },
+     {
+      "pick": 7,
+      "overall": 39,
+      "name": "Dalton Schultz",
+      "pos": "TE",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 57.96,
+      "pts": [
+       3.3,
+       8.3,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 11.6
+     },
+     {
+      "pick": 8,
+      "overall": 46,
+      "name": "Hollywood Brown",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 58.93,
+      "pts": [
+       0.0,
+       0.0,
+       5.0,
+       2.5
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.5
+     },
+     {
+      "pick": 9,
+      "overall": 51,
+      "name": "Tim Patrick",
+      "pos": "WR",
+      "team": "DET",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 58.25,
+      "pts": [
+       0.0,
+       2.7,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 2.7
+     },
+     {
+      "pick": 10,
+      "overall": 58,
+      "name": "Jahan Dotson",
+      "pos": "WR",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 59.44,
+      "pts": [
+       7.6,
+       0.0,
+       0.0,
+       5.2
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 12.8
+     }
+    ],
+    "code": "U24P-022",
+    "in_exports": true
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "Way Too Early Wild Card",
+    "drafted": "2024-11-21",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 3,
+      "size": 6,
+      "pts": 71.5,
+      "best": 77.88,
+      "last_in": 74.1,
+      "first_out": 71.5,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 71.5,
+    "chance": 0.3703,
+    "even": 0.3333,
+    "pctile": 0.6477,
+    "margin": -2.6,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 6,
+      "name": "Jalen Hurts",
+      "pos": "QB",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 9.02,
+      "pts": [
+       16.84,
+       18.12,
+       33.44,
+       29.04
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 97.44
+     },
+     {
+      "pick": 2,
+      "overall": 7,
+      "name": "AJ Brown",
+      "pos": "WR",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 8.0,
+      "pts": [
+       1.5,
+       2.4,
+       18.6,
+       11.8
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 34.3
+     },
+     {
+      "pick": 3,
+      "overall": 18,
+      "name": "Isiah Pacheco",
+      "pos": "RB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 19.78,
+      "pts": [
+       0.0,
+       1.8,
+       3.4,
+       1.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 6.9
+     },
+     {
+      "pick": 4,
+      "overall": 19,
+      "name": "Dallas Goedert",
+      "pos": "TE",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 32.08,
+      "pts": [
+       12.7,
+       7.6,
+       13.3,
+       3.7
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 37.3
+     },
+     {
+      "pick": 5,
+      "overall": 30,
+      "name": "George Pickens",
+      "pos": "WR",
+      "team": "PIT",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 32.23,
+      "pts": [
+       17.2,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 17.2
+     },
+     {
+      "pick": 6,
+      "overall": 31,
+      "name": "Najee Harris",
+      "pos": "RB",
+      "team": "PIT",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 43.66,
+      "pts": [
+       7.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 7.3
+     },
+     {
+      "pick": 7,
+      "overall": 42,
+      "name": "Jordan Addison",
+      "pos": "WR",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 57.61,
+      "pts": [
+       4.4,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 4.4
+     },
+     {
+      "pick": 8,
+      "overall": 43,
+      "name": "TJ Hockenson",
+      "pos": "TE",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 57.22,
+      "pts": [
+       14.9,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 14.9
+     },
+     {
+      "pick": 9,
+      "overall": 54,
+      "name": "Russell Wilson",
+      "pos": "QB",
+      "team": "PIT",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 55.55,
+      "pts": [
+       19.4,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 19.4
+     },
+     {
+      "pick": 10,
+      "overall": 55,
+      "name": "Noah Gray",
+      "pos": "TE",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 59.56,
+      "pts": [
+       0.0,
+       2.8,
+       0.0,
+       0.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 3.5
+     }
+    ],
+    "code": "U24P-020",
+    "in_exports": true
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "Way Too Early Wild Card",
+    "drafted": "2024-11-22",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 4,
+      "size": 6,
+      "pts": 42.04,
+      "best": 84.62,
+      "last_in": 74.48,
+      "first_out": 68.8,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 42.04,
+    "chance": 0.0001,
+    "even": 0.3333,
+    "pctile": 0.169,
+    "margin": -32.44,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 6,
+      "name": "Jalen Hurts",
+      "pos": "QB",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 8.88,
+      "pts": [
+       16.84,
+       18.12,
+       33.44,
+       29.04
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 97.44
+     },
+     {
+      "pick": 2,
+      "overall": 7,
+      "name": "AJ Brown",
+      "pos": "WR",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 7.92,
+      "pts": [
+       1.5,
+       2.4,
+       18.6,
+       11.8
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 34.3
+     },
+     {
+      "pick": 3,
+      "overall": 18,
+      "name": "Isiah Pacheco",
+      "pos": "RB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 19.48,
+      "pts": [
+       0.0,
+       1.8,
+       3.4,
+       1.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 6.9
+     },
+     {
+      "pick": 4,
+      "overall": 19,
+      "name": "Amari Cooper",
+      "pos": "WR",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 22.04,
+      "pts": [
+       1.8,
+       0.0,
+       5.3,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 7.1
+     },
+     {
+      "pick": 5,
+      "overall": 30,
+      "name": "Josh Jacobs",
+      "pos": "RB",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 28.89,
+      "pts": [
+       19.6,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 19.6
+     },
+     {
+      "pick": 6,
+      "overall": 31,
+      "name": "Xavier Worthy",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 31.7,
+      "pts": [
+       0.0,
+       6.2,
+       19.1,
+       31.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 57.0
+     },
+     {
+      "pick": 7,
+      "overall": 42,
+      "name": "Christian Watson",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 55.62,
+      "pts": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 0.0
+     },
+     {
+      "pick": 8,
+      "overall": 43,
+      "name": "Jordan Love",
+      "pos": "QB",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 49.74,
+      "pts": [
+       6.48,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 6.48
+     },
+     {
+      "pick": 9,
+      "overall": 54,
+      "name": "Romeo Doubs",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 57.69,
+      "pts": [
+       2.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 2.3
+     },
+     {
+      "pick": 10,
+      "overall": 55,
+      "name": "Kenneth Gainwell",
+      "pos": "RB",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 57.4,
+      "pts": [
+       1.4,
+       2.5,
+       3.4,
+       1.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 8.3
+     }
+    ],
+    "code": "U24P-021",
+    "in_exports": true
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "Way Too Early Wild Card",
+    "drafted": "2024-11-22",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 1,
+      "size": 6,
+      "pts": 81.32,
+      "best": 81.32,
+      "last_in": 80.18,
+      "first_out": 72.48,
+      "advanced": true,
+      "ties": 0,
+      "k": 2
+     },
+     {
+      "stage": "DIV",
+      "place": 4,
+      "size": 10,
+      "pts": 82.76,
+      "best": 103.66,
+      "last_in": 97.46,
+      "first_out": 95.96,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 81.32,
+    "chance": 0.8087,
+    "even": 0.3333,
+    "pctile": 0.814,
+    "margin": 8.84,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 4,
+      "name": "Derrick Henry",
+      "pos": "RB",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 4.06,
+      "pts": [
+       30.6,
+       14.4,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 45.0
+     },
+     {
+      "pick": 2,
+      "overall": 9,
+      "name": "Patrick Mahomes",
+      "pos": "QB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 11.18,
+      "pts": [
+       0.0,
+       12.48,
+       30.1,
+       24.78
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 67.36
+     },
+     {
+      "pick": 3,
+      "overall": 16,
+      "name": "Isiah Pacheco",
+      "pos": "RB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 19.48,
+      "pts": [
+       0.0,
+       1.8,
+       3.4,
+       1.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 6.9
+     },
+     {
+      "pick": 4,
+      "overall": 21,
+      "name": "DeAndre Hopkins",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 23.85,
+      "pts": [
+       0.0,
+       0.0,
+       1.6,
+       10.8
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 12.4
+     },
+     {
+      "pick": 5,
+      "overall": 28,
+      "name": "Mark Andrews",
+      "pos": "TE",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 28.26,
+      "pts": [
+       4.2,
+       6.9,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 11.1
+     },
+     {
+      "pick": 6,
+      "overall": 33,
+      "name": "Jayden Daniels",
+      "pos": "QB",
+      "team": "WAS",
+      "out": "Conference",
+      "champ": false,
+      "adp": 47.88,
+      "pts": [
+       22.32,
+       25.06,
+       26.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 73.38
+     },
+     {
+      "pick": 7,
+      "overall": 40,
+      "name": "Terry McLaurin",
+      "pos": "WR",
+      "team": "WAS",
+      "out": "Conference",
+      "champ": false,
+      "adp": 46.27,
+      "pts": [
+       18.4,
+       16.7,
+       12.6,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 47.7
+     },
+     {
+      "pick": 8,
+      "overall": 45,
+      "name": "Hollywood Brown",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 57.87,
+      "pts": [
+       0.0,
+       0.0,
+       5.0,
+       2.5
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.5
+     },
+     {
+      "pick": 9,
+      "overall": 52,
+      "name": "Brian Robinson",
+      "pos": "RB",
+      "team": "WAS",
+      "out": "Conference",
+      "champ": false,
+      "adp": 52.5,
+      "pts": [
+       5.8,
+       19.7,
+       3.6,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 29.1
+     },
+     {
+      "pick": 10,
+      "overall": 57,
+      "name": "Justin Watson",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 59.99,
+      "pts": [
+       0.0,
+       0.0,
+       2.0,
+       2.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 4.0
+     }
+    ],
+    "code": "U24P-023",
+    "in_exports": true
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "Way Too Early Wild Card",
+    "drafted": "2024-11-23",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 6,
+      "size": 6,
+      "pts": 44.7,
+      "best": 104.08,
+      "last_in": 73.8,
+      "first_out": 66.88,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 44.7,
+    "chance": 0.0003,
+    "even": 0.3333,
+    "pctile": 0.2029,
+    "margin": -29.1,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 2,
+      "name": "Jahmyr Gibbs",
+      "pos": "RB",
+      "team": "DET",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 3.64,
+      "pts": [
+       0.0,
+       32.5,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 32.5
+     },
+     {
+      "pick": 2,
+      "overall": 11,
+      "name": "Jared Goff",
+      "pos": "QB",
+      "team": "DET",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 11.21,
+      "pts": [
+       0.0,
+       12.22,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 12.22
+     },
+     {
+      "pick": 3,
+      "overall": 14,
+      "name": "James Cook",
+      "pos": "RB",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 10.95,
+      "pts": [
+       18.0,
+       9.7,
+       26.9,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 54.6
+     },
+     {
+      "pick": 4,
+      "overall": 23,
+      "name": "Isiah Pacheco",
+      "pos": "RB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 19.95,
+      "pts": [
+       0.0,
+       1.8,
+       3.4,
+       1.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 6.9
+     },
+     {
+      "pick": 5,
+      "overall": 26,
+      "name": "DeAndre Hopkins",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 23.98,
+      "pts": [
+       0.0,
+       0.0,
+       1.6,
+       10.8
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 12.4
+     },
+     {
+      "pick": 6,
+      "overall": 35,
+      "name": "Dalton Kincaid",
+      "pos": "TE",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 41.7,
+      "pts": [
+       6.2,
+       1.6,
+       2.3,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 10.1
+     },
+     {
+      "pick": 7,
+      "overall": 38,
+      "name": "Keon Coleman",
+      "pos": "WR",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 46.9,
+      "pts": [
+       3.0,
+       1.0,
+       1.7,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 5.7
+     },
+     {
+      "pick": 8,
+      "overall": 47,
+      "name": "Sam Darnold",
+      "pos": "QB",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 55.88,
+      "pts": [
+       12.7,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 12.7
+     },
+     {
+      "pick": 9,
+      "overall": 50,
+      "name": "Hollywood Brown",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 56.83,
+      "pts": [
+       0.0,
+       0.0,
+       5.0,
+       2.5
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.5
+     },
+     {
+      "pick": 10,
+      "overall": 59,
+      "name": "Jalen Nailor",
+      "pos": "WR",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 59.95,
+      "pts": [
+       4.8,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 4.8
+     }
+    ],
+    "code": "U24P-025",
+    "in_exports": true
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "Way Too Early Wild Card",
+    "drafted": "2024-11-23",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 2,
+      "size": 6,
+      "pts": 78.6,
+      "best": 89.42,
+      "last_in": 78.6,
+      "first_out": 75.98,
+      "advanced": true,
+      "ties": 0,
+      "k": 2
+     },
+     {
+      "stage": "DIV",
+      "place": 5,
+      "size": 10,
+      "pts": 70.88,
+      "best": 103.26,
+      "last_in": 90.46,
+      "first_out": 84.46,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 78.6,
+    "chance": 0.7008,
+    "even": 0.3333,
+    "pctile": 0.7701,
+    "margin": 2.62,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 2,
+      "name": "Saquon Barkley",
+      "pos": "RB",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 1.84,
+      "pts": [
+       13.3,
+       37.2,
+       30.7,
+       12.7
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 93.9
+     },
+     {
+      "pick": 2,
+      "overall": 11,
+      "name": "Patrick Mahomes",
+      "pos": "QB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 11.07,
+      "pts": [
+       0.0,
+       12.48,
+       30.1,
+       24.78
+      ],
+      "counted": [
+       false,
+       true,
+       false,
+       false
+      ],
+      "total": 67.36
+     },
+     {
+      "pick": 3,
+      "overall": 14,
+      "name": "Travis Kelce",
+      "pos": "TE",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 15.91,
+      "pts": [
+       0.0,
+       21.2,
+       2.9,
+       5.9
+      ],
+      "counted": [
+       false,
+       true,
+       false,
+       false
+      ],
+      "total": 30.0
+     },
+     {
+      "pick": 4,
+      "overall": 23,
+      "name": "DeAndre Hopkins",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 23.98,
+      "pts": [
+       0.0,
+       0.0,
+       1.6,
+       10.8
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 12.4
+     },
+     {
+      "pick": 5,
+      "overall": 26,
+      "name": "Aaron Jones",
+      "pos": "RB",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 36.92,
+      "pts": [
+       7.5,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 7.5
+     },
+     {
+      "pick": 6,
+      "overall": 35,
+      "name": "TJ Hockenson",
+      "pos": "TE",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 56.95,
+      "pts": [
+       14.9,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 14.9
+     },
+     {
+      "pick": 7,
+      "overall": 38,
+      "name": "Jordan Addison",
+      "pos": "WR",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 57.45,
+      "pts": [
+       4.4,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 4.4
+     },
+     {
+      "pick": 8,
+      "overall": 47,
+      "name": "Sam Darnold",
+      "pos": "QB",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 55.88,
+      "pts": [
+       12.7,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 12.7
+     },
+     {
+      "pick": 9,
+      "overall": 50,
+      "name": "Ladd McConkey",
+      "pos": "WR",
+      "team": "LAC",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 41.59,
+      "pts": [
+       30.2,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 30.2
+     },
+     {
+      "pick": 10,
+      "overall": 59,
+      "name": "Hollywood Brown",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 56.83,
+      "pts": [
+       0.0,
+       0.0,
+       5.0,
+       2.5
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.5
+     }
+    ],
+    "code": "U24P-024",
+    "in_exports": true
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "The Mitten",
+    "drafted": "2024-12-02",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 5,
+      "size": 6,
+      "pts": 44.28,
+      "best": 86.3,
+      "last_in": 85.08,
+      "first_out": 78.34,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 44.28,
+    "chance": 0.0,
+    "even": 0.3333,
+    "pctile": 0.0904,
+    "margin": -40.8,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 2,
+      "name": "Saquon Barkley",
+      "pos": "RB",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 2.0,
+      "pts": [
+       13.3,
+       37.2,
+       30.7,
+       12.7
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 93.9
+     },
+     {
+      "pick": 2,
+      "overall": 11,
+      "name": "Patrick Mahomes",
+      "pos": "QB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 12.0,
+      "pts": [
+       0.0,
+       12.48,
+       30.1,
+       24.78
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 67.36
+     },
+     {
+      "pick": 3,
+      "overall": 14,
+      "name": "Isiah Pacheco",
+      "pos": "RB",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 17.0,
+      "pts": [
+       0.0,
+       1.8,
+       3.4,
+       1.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 6.9
+     },
+     {
+      "pick": 4,
+      "overall": 23,
+      "name": "Josh Jacobs",
+      "pos": "RB",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 24.0,
+      "pts": [
+       19.6,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 19.6
+     },
+     {
+      "pick": 5,
+      "overall": 26,
+      "name": "Xavier Worthy",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 33.0,
+      "pts": [
+       0.0,
+       6.2,
+       19.1,
+       31.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 57.0
+     },
+     {
+      "pick": 6,
+      "overall": 35,
+      "name": "Jordan Love",
+      "pos": "QB",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 45.0,
+      "pts": [
+       6.48,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 6.48
+     },
+     {
+      "pick": 7,
+      "overall": 38,
+      "name": "Christian Watson",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 49.0,
+      "pts": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 0.0
+     },
+     {
+      "pick": 8,
+      "overall": 47,
+      "name": "Dontayvion Wicks",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": null,
+      "pts": [
+       4.9,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 4.9
+     },
+     {
+      "pick": 9,
+      "overall": 50,
+      "name": "Hollywood Brown",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": null,
+      "pts": [
+       0.0,
+       0.0,
+       5.0,
+       2.5
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.5
+     },
+     {
+      "pick": 10,
+      "overall": 59,
+      "name": "Noah Gray",
+      "pos": "TE",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": null,
+      "pts": [
+       0.0,
+       2.8,
+       0.0,
+       0.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 3.5
+     }
+    ],
+    "code": "U24M-01",
+    "in_exports": false
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "The Mitten",
+    "drafted": "2024-12-02",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 3,
+      "size": 6,
+      "pts": 67.9,
+      "best": 100.4,
+      "last_in": 82.48,
+      "first_out": 67.9,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 67.9,
+    "chance": 0.0417,
+    "even": 0.3333,
+    "pctile": 0.4202,
+    "margin": -14.58,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 3,
+      "name": "Saquon Barkley",
+      "pos": "RB",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 2.0,
+      "pts": [
+       13.3,
+       37.2,
+       30.7,
+       12.7
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 93.9
+     },
+     {
+      "pick": 2,
+      "overall": 10,
+      "name": "Lamar Jackson",
+      "pos": "QB",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 7.0,
+      "pts": [
+       23.1,
+       19.06,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 42.16
+     },
+     {
+      "pick": 3,
+      "overall": 15,
+      "name": "Zay Flowers",
+      "pos": "WR",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 13.0,
+      "pts": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 0.0
+     },
+     {
+      "pick": 4,
+      "overall": 22,
+      "name": "Justin Jefferson",
+      "pos": "WR",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 19.0,
+      "pts": [
+       8.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 8.3
+     },
+     {
+      "pick": 5,
+      "overall": 27,
+      "name": "Dallas Goedert",
+      "pos": "TE",
+      "team": "PHI",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 26.0,
+      "pts": [
+       12.7,
+       7.6,
+       13.3,
+       3.7
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 37.3
+     },
+     {
+      "pick": 6,
+      "overall": 34,
+      "name": "Mark Andrews",
+      "pos": "TE",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 28.0,
+      "pts": [
+       4.2,
+       6.9,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 11.1
+     },
+     {
+      "pick": 7,
+      "overall": 39,
+      "name": "Najee Harris",
+      "pos": "RB",
+      "team": "PIT",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 46.0,
+      "pts": [
+       7.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.3
+     },
+     {
+      "pick": 8,
+      "overall": 46,
+      "name": "Isaiah Likely",
+      "pos": "TE",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 47.0,
+      "pts": [
+       6.8,
+       15.3,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 22.1
+     },
+     {
+      "pick": 9,
+      "overall": 51,
+      "name": "Justice Hill",
+      "pos": "RB",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 57.0,
+      "pts": [
+       10.5,
+       6.7,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 17.2
+     },
+     {
+      "pick": 10,
+      "overall": 58,
+      "name": "Jordan Addison",
+      "pos": "WR",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 52.0,
+      "pts": [
+       4.4,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 4.4
+     }
+    ],
+    "code": "U24M-02",
+    "in_exports": false
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "The Mitten",
+    "drafted": "2024-12-25",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 2,
+      "size": 6,
+      "pts": 77.6,
+      "best": 90.52,
+      "last_in": 77.6,
+      "first_out": 73.18,
+      "advanced": true,
+      "ties": 0,
+      "k": 2
+     },
+     {
+      "stage": "DIV",
+      "place": 8,
+      "size": 10,
+      "pts": 55.46,
+      "best": 84.12,
+      "last_in": 84.12,
+      "first_out": 81.96,
+      "advanced": false,
+      "ties": 0,
+      "k": 1
+     }
+    ],
+    "pts": 77.6,
+    "chance": 0.3305,
+    "even": 0.3333,
+    "pctile": 0.6311,
+    "margin": 4.42,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 3,
+      "name": "Lamar Jackson",
+      "pos": "QB",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 3.59,
+      "pts": [
+       23.1,
+       19.06,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 42.16
+     },
+     {
+      "pick": 2,
+      "overall": 10,
+      "name": "Derrick Henry",
+      "pos": "RB",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 7.95,
+      "pts": [
+       30.6,
+       14.4,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 45.0
+     },
+     {
+      "pick": 3,
+      "overall": 15,
+      "name": "Zay Flowers",
+      "pos": "WR",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 15.58,
+      "pts": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 0.0
+     },
+     {
+      "pick": 4,
+      "overall": 22,
+      "name": "Aaron Jones",
+      "pos": "RB",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 19.46,
+      "pts": [
+       7.5,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.5
+     },
+     {
+      "pick": 5,
+      "overall": 27,
+      "name": "Jordan Addison",
+      "pos": "WR",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 25.96,
+      "pts": [
+       4.4,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 4.4
+     },
+     {
+      "pick": 6,
+      "overall": 34,
+      "name": "DeAndre Hopkins",
+      "pos": "WR",
+      "team": "KC",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 33.1,
+      "pts": [
+       0.0,
+       0.0,
+       1.6,
+       10.8
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 12.4
+     },
+     {
+      "pick": 7,
+      "overall": 39,
+      "name": "Jayden Reed",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 33.44,
+      "pts": [
+       6.6,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 6.6
+     },
+     {
+      "pick": 8,
+      "overall": 46,
+      "name": "Christian Watson",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 50.23,
+      "pts": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 0.0
+     },
+     {
+      "pick": 9,
+      "overall": 51,
+      "name": "Isaiah Likely",
+      "pos": "TE",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 54.4,
+      "pts": [
+       6.8,
+       15.3,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 22.1
+     },
+     {
+      "pick": 10,
+      "overall": 58,
+      "name": "Justice Hill",
+      "pos": "RB",
+      "team": "BAL",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 51.29,
+      "pts": [
+       10.5,
+       6.7,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 17.2
+     }
+    ],
+    "code": "U24M-03",
+    "in_exports": false
+   },
+   {
+    "season": 2024,
+    "label": "Jan 2025",
+    "tournament": "The Mitten",
+    "drafted": "2024-12-26",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 3,
+      "size": 6,
+      "pts": 83.78,
+      "best": 92.12,
+      "last_in": 84.04,
+      "first_out": 83.78,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 83.78,
+    "chance": 0.6294,
+    "even": 0.3333,
+    "pctile": 0.744,
+    "margin": -0.26,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 1,
+      "name": "Josh Allen",
+      "pos": "QB",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 1.15,
+      "pts": [
+       25.48,
+       19.08,
+       21.38,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 65.94
+     },
+     {
+      "pick": 2,
+      "overall": 12,
+      "name": "James Cook",
+      "pos": "RB",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 10.66,
+      "pts": [
+       18.0,
+       9.7,
+       26.9,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 54.6
+     },
+     {
+      "pick": 3,
+      "overall": 13,
+      "name": "Khalil Shakir",
+      "pos": "WR",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 17.65,
+      "pts": [
+       9.1,
+       9.7,
+       7.6,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 26.4
+     },
+     {
+      "pick": 4,
+      "overall": 24,
+      "name": "Dalton Kincaid",
+      "pos": "TE",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 32.53,
+      "pts": [
+       6.2,
+       1.6,
+       2.3,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 10.1
+     },
+     {
+      "pick": 5,
+      "overall": 25,
+      "name": "Amari Cooper",
+      "pos": "WR",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 29.39,
+      "pts": [
+       1.8,
+       0.0,
+       5.3,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 7.1
+     },
+     {
+      "pick": 6,
+      "overall": 36,
+      "name": "Keon Coleman",
+      "pos": "WR",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 39.97,
+      "pts": [
+       3.0,
+       1.0,
+       1.7,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 5.7
+     },
+     {
+      "pick": 7,
+      "overall": 37,
+      "name": "George Pickens",
+      "pos": "WR",
+      "team": "PIT",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 42.82,
+      "pts": [
+       17.2,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 17.2
+     },
+     {
+      "pick": 8,
+      "overall": 48,
+      "name": "Christian Watson",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 51.48,
+      "pts": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 0.0
+     },
+     {
+      "pick": 9,
+      "overall": 49,
+      "name": "Ty Johnson",
+      "pos": "RB",
+      "team": "BUF",
+      "out": "Conference",
+      "champ": false,
+      "adp": 53.4,
+      "pts": [
+       14.0,
+       4.4,
+       2.4,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 20.8
+     },
+     {
+      "pick": 10,
+      "overall": 60,
+      "name": "Sam Darnold",
+      "pos": "QB",
+      "team": "MIN",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 37.58,
+      "pts": [
+       12.7,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 12.7
+     }
+    ],
+    "code": "U24M-04",
+    "in_exports": false
+   },
+   {
+    "season": 2025,
+    "label": "Jan 2026",
+    "tournament": "The Mitten",
+    "drafted": "2025-12-15",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 6,
+      "size": 6,
+      "pts": 46.32,
+      "best": 96.72,
+      "last_in": 94.58,
+      "first_out": 88.68,
+      "advanced": false,
+      "ties": 0,
+      "k": 2
+     }
+    ],
+    "pts": 46.32,
+    "chance": 0.0,
+    "even": 0.3333,
+    "pctile": 0.0841,
+    "margin": -48.26,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 4,
+      "name": "Jaxon SmithNjigba",
+      "pos": "WR",
+      "team": "SEA",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 4.32,
+      "pts": [
+       0.0,
+       9.4,
+       26.3,
+       4.7
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 40.4
+     },
+     {
+      "pick": 2,
+      "overall": 9,
+      "name": "Drake Maye",
+      "pos": "QB",
+      "team": "NE",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 11.35,
+      "pts": [
+       18.32,
+       15.16,
+       15.94,
+       19.5
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 68.92
+     },
+     {
+      "pick": 3,
+      "overall": 16,
+      "name": "AJ Brown",
+      "pos": "WR",
+      "team": "PHI",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 14.5,
+      "pts": [
+       4.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 4.0
+     },
+     {
+      "pick": 4,
+      "overall": 21,
+      "name": "Kenneth Walker III",
+      "pos": "RB",
+      "team": "SEA",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 26.18,
+      "pts": [
+       0.0,
+       34.0,
+       19.1,
+       17.1
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 70.2
+     },
+     {
+      "pick": 5,
+      "overall": 28,
+      "name": "George Kittle",
+      "pos": "TE",
+      "team": "SF",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 21.87,
+      "pts": [
+       1.1,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 1.1
+     },
+     {
+      "pick": 6,
+      "overall": 33,
+      "name": "Rhamondre Stevenson",
+      "pos": "RB",
+      "team": "NE",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 42.85,
+      "pts": [
+       14.3,
+       10.1,
+       7.1,
+       14.8
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 46.3
+     },
+     {
+      "pick": 7,
+      "overall": 40,
+      "name": "Kayshon Boutte",
+      "pos": "WR",
+      "team": "NE",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 48.02,
+      "pts": [
+       8.6,
+       15.0,
+       1.1,
+       2.6
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 27.3
+     },
+     {
+      "pick": 8,
+      "overall": 45,
+      "name": "Sam Darnold",
+      "pos": "QB",
+      "team": "SEA",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 43.45,
+      "pts": [
+       0.0,
+       8.96,
+       26.74,
+       12.58
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 48.28
+     },
+     {
+      "pick": 9,
+      "overall": 52,
+      "name": "Zach Charbonnet",
+      "pos": "RB",
+      "team": "SEA",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 53.05,
+      "pts": [
+       0.0,
+       2.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 2.0
+     },
+     {
+      "pick": 10,
+      "overall": 57,
+      "name": "Mack Hollins",
+      "pos": "WR",
+      "team": "NE",
+      "out": "Super Bowl",
+      "champ": false,
+      "adp": 59.32,
+      "pts": [
+       0.0,
+       0.0,
+       6.1,
+       15.8
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 21.9
+     }
+    ],
+    "code": "U25M-01",
+    "in_exports": false
+   },
+   {
+    "season": 2025,
+    "label": "Jan 2026",
+    "tournament": "The Mitten",
+    "drafted": "2025-12-29",
+    "src": "underdog_files",
+    "path": [
+     {
+      "stage": "WC",
+      "place": 1,
+      "size": 6,
+      "pts": 94.62,
+      "best": 94.62,
+      "last_in": 83.94,
+      "first_out": 82.76,
+      "advanced": true,
+      "ties": 0,
+      "k": 2
+     },
+     {
+      "stage": "DIV",
+      "place": 7,
+      "size": 10,
+      "pts": 35.92,
+      "best": 71.22,
+      "last_in": 71.22,
+      "first_out": 69.02,
+      "advanced": false,
+      "ties": 0,
+      "k": 1
+     }
+    ],
+    "pts": 94.62,
+    "chance": 0.9481,
+    "even": 0.3333,
+    "pctile": 0.897,
+    "margin": 11.86,
+    "stages": [
+     "WC",
+     "DIV",
+     "CON",
+     "SB"
+    ],
+    "players": [
+     {
+      "pick": 1,
+      "overall": 3,
+      "name": "Josh Allen",
+      "pos": "QB",
+      "team": "BUF",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 4.03,
+      "pts": [
+       30.22,
+       23.92,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 54.14
+     },
+     {
+      "pick": 2,
+      "overall": 10,
+      "name": "Jaxon SmithNjigba",
+      "pos": "WR",
+      "team": "SEA",
+      "out": "Super Bowl",
+      "champ": true,
+      "adp": 4.72,
+      "pts": [
+       0.0,
+       9.4,
+       26.3,
+       4.7
+      ],
+      "counted": [
+       false,
+       true,
+       false,
+       false
+      ],
+      "total": 40.4
+     },
+     {
+      "pick": 3,
+      "overall": 15,
+      "name": "Nico Collins",
+      "pos": "WR",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 14.43,
+      "pts": [
+       3.6,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 3.6
+     },
+     {
+      "pick": 4,
+      "overall": 22,
+      "name": "Josh Jacobs",
+      "pos": "RB",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 24.94,
+      "pts": [
+       6.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 6.3
+     },
+     {
+      "pick": 5,
+      "overall": 27,
+      "name": "Woody Marks",
+      "pos": "RB",
+      "team": "HOU",
+      "out": "Divisional",
+      "champ": false,
+      "adp": 38.29,
+      "pts": [
+       17.2,
+       2.6,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       true,
+       false,
+       false
+      ],
+      "total": 19.8
+     },
+     {
+      "pick": 6,
+      "overall": 34,
+      "name": "Omarion Hampton",
+      "pos": "RB",
+      "team": "LAC",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 28.09,
+      "pts": [
+       -0.1,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": -0.1
+     },
+     {
+      "pick": 7,
+      "overall": 39,
+      "name": "Christian Watson",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 38.86,
+      "pts": [
+       11.1,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 11.1
+     },
+     {
+      "pick": 8,
+      "overall": 46,
+      "name": "Romeo Doubs",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 57.27,
+      "pts": [
+       22.4,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 22.4
+     },
+     {
+      "pick": 9,
+      "overall": 51,
+      "name": "Jordan Love",
+      "pos": "QB",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 53.38,
+      "pts": [
+       30.02,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       false,
+       false,
+       false,
+       false
+      ],
+      "total": 30.02
+     },
+     {
+      "pick": 10,
+      "overall": 58,
+      "name": "Jayden Reed",
+      "pos": "WR",
+      "team": "GB",
+      "out": "Wild card",
+      "champ": false,
+      "adp": 52.48,
+      "pts": [
+       13.7,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "counted": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "total": 13.7
+     }
+    ],
+    "code": "U25M-02",
+    "in_exports": false
+   }
+  ],
+  "points_check": [
+   78,
+   78
+  ]
  }
 }

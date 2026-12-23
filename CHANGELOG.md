@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22 (later still): U25-070 added
+
+- **U25-070 (The Puppy, 1719.1 pts, 93% chance) now counts as reaching week 15**, on the owner's word ("I would
+  add it"): its mark was not updated either. Nothing proves it: Underdog publishes no results for The Puppy, the
+  sheet's other fields (Regular Season Place, Net Profit, Notes) are blank on every Underdog roster, and "Best Ball
+  Finals.xlsx" in Downloads is week-17 projections only. The note in `mark_fixes.csv` says it rests on the points.
+- Underdog 2025: 48 reached week 15 (expected 43.1), 7 week 16, 2 the final. Advancers averaged a 72% chance,
+  the rest 5%. No unmarked team is left above 65%.
+
 ## 2026-12-22 (later): one Underdog mark corrected
 
 - **The owner confirmed the suspect mark** ("I think I just didn't update them, I think you are right"): in The

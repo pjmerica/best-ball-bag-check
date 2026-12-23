@@ -96,6 +96,14 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
   - The 18 Little Way Too Early Wild Card teams aren't in Underdog's files.
 - **DraftKings 2024 has no rosters:** the Downloads exposure exports start in 2025. A 2024 DraftKings exposure export would let `dk_2025.py` (with `SEASON = 2024`) do the same for 2024. The 12 December 2025 playoff drafts (`dk_exposure_2025-12-10.csv`) are copied but not matched to their entry-history rows yet.
 - **2026 finalists:** they join the Hall of fame when a fresh entry history (after week 16) has round-4 rows. Until then the current-season roster comes from `dk_layout`. For a past final, export that contest's standings and run `py build/run_all.py --copy-downloads`.
+- **To do: DraftKings promos and rewards (the owner fills them in later, 2026-12-22).** The all-time money counts only the entry history, which lists every entry's fee in full whatever paid it:
+  - **From the entry history (2026-12-22):** everything since May 2021, −$3,242.58. Season-long best ball −$1,841.50 (2024 −$2,577, 2025 +$3,682, 2026 −$2,946.50 so far, with $1,192.58 in week-16 entries still live). Playoff best ball (Jan 2024-26) −$936.13. Other DraftKings contests −$464.95. Fees count once per lineup: rounds 2-4 are entered with the tickets won by advancing.
+  - **Not counted yet:**
+    - Dynasty Rewards Crowns: 1 per $1 of fantasy fees, 550 Crowns = $1 in DK Dollars, so about $28 on ~$15,400 of fees, up to ~$39 with tier boosts.
+    - The 2024 "Draft One, Get One" promo: one free $20 ticket to the $15M Millionaire for entering by 9/5/24. If it was used, the 2024 Milly cost $2,980, not $3,000.
+    - Any DK Dollars, deposit bonuses or free-entry tickets.
+  - **Where the numbers come from:** the owner's DraftKings transaction history, downloaded by the owner. Website: Account Information → Financial Center → Transaction History. App: account icon → View Balance Details → Statements & Transactions. Every year: a data request through DraftKings' Privacy Center. Or the owner gives the amounts. Never fetch anything from DraftKings ourselves.
+  - **When they arrive:** keep the file in `data/` (private), then add an all-time money line on the Seasons tab: best ball, playoffs and other contests, with and without promos and rewards.
 - **`dk_history.py` run alone twice** labels from its own patched `dk_pods_enriched`. Run `enrich_dk.py` first (as `run_all.py` does).
 - **Week 16:** bbmdb will move to stage 16. `ud_bbmdb.py`, `analyze.py` and the Week 15 tab assume the current round is week 15, so check them before the next full run with the bbmdb fetch; the week-15 record is safe in `ud_week15_final.json`. DraftKings' round-3 entries appear in a fresh entry-history download.
 

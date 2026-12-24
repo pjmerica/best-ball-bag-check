@@ -152,14 +152,14 @@ TABS.season = () => {
   const who = (c) => (c ? `${c.player} wk ${c.week} (${f1(c.pts)})` : '–');
   table('ss-tb-closeadv', {
     rows: S.close.adv, sort: 'margin', desc: false, maxH: 420, onRow: (r) => openPod(r.pod, r.team), cols: [
-      { k: 'pod', label: 'Pod' }, { k: 'contest', label: 'Contest' }, { k: 'margin', label: 'Won by', num: true, fmt: f1 },
+      { k: 'team', label: 'Team', fmt: (v) => teamCodeLink(v), title: 'Click the code for the team\'s page, the row for its pod' }, { k: 'contest', label: 'Contest' }, { k: 'margin', label: 'Won by', num: true, fmt: f1 },
       { k: 'best', label: 'Biggest player-week', fmt: (v) => who(v), sortVal: (r) => r.best.effect },
       { k: 'eff', label: 'Worth', num: true, fmt: (v, r) => f1(r.best.effect), sortVal: (r) => r.best.effect, title: 'Team points lost that week had he scored 0' },
       { k: 'flips', label: 'Player-weeks worth the spot', num: true, title: 'Single player-weeks on your team that, at 0, would have cost you the spot' }],
   });
   table('ss-tb-closemiss', {
     rows: S.close.miss, sort: 'margin', maxH: 420, onRow: (r) => openPod(r.pod, r.team), cols: [
-      { k: 'pod', label: 'Pod' }, { k: 'contest', label: 'Contest' }, { k: 'margin', label: 'Short by', num: true, fmt: (v) => f1(-v) },
+      { k: 'team', label: 'Team', fmt: (v) => teamCodeLink(v), title: 'Click the code for the team\'s page, the row for its pod' }, { k: 'contest', label: 'Contest' }, { k: 'margin', label: 'Short by', num: true, fmt: (v) => f1(-v) },
       { k: 'own', label: 'Your fix', fmt: (v, r) => (r.own_flips ? `${r.own.player} wk ${r.own.week}: ${f1(r.own.pts)} → ${f1(r.own.exp)}` : '–'), sortVal: (r) => r.own.effect,
         title: 'The single player-week on your team that, at his ADP expectation, would have put you through' },
       { k: 'own_n', label: 'Such player-weeks', num: true }, { k: 'opp', label: 'Their spike', fmt: (v) => (v && v.flips ? `${v.player} wk ${v.week} (${f1(v.pts)}) for the #${v.place} team` : '–'),

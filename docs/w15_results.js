@@ -97,7 +97,7 @@ function drawW15Results() {
     box.append(dc);
     table(tbDk, {
       rows: J.dk.teams, sort: 'pts', maxH: 460, onRow: (r) => lineupBox(det, r, 'DraftKings'), cols: [
-        { k: 'team', label: 'Team' }, { k: 'contest', label: 'Tournament' },
+        { k: 'team', label: 'Team', fmt: (v) => teamCodeLink(v) }, { k: 'contest', label: 'Tournament' },
         { k: 'r1', label: 'Round 1', fmt: (v) => (v === 'wildcard' ? '3rd (wildcard)' : v === '1' ? '1st' : '2nd') },
         { k: 'pts', label: 'Wk 15 pts', num: true, fmt: (v) => (isNum(v) ? v.toFixed(2) : '–') },
         { k: 'place', label: 'Place', num: true, fmt: (v, r) => placeTxt(v, r.size) },
@@ -122,7 +122,7 @@ function drawW15Results() {
       });
       table(tbU, {
         rows: J.ud.teams, sort: 'margin', maxH: 460, onRow: (r) => lineupBox(udet, r, 'Underdog'), cols: [
-          { k: 'team', label: 'Team' }, { k: 'contest', label: 'Tournament' }, { k: 'pts', label: 'Wk 15 pts', num: true, fmt: (v) => (isNum(v) ? v.toFixed(2) : '–') },
+          { k: 'team', label: 'Team', fmt: (v) => teamCodeLink(v) }, { k: 'contest', label: 'Tournament' }, { k: 'pts', label: 'Wk 15 pts', num: true, fmt: (v) => (isNum(v) ? v.toFixed(2) : '–') },
           { k: 'rank', label: 'Place', num: true, fmt: (v, r) => placeTxt(v, r.size) }, { k: 'k', label: 'Spots', num: true },
           { k: 'margin', label: 'Margin', num: true, fmt: (v) => signCell(v, 2) },
           { k: 'adv', label: 'Week 16', fmt: (v) => advCell(v), sortVal: (r) => (r.adv ? 1 : 0) },

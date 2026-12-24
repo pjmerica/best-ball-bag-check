@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24: Week 16 quick look and the gameday refresh
+
+- **Quick look at the top of the Week 16 / Week 17 tab:** one status line (when the numbers were built, how old the props are, games final, the next kickoff), every team still alive in one list (points so far and projection, its place and the gap to the line, its chance now against before kickoff, what it is playing for, players out or questionable; tap one for its pod or group), and who to root for in the games on now and next, with the teams each player helps or hurts. The page opens on the week being played.
+- **Gameday refresh:** `py build/live.py --every 10 --push` (main checkout, master) reads ESPN's live box scores every 10 minutes, re-simulates what is left (final games fixed, games in progress = points so far plus the projection for the share left) and pushes `docs/data/week16.json` alone after the smoke test. Its scores, clock and finals go into the quick look; players in a game on now show their points so far. Rehearsed on week 15's box scores (4 games final, 1 at halftime) on a laptop and a phone width. ESPN only; nothing about you is sent, and DraftKings is never contacted.
+- Re-simulated before kickoff on the 08:34 UTC props (Davante Adams still out by your note; Andy Dalton and Saquon Barkley questionable).
+
 ## 2026-12-23 (later still): Hall of fame by money won
 
 - The Hall of fame lists every final by what the team won, most first: DraftKings the final's prize (its earlier rounds pay in tickets), Underdog everything the team was paid in the tournament. Ties go to the bigger final prize, then the newer season.

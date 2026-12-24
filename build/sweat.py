@@ -24,6 +24,14 @@ the contest's other teams you finish ahead of instead.
 Writes data/processed/sweat.json for week 15 and sweat_w{week}.json after it (the Week 15 tab keeps its own); a
 run before the week's first game is also kept as sweat_w{week}_pre.json (what was expected, for the results).
 Once every game is final the last sweat file is left as it is.
+
+A game counts as played once nflverse's weekly stats file has it. During the games, build/live.py calls
+main(live=...) with ESPN's live state: a final game's points are fixed, a player in a game in progress has his points
+so far plus his projection times the share of the game left (spread times its square root), and the result carries
+`live` (the games, everyone's points so far) for late_weeks.py. A game in progress keeps the projections of the last
+pass before its kickoff (live['frozen']). Once his game is on, a player with a line plays: a questionable one is no
+longer a coin flip, and one counted out (no props, bbmdb, your note) gets his 2026 line for the rest of the game; a
+questionable one with no line by halftime is counted out.
 """
 import glob
 import re
@@ -43,6 +51,7 @@ RHO_PASS, RHO_RUN = 0.5, 0.3
 Q_PLAY = 0.5        # a questionable player (see below) plays in this share of the simulations
 Q_MIN_DK = 8.0      # ... if he averages this many DraftKings points (the books post no props for minor players)
 GROUP = 12          # a DraftKings round-3 group when the real one isn't on file (past seasons: 12, a few 10)
+SPREAD_EXP = 0.5    # in a game in progress, a player's spread is his full-game spread times (share left) ** this
 # the owner's own news, ahead of the books (week,player,status,note; status out or questionable): private, data/ is not published
 STATUS = os.path.join(ROOT, 'data', 'external', 'player_status.csv')
 
@@ -68,32 +77,88 @@ def ud_source():
     return f if os.path.exists(f) else os.path.join(PROC, 'ud_real.json')
 
 
+_EARLIER = {}
+
+
+def lineup(title, bb, pos, now):
+    """Standard or Superflex: the one that reproduces bbmdb's current totals; while they can't tell (every card at 0
+    before kickoff), the one that reproduced the same tournament's week-15 pods, else the title ('but Superflex')"""
+    err = {f: np.abs(best_ball(bb, pos, f) - now).sum() for f in ('ud', 'ud_sf')}
+    if err['ud'] != err['ud_sf']:
+        return min(err, key=err.get)
+    if not _EARLIER:
+        for f in ('ud_week15_final.json', 'ud_real.json'):
+            path = os.path.join(PROC, f)
+            if os.path.exists(path):
+                for pod in json.load(open(path, encoding='utf-8'))['pods']:
+                    v = np.array([[x[2] for x in c['p']] for c in pod['cards']], dtype=float)
+                    ps = np.array([[POS_CODE.get(x[1], -1) for x in c['p']] for c in pod['cards']])
+                    tot = np.array([c['pts'] for c in pod['cards']])
+                    e = {f_: np.abs(best_ball(v, ps, f_) - tot).sum() for f_ in ('ud', 'ud_sf')}
+                    if e['ud'] != e['ud_sf']:
+                        _EARLIER.setdefault(pod['t'], min(e, key=e.get))
+                break
+        _EARLIER.setdefault(None, None)
+    return _EARLIER.get(title) or ('ud_sf' if 'superflex' in title.lower() else 'ud')
+
+
 def dk_groups():
     f = os.path.join(PROC, f'dk_groups_w{WEEK}.json')
     return json.load(open(f, encoding='utf-8'))['groups'] if os.path.exists(f) else {}
 
 
-def main():
+def live_state(live, w, g):
+    """ESPN's live state (build/live.py) against nflverse: {team: game dict}, the games still to play (not final, nflverse
+    has no stats), and the ESPN lines nflverse does not have yet: {key: dk, ud, team}"""
+    state = {}
+    for x in (live or {}).get('games', []):
+        state[x['away']] = state[x['home']] = x
+    have = set(w.game_id[w.week == WEEK])           # games whose stats nflverse has: those stay the source
+    played = [gid in have or (state.get(h) or {}).get('state') == 'final' for gid, h in zip(g.game_id, g.home_team)]
+    todo = g[~np.array(played, dtype=bool)]
+    nfl_teams = set(w.team[w.week == WEEK])
+    lp = pd.DataFrame.from_dict((live or {}).get('pts', {}), orient='index', columns=['dk', 'ud', 'team'])
+    lp = lp[~lp.team.isin(nfl_teams) & lp.team.map(lambda t: (state.get(t) or {}).get('state') in ('in', 'final'))]
+    return state, todo, lp
+
+
+def main(live=None, out=None):
+    """live: build/live.py's dict(updated, source, games=[...], pts={key: (dk, ud, team)}) or None (nflverse only).
+    out: write here instead of sweat_w{week}.json (and never the before-kickoff copy)."""
+    global rng
+    rng = np.random.default_rng(WEEK)           # the same draws on every call (live.py runs it again and again)
+    out_path = out or OUT
     w = load_weekly_2026()
     g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'))
     g = g[(g.season == 2026) & (g.week == WEEK) & (g.game_type == 'REG')]
-    todo = g[g.home_score.isna()]
+    state, todo, lp = live_state(live, w, g)
     live_teams = set(todo.home_team) | set(todo.away_team)
     games = [f'{a} at {h}' for a, h in zip(todo.away_team, todo.home_team)]
     print('still to play:', games)
-    if todo.empty:
-        if os.path.exists(OUT) and json.load(open(OUT, encoding='utf-8')).get('players'):
-            print(f'every week-{WEEK} game is final: {os.path.basename(OUT)} keeps the last sweat')
+    if todo.empty and live is None:
+        if os.path.exists(out_path) and any(json.load(open(out_path, encoding='utf-8')).get(f) for f in ('players', 'live')):
+            print(f'every week-{WEEK} game is final: {os.path.basename(out_path)} keeps the last sweat')
             return
         json.dump(dict(games=[], week=WEEK, note='every game of the week is final'),
-                  open(OUT, 'w', encoding='utf-8'))
+                  open(out_path, 'w', encoding='utf-8'))
         print('nothing left to sweat this week')
         return
-    before_kickoff = len(todo) == len(g)
+    first_kick = pd.to_datetime(g.gameday + ' ' + g.gametime).min().tz_localize('America/New_York')
+    before_kickoff = (len(todo) == len(g) and out is None and pd.Timestamp.now(tz='UTC') < first_kick
+                      and all(x['state'] == 'pre' for x in state.values()))
 
     last_team = w.sort_values('week').groupby('key').team.last()
     done = w[w.week == WEEK].groupby('key')[['dk', 'ud']].sum()
+    fixed = set(done.index)          # players whose game is over: their points are fixed
+    if len(lp):
+        # ESPN's lines until nflverse has the game: final ones fixed, in-progress ones are points so far; ESPN knows
+        # each player's team this week
+        last_team = pd.concat([last_team[~last_team.index.isin(lp.index)], lp.team])
+        fixed |= set(lp.index[lp.team.map(lambda t: state[t]['state'] == 'final')])
+        done = pd.concat([done, lp[['dk', 'ud']].astype(float)]).groupby(level=0).sum()
     hist = w[w.week < WEEK]
+    hist_by = dict(tuple(hist.groupby('key', sort=False)))
+    no_hist = hist.iloc[:0]
 
     # bbmdb's pods: who is ruled out, and every pending player's position
     R = json.load(open(ud_source(), encoding='utf-8'))
@@ -110,13 +175,13 @@ def main():
                     if out:
                         out_keys.add(norm_name(nm))
 
-    # pending players: latest team still to play and no line yet this week
-    pend = sorted(k for k, t in last_team.items() if t in live_teams and k not in done.index)
+    # pending players: latest team still to play and no final line yet this week
+    pend = sorted(k for k, t in last_team.items() if t in live_teams and k not in fixed)
     G = dk_groups()
     pos_of = hist.groupby('key').position.agg(lambda s: s.mode().iat[0])
-    rows = []
+    rows, season_line = [], {}      # season_line: each player's 2026 line, for one the live box score shows playing
     for k in pend:
-        h = hist[hist.key == k]
+        h = hist_by.get(k, no_hist)
         pos = bb_pos.get(k) or pos_of.get(k)
         if pos not in POS_CODE:
             continue
@@ -129,9 +194,10 @@ def main():
             m = 0.5 * x.mean() + 0.5 * recent.mean() if len(x) else 0.0
             s = max(x.std() if len(x) > 2 else 0.0, 0.45 * m, 2.0 if m > 0 else 0.0)
             r[f'm_{site}'], r[f's_{site}'] = (0.0, 0.0) if r['out'] else (m, s)
+            season_line[k] = season_line.get(k, {}) | {f'm_{site}': m, f's_{site}': s}
         r['src'] = 'out' if r['out'] else 'season'
         rows.append(r)
-    P = pd.DataFrame(rows).set_index('key')
+    row_of = {r['key']: r for r in rows}
 
     # sportsbook props for the games still to play (FF Starters' method), when the owner's
     # AI_Agent_Work checkout has them; a player with no prop in a game the books cover is inactive
@@ -145,32 +211,41 @@ def main():
         for a_, h_ in zip(todo.away_team, todo.home_team):
             game_of[a_] = game_of[h_] = props_proj.matchup_code(a_, h_)
         matchups = set(game_of.values())
-        pp = props_proj.projections(odds, matchups, avg.to_dict('index'), P.pos.to_dict())
+        pp = props_proj.projections(odds, matchups, avg.to_dict('index'), {r['key']: r['pos'] for r in rows})
         covered = {v['matchup'] for v in pp.values()}
         print(f"props: {odds.get('lastUpdated')}, {len(pp)} players in {sorted(covered)}")
-        for k in P.index:
-            game = game_of.get(P.team[k]) if game_of.get(P.team[k]) in covered else None
+        qb_teams = {row_of[j]['team'] for j in pp if j in row_of and row_of[j]['pos'] == 'QB'}
+        for r in rows:
+            k = r['key']
+            game = game_of.get(r['team']) if game_of.get(r['team']) in covered else None
             if k in pp:
-                h = hist[hist.key == k]
+                h = hist_by.get(k, no_hist)
                 for site in ('ud', 'dk'):
                     x = h[site].values
                     cv = min(max(x.std() / x.mean(), 0.45), 1.0) if len(x) > 2 and x.mean() > 0 else 0.8
                     m = pp[k][f'm_{site}']
-                    P.loc[k, [f'm_{site}', f's_{site}']] = (0.0, 0.0) if P.out[k] else (m, max(cv * m, 1.5))
-                P.loc[k, 'src'] = 'out' if P.out[k] else 'props'
+                    r[f'm_{site}'], r[f's_{site}'] = (0.0, 0.0) if r['out'] else (m, max(cv * m, 1.5))
+                r['src'] = 'out' if r['out'] else 'props'
             elif game:
-                played = set(hist.week[hist.key == k])
-                starter_qb = P.pos[k] == 'QB' and any(P.team.get(j) == P.team[k] and P.pos.get(j) == 'QB' for j in pp)
-                if (not P.out[k] and not starter_qb and P.m_dk[k] >= Q_MIN_DK
+                played = set(hist_by.get(k, no_hist).week)
+                starter_qb = r['pos'] == 'QB' and r['team'] in qb_teams
+                if (not r['out'] and not starter_qb and r['m_dk'] >= Q_MIN_DK
                         and (WEEK - 1 in played or (WEEK - 2 in played and k in bb_pos))):
-                    P.loc[k, 'src'] = 'questionable'      # keeps his 2026 line; plays in Q_PLAY of the simulations
+                    r['src'] = 'questionable'      # keeps his 2026 line; plays in Q_PLAY of the simulations
                 else:
-                    P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk']] = 0.0
-                    P.loc[k, 'src'] = 'no props (inactive)'
+                    r['m_ud'] = r['s_ud'] = r['m_dk'] = r['s_dk'] = 0.0
+                    r['src'] = 'no props (inactive)'
         props_info = dict(updated=odds.get('lastUpdated'), games=sorted(covered),
-                          players={P.name[k]: v['stats'] for k, v in pp.items() if k in P.index})
+                          players={row_of[k]['name']: v['stats'] for k, v in pp.items() if k in row_of})
     else:
         props_info = None
+    P = pd.DataFrame(rows, columns=['key', 'name', 'pos', 'team', 'games', 'out', 'm_ud', 's_ud', 'm_dk', 's_dk', 'src']).set_index('key')
+    if live is not None:
+        # a game that has started keeps the projections of the last pass before its kickoff (the books take its
+        # props down): live.py hands them back in live['frozen']
+        for k, f in (live.get('frozen') or {}).items():
+            if k in P.index and (state.get(P.team[k]) or {}).get('state') == 'in':
+                P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk', 'src', 'out']] = [f['m_ud'], f['s_ud'], f['m_dk'], f['s_dk'], f['src'], bool(f['out'])]
     # the owner's news for this week overrides the books and bbmdb: out = 0 in every simulation; questionable = plays in Q_PLAY of them
     if os.path.exists(STATUS):
         st = pd.read_csv(STATUS)
@@ -187,19 +262,43 @@ def main():
             else:
                 P.loc[k, 'src'] = 'questionable'
             print(f'{os.path.basename(STATUS)}: {nm} {s_} ({note})')
+    frozen = {k: dict(m_ud=float(P.m_ud[k]), s_ud=float(P.s_ud[k]), m_dk=float(P.m_dk[k]), s_dk=float(P.s_dk[k]),
+                      src=str(P.src[k]), out=bool(P.out[k]))
+              for k in P.index if (state.get(P.team[k]) or {}).get('state', 'pre') == 'pre'}
+    # in a game in progress: points so far (fixed) + the rest of his line, scaled to the share of the game left
+    left = np.array([(state.get(t) or {}).get('left', 1.0) if (state.get(t) or {}).get('state') == 'in' else 1.0
+                     for t in P.team], dtype=float)
+    now_ud = np.array([done.ud.get(k, 0.0) for k in P.index]) * (left < 1)
+    now_dk = np.array([done.dk.get(k, 0.0) for k in P.index]) * (left < 1)
+    if live is not None:
+        playing = {k for k in P.index if k in done.index and (state.get(P.team[k]) or {}).get('state') == 'in'}
+        for k in playing:
+            if P.src[k] == 'questionable':
+                P.loc[k, 'src'] = 'questionable, playing'      # he has a line: no coin flip
+            elif P.m_dk[k] == 0 and k in season_line:            # counted out (books, bbmdb, your note) but he plays
+                P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk']] = [season_line[k][c] for c in ('m_ud', 's_ud', 'm_dk', 's_dk')]
+                P.loc[k, ['out', 'src']] = (False, 'playing (was ' + str(P.src[k]) + ')')
+        for k in P.index[(P.src == 'questionable').values]:     # no line by halftime: he is not playing
+            x = state.get(P.team[k]) or {}
+            if x.get('state') == 'in' and x.get('left', 1.0) <= 0.5 and k not in done.index:
+                P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk']] = 0.0
+                P.loc[k, 'src'] = 'questionable, no line by halftime'
     nP = len(P)
     # correlated draws: one factor per NFL team
     teams = sorted(set(P.team.dropna()))
     Zt = rng.standard_normal((N_SIM, len(teams)))
-    ti = np.array([teams.index(t) if t in teams else -1 for t in P.team])
+    ti = np.array([teams.index(t) if t in teams else -1 for t in P.team], dtype=int)
     a = np.where(P.pos.isin(['QB', 'WR', 'TE']), RHO_PASS, RHO_RUN) ** 0.5
     Z = rng.standard_normal((N_SIM, nP))
     Z = np.where(ti >= 0, a * Zt[:, np.maximum(ti, 0)] + np.sqrt(1 - a ** 2) * Z, Z)
-    D = {s: np.maximum(0, P[f'm_{s}'].values + P[f's_{s}'].values * Z) for s in ('ud', 'dk')}
+    # what is left of his line (all of it before kickoff), plus his points so far in a game in progress
+    D = {s: np.maximum(0, P[f'm_{s}'].values * left + P[f's_{s}'].values * left ** SPREAD_EXP * Z) for s in ('ud', 'dk')}
     qidx = np.flatnonzero((P.src == 'questionable').values)
     plays = (rng.random((N_SIM, len(qidx))) < Q_PLAY).astype(float)
     for s_ in D:
         D[s_][:, qidx] *= plays
+    D['ud'] += now_ud
+    D['dk'] += now_dk
     if len(qidx):
         print('questionable (plays in', f'{Q_PLAY:.0%}', 'of the simulations):', P.name.iloc[qidx].tolist())
     pidx = {k: i for i, k in enumerate(P.index)}
@@ -224,16 +323,26 @@ def main():
         base = np.zeros((len(cards), n))
         pos = -np.ones((len(cards), n), dtype=int)
         cols = []           # (card, slot, player index)
+        bb = np.zeros((len(cards), n))     # bbmdb's own points as read, for the lineup check
         for ci, c in enumerate(cards):
             for j, (nm, ps, pts, used, out, st) in enumerate(c['p']):
                 pos[ci, j] = POS_CODE.get(ps, -1)
-                if st == 'pending' and norm_name(nm) in pidx:
-                    cols.append((ci, j, pidx[norm_name(nm)]))
-                else:
-                    base[ci, j] = pts
-        # Standard or Superflex: the one that reproduces bbmdb's current totals
+                k = norm_name(nm)
+                if not (st == 'pending' and k in pidx):
+                    bb[ci, j] = pts
+                if live is None:
+                    if st == 'pending' and k in pidx:
+                        cols.append((ci, j, pidx[k]))
+                    else:
+                        base[ci, j] = pts
+                elif st == 'nogame' and k not in done.index:
+                    pass                                    # bbmdb: no game, and no line: 0
+                elif k in pidx:
+                    cols.append((ci, j, pidx[k]))           # his game is not over
+                else:                                       # over: nflverse or ESPN (bbmdb's points if neither has him)
+                    base[ci, j] = done.ud.get(k, pts if st == 'final' else 0.0)
         now = np.array([c['pts'] for c in cards])
-        fmt = min(('ud', 'ud_sf'), key=lambda f: np.abs(best_ball(base, pos, f) - now).sum())
+        fmt = lineup(pod['t'], bb, pos, now)       # Standard or Superflex
         fin = np.zeros((N_SIM, len(cards)))
         for a0 in range(0, len(cards), CHUNK):
             S = np.repeat(base[None, a0:a0 + CHUNK], N_SIM, 0)
@@ -252,11 +361,21 @@ def main():
         ud_exp += adv
         mine = {P.index[pi] for ci, j, pi in cols if ci == sel}
         top = np.argsort(-np.abs(lv))[:3]
-        pod_rows.append(dict(pod=pi_, t=pod['t'], k=k, p_adv=round(adv.mean(), 4), bbmdb_adv=round((cards[sel]['adv'] or 0) / 100, 4),
-                             size=len(cards), exp_place=round(float(above.mean()) + 1, 1), share=round(float(share.mean()), 3),
-                             pts=cards[sel]['pts'], line=float(np.sort(now)[::-1][k - 1]) if k <= len(now) else None,
-                             my_pending=sorted(P.name[m] for m in mine),
-                             sweat=[(P.name.iloc[i], round(float(lv[i]), 3)) for i in top if abs(lv[i]) > 0.005]))
+        row = dict(pod=pi_, t=pod['t'], k=k, p_adv=round(adv.mean(), 4), bbmdb_adv=round((cards[sel]['adv'] or 0) / 100, 4),
+                   size=len(cards), exp_place=round(float(above.mean()) + 1, 1), share=round(float(share.mean()), 3),
+                   pts=cards[sel]['pts'], line=float(np.sort(now)[::-1][k - 1]) if k <= len(now) else None,
+                   my_pending=sorted(P.name[m] for m in mine),
+                   sweat=[(P.name.iloc[i], round(float(lv[i]), 3)) for i in top if abs(lv[i]) > 0.005])
+        if live is not None:        # every card's points now (live), projection and chance to finish in a spot
+            nb = base.copy()
+            for ci, j, pi in cols:
+                nb[ci, j] = now_ud[pi]
+            cnow = best_ball(nb, pos, fmt)
+            rank = (-fin).argsort(1).argsort(1)
+            row.update(pts=round(float(cnow[sel]), 2), line=float(np.sort(cnow)[::-1][k - 1]) if k <= len(cnow) else None,
+                       fmt=fmt, cards=[dict(now=round(float(cnow[i]), 2), proj=round(float(fin[:, i].mean()), 1),
+                                            p_adv=round(float((rank[:, i] < k).mean()), 4)) for i in range(len(cards))])
+        pod_rows.append(row)
 
     # ---------------------------------------------------------------- DraftKings advanced teams
     lay = pd.read_parquet(os.path.join(PROC, 'dk_layout.parquet'))
@@ -313,7 +432,9 @@ def main():
         final_size = dict(zip(r4.team_id, r4.group_size)) if r4 is not None else {}
         # the stand-in field: every other team that reached week 15 from your round-1 pods
         fld_ids = sorted(adv_ids - me_ids)
-        field = np.sort(np.array([dk_sim(t.key.tolist(), t.pos.tolist()) for _, t in L[L.team_id.isin(fld_ids)].groupby('team_id')]).T, axis=1)
+        # (only needed for a lineup whose real group or final is not on file)
+        field = (np.sort(np.array([dk_sim(t.key.tolist(), t.pos.tolist()) for _, t in L[L.team_id.isin(fld_ids)].groupby('team_id')]).T, axis=1)
+                 if any(not G.get(a['code']) for a in alive) else None)
         dk_exp = np.zeros(N_SIM)       # group wins (week 16) or final wins
         dk_y = np.zeros(N_SIM)         # what the effects are measured on: group wins, or in the final the share beaten
         my_cnt, fld_cnt = {}, {}
@@ -383,6 +504,13 @@ def main():
                     else:
                         n_ud_opp[kk] += 1
     out = P[['name', 'pos', 'team', 'out', 'src', 'm_ud', 's_ud', 'm_dk', 's_dk']].copy()
+    if live is not None:        # m_ = the week's projection (points so far + the rest), s_ = the spread of what is left
+        for s_, nw in (('ud', now_ud), ('dk', now_dk)):
+            out[f'm_{s_}'] = nw + P[f'm_{s_}'].values * left
+            out[f's_{s_}'] = P[f's_{s_}'].values * left ** SPREAD_EXP
+        out['now_ud'], out['now_dk'], out['left'] = now_ud, now_dk, left
+        out['game'] = [(state.get(t) or {}).get('game') for t in P.team]
+        out['state'] = [(state.get(t) or {}).get('state', 'pre') for t in P.team]
     out['ud_lev'] = ud_lev
     out['dk_lev'] = dk_lev
     out['ud_mine'] = [n_ud_mine[k] for k in P.index]
@@ -400,7 +528,7 @@ def main():
     print(out.head(25).round(3).to_string())
     pr = pd.DataFrame(pod_rows, columns=None if pod_rows else ['pod', 'p_adv'])
     pr['swing'] = pr.p_adv * (1 - pr.p_adv)
-    print(pr.sort_values('swing', ascending=False).head(20).drop(columns='swing').to_string())
+    print(pr.sort_values('swing', ascending=False).head(20).drop(columns=['swing', 'cards'], errors='ignore').to_string())
     res = dict(games=games, week=WEEK, final_round=FINAL, n_sim=N_SIM, props=props_info,
                    built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), bbmdb_fetched=R.get('fetched_at'), ud_expected=round(float(ud_exp.mean()), 2),
                    ud_p10=float(np.percentile(ud_exp, 10)), ud_p90=float(np.percentile(ud_exp, 90)),
@@ -408,12 +536,21 @@ def main():
                    dk_p90=float(np.percentile(dk_exp, 90)),
                    players=out.reset_index(drop=True).round(4).to_dict('records'),
                    ud_pods=pr.drop(columns='swing').to_dict('records'), dk_teams=dk_rows, dk_groups_on_file=len(G))
-    for f in [OUT] + ([PRE] if before_kickoff else []):
+    if live is not None:        # the live state for late_weeks.py: every game, every player's points so far, rostered players' teams
+        roster = ({norm_name(x[0]) for pod in R['pods'] for c in pod['cards'] for x in c['p']} | set(L.key)
+                  | {norm_name(nm) for g_ in G.values() for c in g_['cards'] for nm, _ in c['p']})
+        res['live'] = dict(updated=live.get('updated'), source=live.get('source', 'ESPN'),
+                           games=[{k: v for k, v in x.items() if k != 'eid'} for x in live.get('games', [])],
+                           pts={k: [round(float(done.dk[k]), 2), round(float(done.ud[k]), 2)] for k in done.index},
+                           team={k: t for k, t in last_team.items() if k in roster or k in done.index})
+    for f in [out_path] + ([PRE] if before_kickoff else []):
         json.dump(res, open(f, 'w', encoding='utf-8'), indent=1, default=str)
     if before_kickoff:
         print(f'no week-{WEEK} game has started: also kept as {os.path.basename(PRE)} (what was expected, for the results)')
     if dk_rows:
         print(pd.DataFrame(dk_rows).drop(columns=['sweat', 'my_pending']).to_string())
+    # the projections of players whose game has not started, for live.py to hold once it does
+    return dict(res, frozen=frozen)
 
 
 if __name__ == '__main__':

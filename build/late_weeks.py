@@ -148,10 +148,11 @@ def draftkings(week, S, PRE, proj):
     return dict(teams=teams, unlinked=unlinked, head=head)
 
 
-def build(week):
-    out = os.path.join(DOCS, 'data', f'week{week}.json')
+def build(week, S=None, out=None):
+    """S: the sweat result to use instead of sweat_w{week}.json (build/live.py hands its pass over); out: write here"""
+    out = out or os.path.join(DOCS, 'data', f'week{week}.json')
     R = load(os.path.join(PROC, f'ud_real_s{week}.json'))
-    S = load(os.path.join(PROC, f'sweat_w{week}.json')) or {}
+    S = (load(os.path.join(PROC, f'sweat_w{week}.json')) or {}) if S is None else S
     if S.get('week') not in (None, week):
         S = {}
     PRE = load(os.path.join(PROC, f'sweat_w{week}_pre.json'))
@@ -168,6 +169,7 @@ def build(week):
              questionable=sorted(p['name'] for p in S.get('players', []) if p.get('src') == 'questionable'),
              noted_out=sorted(p['name'] for p in S.get('players', []) if p.get('src') == 'out (your note)'),
              ud=ud, dk=dk, players=S.get('players', []) if left else [])
+    live_fields(J, S)
     s = json.dumps(J, indent=1, default=str)
     assert not re.search(r'\d{9,}', s), f'a 9+ digit number (an id?) in week{week}.json'
     assert not re.search(r'[0-9a-f]{8}-[0-9a-f]{4}-', s), f'an id in week{week}.json'
@@ -176,6 +178,115 @@ def build(week):
         f.write(s)
     print(f'wrote {out}: Underdog {len(ud["teams"]) if ud else "not served"}, DraftKings {len(dk["teams"]) if dk else "not known"} lineups '
           f'({dk["head"]["groups"] if dk else 0} real groups, {dk["head"]["results"] if dk else 0} results), {len(J["players"])} players to sweat')
+    return J
+
+
+# ---------------------------------------------------------------- live (build/live.py)
+def _clock(sec):
+    sec = int(round(sec or 0))
+    return f'{sec // 60}:{sec % 60:02d}'
+
+
+def live_fields(J, S):
+    """The live fields, when the sweat result comes from a build/live.py pass (S['live']); absent otherwise.
+      live_updated              when ESPN was read (UTC)
+      live                      source, updated, counts, every game (score, state 'pre' | 'in' | 'final', quarter,
+                                clock, ESPN's status text, kickoff, share left) and `players`: every player on a card
+                                or roster whose game has started, name -> [DraftKings pts, Underdog pts, game, state]
+      games / players           the games still to play, and the sweat table while any is left (as in a normal build);
+                                each row also has now_dk, now_ud (points so far), left (share of his game left), game,
+                                state; its m_dk / m_ud are the week's projection (points so far + the rest)
+      ud.pods[].cards[]         pts = now = points now (best ball), p_live = chance to finish in a spot now,
+                                proj_live = projected total; each player [name, pos, pts now, counted now, out,
+                                'final' | 'live' | 'pending' | 'nogame', projection]
+      ud.teams[]                pts, rank, now (in a spot now), behind, left: as bbmdb's, from the live points
+      dk.teams[]                now = best-ball points now; roster and group cards with each player's points now
+    The chances (p_sim, p_win, p_first, share, exp_place, sweat) are the live simulation's already."""
+    L = S.get('live')
+    if not L:
+        return
+    gs = {}
+    for x in L['games']:
+        gs[x['away']] = gs[x['home']] = x
+    pts, team = L['pts'], L['team']
+    seen = {}
+
+    def now(k, tm=None):
+        """(state of his game, DraftKings, Underdog points so far); (None, ...) if his team is not known. His team: this
+        week's (nflverse's latest, or ESPN's), else tm (a roster's team from draft day)"""
+        x = gs.get(team.get(k) or tm)
+        if not x:
+            return None, None, None
+        if x['state'] == 'pre':
+            return 'pre', None, None
+        p = pts.get(k) or [0.0, 0.0]
+        return x['state'], p[0], p[1]
+
+    def note(name, k, tm=None):
+        st, dk, ud = now(k, tm)
+        if st in ('in', 'final'):
+            seen[name] = [r(dk), r(ud), gs[team.get(k) or tm]['game'], st]
+
+    J['live_updated'] = L['updated']
+    order = {g: i for i, g in enumerate(J.get('games') or [])}       # the schedule's order
+    J['games'] = sorted((x['game'] for x in L['games'] if x['state'] != 'final'), key=lambda g: (order.get(g, len(order)), g))
+    J['players'] = S.get('players', []) if J['games'] else []
+    # before the first kickoff the cards keep bbmdb's projected lineups and places
+    U, K = (J.get('ud'), J.get('dk')) if any(x['state'] != 'pre' for x in L['games']) else (None, None)
+    if U:
+        sp = {p['pod']: p for p in S.get('ud_pods', [])}
+        for i, pod in enumerate(U['pods']):
+            row = sp.get(i) or {}
+            sc = row.get('cards') or [{}] * len(pod['cards'])
+            for c, cs in zip(pod['cards'], sc):
+                for p in c['p']:       # [name, pos, pts, used, out, status, proj]
+                    k = norm_name(p[0])
+                    st, dk, ud = now(k)
+                    if st in ('in', 'final') and not (p[5] == 'nogame' and k not in pts):
+                        p[2] = r(ud if k in pts or p[5] != 'final' else p[2])
+                        p[5] = 'live' if st == 'in' else 'final'
+                    note(p[0], k)
+                v = np.array([p[2] or 0.0 for p in c['p']])
+                tot, used = best_ball(v, np.array([POS_CODE.get(p[1], -1) for p in c['p']]), row.get('fmt', 'ud'), return_used=True)
+                for p, u in zip(c['p'], used):
+                    p[3] = int(u)
+                c['pts'] = c['now'] = r(tot)
+                c['p_live'], c['proj_live'] = cs.get('p_adv'), cs.get('proj')
+        for t in U['teams']:
+            cards = U['pods'][t['pod']]['cards']
+            me = next((j for j, c in enumerate(cards) if c['sel']), None)
+            me = next(j for j, c in enumerate(cards) if c['me']) if me is None else me
+            mine, others = cards[me]['pts'], sorted((c['pts'] for j, c in enumerate(cards) if j != me), reverse=True)
+            k_ = t['slots'] or 1
+            t['pts'], t['rank'] = mine, 1 + sum(o > mine for o in others)
+            t['now'] = t['rank'] <= k_
+            t['behind'] = r(others[k_ - 1] - mine, 1) if len(others) >= k_ else None
+            t['left'] = sum(1 for p in cards[me]['p'] if p[5] in ('pending', 'live') and not p[4])
+        U['head']['now'] = sum(t['now'] for t in U['teams'])
+    if K:
+        for t in K['teams']:
+            for e in t['roster']:       # [name, pos, team, pts, proj]
+                st, dk, ud = now(norm_name(e[0]), e[2])
+                if st in ('in', 'final'):
+                    e[3] = r(dk)
+                note(e[0], norm_name(e[0]), e[2])
+            t['now'] = r(best_ball(np.array([e[3] or 0.0 for e in t['roster']]), np.array([POS_CODE.get(e[1], -1) for e in t['roster']]), 'dk'))
+            for c in t.get('group') or []:
+                for e in c['p']:        # [name, pos, pts, proj]
+                    st, dk, ud = now(norm_name(e[0]))
+                    if st in ('in', 'final'):
+                        e[2] = r(dk)
+                    note(e[0], norm_name(e[0]))
+                c['now'] = r(best_ball(np.array([e[2] or 0.0 for e in c['p']]), np.array([POS_CODE.get(e[1], -1) for e in c['p']]), 'dk'))
+    G = sorted(L['games'], key=lambda x: (x.get('kickoff') or '', x['game']))
+    J['live'] = dict(source=L.get('source'), updated=L['updated'],
+                     final=sum(x['state'] == 'final' for x in G), in_progress=sum(x['state'] == 'in' for x in G),
+                     to_play=sum(x['state'] == 'pre' for x in G),
+                     games=[dict(game=x['game'], away=x['away'], home=x['home'], a_score=x.get('a_score'), h_score=x.get('h_score'),
+                                 state=x['state'], quarter=x.get('period') if x['state'] == 'in' else None,
+                                 clock=_clock(x.get('clock')) if x['state'] == 'in' else None, detail=x.get('detail'),
+                                 kickoff=x.get('kickoff'), left=x.get('left')) for x in G],
+                     players=dict(sorted(seen.items())))
 
 
 def main():

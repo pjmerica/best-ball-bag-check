@@ -145,7 +145,8 @@ TABS.season = () => {
   const cats = hh.edges.slice(0, -1).map((e) => (e > 0 ? '+' : '') + e);
   columns('ss-close', {
     cats, series: [{ name: 'Your teams', color: C.me, values: hh.edges.slice(0, -1).map((_, i) => hh.adv[i] + hh.miss[i]) }],
-    fmt: f0, xLabel: 'Points above the first team out (advanced) or short of 2nd place (missed), bins of 10', height: 230,
+    fmt: f0, xLabel: 'Points above the first team out (advanced) or short of 2nd place (missed), bins of 10',
+    xLabelShort: 'Points from the cut line, bins of 10', height: 230,
     tipTitle: (i) => `${hh.edges[i]} to ${hh.edges[i + 1]} pts`, refs: [{ at: hh.edges.indexOf(0) - 0.5, label: 'cut line' }],
   });
   $('ss-close-note').textContent = `${cc.adv10} of your advances came by under 10 points (${cc.adv25} under 25, ${cc.adv50} under 50) and ${cc.miss10} of your misses by under 10 (${cc.miss25} under 25, ${cc.miss50} under 50). Not shown: ${hh.adv_beyond} advances by 150+ and ${hh.miss_beyond} misses by 150+.`;

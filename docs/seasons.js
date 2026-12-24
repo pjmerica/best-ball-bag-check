@@ -24,8 +24,8 @@ function withSeasons(box, f) {
     .catch((e) => box.replaceChildren(el('p', { cls: 'cap', text: 'No season history yet (' + e.message + ').' })));
 }
 
-const usd = (v) => (isNum(v) ? (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '–');
-const usd0 = (v) => (isNum(v) ? (v < 0 ? '−$' : '$') + Math.round(Math.abs(v)).toLocaleString() : '–');
+const usd = (v) => (isNum(v) ? (v < 0 ? '−\u2060$' : '$') + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '–');
+const usd0 = (v) => (isNum(v) ? (v < 0 ? '−\u2060$' : '$') + Math.round(Math.abs(v)).toLocaleString() : '–');
 const ordinal = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n.toLocaleString() + (s[(v - 20) % 10] || s[v] || s[0]); };
 const SEASON_VAR = { 2024: '--s4', 2025: '--s3', 2026: '--s1' };
 const seasonColor = (y) => cssVar(SEASON_VAR[y] || '--s2');
@@ -265,7 +265,7 @@ function drawSeasons(J) {
   if (J.playoffs && J.playoffs.length) {
     const cP = cardOf('Playoff best ball (January)');
     cP.append(el('p', { cls: 'cap' }, ['Separate contests drafted for the NFL playoffs, counted under the season they belong to and left out of everything above. Round by round, tournament by tournament and the rosters: ',
-      el('a', { href: '#playoffs', text: 'the Playoffs tab', onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); activate('playoffs'); } }), '.']));
+      el('a', { href: '#playoffs', text: 'the Playoff best ball tab', onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); openTab('playoffs'); } }), '.']));
     table(cP.appendChild(el('div')), {
       rows: J.playoffs, sort: 'season', desc: false, cols: [
         { k: 'season', label: 'Season', fmt: (v, r) => `${v} (${r.months.join(', ')})` }, { k: 'entries', label: 'Entries', num: true },
@@ -957,7 +957,7 @@ function aliveCard(J) {
     fin ? 'These lineups are in the week 17 final.' : `These lineups are playing ${round.replace(/^Round 3/, 'round 3')}; a group winner reaches the week 17 final and joins the Hall of fame once DraftKings' history shows it. The Week 16 tab has their groups and chances.`);
   table(c.appendChild(el('div')), {
     rows: J.alive, sort: 'ticket', cols: [
-      { k: 'team', label: 'Team', fmt: (v) => (v ? el('a', { href: '#teams/' + v, text: v, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); activate('teams'); showTeam(v, true); } }) : '–') },
+      { k: 'team', label: 'Team', fmt: (v) => (v ? el('a', { href: '#teams/' + v, text: v, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); pushHash('#teams/' + v); activate('teams'); showTeam(v, true); } }) : '–') },
       { k: 'contest', label: 'Tournament' }, { k: 'round', label: 'Playing' },
       { k: 'last_place', label: last.replace(/^Round \d \((.*)\)$/, (m, w) => w.replace(/^w/, 'W')), num: true, fmt: (v, r) => (isNum(v) ? `${ordinal(v)} of ${r.last_size}, ${r.last_pts.toFixed(2)} pts` : '–') },
       { k: 'ticket', label: 'Seat worth', num: true, fmt: usd }],

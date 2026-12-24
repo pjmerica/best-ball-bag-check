@@ -152,7 +152,7 @@ function hbars(container, o) {
   box.append(s);
 }
 
-/* Vertical columns (histograms). opts: cats[], series[{name,color,values}], refs[{at (index, fractional ok), label}] */
+/* Vertical columns (histograms). opts: cats[], series[{name,color,values}], refs[{at (index, fractional ok), label}], xLabel, xLabelShort */
 function columns(container, o) {
   const box = typeof container === 'string' ? $(container) : container;
   box.replaceChildren();
@@ -196,7 +196,9 @@ function columns(container, o) {
     svg('line', { x1: xx, x2: xx, y1: T - 6, y2: y(0), class: 'ref' }, s);
     text(s, xx + (rf.left ? -4 : 4), T - 8 + k * 14, rf.label, { class: 'ref-label', 'text-anchor': rf.left ? 'end' : 'start' });
   });
-  if (o.xLabel) text(s, (L + W - R) / 2, H - 2, o.xLabel, { 'text-anchor': 'middle' });
+  // o.xLabelShort: the label for a narrow chart (a phone), where the long one would be cut off
+  const xl = o.xLabelShort && W < 560 ? o.xLabelShort : o.xLabel;
+  if (xl) text(s, (L + W - R) / 2, H - 2, xl, { 'text-anchor': 'middle' });
   box.append(s);
 }
 
@@ -377,6 +379,13 @@ function teamCodeLink(code, label) {
     onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); pushHash('#teams/' + code); openTeam(code); } });
 }
 // a link (not a tab button) adds a step to the browser history, so Back returns to where you clicked it
+// a tab's address. The 2026 season's own page is #2026: #overview was the page's own address on every visit until
+// 2026-12-24, so a link or bookmark to it takes the landing rule instead (tabOfHash gives '')
+const HASH = { overview: '2026' };
+const hashOf = (t) => '#' + (HASH[t] || t);
+const tabOfHash = (h) => Object.keys(HASH).find((t) => HASH[t] === h) || (HASH[h] ? '' : h);
+// open a tab as a step Back can return to (in-page links; the tab row itself only replaces the address)
+function openTab(t) { pushHash(hashOf(t)); activate(t); }
 function pushHash(h) {
   if (typeof history !== 'undefined' && history.pushState && typeof location !== 'undefined' && location.hash !== h) history.pushState(null, '', h);
 }
@@ -407,7 +416,7 @@ function sectionNav(nav, box, o = {}) {
     g.links.push([short[t] || t, target.id]);
   }
   nav.replaceChildren(...groups.filter((x) => x.links.length).map((x) => el('div', { cls: 'jump' }, [x.label ? el('span', { cls: 'jump-k', text: x.label }) : null,
-    ...x.links.map(([t, id]) => el('a', { href: '#' + (o.tab || ''), 'data-jump': id, text: t }))])));
+    ...x.links.map(([t, id]) => el('a', { href: o.tab ? hashOf(o.tab) : '#', 'data-jump': id, text: t }))])));
   return nav;
 }
 // a link with data-jump="id" scrolls to that part of the page (it opens a folded section on the way)
@@ -424,7 +433,7 @@ if (document.addEventListener) {
   });
 }
 // an in-page link to a tab (and a part of it)
-const tabLink = (tab, textOrKids, id, cls) => el('a', { href: '#' + tab, cls: cls || null, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); pushHash('#' + tab); goTo(tab, id); } }, textOrKids);
+const tabLink = (tab, textOrKids, id, cls) => el('a', { href: hashOf(tab), cls: cls || null, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); pushHash(hashOf(tab)); goTo(tab, id); } }, textOrKids);
 
 function searchBox(container, placeholder, onInput, extra = []) {
   const c = $(container);
@@ -444,27 +453,95 @@ const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\
 
 // ------------------------------------------------------------------ tabs
 const TABS = {};
+// The site's three parts and their tabs, in the order of each part's tab row (index.html's nav.tabs .tab-set lists the
+// same; the smoke test checks they agree). Sweat: this year's playoff weeks. 2026 season: how the year got there.
+// History: every season since 2024. The first tab of a part is where its button lands (Sweat: the newest week shown).
+const SECTIONS = {
+  sweat: ['w17', 'w16', 'w15'],
+  season: ['overview', 'teams', 'why', 'field', 'expected', 'season', 'exposures', 'pods', 'ud'],
+  history: ['history', 'seasons', 'fame', 'playoffs'],
+  about: ['method'],
+};
+const SECTION_NAME = { sweat: 'Sweat', season: '2026 season', history: 'History', about: 'Method' };
+const sectionOf = (tab) => Object.keys(SECTIONS).find((s) => SECTIONS[s].includes(tab)) || 'season';
+const secLast = {};     // the tab last open in each part, so its button returns there
+const tabShown = (t) => { const b = document.querySelector && document.querySelector(`nav.tabs button[data-tab="${t}"]`); return !b || !b.hidden; };
+const sectionFirst = (sec) => SECTIONS[sec].find((t) => TABS[t] && tabShown(t)) || SECTIONS[sec][0];
+// the header for a tab: its part pressed, its row showing, the tab selected
+function markTab(name) {
+  showSection(sectionOf(name));
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+}
+function showSection(sec) {
+  document.querySelectorAll('button.sec-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sec === sec ? 'true' : 'false'));
+  document.querySelectorAll('nav.tabs .tab-set').forEach((s) => { s.hidden = s.dataset.sec !== sec; });
+}
+// a tab row wider than the screen scrolls sideways: keep the open tab in view, and fade the edge while more is to the right
+function tabRowView() {
+  const nav = document.querySelector('nav.tabs');
+  if (!nav || typeof nav.scrollWidth !== 'number' || !nav.getBoundingClientRect) return;
+  const b = [...nav.querySelectorAll('button')].find((x) => x.getAttribute('aria-selected') === 'true');
+  if (b && nav.scrollWidth > nav.clientWidth) {
+    const dx = b.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+    if (dx < 0 || dx + b.offsetWidth > nav.clientWidth) nav.scrollLeft += dx - 16;
+  }
+  nav.classList.toggle('more', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
+}
+const tabTitle = (name) => {
+  const b = document.querySelector && document.querySelector(`nav.tabs button[data-tab="${name}"]`);
+  const t = b && b.textContent ? b.textContent.trim() : '';
+  const sec = SECTION_NAME[sectionOf(name)];
+  return (t && t !== 'At a glance' ? t : sec) + ' · Best Ball Bag Check';
+};
 const tabScroll = {};   // where each tab was scrolled to, so switching back returns there
 // the tabs keep their own scroll (above); the browser's restore on Back would land on another tab's spot
 if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
-function activate(name) {
+// o.keepUrl: leave the address alone (the landing tab, so a bookmark of the bare address keeps landing by the rule)
+function activate(name, o = {}) {
   const was = document.querySelector('section.tab.active');
   const from = was ? was.id.slice(4) : null;
   const moving = from !== name && typeof window.scrollY === 'number';
   if (moving && from) tabScroll[from] = window.scrollY;
-  document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+  secLast[sectionOf(name)] = name;
+  markTab(name);
   document.querySelectorAll('section.tab').forEach((s) => s.classList.toggle('active', s.id === 'tab-' + name));
-  if (!rendered[name] && TABS[name]) { TABS[name](); rendered[name] = true; }
+  // a tab opened before site.json is in is drawn by boot() once it is
+  if (!rendered[name] && TABS[name] && D) { TABS[name](); rendered[name] = true; }
   // keep a deeper link (#teams/P053-01) that the tab just set
-  if (!String(location.hash).startsWith('#' + name + '/')) history.replaceState(null, '', '#' + name);
+  if (!o.keepUrl && !String(location.hash).startsWith(hashOf(name) + '/')) history.replaceState(null, '', hashOf(name));
+  if (typeof document.title === 'string') document.title = tabTitle(name);
+  setHdr();
+  tabRowView();
   if (moving && typeof window.scrollTo === 'function') window.scrollTo(0, tabScroll[name] || 0);
 }
+// the sticky header's height (it changes with the part: the 2026 row can wrap), for the scroll offsets in style.css
+function setHdr() {
+  const h = document.querySelector('header.top'), t = document.querySelector('.title-row'), r = document.documentElement;
+  if (!h || !h.offsetHeight || !r.style || typeof r.style.setProperty !== 'function') return;
+  const away = t && t.offsetHeight ? t.offsetHeight + (t.offsetTop || 0) : 0;   // the title row scrolls away; the parts and tabs stay
+  r.style.setProperty('--hdr-top', -away + 'px');
+  r.style.setProperty('--hdr', (h.offsetHeight - away) + 'px');
+}
+// a part's button: back to the tab last open in it, else its first tab
+function openSection(sec) {
+  const cur = document.querySelector('section.tab.active');
+  if (cur && sectionOf(cur.id.slice(4)) === sec && tabShown(cur.id.slice(4))) return;
+  const t = secLast[sec] && tabShown(secLast[sec]) ? secLast[sec] : sectionFirst(sec);
+  openTab(t);
+}
+// a tab that isn't showing (Week 17 before week17.json exists) opens its part's first tab instead
+const shownOr = (t) => (tabShown(t) ? t : sectionFirst(sectionOf(t)));
+// where the page opens with no address: the Sweat part's newest week while this year's playoffs are on (w16.js
+// lateLanding), else the 2026 season
+let LANDING = 'overview';
 // redraw the charts when the page gets wider or narrower; phones also fire resize when the address bar
 // slides in and out while scrolling, which must not redraw (and reset) the tab
 let resizeT = null, resizeW = typeof window.innerWidth === 'number' ? window.innerWidth : null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeT);
   resizeT = setTimeout(() => {
+    setHdr();
+    tabRowView();
     if (window.innerWidth === resizeW) return;
     resizeW = window.innerWidth;
     const active = document.querySelector('section.tab.active');
@@ -476,9 +553,11 @@ window.addEventListener('resize', () => {
 // links written as #tab or #teams/CODE anywhere on the page (or typed into the address bar) open that tab
 window.addEventListener('hashchange', () => {
   if (!D) return;
-  const [tab, code] = String(location.hash).slice(1).split('/');
+  const [raw, code] = String(location.hash).slice(1).split('/');
+  const tab = tabOfHash(raw);
   if (tab === 'teams' && code && typeof openTeam === 'function') openTeam(code);
-  else if (TABS[tab || 'overview']) activate(tab || 'overview');
+  else if (!tab) activate(LANDING, { keepUrl: true });
+  else if (TABS[tab]) activate(shownOr(tab));
 });
 
 // ------------------------------------------------------------------ OVERVIEW
@@ -487,25 +566,27 @@ TABS.overview = () => {
   const C = { me: cssVar('--s1'), field: cssVar('--s2'), exp: cssVar('--s3') };
   // where to go: the round being played first, then the rest of the site
   const sh = $('start-here');
-  let w15What = null;   // filled with the real week 15 result once it loads
   if (sh) {
     const shown = (t) => [...document.querySelectorAll('nav.tabs button')].some((b) => b.dataset.tab === t && !b.hidden);
-    const live = shown('w17') ? 'w17' : shown('w16') ? 'w16' : null;
+    const wk = shown('w17') ? 'w17' : 'w16';
+    const live = [...document.querySelectorAll('nav.tabs button')].some((b) => b.dataset.tab === wk && b.classList.contains('ql-live'));
     const item = (tab, title, what, id, cls) => tabLink(tab, [el('b', { text: title }), what], id, cls);
-    w15What = el('span', { text: 'Round 2 team by team: places, points and prizes on both sites.' });
     sh.replaceChildren(...[
-      live ? item(live, live === 'w17' ? 'Week 17: the final, live' : 'Week 16: live now', el('span', { text: 'Your teams still alive, their chances, and who to root for in the games left.' }), null, 'live') : null,
-      item('w15', 'Week 15 results', w15What),
+      item(wk, `Sweat: week ${wk.slice(1)}${live ? ', live' : ''}`, el('span', { text: 'Your teams still alive, their chances, and who to root for in the games left.' }), null, live ? 'live' : null),
       item('teams', 'Teams', el('span', { text: 'Any team\'s season week by week: roster, pod, who carried it. Advancers show their entry ids.' })),
-      item('seasons', 'Money, every season', el('span', { text: 'Fees, prizes and net on both sites since 2024, and what is still in play.' }), 'seasons-money'),
-      item('fame', 'Hall of fame', el('span', { text: 'Every team of yours that reached a week 17 final.' })),
       item('why', 'Why we advanced', el('span', { text: 'Who carried your 2026 advances, and whose busts cost you.' })),
-    ].filter(Boolean));
+      item('field', 'Vs the field', el('span', { text: 'Your scores, builds, stacks and draft timing against the teams in your own pods.' })),
+      item('season', 'Season story', el('span', { text: 'Round 1 week by week: when you pulled ahead, the close calls, who filled your lineups.' })),
+      item('ud', 'Underdog', el('span', { text: 'Your real Underdog pods, round 1 and week 15, against the field.' })),
+    ]);
+    if (typeof drawSeasonGlance === 'function') drawSeasonGlance($('season-glance'));
   }
+  const nWild = (D.my_teams || []).filter((t) => t.wild).length;
   const hero = $('hero');
   hero.replaceChildren(
     el('div', {}, [el('div', { cls: 'big', text: pct(h.my_rate) }), el('div', { cls: 'big-label', text: `${h.my_adv} of ${h.n_my} DraftKings teams advanced` })]),
     el('div', { cls: 'note' }, [
+      nWild ? el('div', { text: `Advanced = top 2 of the pod. ${nWild} more went on as 3rd-place wildcards, so ${h.my_adv + nWild} played week 15.` }) : null,
       el('div', { text: `Field in the same pods: ${pct(h.field_rate)}. Random: 16.7%.` }),
       el('div', { text: `Draft-day expectation: ${pct(h.my_xadv)} (${f1(h.exp_adv)} teams), calibrated ${pct(h.my_xadv_cal)} (${f1(h.exp_adv_cal)}).` }),
       el('div', { text: `${sgn(h.adv_over_exp)} advances above the model, more than in ${pct(h.adv_pctile, 0)} of its simulated seasons.` }),
@@ -514,13 +595,15 @@ TABS.overview = () => {
     ['Expected advance rate', pct(h.my_xadv), `calibrated ${pct(h.my_xadv_cal)} · field ${pct(h.field_xadv)}`],
     ['Advances above expectation', sgn(h.adv_over_exp), `${h.my_adv} actual vs ${f1(h.exp_adv)} expected`],
     ['Avg points, weeks 1-14', f0(h.my_pts), `field ${f0(h.field_pts)} · expected ${f0(h.my_exp)}`],
-    ['Week 15: expected pod wins', f1(h.exp_w15_wins), `of ${h.my_adv} advancers · top 2: ${f1(h.exp_w15_top2)}`],
-    h.ud_known ? ['Underdog: reached week 15', pct(h.ud_known_rate), `${h.ud_known_adv} of ${h.ud_known} exported teams · field ${pct(h.ud_base_rate)}`]
+    // the week 15 projection, while week 15 is played (after that the 2026 summary above has who is alive)
+    h.w15_pending.length ? ['Week 15: expected pod wins', f1(h.exp_w15_wins), `of ${h.my_adv} advancers · top 2: ${f1(h.exp_w15_top2)}`] : null,
+    h.ud_known ? ['Underdog: reached week 15', pct(h.ud_known_rate), `${h.ud_known_adv} of ${h.ud_known} exported teams` +
+      (h.ud_alive_not_export ? ` (+${h.ud_alive_not_export} not exported = ${h.ud_alive})` : '') + ` · field ${pct(h.ud_base_rate)}`]
       : ['Underdog (estimated)', pct(h.ud_est_rate), `${f1(h.ud_est_adv)} of ${h.ud_teams} teams`],
     ['Entry fees (known)', money(h.fees), `${h.fees_known} of ${h.n_my} DraftKings teams`],
   ];
   const T = $('tiles');
-  T.replaceChildren(...tiles.map(([l, v, d], i) => el('div', { cls: 'tile', id: i === 3 ? 'tile-w15' : null },
+  T.replaceChildren(...tiles.filter(Boolean).map(([l, v, d]) => el('div', { cls: 'tile' },
     [el('div', { cls: 'label', text: l }), el('div', { cls: 'value', text: v }), el('div', { cls: 'delta', text: d })])));
 
   // simulated distribution
@@ -569,16 +652,12 @@ TABS.overview = () => {
     loadW15Results().then((J) => {
       if (!J || !J.dk) return;
       const k = J.dk.head, u = J.ud ? J.ud.head : null;
-      if (w15What) w15What.textContent = `DraftKings ${k.adv} of ${k.n} went on to week 16` + (u ? `, Underdog ${u.adv} of ${u.n}` : '') + '. Places, points and prizes, team by team.';
-      const t = $('tile-w15');
-      if (t) t.replaceChildren(el('div', { cls: 'label', text: 'Alive in week 16' }), el('div', { cls: 'value', text: String(k.adv + (u ? u.adv : 0)) }),
-        el('div', { cls: 'delta', text: `DraftKings ${k.adv} of ${k.n}` + (u ? ` · Underdog ${u.adv} of ${u.n}` : '') }));
       const f = $('find-w15');
       if (f) f.replaceChildren(el('b', { text: 'Week 15 (final): ' }),
         `your ${k.n} DraftKings teams won ${k.wins} groups and finished 2nd in ${k.seconds} (the page had projected ${f1(h.exp_w15_wins)} wins and ${f1(h.exp_w15_top2)} top-2 finishes). ` +
         `${k.adv} go on to week 16 (${k.wins} group wins + ${k.adv_second} 2nd-place tickets)` + (k.mill_wins ? '.' : ', none from the Millionaire.') +
         (u ? ` Underdog: ${u.adv} of ${u.n}.` : '') + ' ',
-        el('a', { href: '#w15', text: 'Week 15 tab', onclick: (e) => { e.preventDefault(); activate('w15'); } }), '.');
+        el('a', { href: '#w15', text: 'Week 15 tab', onclick: (e) => { e.preventDefault(); openTab('w15'); } }), '.');
     });
   }
 
@@ -799,7 +878,7 @@ TABS.w15 = () => {
     udBox.replaceChildren(el('b', { text: 'Underdog week 15 pods are real. ' }),
       w.pending.length ? `bbmdb has every Underdog pod: ${h.ud_alive} of your teams are alive, ${h.ud_now} hold an advancing spot right now, and bbmdb expects ${f1(h.ud_w15_exp)} to advance (expected payout ${money(h.ud_ev)}). `
         : `bbmdb has every Underdog pod: ${h.ud_now} of your ${h.ud_alive} week 15 teams went on to week 16 (bbmdb had expected ${f1(h.ud_w15_exp)}). `,
-      el('a', { href: '#ud', text: 'Open them on the Underdog tab', onclick: (e) => { e.preventDefault(); activate('ud'); } }), '.');
+      el('a', { href: '#ud', text: 'Open them on the Underdog tab', onclick: (e) => { e.preventDefault(); openTab('ud'); } }), '.');
   } else udBox.style.display = 'none';
   const tiles = [
     ['Teams alive in week 15', String(h.my_adv), `${pct(h.my_rate)} of ${h.n_my}`],
@@ -936,7 +1015,7 @@ function bestBall(pts, pos) { // pts[], pos chars -> used bool[]
 }
 let podIndex = null;
 function openPod(podId, teamId) {
-  activate('pods');
+  openTab('pods');   // from Week 15 or the Season story: a step Back returns to
   const sel = $('pod-select');
   sel.value = podId;
   drawPod(podId, teamId);
@@ -1318,16 +1397,39 @@ async function boot() {
     setTheme(cur === 'dark' ? 'light' : 'dark');
   });
   document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => activate(b.dataset.tab)));
+  document.querySelectorAll('button.sec-btn').forEach((b) => b.addEventListener('click', () => openSection(b.dataset.sec)));
+  const tr = document.querySelector('nav.tabs');
+  if (tr) tr.addEventListener('scroll', () => tr.classList.toggle('more', tr.scrollLeft + tr.clientWidth < tr.scrollWidth - 4), { passive: true });
   // "Top": back to the top of a long tab, shown once you have scrolled down
   const top = el('button', { id: 'to-top', type: 'button', text: '↑ Top', 'aria-label': 'Back to the top of the page',
     onclick: () => { if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' }); } });
   document.body.append(top);
   window.addEventListener('scroll', () => { top.classList.toggle('on', window.scrollY > 1400); }, { passive: true });
+  const raw = (location.hash || '').slice(1).split('/')[0];   // #teams/P012-03 opens the Teams tab on that team
+  const start = tabOfHash(raw);
+  if (start && SECTIONS[sectionOf(start)].includes(start)) markTab(start);   // the header right while site.json loads
   const res = await fetch('data/site.json', { cache: 'no-cache' });
   D = await res.json();
   $('sub').textContent = `${D.head.n_my} DraftKings teams · ${D.head.ud_pods || D.head.ud_teams} Underdog teams · stats through ${D.meta.stats_through}`;
   $('foot').textContent = `Built ${D.meta.built}. Data: your DraftKings / Underdog exports and 2025 tracker sheet, Underdog's public pick files, nflverse, bbmdb.com. Opponents are shown anonymously.`;
-  const start = (location.hash || '#overview').slice(1).split('/')[0];   // #teams/P012-03 opens the Teams tab on that team
-  activate(TABS[start] ? start : 'overview');
+  // every script has run (history.js, w16.js's lateLanding, teams.js) once the page has parsed
+  if (document.readyState === 'loading') await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  // a tab clicked while site.json was loading: draw it now (and leave it open)
+  const open = document.querySelector('section.tab.active');
+  if (open) { activate(open.id.slice(4), { keepUrl: true }); return; }
+  // Week 17's button shows once week17.json is found (w16.js)
+  if (start === 'w17' && typeof qlW17 !== 'undefined') await Promise.race([qlW17, new Promise((r) => setTimeout(r, 4000))]);
+  const landing = () => (typeof lateLanding === 'function' ? lateLanding().catch(() => null) : Promise.resolve(null));
+  if (TABS[start]) {
+    activate(shownOr(start));
+    landing().then((late) => { LANDING = late || 'overview'; });   // where Back to the bare address goes
+    return;
+  }
+  // no address, an unknown one, or the old #overview: the landing rule
+  const late = await Promise.race([landing(), new Promise((r) => setTimeout(() => r(null), 4000))]);
+  LANDING = late || 'overview';
+  if (raw) history.replaceState(null, '', location.pathname + location.search);   // drop #overview or an unknown address
+  // a tab clicked while the landing was being worked out stays open
+  if (!document.querySelector('section.tab.active')) activate(LANDING, { keepUrl: true });   // the bare address keeps the rule
 }
 boot();

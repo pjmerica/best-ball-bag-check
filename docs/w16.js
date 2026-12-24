@@ -32,34 +32,39 @@ const qlW17 = (function showW17() {
   return fetch('data/week17.json', { cache: 'no-cache', method: 'HEAD' })
     .then((r) => { if (!(r && r.ok)) return null; if (b) b.hidden = false; return loadLate(17); }).catch(() => null);
 })();
-// While a week is being played (its first kickoff to the end of its last game, from the JSON's schedule) the page opens
-// on that week's tab, Week 17 before Week 16, and the tab gets a dot. A deep link (#teams/P012-03, #w15 ...) always wins;
-// #overview, which the page writes for itself, does not. A tab clicked before the data arrives is left alone.
-(function qlAutoOpen() {
-  if (!document.querySelectorAll || typeof location === 'undefined') return;
-  // the address the page was opened with: boot() rewrites it to #overview if it runs before this file has loaded
-  let h = location.hash || '';
-  try {
-    const e = typeof performance !== 'undefined' && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-    if (e && typeof e.name === 'string') h = e.name.includes('#') ? '#' + e.name.split('#')[1] : '';
-  } catch (err) { /* an old browser: keep location.hash */ }
-  const deep = /^#w1[67]$/.test(h) ? h.slice(1) : null;
-  if (deep && D != null && $('tab-' + deep) && !$('tab-' + deep).classList.contains('active')) activate(deep);   // boot() ran first
-  if (h && h !== '#overview' && !deep) return;
-  let touched = false;
-  document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => { touched = true; }));
+// While a week is being played (its first kickoff to the end of its last game, from the JSON's schedule) its tab and
+// the Sweat button get a dot, and the Sweat button says how many teams are alive.
+(function qlMark() {
+  if (!document.querySelectorAll) return;
   Promise.all([loadLate(16).catch(() => null), qlW17]).then(([a, b]) => {
+    let liveWk = null;
     for (const [wk, J] of [[16, a], [17, b]]) {
       const btn = document.querySelector(`[data-tab="w${wk}"]`);
-      if (btn && qlLive(J)) { btn.classList.add('ql-live'); btn.setAttribute('title', `Week ${wk} is being played`); }
+      if (qlLive(J)) { liveWk = wk; if (btn) { btn.classList.add('ql-live'); btn.setAttribute('title', `Week ${wk} is being played`); } }
     }
-    const pick = qlLive(b) ? 'w17' : qlLive(a) ? 'w16' : null;
-    if (!pick || touched || deep) return;
-    if (D == null) { history.replaceState(null, '', '#' + pick); return; }   // boot() has not read the address yet
-    const act = document.querySelector('section.tab.active');
-    if (!act || act.id === 'tab-overview') activate(pick);
+    const sb = [...document.querySelectorAll('nav.sections button')].find((x) => x.dataset.sec === 'sweat');
+    if (sb && liveWk) { sb.classList.add('ql-live'); sb.setAttribute('title', `Week ${liveWk} is being played`); }
+    const ok = (J) => J && !(J instanceof Promise);
+    const wk = ok(b) ? 17 : ok(a) ? 16 : null, J = wk === 17 ? b : a;
+    const sub = $('sec-sweat-sub');
+    if (!sub || !wk) return;
+    const n = (J.ud ? J.ud.head.alive || 0 : 0) + (J.dk ? J.dk.head.alive || 0 : 0);
+    const over = J.schedule && !(J.games || []).length;
+    sub.textContent = over ? `Week ${wk} is over: the results` : `Week ${wk}${liveWk === wk ? ' live' : ''}: ${n} team${n === 1 ? '' : 's'} ${wk === 17 ? 'in a final' : 'alive'}`;
   }).catch(() => {});
 })();
+// Where the page opens with no address (app.js boot): this year's newest playoff week, Week 17 once its file exists,
+// until a week after that week's last game; after that, null (the 2026 season).
+const QL_KEEP_D = 7;
+function qlRecent(J) {
+  if (!J || J instanceof Promise) return false;
+  const w = qlWindow(J), b = qlMs(J.built);
+  if (!w) return isNum(b) && Date.now() <= b + QL_KEEP_D * 864e5;   // no schedule: by when the file was built
+  return Date.now() <= w[1] + QL_KEEP_D * 864e5;
+}
+function lateLanding() {
+  return Promise.all([loadLate(16).catch(() => null), qlW17]).then(([a, b]) => (qlRecent(b) ? 'w17' : qlRecent(a) ? 'w16' : null));
+}
 
 const w16time = (s) => (s || '').replace('T', ' ').replace(/(:\d\d)?(\.\d+)?(Z|\+00:00)$/, ' UTC');
 const w16pct = (v) => (isNum(v) ? (v < 0.001 && v > 0 ? '<0.1%' : (100 * v).toFixed(v < 0.1 ? 1 : 0) + '%') : '–');

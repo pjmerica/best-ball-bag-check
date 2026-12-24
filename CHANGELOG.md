@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 (evening): a faster rebuild and a safer publish
+
+- `py build/run_all.py` skips every step whose code, inputs and settings haven't changed (`build/stepcache.py` records what each step read and wrote). A run with nothing new takes about a minute instead of 19. It copies your downloads on every run and ends with a summary: what changed on each page, which inputs are old, and what to download next.
+- `--week` runs only what weeks 16-17 need, `--force` runs everything, and `--only STEP` picks steps.
+- `py build/publish.py "message"` drops files whose only change is a build time, runs the smoke test and a privacy scan (user names, ids, emails, sheet addresses, banking words), commits `docs/`, pushes and waits for the site to rebuild. `--dry-run` only checks.
+- `dk_history.py` can run alone (`enrich_dk` writes `dk_pods_enriched_base`); unused code removed; the outputs are unchanged.
+
 ## 2026-12-24 (later): easier to use, on a phone too
 
 - **Phones:** no page-wide sideways scroll on any tab, a smaller header, tiles two across, and the first column of every table stays put while you scroll sideways. The address bar sliding in and out no longer redraws the tab.

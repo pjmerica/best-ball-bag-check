@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 (later): easier to use, on a phone too
+
+- **Phones:** no page-wide sideways scroll on any tab, a smaller header, tiles two across, and the first column of every table stays put while you scroll sideways. The address bar sliding in and out no longer redraws the tab.
+- **Seasons:** one money table at the top for every season on both sites (fees, winnings, net, return, what is still in play), and links to each section; the 2025 DraftKings roster tables are folded.
+- **Links:** team codes open their team page; the Overview starts with "start here" links (Week 16 marked live); Seasons, Playoffs and Season story have section links; each tab remembers where you were scrolled and the browser's Back returns there; a Top button after a long scroll.
+- The smoke test now also checks that the stylesheet's blocks are all closed (a merge had left one open, which hid the section links' styling).
+
 ## 2026-12-24: Week 16 quick look and the gameday refresh
 
 - **Quick look at the top of the Week 16 / Week 17 tab:** one status line (when the numbers were built, how old the props are, games final, the next kickoff), every team still alive in one list (points so far and projection, its place and the gap to the line, its chance now against before kickoff, what it is playing for, players out or questionable; tap one for its pod or group), and who to root for in the games on now and next, with the teams each player helps or hurts. The page opens on the week being played.

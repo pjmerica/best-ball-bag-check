@@ -163,7 +163,8 @@ function drawW15Line(box, t) {
     const place = t.site === 'DraftKings' ? r.place : r.rank;
     const prize = t.site === 'DraftKings' ? (r.ticket ? ` · won a ${cash(r.ticket)} ticket` : ` · ${cash(r.cash)} prize`) : ` · ${r.k} of ${r.size} went on · margin ${sgn(r.margin, 2)}`;
     line.replaceChildren(el('b', { text: `Week 15: ${r.adv ? 'went on to week 16' : 'out'}. ` }),
-      `${r.pts.toFixed(2)} pts, place ${place} of ${r.size}${prize}. Top scorers: ${topScorers(r.lineup)}.`);
+      `${r.pts.toFixed(2)} pts, place ${place} of ${r.size}${prize}. Top scorers: ${topScorers(r.lineup)}.`,
+      ...(r.adv && typeof tabLink === 'function' ? [' ', tabLink('w16', 'Week 16 tab →')] : []));
   }).catch(() => line.remove());
 }
 
@@ -249,9 +250,9 @@ function drawDkTeam(t, box) {
   const h2 = el('div', { style: 'margin-top:12px' });
   box.append(el('p', { cls: 'cap', style: 'margin-top:12px', text: 'The pod, weeks 1-14 (other teams by the site\'s anonymous codes).' }), h2);
   table(h2, {
-    rows: pod.teams.map((x) => ({ label: x.id === t.code ? 'This team' : x.me ? `${x.id} (yours)` : x.id, rank: x.rank, tot: x.tot, adv: x.adv, xadv: x.xadv, w15: x.adv ? x.w[14] : null, me: x.id === t.code, build: x.build })),
+    rows: pod.teams.map((x) => ({ id: x.id, mine: x.me && x.id !== t.code, label: x.id === t.code ? 'This team' : x.me ? `${x.id} (yours)` : x.id, rank: x.rank, tot: x.tot, adv: x.adv, xadv: x.xadv, w15: x.adv ? x.w[14] : null, me: x.id === t.code, build: x.build })),
     sort: 'rank', desc: false, rowCls: (r) => (r.me ? 'me' : ''),
-    cols: [{ k: 'rank', label: '#', num: true }, { k: 'label', label: 'Team' }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'adv', label: 'Result', fmt: advCell },
+    cols: [{ k: 'rank', label: '#', num: true }, { k: 'label', label: 'Team', fmt: (v, r) => (r.mine ? teamCodeLink(r.id, v) : v) }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'adv', label: 'Result', fmt: advCell },
       { k: 'xadv', label: 'xAdv', num: true, fmt: (v) => pct(v) }, { k: 'build', label: 'Build' }, { k: 'w15', label: 'Wk 15', num: true, fmt: f1 }],
   });
   if (m.adv) {
@@ -338,9 +339,11 @@ function drawUdTeam(t, B, box) {
   if (p.adv) sweatRows(box, rows.map((r) => r.name), 'Underdog');
 }
 
-// open a team from anywhere on the site
+// open a team from anywhere on the site (team code links: teamCodeLink in app.js), scrolled to its page
 function openTeam(code) {
+  const was = !!rendered.teams;
   teamSel = code;
   activate('teams');
-  if (rendered.teams) showTeam(code, true);
+  if (was) showTeam(code, true);
+  else { const b = $('team-detail'); if (b && b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth' }); }
 }

@@ -46,6 +46,86 @@ function legendOf(items) {
   return lg;
 }
 
+// ------------------------------------------------------------------ ALL-TIME MONEY, both sites
+// By NFL season. A season's January playoff contests count with it: seasons.json "playoffs" and ud_money.json's
+// kind "playoffs" both carry the season the contests were drafted in (2025 = January 2026).
+const moneyNet = (v) => el('span', { cls: v > 0.005 ? 'up' : v < -0.005 ? 'down' : '', text: usd(v) });
+function moneyAllTime(J) {
+  const S = J.seasons || [], P = J.playoffs || [], M = J.udm;
+  const UM = M ? M.seasons : [];
+  const years = [...new Set(S.map((s) => s.season).concat(P.map((p) => p.season), UM.map((r) => r.season)))].sort();
+  const part = (fees, won) => ({ fees, won, net: won - fees });
+  const rows = years.map((y) => {
+    const d = S.find((s) => s.season === y), dp = P.find((p) => p.season === y);
+    const us = UM.find((r) => r.season === y && r.kind === 'season'), up = UM.find((r) => r.season === y && r.kind === 'playoffs');
+    const r = { season: y, dk: d ? part(d.fees, d.cash) : null, dkp: dp ? part(dp.fees, dp.cash) : null,
+      ud: us ? part(us.cost, us.won) : null, udp: up ? part(up.cost, up.won) : null, live: [], playoffs: dp ? dp.months : up ? up.months : [] };
+    if (d && d.open_tickets) r.live.push(`${usd(d.open_tickets)} in DraftKings seats for later rounds (counted when they pay)`);
+    if (us && us.in_play) r.live.push('Underdog season-long contests');
+    if (up && up.in_play) r.live.push('Underdog playoff contests');
+    return r;
+  });
+  const add = (list, k) => { const xs = list.map((r) => r[k]).filter(Boolean); return xs.length ? part(xs.reduce((a, x) => a + x.fees, 0), xs.reduce((a, x) => a + x.won, 0)) : null; };
+  const total = { season: 'All', total: true, dk: add(rows, 'dk'), dkp: add(rows, 'dkp'), ud: add(rows, 'ud'), udp: add(rows, 'udp'), live: [] };
+  for (const r of rows.concat(total)) {
+    const xs = [r.dk, r.dkp, r.ud, r.udp].filter(Boolean);
+    r.fees = xs.reduce((a, x) => a + x.fees, 0); r.won = xs.reduce((a, x) => a + x.won, 0); r.net = r.won - r.fees;
+    r.roi = r.fees ? 100 * r.net / r.fees : null;
+  }
+  const other = M ? M.other.reduce((a, o) => a + o.net, 0) : null;
+  return { rows, total, other, open: (S.find((s) => s.current) || {}).open_tickets || 0 };
+}
+
+function moneyCard(J) {
+  const A = moneyAllTime(J), T = A.total, M = J.udm;
+  const c = el('div', { cls: 'card', id: 'seasons-money' });
+  c.append(el('h3', { text: 'Money, every season, both sites' }));
+  capMore(c.appendChild(el('div', { cls: 'cap' })),
+    'Entry fees against what came back, by NFL season. A season\'s January playoff contests count with it (2025 playoffs = January 2026). Hover a number for its fees and winnings.',
+    'DraftKings: your contest entry history, season-long best ball and the January playoff contests; cash only, so a ticket into the next round counts when it pays. ' +
+    'DraftKings\' other contests are not on this page. Underdog: your transactions file' + (M ? ` (${M.first} to ${M.through})` : '') + ': an entry drafted February to October counts for that season\'s ' +
+    'season-long best ball, November to January for its playoff best ball. Underdog\'s other games and promotions go by calendar year, below the table. ' +
+    'Deposits, withdrawals and balances are not here.');
+  const dkNet = (T.dk ? T.dk.net : 0) + (T.dkp ? T.dkp.net : 0);
+  const udNet = (T.ud ? T.ud.net : 0) + (T.udp ? T.udp.net : 0);
+  const udLive = A.rows.some((r) => r.live.some((x) => x.startsWith('Underdog')));
+  c.append(tilesOf([
+    ['Best ball, both sites', usd0(T.net), `${usd0(T.won)} won on ${usd0(T.fees)} in fees (${sgn(T.roi, 0)}%)`],
+    ['DraftKings', usd0(dkNet), `season-long ${usd0(T.dk ? T.dk.net : null)} · playoffs ${usd0(T.dkp ? T.dkp.net : null)}`],
+    ['Underdog best ball', M ? usd0(udNet) : '–', M ? `season-long ${usd0(T.ud ? T.ud.net : null)} · playoffs ${usd0(T.udp ? T.udp.net : null)}` : 'no transactions file yet'],
+    ['Still in play', A.open ? usd(A.open) : (udLive ? 'Underdog' : 'nothing'),
+      (A.open ? 'DraftKings seats in later rounds, counted when they pay' : '') + (udLive ? (A.open ? '; ' : '') + 'Underdog contests still running' : '')],
+  ].concat(M ? [['Everything here', usd0(T.net + A.other), `with Underdog's other games and promotions (${usd0(A.other)})`]] : [])));
+  const cellOf = (k, label) => ({ k, label, num: true, sortVal: (r) => (r[k] ? r[k].net : null),
+    fmt: (v) => (v ? el('span', { cls: v.net > 0.005 ? 'up' : v.net < -0.005 ? 'down' : '', text: usd(v.net), title: `${usd(v.fees)} in fees, ${usd(v.won)} back` }) : '–') });
+  table(c.appendChild(el('div')), {
+    rows: A.rows.concat(T), sort: 'season', desc: false, pinLast: (r) => r.total, cols: [
+      { k: 'season', label: 'Season', sortVal: (r) => (r.total ? null : r.season),
+        fmt: (v, r) => (r.total ? 'All seasons' : el('span', { text: r.live.length ? `${v} (in play)` : String(v),
+          title: r.playoffs.length ? `Its playoff contests: ${r.playoffs.join(', ')}` : null })) },
+      { k: 'net', label: 'Net', num: true, fmt: moneyNet, title: 'Won minus fees, both sites' },
+      { k: 'roi', label: 'Return', num: true, fmt: (v) => el('span', { cls: v > 0 ? 'up' : v < 0 ? 'down' : '', text: isNum(v) ? `${sgn(v, 0)}%` : '–' }) },
+      { k: 'fees', label: 'Fees', num: true, fmt: usd0 }, { k: 'won', label: 'Won', num: true, fmt: usd },
+      cellOf('dk', 'DraftKings season-long'), cellOf('dkp', 'DraftKings playoffs'), cellOf('ud', 'Underdog season-long'), cellOf('udp', 'Underdog playoffs')],
+    foot: A.rows.filter((r) => r.live.length).map((r) => `${r.season} is still in play: ${r.live.join(', ')}. `).join('') +
+      '"–": nothing on that site that season (DraftKings season-long starts in 2024; your Underdog transactions start in May 2024). ' +
+      'The playoff columns are the January after the season (return = net against fees).',
+  });
+  if (M) {
+    const yrs = [...new Set(M.other.map((o) => o.year))].sort();
+    c.append(el('p', { cls: 'cap', style: 'margin-top:8px' }, [el('b', { text: 'Underdog\'s other games and promotions (not best ball), by calendar year: ' }),
+      yrs.map((y) => `${y} ${usd(M.other.filter((o) => o.year === y).reduce((a, o) => a + o.net, 0))}`).join(' · ') +
+      `; together ${usd(A.other)}. Pick'em, weekly contests, card packs and promotions, `, el('a', { href: '#seasons', 'data-jump': 'ud-money', text: 'in the Underdog money card' }), '.']));
+  }
+  return c;
+}
+
+// "On this tab" (sectionNav in app.js): shorter names for some sections, and a fixed id for one the money card links to
+const SEASONS_SHORT = { 'How your teams placed in their pods, week by week': 'Weekly place in the pod', 'Round 2, round 3 and the final': 'Rounds 2, 3 and the final',
+  'Playoff best ball (January)': 'Playoffs (January)', 'Money: every entry and prize': 'Money', 'Money, every season, both sites': 'Money, every season',
+  'Why: your players against the field': 'Why: players', 'Why: your builds against the field': 'Why: builds' };
+const SEASONS_IDS = { 'Money: every entry and prize': 'ud-money' };
+
 // ------------------------------------------------------------------ SEASONS
 TABS.seasons = () => withSeasons($('seasons-body'), drawSeasons);
 
@@ -53,6 +133,8 @@ function drawSeasons(J) {
   const box = $('seasons-body');
   const S = J.seasons;
   const cur = S.find((s) => s.current);
+  const nav = el('div', { cls: 'card', id: 'seasons-nav' });
+  box.append(nav, moneyCard(J));
   const tot = S.reduce((a, s) => ({ teams: a.teams + s.teams, fees: a.fees + s.fees, cash: a.cash + s.cash, fin: a.fin + s.r4.n }),
     { teams: 0, fees: 0, cash: 0, fin: 0 });
   box.append(el('h2', { cls: 'site-head', text: 'DraftKings' }));
@@ -193,6 +275,8 @@ function drawSeasons(J) {
     box.append(cP);
   }
   if (J.ud) drawUdSeasons(J.ud, box, J.udm);
+  sectionNav(nav, box, { first: 'Both sites', short: SEASONS_SHORT, ids: SEASONS_IDS, prefix: 'sx', tab: 'seasons',
+    label: (t) => t.replace(/^(\d{4}): your rosters, with their real results$/, '$1 rosters, real results') });
 }
 
 // ------------------------------------------------------------------ UNDERDOG 2024-26
@@ -685,7 +769,10 @@ function drawDk2025(D, box) {
       { k: 'n', label: 'Teams', num: true }, { k: 'adv', label: 'Reached week 15', num: true, fmt: cnt },
       { k: 'rate', label: 'Rate', num: true, fmt: (v) => rateCell(v, base) }],
   });
-  sec.append(cT, cX, cP, cB);
+  // the four tables are long: folded under one line, opened with a click
+  const fold = el('details', { cls: 'fold' }, [el('summary', { text: `Show the ${D.season} tables: by tournament, all ${T.length} teams with their results, and why (players and builds)` })]);
+  fold.append(cT, cX, cP, cB);
+  sec.append(fold);
 }
 
 // ------------------------------------------------------------------ HALL OF FAME

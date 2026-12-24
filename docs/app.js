@@ -307,14 +307,15 @@ function scatter(container, o) {
 }
 
 // ------------------------------------------------------------------ tables
-/* cols: [{k,label,fmt,num,title,cls(row)}] */
+/* cols: [{k,label,fmt,num,title,cls(row)}]; o.pinLast(row): rows kept at the bottom whatever the sort (a total row) */
 function table(container, o) {
   const box = typeof container === 'string' ? $(container) : container;
   const state = o._state || { key: o.sort, desc: o.desc !== false };
   o._state = state;
   const draw = () => {
     box.replaceChildren();
-    let rows = o.rows.slice();
+    let rows = o.pinLast ? o.rows.filter((r) => !o.pinLast(r)) : o.rows.slice();
+    const pinned = o.pinLast ? o.rows.filter((r) => o.pinLast(r)) : [];
     if (state.key) {
       const col = o.cols.find((c) => c.k === state.key);
       const val = col && col.sortVal ? col.sortVal : (r) => r[state.key];
@@ -328,6 +329,7 @@ function table(container, o) {
     }
     const total = rows.length;
     if (o.limit && rows.length > o.limit) rows = rows.slice(0, o.limit);
+    rows = rows.concat(pinned);
     const tbl = el('table', { cls: 'data' });
     const thead = el('thead');
     const htr = el('tr');
@@ -343,7 +345,7 @@ function table(container, o) {
     thead.append(htr);
     const tb = el('tbody');
     for (const r of rows) {
-      const tr = el('tr', { cls: (o.rowCls ? o.rowCls(r) : '') + (o.onRow ? ' clickable' : '') });
+      const tr = el('tr', { cls: (o.rowCls ? o.rowCls(r) : '') + (o.onRow ? ' clickable' : '') + (o.pinLast && o.pinLast(r) ? ' total' : '') });
       if (o.onRow) tr.addEventListener('click', () => o.onRow(r));
       for (const c of o.cols) {
         const v = c.fmt ? c.fmt(r[c.k], r) : r[c.k];
@@ -365,6 +367,64 @@ function table(container, o) {
 }
 const advCell = (v) => el('span', { cls: v ? 'adv-yes' : 'adv-no', text: v ? '✓ Advanced' : '✗ Out' });
 const signCell = (v, d = 1) => el('span', { cls: isNum(v) ? (v > 0 ? 'up' : v < 0 ? 'down' : '') : '', text: sgn(v, d) });
+// a team code (P053-01, U045) as a link to its page on the Teams tab; plain text when the code has no page
+// (earlier seasons' D25- / U25- codes). Clicking it never also fires the row's own click.
+function teamCodeLink(code, label) {
+  if (!code) return '–';
+  if (!teamCodeLink.codes && typeof teamList === 'function' && D) teamCodeLink.codes = new Set(teamList().map((t) => t.code));
+  if (!teamCodeLink.codes || !teamCodeLink.codes.has(code)) return label || code;
+  return el('a', { href: '#teams/' + code, cls: 'team-link', text: label || code, title: 'Open this team\'s page',
+    onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); pushHash('#teams/' + code); openTeam(code); } });
+}
+// a link (not a tab button) adds a step to the browser history, so Back returns to where you clicked it
+function pushHash(h) {
+  if (typeof history !== 'undefined' && history.pushState && typeof location !== 'undefined' && location.hash !== h) history.pushState(null, '', h);
+}
+// open a tab, then scroll to one of its parts once it has drawn (some tabs load their data first)
+function goTo(tab, id) {
+  activate(tab);
+  if (!id) return;
+  let n = 0;
+  const go = () => { const t = $(id); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (!t && ++n < 40) setTimeout(go, 100); };
+  go();
+}
+// "On this tab": links to each part of a long tab, built from the page once it is drawn. Groups start at each
+// h2.site-head (the first group is o.first); a card links by its h3 title, a section of its own by its h3.sub-head.
+// o: { first, short: {title: shorter name}, ids: {title: id}, prefix (for new ids), tab, label(title) }
+function sectionNav(nav, box, o = {}) {
+  const short = o.short || {}, ids = o.ids || {}, pre = o.prefix || 'sec';
+  const groups = [{ label: o.first || '', links: [] }];
+  let g = groups[0], n = 0;
+  for (const node of box.children) {
+    if (node === nav || !node.matches) continue;
+    if (node.matches('h2.site-head')) { g = { label: node.textContent, links: [] }; groups.push(g); continue; }
+    const card = node.matches('div.card');
+    const h = card ? node.querySelector('h3') : node.querySelector ? node.querySelector('h3.sub-head') : null;
+    if (!h || !h.textContent) continue;
+    const target = card ? node : h;
+    if (!target.id) target.id = ids[h.textContent] || `${pre}-${++n}`;
+    const t = o.label ? o.label(h.textContent) : h.textContent;
+    g.links.push([short[t] || t, target.id]);
+  }
+  nav.replaceChildren(...groups.filter((x) => x.links.length).map((x) => el('div', { cls: 'jump' }, [x.label ? el('span', { cls: 'jump-k', text: x.label }) : null,
+    ...x.links.map(([t, id]) => el('a', { href: '#' + (o.tab || ''), 'data-jump': id, text: t }))])));
+  return nav;
+}
+// a link with data-jump="id" scrolls to that part of the page (it opens a folded section on the way)
+if (document.addEventListener) {
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[data-jump]') : null;
+    if (!a) return;
+    e.preventDefault();
+    const t = $(a.getAttribute('data-jump'));
+    if (!t) return;
+    const f = t.closest ? t.closest('details') : null;
+    if (f && !f.open) f.open = true;
+    if (t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+// an in-page link to a tab (and a part of it)
+const tabLink = (tab, textOrKids, id, cls) => el('a', { href: '#' + tab, cls: cls || null, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); pushHash('#' + tab); goTo(tab, id); } }, textOrKids);
 
 function searchBox(container, placeholder, onInput, extra = []) {
   const c = $(container);
@@ -384,27 +444,64 @@ const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\
 
 // ------------------------------------------------------------------ tabs
 const TABS = {};
+const tabScroll = {};   // where each tab was scrolled to, so switching back returns there
+// the tabs keep their own scroll (above); the browser's restore on Back would land on another tab's spot
+if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
 function activate(name) {
+  const was = document.querySelector('section.tab.active');
+  const from = was ? was.id.slice(4) : null;
+  const moving = from !== name && typeof window.scrollY === 'number';
+  if (moving && from) tabScroll[from] = window.scrollY;
   document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
   document.querySelectorAll('section.tab').forEach((s) => s.classList.toggle('active', s.id === 'tab-' + name));
   if (!rendered[name] && TABS[name]) { TABS[name](); rendered[name] = true; }
-  history.replaceState(null, '', '#' + name);
+  // keep a deeper link (#teams/P053-01) that the tab just set
+  if (!String(location.hash).startsWith('#' + name + '/')) history.replaceState(null, '', '#' + name);
+  if (moving && typeof window.scrollTo === 'function') window.scrollTo(0, tabScroll[name] || 0);
 }
-let resizeT = null;
+// redraw the charts when the page gets wider or narrower; phones also fire resize when the address bar
+// slides in and out while scrolling, which must not redraw (and reset) the tab
+let resizeT = null, resizeW = typeof window.innerWidth === 'number' ? window.innerWidth : null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeT);
   resizeT = setTimeout(() => {
+    if (window.innerWidth === resizeW) return;
+    resizeW = window.innerWidth;
     const active = document.querySelector('section.tab.active');
     if (!active) return;
     const name = active.id.slice(4);
     if (TABS[name]) TABS[name]();
   }, 200);
 });
+// links written as #tab or #teams/CODE anywhere on the page (or typed into the address bar) open that tab
+window.addEventListener('hashchange', () => {
+  if (!D) return;
+  const [tab, code] = String(location.hash).slice(1).split('/');
+  if (tab === 'teams' && code && typeof openTeam === 'function') openTeam(code);
+  else if (TABS[tab || 'overview']) activate(tab || 'overview');
+});
 
 // ------------------------------------------------------------------ OVERVIEW
 TABS.overview = () => {
   const h = D.head;
   const C = { me: cssVar('--s1'), field: cssVar('--s2'), exp: cssVar('--s3') };
+  // where to go: the round being played first, then the rest of the site
+  const sh = $('start-here');
+  let w15What = null;   // filled with the real week 15 result once it loads
+  if (sh) {
+    const shown = (t) => [...document.querySelectorAll('nav.tabs button')].some((b) => b.dataset.tab === t && !b.hidden);
+    const live = shown('w17') ? 'w17' : shown('w16') ? 'w16' : null;
+    const item = (tab, title, what, id, cls) => tabLink(tab, [el('b', { text: title }), what], id, cls);
+    w15What = el('span', { text: 'Round 2 team by team: places, points and prizes on both sites.' });
+    sh.replaceChildren(...[
+      live ? item(live, live === 'w17' ? 'Week 17: the final, live' : 'Week 16: live now', el('span', { text: 'Your teams still alive, their chances, and who to root for in the games left.' }), null, 'live') : null,
+      item('w15', 'Week 15 results', w15What),
+      item('teams', 'Teams', el('span', { text: 'Any team\'s season week by week: roster, pod, who carried it. Advancers show their entry ids.' })),
+      item('seasons', 'Money, every season', el('span', { text: 'Fees, prizes and net on both sites since 2024, and what is still in play.' }), 'seasons-money'),
+      item('fame', 'Hall of fame', el('span', { text: 'Every team of yours that reached a week 17 final.' })),
+      item('why', 'Why we advanced', el('span', { text: 'Who carried your 2026 advances, and whose busts cost you.' })),
+    ].filter(Boolean));
+  }
   const hero = $('hero');
   hero.replaceChildren(
     el('div', {}, [el('div', { cls: 'big', text: pct(h.my_rate) }), el('div', { cls: 'big-label', text: `${h.my_adv} of ${h.n_my} DraftKings teams advanced` })]),
@@ -472,6 +569,7 @@ TABS.overview = () => {
     loadW15Results().then((J) => {
       if (!J || !J.dk) return;
       const k = J.dk.head, u = J.ud ? J.ud.head : null;
+      if (w15What) w15What.textContent = `DraftKings ${k.adv} of ${k.n} went on to week 16` + (u ? `, Underdog ${u.adv} of ${u.n}` : '') + '. Places, points and prizes, team by team.';
       const t = $('tile-w15');
       if (t) t.replaceChildren(el('div', { cls: 'label', text: 'Alive in week 16' }), el('div', { cls: 'value', text: String(k.adv + (u ? u.adv : 0)) }),
         el('div', { cls: 'delta', text: `DraftKings ${k.adv} of ${k.n}` + (u ? ` · Underdog ${u.adv} of ${u.n}` : '') }));
@@ -726,7 +824,7 @@ TABS.w15 = () => {
   });
   table('tb-w15', {
     rows: w.rows, sort: 'p_win', onRow: (r) => openPod(r.pod, r.team), cols: [
-      { k: 'team', label: 'Team' }, { k: 'contest', label: 'Contest' }, { k: 'w15', label: 'Wk 15 so far', num: true, fmt: f1 },
+      { k: 'team', label: 'Team', fmt: (v) => teamCodeLink(v) }, { k: 'contest', label: 'Contest' }, { k: 'w15', label: 'Wk 15 so far', num: true, fmt: f1 },
       { k: 'pending', label: 'Still to play', num: true }, { k: 'w15_proj', label: 'Projected', num: true, fmt: f1 },
       { k: 'pct', label: 'Beats % of advancers', num: true, fmt: (v) => pct(v, 0) }, { k: 'p_win', label: 'Win pod %', num: true, fmt: (v) => pct(v) },
       { k: 'p_top2', label: 'Top 2 %', num: true, fmt: (v) => pct(v) }, { k: 'top', label: 'Top scorers', fmt: (v) => v.join(', ') }],
@@ -919,7 +1017,8 @@ TABS.pods = () => {
   const inp = searchBox('ctl-teams', 'Search contest, pod or stack team', () => t.redraw(rowsFor()), [fs, as]);
   const t = table('tb-teams', {
     rows: rowsFor(), sort: 'margin', maxH: 460, onRow: (r) => openPod(r.pod, r.team),
-    cols: [{ k: 'pod', label: 'Pod' }, { k: 'contest', label: 'Contest' }, { k: 'date', label: 'Drafted' }, { k: 'fee', label: 'Fee', num: true, fmt: money },
+    cols: [{ k: 'team', label: 'Team', fmt: (v) => teamCodeLink(v), title: 'The team code is its pod (P330) and its number in the pod. Click the code for the team\'s page, the row for the pod' },
+      { k: 'contest', label: 'Contest' }, { k: 'date', label: 'Drafted' }, { k: 'fee', label: 'Fee', num: true, fmt: money },
       { k: 'seat', label: 'Seat', num: true }, { k: 'tot', label: 'Pts', num: true, fmt: f1 }, { k: 'exp', label: 'Exp', num: true, fmt: f0 },
       { k: 'over', label: 'vs exp', num: true, fmt: (v) => signCell(v, 0) }, { k: 'rank', label: 'Rank', num: true }, { k: 'adv', label: 'Result', fmt: advCell },
       { k: 'margin', label: 'vs cut', num: true, fmt: (v) => signCell(v), title: 'Points above 3rd place (advancers) or behind 2nd place (others)' },
@@ -1038,7 +1137,7 @@ TABS.ud = () => {
     table('tb-udpods', {
       rows: U.pods.filter(keep).map((p) => Object.assign({ place: `${p.rank} of 12`, on15: isNum(p.alive) ? 'alive' : '–' }, p)), sort: 'date', desc: false, maxH: 460,
       onRow: (r) => drawUdPod(r),
-      cols: [{ k: 'contest', label: 'Tournament' }, { k: 'fmt', label: 'Format' }, { k: 'date', label: 'Drafted' }, { k: 'seat', label: 'Seat', num: true },
+      cols: [{ k: 'id', label: 'Team', fmt: (v) => teamCodeLink(v) }, { k: 'contest', label: 'Tournament' }, { k: 'fmt', label: 'Format' }, { k: 'date', label: 'Drafted' }, { k: 'seat', label: 'Seat', num: true },
         { k: 'tot', label: 'Your pts 1-14', num: true, fmt: f1 }, { k: 'place', label: 'Place', sortVal: (r) => r.rank },
         { k: 'k', label: 'Spots', num: true, title: 'Advancing spots per pod in this tournament' }, { k: 'cut', label: 'Cut line', num: true, fmt: f1 },
         { k: 'margin', label: 'Margin', num: true, fmt: (v) => signCell(v) },
@@ -1057,7 +1156,7 @@ TABS.ud = () => {
       const p = r.pod && U.pods.find((x) => x.id === r.pod);
       if (p) { drawUdPod(p); const b = $('ud-pod-detail'); if (b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth' }); }
     },
-    cols: [{ k: 'tournament', label: 'Tournament' }, { k: 'slate', label: 'Slate' }, { k: 'date', label: 'Drafted' }, { k: 'fee', label: 'Fee', num: true, fmt: money },
+    cols: [{ k: 'pod', label: 'Team', fmt: (v) => teamCodeLink(v) }, { k: 'tournament', label: 'Tournament' }, { k: 'slate', label: 'Slate' }, { k: 'date', label: 'Drafted' }, { k: 'fee', label: 'Fee', num: true, fmt: money },
       { k: 'seat', label: 'Seat', num: true }, { k: 'tot', label: 'Pts 1-14', num: true, fmt: f1 }, { k: 'pctile', label: 'Beats % of field', num: true, fmt: (v) => pct(v, 0) },
       { k: 'adv', label: 'Result', fmt: (v) => (v == null ? '–' : advCell(v)), sortVal: (r) => (r.adv == null ? null : +r.adv) },
       { k: 'margin', label: 'Margin', num: true, fmt: (v) => signCell(v) },
@@ -1077,13 +1176,14 @@ function drawUdW15(R) {
       (done ? [['all', 'All week 15 teams'], ['now', 'Went on to week 16'], ['out', 'Out in week 15']]
         : [['all', 'All alive teams'], ['now', 'Advancing right now'], ['out', 'Not advancing right now']]).map(([v, t]) => el('option', { value: v, text: t }))),
   ]);
-  const rows = R.teams.map((t, i) => Object.assign({ i, place: t.rank ? `${t.rank} of ${t.size}` : '–', spots: t.slots }, t));
+  const codeOf = new Map(D.ud.pods.filter((p) => isNum(p.alive)).map((p) => [p.alive, p.id]));
+  const rows = R.teams.map((t, i) => Object.assign({ i, code: codeOf.get(i) || null, place: t.rank ? `${t.rank} of ${t.size}` : '–', spots: t.slots }, t));
   const draw = () => {
     const q = norm(inp.value);
     const hit = (t) => !q || norm(t.t).includes(q) || (isNum(t.pod) && R.pods[t.pod].cards.some((c) => c.me && c.p.some((p) => norm(p[0]).includes(q))));
     table('tb-udw15', {
       rows: rows.filter((t) => hit(t) && (mode === 'all' || (mode === 'now') === t.now)), sort: 'adv', maxH: 460, onRow: (r) => openUdW15(R, r.i),
-      cols: [{ k: 't', label: 'Tournament' }, { k: 'd', label: 'Drafted' }, { k: 'pts', label: 'Wk 15 pts', num: true, fmt: f1 },
+      cols: [{ k: 'code', label: 'Team', fmt: (v) => teamCodeLink(v) }, { k: 't', label: 'Tournament' }, { k: 'd', label: 'Drafted' }, { k: 'pts', label: 'Wk 15 pts', num: true, fmt: f1 },
         { k: 'place', label: 'Place', sortVal: (r) => r.rank }, { k: 'spots', label: 'Spots', num: true, title: 'Advancing spots in the pod (inferred)' },
         { k: 'now', label: 'Now', fmt: (v) => el('span', { cls: v ? 'adv-yes' : 'adv-no', text: v ? '✓ in' : '✗ out' }), sortVal: (r) => +r.now },
         { k: 'adv', label: 'Adv %', num: true, fmt: (v) => pct(v, 0) }, { k: 'exp', label: 'Exp pts', num: true, fmt: f1 },
@@ -1218,6 +1318,11 @@ async function boot() {
     setTheme(cur === 'dark' ? 'light' : 'dark');
   });
   document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => activate(b.dataset.tab)));
+  // "Top": back to the top of a long tab, shown once you have scrolled down
+  const top = el('button', { id: 'to-top', type: 'button', text: '↑ Top', 'aria-label': 'Back to the top of the page',
+    onclick: () => { if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+  document.body.append(top);
+  window.addEventListener('scroll', () => { top.classList.toggle('on', window.scrollY > 1400); }, { passive: true });
   const res = await fetch('data/site.json', { cache: 'no-cache' });
   D = await res.json();
   $('sub').textContent = `${D.head.n_my} DraftKings teams · ${D.head.ud_pods || D.head.ud_teams} Underdog teams · stats through ${D.meta.stats_through}`;

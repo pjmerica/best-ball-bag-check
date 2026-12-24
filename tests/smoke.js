@@ -254,7 +254,18 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         if (sb.all().filter((n) => n.tagName === 'TR').length < seasons.seasons.length * 2) errors.push('seasons tab: too few table rows');
         const cards = fb.all().filter((n) => n.matches('div.fame'));
         const udFinal = udSeasons ? udSeasons.teams.filter((t) => t.roster && t.known && t.known.reached === 17) : [];
-        if (cards.length !== seasons.fame.length + udFinal.length) errors.push(`hall of fame: ${cards.length} cards for ${seasons.fame.length + udFinal.length} finalists`);
+        const paidFinals = udSeasons && udSeasons.paid_finals ? udSeasons.paid_finals : [];
+        if (cards.length !== seasons.fame.length + udFinal.length + paidFinals.length)
+          errors.push(`hall of fame: ${cards.length} cards for ${seasons.fame.length + udFinal.length + paidFinals.length} finals`);
+        // a final found from the payments: every team that could be the one, each with its roster and a chance; the chances add to the seats
+        for (const f of paidFinals) {
+          const T = f.candidates.map((c) => udSeasons.teams.find((t) => t.code === c));
+          if (!T.length || T.some((t) => !t || !t.roster || t.roster.length < 18 || !t.later || t.later.length !== 3 || !t.paid))
+            errors.push(`hall of fame ${f.season} ${f.tournament}: a candidate team lacks its roster, weeks 15-17 or chance`);
+          else if (T.reduce((a, t) => a + t.paid.p17, 0) > f.seats + 0.01 || T.reduce((a, t) => a + t.paid.p17, 0) < f.seats * 0.9)
+            errors.push(`hall of fame ${f.season} ${f.tournament}: the candidates' chances add to ${T.reduce((a, t) => a + t.paid.p17, 0)}, not ${f.seats} seat(s)`);
+          if (!T.every((t) => fb.textContent.includes(t.code))) errors.push(`hall of fame ${f.season} ${f.tournament}: a candidate is not shown`);
+        }
         for (const t of udFinal) if (!/Reached the week 17 final/.test(fb.textContent) || t.roster.length < 18) errors.push(`hall of fame ${t.code}: Underdog finalist card incomplete`);
         if (udMoney) for (const t of udFinal) {
           const x = udMoney.tours.find((r) => r.kind === 'season' && r.season === t.season && r.tournament === t.tournament);

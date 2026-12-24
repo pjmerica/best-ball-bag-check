@@ -15,6 +15,16 @@ roster but no results, and Underdog publishes results only for its flagship cont
   tournament of the same name (bbmdb's field tables, build/ud.py), else the same contest family when all its 2026
   versions agree, else 2 of 12 ("assumed").
 - Exact results where Underdog published them: the owner's Best Ball Mania V and Way Too Early Wild Card teams.
+- Underdog's payments (the owner's transactions file, build/ud_money.py reads the same file): each prize names its
+  tournament and round. Underdog's prizes are cumulative: each round pays every team that gets out of it the next
+  round's minimum cash less what it has had, and the final pays the rest. Some rounds pay $0 (the minimum has not
+  risen yet), so a count is taken only from the first round a tournament paid in that season on: from there each
+  round pays every team that gets out of it (2025's counts equal the tracker's in every tournament but one; 2026's
+  week-15 prizes equal the teams alive in week 16). A week-16 prize of more than twice the entry fee is a final
+  seat; a smaller one is a bonus some contests pay week-16 losers (the 2024 Poodle paid $66 and $6; the 2025
+  Schnauzer 2 team the tracker has out in week 16 got $3, its fee). For 2024, with no tracker, each team's chance is
+  then taken given its tournament's count (paid), and the finals found this way go on the Hall of fame with every
+  team that could be the one.
 - 2025 results from the owner's tracker sheet: the "Adv. to W15 / W16 / W17" marks (build/sheet_2025.py,
   rosters.csv), matched to the exports by draft id. The same marks agree with DraftKings' entry history on all 377
   DraftKings teams. A blank counts as no (the owner marked the teams that advanced). The owner's corrections to the
@@ -39,6 +49,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (DOCS, LINEUPS, NFLVERSE, POS_CODE, PROC, RAW, ROOT, SKILL, best_ball,  # noqa: E402
                     load_weekly, norm_name, ud_points)
+from ud_money import SRC as TX_SRC, classify as tx_classify, prize_name  # noqa: E402
 
 PAST = os.path.join(RAW, 'ud_exposure_all')
 PUB = os.path.join(ROOT, 'data', 'external', 'ud_public')
@@ -281,6 +292,114 @@ def calib(kn):
     return out
 
 
+# ------------------------------------------------------------------ Underdog's payments
+TX_ROUNDS = (('Qual', 15), ('QF', 16), ('SF', 17))      # the round paid -> the week its teams went on to
+SEAT_X = 2                                               # a week-16 prize over 2x the entry fee = a final seat
+
+
+def payments():
+    """Season-long best ball prizes from the newest transactions file: {(season, tournament): {round: [amounts]}}."""
+    files = sorted(glob.glob(os.path.join(TX_SRC, 'transactions_*.csv')), key=os.path.getmtime)
+    if not files:
+        return {}
+    t = pd.read_csv(files[-1])
+    t = t[t['item'].isin(['TournamentRoundDraftEntry', 'TournamentPayout'])].copy()
+    t['ts'] = pd.to_datetime(t.timestamp.str[:19])
+    out = {}
+    for _, r in t.iterrows():
+        kind, season = tx_classify(r)
+        if kind != 'season':
+            continue
+        name, rd = prize_name(r['description'])
+        out.setdefault((int(season), name), {}).setdefault(rd, []).append(float(r['amount']))
+    return out
+
+
+def cond_chance(ps, lo, hi):
+    """Each team's chance to have advanced given that between lo and hi of them did (independent chances ps)."""
+    ps = [min(max(float(p), 1e-6), 1 - 1e-6) for p in ps]
+
+    def dist(qs):                      # Poisson-binomial: P(N = j)
+        d = np.zeros(len(qs) + 1)
+        d[0] = 1.0
+        for q in qs:
+            d[1:] = d[1:] * (1 - q) + d[:-1] * q
+            d[0] *= 1 - q
+        return d
+    tot = dist(ps)[lo:hi + 1].sum()
+    out = []
+    for i, p in enumerate(ps):
+        rest = dist(ps[:i] + ps[i + 1:])
+        out.append(float(p * rest[max(lo - 1, 0):hi].sum() / tot) if tot > 0 else None)
+    return out
+
+
+def paid_results(teams, P):
+    """What the payments say, per season and tournament (regular season). For a season with no tracker (2024) each
+    team gets paid = its chance to reach weeks 15, 16 and 17 given the counts. Returns the per-season summary, the
+    per-tournament counts and, for the Hall of fame, each final found with the teams that could have been in it."""
+    seasons, tours, finals = {}, {}, []
+    names = {(t['season'], t['tournament']) for t in teams if not t['playoff']} | set(P)
+    for season, name in sorted(names):
+        T = [t for t in teams if t['season'] == season and not t['playoff'] and t['tournament'] == name]
+        R = P.get((season, name), {})
+        if not any(rd in R for rd, _ in TX_ROUNDS + (('Final', 18),)):
+            continue                    # paid nothing (or another format): no count
+        fee = T[0]['fee'] if T else None
+        first = min(i for i, (rd, _) in enumerate(TX_ROUNDS + (('Final', 18),)) if rd in R)
+        n = {}
+        for i, (rd, wk) in enumerate(TX_ROUNDS):
+            if i < first:
+                n[wk] = None            # before the first round it paid in: a $0 round, or nobody got out
+            elif rd == 'SF' and fee:
+                n[wk] = sum(a > SEAT_X * fee for a in R.get('SF', []))
+            else:
+                n[wk] = len(R.get(rd, []))
+        fin = R.get('Final', [])
+        rec = {'w15': n[15], 'w16': n[16], 'w17': n[17], 'sf': R.get('SF', []), 'final': fin, 'teams': len(T)}
+        tours[(season, name)] = rec
+        S = seasons.setdefault(season, {'w15': 0, 'w15_min': 0, 'w16': 0, 'w17': 0, 'final_won': 0.0, 'counted': 0,
+                                        'counted_exp': 0.0, 'not_exported': []})
+        if not T:
+            S['not_exported'].append({'tournament': name, 'reached': max([w for w, v in n.items() if v] or [15])})
+        if n[15] is not None:
+            S['w15'] += n[15]
+            S['counted'] += len(T)
+            S['counted_exp'] += sum(t['p'] for t in T)
+        elif n[16]:
+            S['w15_min'] += n[16]        # paid nothing for weeks 1-14 there, but n went on from week 15
+        S['w16'] += n[16] or 0
+        S['w17'] += n[17] or 0
+        S['final_won'] += sum(fin)
+        # each team's chance given the counts (a season with no tracker only)
+        free = [t for t in T if 'known' not in t]
+        if not free or len(free) < len(T):
+            continue
+        ps = [t['p'] for t in free]
+        if n[15] is not None:
+            q = cond_chance(ps, min(n[15], len(free)), min(n[15], len(free)))
+        elif n[16]:
+            q = cond_chance(ps, n[16], len(free))
+        else:
+            continue
+        sq = sum(q)
+        for t, qi in zip(free, q):
+            p16 = qi * n[16] / sq if n[16] is not None and sq else None
+            p17 = p16 * n[17] / n[16] if p16 is not None and n[17] is not None and n[16] else (0.0 if n[17] == 0 else None)
+            t['paid'] = {'p15': round(qi, 4), 'p16': None if p16 is None else round(min(p16, 1.0), 4),
+                         'p17': None if p17 is None else round(min(p17, 1.0), 4)}
+        if n[17]:
+            cand = sorted([t for t in free if (t['paid']['p17'] or 0) >= 0.05], key=lambda t: -t['paid']['p17'])
+            finals.append({'season': season, 'tournament': name, 'fee': fee, 'seats': n[17], 'final_won': round(sum(fin), 2),
+                           'sf': R.get('SF', []), 'qual': R.get('Qual', []), 'qf': R.get('QF', []), 'teams': len(T),
+                           'paid_w15': n[15], 'paid_w16': n[16], 'candidates': [t['code'] for t in cand]})
+    for season, S in seasons.items():
+        S['uncounted'] = sum(t['season'] == season and not t['playoff'] for t in teams) - S['counted']
+        S['counted_exp'] = round(S['counted_exp'], 2)
+        S['final_won'] = round(S['final_won'], 2)
+    return seasons, tours, finals
+
+
 # ------------------------------------------------------------------ why: your players and builds against the field's
 WHY_FIELD = {(2024, False): 'bbm5_rd1', (2025, False): 'bbm6_rd1', (2024, True): 'wtewc_rd1'}
 EARLY = 5                    # the same "early" as fetch_ud_public.py: the team's first 5 picks
@@ -464,6 +583,13 @@ def main():
                      'p': round(float(p_adv(xc, F, k)), 4), 'even': round(k / int(r.pod), 4),
                      'top': [{'name': g.name.iloc[i], 'pos': g.Position.iloc[i], 'pts': round(float(counted[i]), 1)} for i in top],
                      '_entry': r.entry}
+                late, SL, UL, _ = score(list(zip(g.key, g.Position)), tabs_late[VARIANT(r.tournament)])
+                # the whole roster with weeks 15-17, kept for a finalist (the Hall of fame)
+                t['_roster'] = [{'name': nm, 'pos': ps, 'season_pts': round(float(S[i].sum()), 1), 'r1_used': int(used[i].sum()),
+                                 **{f'w{w}': round(float(SL[i, j]), 2) for j, w in enumerate((15, 16, 17))},
+                                 **{f'c{w}': bool(UL[i, j]) for j, w in enumerate((15, 16, 17))}}
+                                for i, (nm, ps) in enumerate(zip(g.name, g.Position))]
+                t['_late'] = [round(float(v), 2) for v in late]
                 if r.entry in mine:
                     t['known'] = mine[r.entry]
                 elif r.draft in marks:
@@ -471,17 +597,12 @@ def main():
                     mark_check['found'] += 1
                     mark_check['same_players'] += mark_names[r.draft] == set(g.name.map(nkey))
                     reached = 17 if a17 else 16 if a16 else 15 if a15 else 14
-                    late, SL, UL, _ = score(list(zip(g.key, g.Position)), tabs_late[VARIANT(r.tournament)])
                     t['known'] = {'adv': int(reached > 14), 'reached': reached, 'src': 'tracker',
-                                  'later': [round(float(v), 2) for v in late[:reached - 14]]}
+                                  'later': t['_late'][:reached - 14]}
                     if r.draft in mark_fixed:
                         t['known']['fixed'] = True     # the owner corrected the sheet's mark
                     if reached == 17:       # a finalist: the whole roster, for the Hall of fame
-                        t['roster'] = [{'name': nm, 'pos': ps, 'season_pts': round(float(S[i].sum()), 1),
-                                        'r1_used': int(used[i].sum()),
-                                        **{f'w{w}': round(float(SL[i, j]), 2) for j, w in enumerate((15, 16, 17))},
-                                        **{f'c{w}': bool(UL[i, j]) for j, w in enumerate((15, 16, 17))}}
-                                       for i, (nm, ps) in enumerate(zip(g.name, g.Position))]
+                        t['roster'] = t['_roster']
                 teams.append(t)
         if len(po) and season in PLAYOFF_FIELD:
             F = load_field(PLAYOFF_FIELD[season])
@@ -534,6 +655,35 @@ def main():
             mark_check['fixed'].append(t['code'])
         t.pop('_entry')
 
+    # what Underdog's payments say (2024: each team's chance given its tournament's count; finals for the Hall of fame)
+    P = payments()
+    paid_s, paid_t, paid_finals = paid_results(teams, P) if P else ({}, {}, [])
+    by_code = {t['code']: t for t in teams}
+    for f in paid_finals:
+        for c in f['candidates']:
+            by_code[c]['later'] = by_code[c]['_late']
+            by_code[c]['roster'] = by_code[c]['_roster']
+        who = ', '.join('%s %.0f%%' % (c, 100 * by_code[c]['paid']['p17']) for c in f['candidates'])
+        print(f"  {f['season']} {f['tournament']}: {f['seats']} final seat(s) by the payments (week 16 paid {f['sf']}, "
+              f"final paid {f['final_won']}); could be {who}")
+    paid_check = []          # a season with a tracker: its counts against the payments, tournament by tournament
+    for (season, name), rec in sorted(paid_t.items()):
+        T = [t for t in teams if t['season'] == season and not t['playoff'] and t['tournament'] == name]
+        if not T or not all(t.get('known', {}).get('src') == 'tracker' for t in T):
+            continue
+        for w in (15, 16, 17):
+            paid_n = rec[f'w{w}']
+            mk = sum(t['known'].get('reached', 0) >= w for t in T)
+            if paid_n is not None and paid_n != mk:
+                paid_check.append({'season': season, 'tournament': name, 'week': w, 'tracker': mk, 'paid': paid_n,
+                                   'teams': [t['code'] for t in T if t['known'].get('reached', 0) >= w]})
+    for x in paid_check:
+        print(f"  payments vs tracker: {x['season']} {x['tournament']} reached week {x['week']}: tracker {x['tracker']} "
+              f"({', '.join(x['teams'])}), paid {x['paid']}")
+    for t in teams:
+        t.pop('_late', None)
+        t.pop('_roster', None)
+
     seasons = []
     for season in SEASONS:
         T = [t for t in teams if t['season'] == season and not t['playoff']]
@@ -550,7 +700,7 @@ def main():
                         'known_exp': round(sum(t['p'] for t in kn), 2), 'known_even': round(sum(t['even'] for t in kn), 2),
                         'known_w16': sum(t['known'].get('reached', 0) >= 16 for t in kn),
                         'known_w17': sum(t['known'].get('reached', 0) >= 17 for t in kn),
-                        'calib': calib(kn),
+                        'calib': calib(kn), 'paid': paid_s.get(season),
                         'p_dist': np.histogram([t['p'] for t in T], bins=10, range=(0, 1))[0].tolist()})
     s26 = season_2026()
     if s26:
@@ -563,9 +713,11 @@ def main():
                       'expected': round(float(g.p.sum()), 2), 'even': round(float(g.even.sum()), 2),
                       'best_p': round(float(g.p.max()), 4), 'best': g.loc[g.p.idxmax(), 'code'],
                       'known': int(g.known.notna().sum()) if 'known' in g else 0,
-                      'adv': int(sum(k['adv'] for k in g.known if isinstance(k, dict))) if 'known' in g else 0})
+                      'adv': int(sum(k['adv'] for k in g.known if isinstance(k, dict))) if 'known' in g else 0,
+                      **({'paid': {k: v for k, v in paid_t[(season, name)].items() if k in ('w15', 'w16', 'w17', 'final')}}
+                         if not playoff and (season, name) in paid_t else {})})
     out = {'built': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'seasons': seasons, 'fields': fields,
-           'checks': checks, 'tours': tours, 'teams': teams, 'why': why}
+           'checks': checks, 'tours': tours, 'teams': teams, 'why': why, 'paid_finals': paid_finals, 'paid_check': paid_check}
     txt = json.dumps(out, separators=(',', ':'), default=lambda o: o.item() if hasattr(o, 'item') else str(o))
     assert not UUID.search(txt), 'an id would be published'
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

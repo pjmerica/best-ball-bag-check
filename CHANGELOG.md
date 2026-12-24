@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23 (later): results from your Underdog payments
+
+- Each Underdog prize names its tournament and round, and Underdog pays every team that gets out of a round (its prizes are cumulative: each round pays the next round's minimum cash). So the transactions count how many of your teams got out of each round, tournament by tournament. `ud_seasons.py` now reads them.
+- **2024 finals on the Hall of fame:** The Poodle paid $66 in week 16 (a final seat; the other $6 was a bonus for a week-16 loser) and The Dachshund $76. Neither final paid more: both finished in the minimum cash they already had ($80 and $100 in all). The file names the tournament, not the team, so each card lists every team that could be the one: U24-025 or U24-006 (even), U24-115 (77%) or U24-117.
+- **2024 on the Seasons tab:** 17+ teams reached week 15 (16 paid where expected 9.9, plus a Dachshund team), 4 week 16, 2 the final; 44 teams were in tournaments that paid nothing all season, so they stay estimates. Each 2024 team's result is now its chance given its tournament's count ("payments"), and the tournament table shows the counts.
+- **2025 checked:** the counts equal your tracker in every tournament but The Puppy, where Underdog paid one team for weeks 1-14 and the tracker has two (U25-070, U25-071). The Schnauzer 2's $3 in week 16 is a loser's bonus, so the tracker's 2 finalists stand. Two paid 2025 teams are not in your exports (Rookies and Sophomores; The First Quarter, which reached week 16).
+- The 2025 Underdog finalists' cards add what they were paid on the way: the Little Board team $80 in all, Flock Community Contest 9 $2,500.
+
 ## 2026-12-23 (late): your player news overrides the books
 
 - `data/external/player_status.csv` (private): a player you say is out scores 0 in every simulation, a questionable one plays in half, even while the sportsbook props still list him. The Week 16 tab lists them. First use: Davante Adams out for week 16 (the props from 20:27 UTC still had him at 10.2 DraftKings points). P053-01's chance to win its Training Camp group falls from 4.4% to 2.8%; several Underdog teams gain (their opponents had him), 4.4 to 4.5 expected to reach week 17.

@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import POS_CODE, PROC, RAW, ROOT, SKILL, best_ball, load_weekly_2026, norm_name, ud_variant  # noqa: E402
+from common import POS_CODE, PROC, RAW, ROOT, best_ball, load_weekly_2026, norm_name, ud_variant  # noqa: E402
 
 N_WEEKS = 15
 
@@ -49,7 +49,6 @@ def main():
     # Underdog's PPR and TE-premium tournaments: same lineups, more per catch (common.ud_variant)
     PTS = {c: w.pivot_table(index='key', columns='week', values=c, aggfunc='sum').reindex(columns=range(1, N_WEEKS + 1)).fillna(0)
            for c in ('ud', 'ud_ppr', 'ud_tep')}
-    pos_nfl = w[w.position.isin(SKILL)].groupby('key').position.agg(lambda s: s.mode().iat[0])
 
     # ------------------------------------------------ UD pods (full boards)
     drafts = {}
@@ -151,7 +150,6 @@ def main():
 
     # stand-in opponents: DK field teams re-scored with UD rules
     ros = pd.read_parquet(os.path.join(PROC, 'dk_layout.parquet'))
-    dkt = pd.read_parquet(os.path.join(PROC, 'dk_teams.parquet'))
     field = ros[(~ros.is_me) & (ros.slot_order >= 0) & ros.pos.isin(list(POS_CODE))].copy()
     ref = {}
     for n_picks in sorted(ut.n_picks.unique()):

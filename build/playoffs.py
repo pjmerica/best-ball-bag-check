@@ -306,7 +306,6 @@ def player_rows(R):
 UD_PUBLIC = os.path.join(ROOT, 'data', 'external', 'ud_public')
 UD_KEYS = {'wtewc24': 'W', 'mitten24': 'M', 'bigmitten24': 'B', 'biggermitten24': 'X', 'gauntlet24': 'G',
            'mitten25': 'M', 'gauntlet25': 'G'}
-UD_POS = {'QB', 'RB', 'WR', 'TE'}
 
 
 def ud_post_stats(season):

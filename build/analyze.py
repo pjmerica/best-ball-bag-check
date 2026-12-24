@@ -12,31 +12,15 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import DOCS, POS_CODE, PROC, ROOT, best_ball, bye_weeks, load_weekly_2026  # noqa: E402
+from common import DOCS, POS_CODE, PROC, ROOT, best_ball, bye_weeks, json_safe, load_weekly_2026  # noqa: E402
 
 N_WEEKS = 15
-MNF_TEAMS_PENDING = None  # filled from the schedule: teams whose week-15 game has no score yet
 
 
 def r(x, n=1):
     if x is None or (isinstance(x, float) and not np.isfinite(x)):
         return None
     return round(float(x), n)
-
-
-def clean(o):
-    """Recursively turn NaN / inf / numpy scalars into JSON-safe values."""
-    if isinstance(o, dict):
-        return {k: clean(v) for k, v in o.items()}
-    if isinstance(o, (list, tuple)):
-        return [clean(v) for v in o]
-    if isinstance(o, (np.integer,)):
-        return int(o)
-    if isinstance(o, (float, np.floating)):
-        return float(o) if np.isfinite(o) else None
-    if isinstance(o, np.bool_):
-        return bool(o)
-    return o
 
 
 def contest_family(c):
@@ -118,7 +102,6 @@ def main():
         Sj[:, j, :] = E[:, j, :]
         tot_cf[:, j] = best_ball(np.moveaxis(Sj, 2, 1), P[:, None, :], 'dk').sum(axis=1)
     tot = teams.total.values
-    pod_of = teams.pod_id.values
     thr = np.zeros(T)  # second-best total among the OTHER 11 teams of the pod
     for pid, idx in teams.groupby('pod_id').indices.items():
         tt = tot[idx]
@@ -188,7 +171,6 @@ def main():
     # ------------------------------------------------ weekly series
     me_mask = teams.is_me.values
     fld_mask = (~teams.is_me & ~teams.no_draft).values
-    cum = team_w[:, :14].cumsum(1)
     weekly = []
     for k in range(N_WEEKS):
         row = dict(week=k + 1, my_avg=r(team_w[me_mask, k].mean()), field_avg=r(team_w[fld_mask, k].mean()),
@@ -281,7 +263,6 @@ def main():
     pend_n = sub[sub.team_now.isin(pending)].groupby('t').size()
     teams['w15_pending_players'] = teams.index.map(pend_n).fillna(0).astype(int)
     advt = teams[teams.advanced]
-    ref_cur = np.sort(advt.w15.values)
     ref_proj = np.sort(advt.w15_proj.values)
     def pwin(x, ref):
         F = (np.searchsorted(ref, x, side='left')) / (len(ref) - 1)
@@ -438,7 +419,7 @@ def main():
                               + ([[r(v) for v in x.weeks], int(x.used_mask)] if t.is_me else []) for x in pk.itertuples()]))
         ud_boards[p.pod_id] = tl
     with open(os.path.join(DOCS, 'data', 'ud_pods.json'), 'w', encoding='utf-8') as f:
-        json.dump(clean(dict(names=list(names), pods=ud_boards)), f, separators=(',', ':'), allow_nan=False)
+        json.dump(json_safe(dict(names=list(names), pods=ud_boards)), f, separators=(',', ':'), allow_nan=False)
     # every player on your Underdog teams vs the opponents in the same pods (round 1, real pods)
     opp_t = ud_pt[~ud_pt.is_me & ud_pt.advanced.notna()]
     opp_pp = ud_pp[ud_pp.team_id.isin(opp_t.team_id)].merge(opp_t[['team_id', 'advanced']], on='team_id')
@@ -579,7 +560,7 @@ def main():
     os.makedirs(os.path.join(DOCS, 'data'), exist_ok=True)
     out = os.path.join(DOCS, 'data', 'site.json')
     with open(out, 'w', encoding='utf-8') as f:
-        json.dump(clean(site), f, separators=(',', ':'), allow_nan=False, default=lambda o: None)
+        json.dump(json_safe(site), f, separators=(',', ':'), allow_nan=False, default=lambda o: None)
     print('wrote', out, round(os.path.getsize(out) / 1e6, 2), 'MB')
     print(json.dumps(head, indent=1))
     teams.to_parquet(os.path.join(PROC, 'dk_teams_full.parquet'), index=False)

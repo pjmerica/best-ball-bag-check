@@ -9,7 +9,6 @@ in DK and UD formats. Writes data/processed/hist_comps.parquet.
 import os
 import sys
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))

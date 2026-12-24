@@ -3,7 +3,8 @@ original contest / entry fee / draft seat / pick numbers to the user's teams.
 
 Reads data/processed/dk_rosters.parquet + dk_pods.parquet, the dated DK ADP
 snapshots in data/raw/dk_adp/, and the DK roster export(s) in data/raw/.
-Writes data/processed/dk_rosters_enriched.parquet and dk_pods_enriched.parquet.
+Writes data/processed/dk_rosters_enriched.parquet and dk_pods_enriched_base.parquet (dk_history.py adds the entry
+history's labels and fees and writes dk_pods_enriched.parquet, which the later steps read).
 """
 import glob
 import os
@@ -135,7 +136,7 @@ def main():
     print('fees known for', pods.entry_fee.notna().sum(), 'pods; total $', pods.entry_fee.sum())
 
     ros.drop(columns=['snap_i']).to_parquet(os.path.join(PROC, 'dk_rosters_enriched.parquet'), index=False)
-    pods.drop(columns=['snap_i']).to_parquet(os.path.join(PROC, 'dk_pods_enriched.parquet'), index=False)
+    pods.drop(columns=['snap_i']).to_parquet(os.path.join(PROC, 'dk_pods_enriched_base.parquet'), index=False)
     print('ADP from snapshot', (ros.adp_source == 'snapshot').mean().round(3),
           '| undrafted-capped', (ros.adp >= UNDRAFTED_ADP).mean().round(3))
     print('positions', ros.pos.value_counts(dropna=False).to_dict())

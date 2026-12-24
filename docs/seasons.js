@@ -710,9 +710,17 @@ function drawFame(J) {
     ['Final seats', usd0(F.reduce((a, f) => a + (f.seat || 0), 0)), 'what the tickets into those finals were worth'],
   ]));
   if (!F.length) box.append(el('p', { cls: 'cap', text: 'No DraftKings team has reached a week 17 final yet.' }));
-  for (const f of F) fameCard(f, box);
-  for (const t of UF) udFameCard(t, box, udFinalPrize(J.udm, t), udPaidTotal(J.udm, t.season, t.tournament));
-  for (const f of PF) udPaidFameCard(f, J.ud, box);
+  // every final, most won first: DraftKings the final's prize (the rounds before pay tickets), Underdog all it was paid in the tournament
+  const cards = F.map((f) => ({ won: f.prize || 0, fin: f.prize || 0, season: f.season, draw: () => fameCard(f, box) }))
+    .concat(UF.map((t) => {
+      const p = udFinalPrize(J.udm, t), tot = udPaidTotal(J.udm, t.season, t.tournament);
+      return { won: isNum(tot) ? tot : p || 0, fin: p || 0, season: t.season, draw: () => udFameCard(t, box, p, tot) };
+    }))
+    .concat(PF.map((f) => ({ won: udPaidFinalTotal(f), fin: f.final_won, season: f.season, draw: () => udPaidFameCard(f, J.ud, box) })));
+  cards.sort((a, b) => b.won - a.won || b.fin - a.fin || b.season - a.season);
+  if (cards.length > 1) box.append(el('p', { cls: 'cap', text: 'Most won first. DraftKings: the final\'s prize (the rounds before it pay in tickets). ' +
+    'Underdog: everything the team was paid in the tournament (its prizes come round by round).' }));
+  for (const c of cards) c.draw();
   if (J.alive && J.alive.length) box.append(aliveCard(J));
 }
 
@@ -754,13 +762,15 @@ function udFameCard(t, parent, prize, total) {
   });
 }
 
+// all a 2024 finalist was paid: one share of each round's prize (every team out of a round gets the same), the seat in week 16, the final
+const udPaidFinalTotal = (f) => (f.qual[0] || 0) + (f.qf[0] || 0) + Math.max(...f.sf) + f.final_won;
 // a final found from the payments (2024): every team that could be the one, with its chance
 function udPaidFameCard(f, U, parent) {
   const c = el('div', { cls: 'card fame' });
   parent.append(c);
   const T = f.candidates.map((code) => U.teams.find((t) => t.code === code)).filter(Boolean);
   const seat = Math.max(...f.sf);
-  const total = (f.qual[0] || 0) + (f.qf[0] || 0) + seat + f.final_won;
+  const total = udPaidFinalTotal(f);
   const amt = (a) => (a.length ? a.map((x) => usd0(x)).join(' and ') : 'nothing');
   c.append(el('h3', { text: `${f.season} · Underdog · ${f.tournament} · ${T.length > 1 ? T.map((t) => t.code).join(' or ') : T.map((t) => t.code).join('')}` }),
     el('div', { cls: 'fame-result' }, [el('span', { cls: 'fame-place', text: 'Reached the week 17 final' }),

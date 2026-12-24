@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 (later still): Hall of fame by money won
+
+- The Hall of fame lists every final by what the team won, most first: DraftKings the final's prize (its earlier rounds pay in tickets), Underdog everything the team was paid in the tournament. Ties go to the bigger final prize, then the newer season.
+
 ## 2026-12-23 (later): results from your Underdog payments
 
 - Each Underdog prize names its tournament and round, and Underdog pays every team that gets out of a round (its prizes are cumulative: each round pays the next round's minimum cash). So the transactions count how many of your teams got out of each round, tournament by tournament. `ud_seasons.py` now reads them.

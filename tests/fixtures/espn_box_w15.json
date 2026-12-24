@@ -1,0 +1,3101 @@
+{
+"note": "ESPN public box scores of two 2026 week-15 games (trimmed), and each player's DraftKings / Underdog points from nflverse's weekly stats as the project scores them (common.dk_points / ud_points)",
+"games": {
+"SF at LAC": {
+"summary": {
+"boxscore": {
+"players": [
+{
+"team": {
+"abbreviation": "SF"
+},
+"statistics": [
+{
+"name": "passing",
+"keys": [
+"completions/passingAttempts",
+"passingYards",
+"yardsPerPassAttempt",
+"passingTouchdowns",
+"interceptions",
+"sacks-sackYardsLost",
+"adjQBR",
+"QBRating"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Brock Purdy"
+},
+"stats": [
+"24/33",
+"327",
+"9.9",
+"3",
+"1",
+"2-14",
+"84.7",
+"121.7"
+]
+}
+]
+},
+{
+"name": "rushing",
+"keys": [
+"rushingAttempts",
+"rushingYards",
+"yardsPerRushAttempt",
+"rushingTouchdowns",
+"longRushing"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Christian McCaffrey"
+},
+"stats": [
+"15",
+"39",
+"2.6",
+"0",
+"13"
+]
+},
+{
+"athlete": {
+"displayName": "Kaelon Black"
+},
+"stats": [
+"9",
+"31",
+"3.4",
+"1",
+"13"
+]
+},
+{
+"athlete": {
+"displayName": "Jordan James"
+},
+"stats": [
+"5",
+"20",
+"4.0",
+"0",
+"16"
+]
+},
+{
+"athlete": {
+"displayName": "Brock Purdy"
+},
+"stats": [
+"2",
+"15",
+"7.5",
+"0",
+"10"
+]
+},
+{
+"athlete": {
+"displayName": "Jordan Watkins"
+},
+"stats": [
+"1",
+"14",
+"14.0",
+"0",
+"14"
+]
+},
+{
+"athlete": {
+"displayName": "Deebo Samuel Sr."
+},
+"stats": [
+"1",
+"4",
+"4.0",
+"0",
+"4"
+]
+},
+{
+"athlete": {
+"displayName": "Mac Jones"
+},
+"stats": [
+"2",
+"-2",
+"-1.0",
+"0",
+"-1"
+]
+}
+]
+},
+{
+"name": "receiving",
+"keys": [
+"receptions",
+"receivingYards",
+"yardsPerReception",
+"receivingTouchdowns",
+"longReception",
+"receivingTargets"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Christian McCaffrey"
+},
+"stats": [
+"7",
+"113",
+"16.1",
+"1",
+"50",
+"7"
+]
+},
+{
+"athlete": {
+"displayName": "Mike Evans"
+},
+"stats": [
+"5",
+"106",
+"21.2",
+"0",
+"42",
+"7"
+]
+},
+{
+"athlete": {
+"displayName": "Deebo Samuel Sr."
+},
+"stats": [
+"4",
+"51",
+"12.8",
+"0",
+"29",
+"5"
+]
+},
+{
+"athlete": {
+"displayName": "George Kittle"
+},
+"stats": [
+"4",
+"38",
+"9.5",
+"1",
+"18",
+"6"
+]
+},
+{
+"athlete": {
+"displayName": "Keenan Allen"
+},
+"stats": [
+"2",
+"13",
+"6.5",
+"0",
+"8",
+"3"
+]
+},
+{
+"athlete": {
+"displayName": "Kyle Juszczyk"
+},
+"stats": [
+"2",
+"6",
+"3.0",
+"1",
+"6",
+"2"
+]
+},
+{
+"athlete": {
+"displayName": "Demarcus Robinson"
+},
+"stats": [
+"0",
+"0",
+"0.0",
+"0",
+"0",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Jordan Watkins"
+},
+"stats": [
+"0",
+"0",
+"0.0",
+"0",
+"0",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Kaelon Black"
+},
+"stats": [
+"0",
+"0",
+"0.0",
+"0",
+"0",
+"1"
+]
+}
+]
+},
+{
+"name": "fumbles",
+"keys": [
+"fumbles",
+"fumblesLost",
+"fumblesRecovered"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Brock Purdy"
+},
+"stats": [
+"1",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Nick Bosa"
+},
+"stats": [
+"0",
+"0",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Ji'Ayir Brown"
+},
+"stats": [
+"0",
+"0",
+"1"
+]
+}
+]
+},
+{
+"name": "defensive",
+"keys": [
+"totalTackles",
+"soloTackles",
+"sacks",
+"tacklesForLoss",
+"passesDefended",
+"QBHits",
+"defensiveTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Marques Sigle"
+},
+"stats": [
+"8",
+"6",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Renardo Green"
+},
+"stats": [
+"6",
+"6",
+"0",
+"0",
+"2",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Dre Greenlaw"
+},
+"stats": [
+"6",
+"4",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Ji'Ayir Brown"
+},
+"stats": [
+"5",
+"4",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jaden Dugger"
+},
+"stats": [
+"5",
+"3",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Nate Hobbs"
+},
+"stats": [
+"5",
+"2",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Upton Stout"
+},
+"stats": [
+"4",
+"3",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Nick Bosa"
+},
+"stats": [
+"3",
+"3",
+"1",
+"1",
+"0",
+"2",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Fred Warner"
+},
+"stats": [
+"3",
+"3",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Ashtyn Davis"
+},
+"stats": [
+"3",
+"2",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jalen Stroman"
+},
+"stats": [
+"3",
+"2",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "DeForest Buckner"
+},
+"stats": [
+"2",
+"1",
+"1.5",
+"1",
+"0",
+"2",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Osa Odighizuwa"
+},
+"stats": [
+"2",
+"1",
+"1.5",
+"1",
+"0",
+"3",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Siran Neal"
+},
+"stats": [
+"2",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Mykel Williams"
+},
+"stats": [
+"2",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Sebastian Valdez"
+},
+"stats": [
+"2",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jake Brendel"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Garret Wallow"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Keion White"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Romello Height"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "McKinnley Jackson"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "James Thompson Jr."
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+}
+]
+},
+{
+"name": "interceptions",
+"keys": [
+"interceptions",
+"interceptionYards",
+"interceptionTouchdowns"
+],
+"athletes": []
+},
+{
+"name": "kickReturns",
+"keys": [
+"kickReturns",
+"kickReturnYards",
+"yardsPerKickReturn",
+"longKickReturn",
+"kickReturnTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Jordan James"
+},
+"stats": [
+"2",
+"54",
+"27.0",
+"27",
+"0"
+]
+}
+]
+},
+{
+"name": "puntReturns",
+"keys": [
+"puntReturns",
+"puntReturnYards",
+"yardsPerPuntReturn",
+"longPuntReturn",
+"puntReturnTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Jordan Watkins"
+},
+"stats": [
+"1",
+"-6",
+"-6.0",
+"-6",
+"0"
+]
+}
+]
+},
+{
+"name": "kicking",
+"keys": [
+"fieldGoalsMade/fieldGoalAttempts",
+"fieldGoalPct",
+"longFieldGoalMade",
+"extraPointsMade/extraPointAttempts",
+"totalKickingPoints"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Eddy Pineiro"
+},
+"stats": [
+"1/3",
+"33.3",
+"25",
+"4/4",
+"7"
+]
+}
+]
+},
+{
+"name": "punting",
+"keys": [
+"punts",
+"puntYards",
+"grossAvgPuntYards",
+"touchbacks",
+"puntsInside20",
+"longPunt"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Corliss Waitman"
+},
+"stats": [
+"3",
+"160",
+"53.3",
+"0",
+"2",
+"58"
+]
+}
+]
+}
+]
+},
+{
+"team": {
+"abbreviation": "LAC"
+},
+"statistics": [
+{
+"name": "passing",
+"keys": [
+"completions/passingAttempts",
+"passingYards",
+"yardsPerPassAttempt",
+"passingTouchdowns",
+"interceptions",
+"sacks-sackYardsLost",
+"adjQBR",
+"QBRating"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Justin Herbert"
+},
+"stats": [
+"29/45",
+"291",
+"6.5",
+"2",
+"0",
+"4-30",
+"31.3",
+"97.5"
+]
+}
+]
+},
+{
+"name": "rushing",
+"keys": [
+"rushingAttempts",
+"rushingYards",
+"yardsPerRushAttempt",
+"rushingTouchdowns",
+"longRushing"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Omarion Hampton"
+},
+"stats": [
+"12",
+"44",
+"3.7",
+"0",
+"13"
+]
+},
+{
+"athlete": {
+"displayName": "Justin Herbert"
+},
+"stats": [
+"3",
+"8",
+"2.7",
+"0",
+"7"
+]
+},
+{
+"athlete": {
+"displayName": "Keaton Mitchell"
+},
+"stats": [
+"1",
+"6",
+"6.0",
+"0",
+"6"
+]
+}
+]
+},
+{
+"name": "receiving",
+"keys": [
+"receptions",
+"receivingYards",
+"yardsPerReception",
+"receivingTouchdowns",
+"longReception",
+"receivingTargets"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Quentin Johnston"
+},
+"stats": [
+"6",
+"62",
+"10.3",
+"0",
+"20",
+"9"
+]
+},
+{
+"athlete": {
+"displayName": "Charlie Kolar"
+},
+"stats": [
+"5",
+"52",
+"10.4",
+"1",
+"17",
+"6"
+]
+},
+{
+"athlete": {
+"displayName": "David Njoku"
+},
+"stats": [
+"4",
+"48",
+"12.0",
+"0",
+"19",
+"6"
+]
+},
+{
+"athlete": {
+"displayName": "Derius Davis"
+},
+"stats": [
+"4",
+"44",
+"11.0",
+"1",
+"19",
+"5"
+]
+},
+{
+"athlete": {
+"displayName": "Ladd McConkey"
+},
+"stats": [
+"3",
+"33",
+"11.0",
+"0",
+"20",
+"4"
+]
+},
+{
+"athlete": {
+"displayName": "Omarion Hampton"
+},
+"stats": [
+"4",
+"22",
+"5.5",
+"0",
+"11",
+"5"
+]
+},
+{
+"athlete": {
+"displayName": "KeAndre Lambert-Smith"
+},
+"stats": [
+"1",
+"20",
+"20.0",
+"0",
+"20",
+"2"
+]
+},
+{
+"athlete": {
+"displayName": "Oronde Gadsden"
+},
+"stats": [
+"1",
+"7",
+"7.0",
+"0",
+"7",
+"3"
+]
+},
+{
+"athlete": {
+"displayName": "Keaton Mitchell"
+},
+"stats": [
+"1",
+"3",
+"3.0",
+"0",
+"3",
+"2"
+]
+}
+]
+},
+{
+"name": "fumbles",
+"keys": [
+"fumbles",
+"fumblesLost",
+"fumblesRecovered"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Ladd McConkey"
+},
+"stats": [
+"1",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Omarion Hampton"
+},
+"stats": [
+"1",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jamaree Caldwell"
+},
+"stats": [
+"0",
+"0",
+"1"
+]
+}
+]
+},
+{
+"name": "defensive",
+"keys": [
+"totalTackles",
+"soloTackles",
+"sacks",
+"tacklesForLoss",
+"passesDefended",
+"QBHits",
+"defensiveTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Marlowe Wax"
+},
+"stats": [
+"12",
+"7",
+"0",
+"1",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Elijah Molden"
+},
+"stats": [
+"10",
+"6",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Del'Shawn Phillips"
+},
+"stats": [
+"8",
+"3",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Tony Jefferson"
+},
+"stats": [
+"6",
+"3",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Teair Tart"
+},
+"stats": [
+"6",
+"2",
+"0",
+"1",
+"0",
+"2",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Cam Hart"
+},
+"stats": [
+"4",
+"3",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Tuli Tuipulotu"
+},
+"stats": [
+"4",
+"3",
+"0",
+"0",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Tarheeb Still"
+},
+"stats": [
+"4",
+"3",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Derwin James Jr."
+},
+"stats": [
+"4",
+"2",
+"0",
+"1",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Khalil Mack"
+},
+"stats": [
+"3",
+"2",
+"1",
+"1",
+"1",
+"2",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Donte Jackson"
+},
+"stats": [
+"3",
+"2",
+"0",
+"0",
+"0",
+"0",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Dalvin Tomlinson"
+},
+"stats": [
+"2",
+"1",
+"1",
+"1",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Lander Barton"
+},
+"stats": [
+"2",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Akheem Mesidor"
+},
+"stats": [
+"2",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Justin Herbert"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "KeAndre Lambert-Smith"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Logan Taylor"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Avery Smith"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Caleb Murphy"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Genesis Smith"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jamaree Caldwell"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+}
+]
+},
+{
+"name": "interceptions",
+"keys": [
+"interceptions",
+"interceptionYards",
+"interceptionTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Cam Hart"
+},
+"stats": [
+"1",
+"7",
+"0"
+]
+}
+]
+},
+{
+"name": "kickReturns",
+"keys": [
+"kickReturns",
+"kickReturnYards",
+"yardsPerKickReturn",
+"longKickReturn",
+"kickReturnTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Derius Davis"
+},
+"stats": [
+"4",
+"91",
+"22.8",
+"27",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Keaton Mitchell"
+},
+"stats": [
+"2",
+"54",
+"27.0",
+"30",
+"0"
+]
+}
+]
+},
+{
+"name": "puntReturns",
+"keys": [
+"puntReturns",
+"puntReturnYards",
+"yardsPerPuntReturn",
+"longPuntReturn",
+"puntReturnTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Derius Davis"
+},
+"stats": [
+"1",
+"3",
+"3.0",
+"3",
+"0"
+]
+}
+]
+},
+{
+"name": "kicking",
+"keys": [
+"fieldGoalsMade/fieldGoalAttempts",
+"fieldGoalPct",
+"longFieldGoalMade",
+"extraPointsMade/extraPointAttempts",
+"totalKickingPoints"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Cameron Dicker"
+},
+"stats": [
+"0/1",
+"0.0",
+"0",
+"1/1",
+"1"
+]
+}
+]
+},
+{
+"name": "punting",
+"keys": [
+"punts",
+"puntYards",
+"grossAvgPuntYards",
+"touchbacks",
+"puntsInside20",
+"longPunt"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "JK Scott"
+},
+"stats": [
+"5",
+"252",
+"50.4",
+"0",
+"4",
+"54"
+]
+}
+]
+}
+]
+}
+]
+},
+"scoringPlays": [
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "Christian McCaffrey 50 Yd pass from Brock Purdy (Eddy Pineiro Kick)",
+"team": {
+"abbreviation": "SF"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "Charlie Kolar 1 Yd pass from Justin Herbert (Cameron Dicker Kick)",
+"team": {
+"abbreviation": "LAC"
+}
+},
+{
+"type": {
+"text": "Rushing Touchdown"
+},
+"text": "Kaelon Black 8 Yd Rush (Eddy Pineiro Kick)",
+"team": {
+"abbreviation": "SF"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "George Kittle 6 Yd pass from Brock Purdy (Eddy Pineiro Kick)",
+"team": {
+"abbreviation": "SF"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "Kyle Juszczyk 6 Yd pass from Brock Purdy (Eddy Pineiro Kick)",
+"team": {
+"abbreviation": "SF"
+}
+},
+{
+"type": {
+"text": "Field Goal Good"
+},
+"text": "Eddy Pineiro 25 Yd Field Goal",
+"team": {
+"abbreviation": "SF"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "Derius Davis 14 Yd pass from Justin Herbert (Justin Herbert Pass to David Njoku for Two-Point Conversion)",
+"team": {
+"abbreviation": "LAC"
+}
+},
+{
+"type": {
+"text": "Blocked Field Goal Touchdown"
+},
+"text": "Donte Jackson 54 Yd Return of Blocked Field Goal (Two-Point Pass Conversion Failed)",
+"team": {
+"abbreviation": "LAC"
+}
+}
+]
+},
+"nflverse": {
+"Kyle Juszczyk": [
+8.6,
+7.6
+],
+"Keenan Allen": [
+3.3,
+2.3
+],
+"Mike Evans": [
+18.6,
+13.1
+],
+"Christian McCaffrey": [
+31.2,
+24.7
+],
+"George Kittle": [
+13.8,
+11.8
+],
+"David Njoku": [
+10.8,
+8.8
+],
+"Donte Jackson": [
+6.0,
+6.0
+],
+"Deebo Samuel Sr.": [
+9.5,
+7.5
+],
+"Justin Herbert": [
+22.44,
+22.44
+],
+"Mac Jones": [
+-0.2,
+-0.2
+],
+"Brock Purdy": [
+27.58,
+23.58
+],
+"Charlie Kolar": [
+16.2,
+13.7
+],
+"Keaton Mitchell": [
+1.9,
+1.4
+],
+"Quentin Johnston": [
+12.2,
+9.2
+],
+"Derius Davis": [
+14.4,
+12.4
+],
+"Ladd McConkey": [
+5.3,
+2.8
+],
+"Jordan Watkins": [
+1.4,
+1.4
+],
+"Jordan James": [
+2.0,
+2.0
+],
+"KeAndre Lambert-Smith": [
+3.0,
+2.5
+],
+"Oronde Gadsden II": [
+1.7,
+1.2
+],
+"Omarion Hampton": [
+9.6,
+6.6
+],
+"Kaelon Black": [
+9.1,
+9.1
+]
+}
+},
+"CHI at BUF": {
+"summary": {
+"boxscore": {
+"players": [
+{
+"team": {
+"abbreviation": "CHI"
+},
+"statistics": [
+{
+"name": "passing",
+"keys": [
+"completions/passingAttempts",
+"passingYards",
+"yardsPerPassAttempt",
+"passingTouchdowns",
+"interceptions",
+"sacks-sackYardsLost",
+"adjQBR",
+"QBRating"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Caleb Williams"
+},
+"stats": [
+"26/36",
+"391",
+"10.9",
+"1",
+"0",
+"5-41",
+"79.1",
+"116.8"
+]
+}
+]
+},
+{
+"name": "rushing",
+"keys": [
+"rushingAttempts",
+"rushingYards",
+"yardsPerRushAttempt",
+"rushingTouchdowns",
+"longRushing"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Caleb Williams"
+},
+"stats": [
+"5",
+"48",
+"9.6",
+"1",
+"24"
+]
+},
+{
+"athlete": {
+"displayName": "Kyle Monangai"
+},
+"stats": [
+"9",
+"42",
+"4.7",
+"1",
+"18"
+]
+},
+{
+"athlete": {
+"displayName": "D'Andre Swift"
+},
+"stats": [
+"9",
+"25",
+"2.8",
+"1",
+"10"
+]
+}
+]
+},
+{
+"name": "receiving",
+"keys": [
+"receptions",
+"receivingYards",
+"yardsPerReception",
+"receivingTouchdowns",
+"longReception",
+"receivingTargets"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Rome Odunze"
+},
+"stats": [
+"5",
+"102",
+"20.4",
+"0",
+"27",
+"6"
+]
+},
+{
+"athlete": {
+"displayName": "Luther Burden III"
+},
+"stats": [
+"6",
+"92",
+"15.3",
+"1",
+"33",
+"8"
+]
+},
+{
+"athlete": {
+"displayName": "Kalif Raymond"
+},
+"stats": [
+"3",
+"46",
+"15.3",
+"0",
+"18",
+"6"
+]
+},
+{
+"athlete": {
+"displayName": "D'Andre Swift"
+},
+"stats": [
+"4",
+"40",
+"10.0",
+"0",
+"15",
+"4"
+]
+},
+{
+"athlete": {
+"displayName": "Jahdae Walker"
+},
+"stats": [
+"1",
+"39",
+"39.0",
+"0",
+"39",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Sam Roush"
+},
+"stats": [
+"3",
+"22",
+"7.3",
+"0",
+"12",
+"3"
+]
+},
+{
+"athlete": {
+"displayName": "Kyle Monangai"
+},
+"stats": [
+"1",
+"17",
+"17.0",
+"0",
+"17",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Hayden Large"
+},
+"stats": [
+"1",
+"16",
+"16.0",
+"0",
+"16",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Caleb Williams"
+},
+"stats": [
+"1",
+"11",
+"11.0",
+"0",
+"11",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Zavion Thomas"
+},
+"stats": [
+"1",
+"6",
+"6.0",
+"0",
+"6",
+"1"
+]
+}
+]
+},
+{
+"name": "fumbles",
+"keys": [
+"fumbles",
+"fumblesLost",
+"fumblesRecovered"
+],
+"athletes": []
+},
+{
+"name": "defensive",
+"keys": [
+"totalTackles",
+"soloTackles",
+"sacks",
+"tacklesForLoss",
+"passesDefended",
+"QBHits",
+"defensiveTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "D'Marco Jackson"
+},
+"stats": [
+"7",
+"3",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Marlen Sewell"
+},
+"stats": [
+"6",
+"4",
+"0",
+"1",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Skyler Thomas"
+},
+"stats": [
+"6",
+"3",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Dillon Thieneman"
+},
+"stats": [
+"5",
+"4",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "T.J. Edwards"
+},
+"stats": [
+"5",
+"3",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Grady Jarrett"
+},
+"stats": [
+"4",
+"2",
+"1",
+"1",
+"0",
+"2",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Malik Muhammad II"
+},
+"stats": [
+"3",
+"3",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Montez Sweat"
+},
+"stats": [
+"3",
+"2",
+"2",
+"2",
+"0",
+"2",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Elijah Hicks"
+},
+"stats": [
+"3",
+"2",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jeffery Simmons"
+},
+"stats": [
+"3",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "James Lynch"
+},
+"stats": [
+"3",
+"1",
+"0",
+"1",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Roschon Johnson"
+},
+"stats": [
+"3",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jaylon Johnson"
+},
+"stats": [
+"2",
+"2",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Isaac Yiadom"
+},
+"stats": [
+"2",
+"1",
+"0",
+"0",
+"2",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Daniel Hardy"
+},
+"stats": [
+"2",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Noah Sewell"
+},
+"stats": [
+"2",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Buddy Johnson"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jack Sanborn"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jayden Loving"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Neville Gallimore"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+}
+]
+},
+{
+"name": "interceptions",
+"keys": [
+"interceptions",
+"interceptionYards",
+"interceptionTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Dillon Thieneman"
+},
+"stats": [
+"1",
+"0",
+"0"
+]
+}
+]
+},
+{
+"name": "kickReturns",
+"keys": [
+"kickReturns",
+"kickReturnYards",
+"yardsPerKickReturn",
+"longKickReturn",
+"kickReturnTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Zavion Thomas"
+},
+"stats": [
+"7",
+"163",
+"23.3",
+"39",
+"0"
+]
+}
+]
+},
+{
+"name": "puntReturns",
+"keys": [
+"puntReturns",
+"puntReturnYards",
+"yardsPerPuntReturn",
+"longPuntReturn",
+"puntReturnTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Kalif Raymond"
+},
+"stats": [
+"1",
+"7",
+"7.0",
+"7",
+"0"
+]
+}
+]
+},
+{
+"name": "kicking",
+"keys": [
+"fieldGoalsMade/fieldGoalAttempts",
+"fieldGoalPct",
+"longFieldGoalMade",
+"extraPointsMade/extraPointAttempts",
+"totalKickingPoints"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Cairo Santos"
+},
+"stats": [
+"0/1",
+"0.0",
+"0",
+"4/4",
+"4"
+]
+}
+]
+},
+{
+"name": "punting",
+"keys": [
+"punts",
+"puntYards",
+"grossAvgPuntYards",
+"touchbacks",
+"puntsInside20",
+"longPunt"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Tory Taylor"
+},
+"stats": [
+"3",
+"156",
+"52.0",
+"1",
+"2",
+"63"
+]
+}
+]
+}
+]
+},
+{
+"team": {
+"abbreviation": "BUF"
+},
+"statistics": [
+{
+"name": "passing",
+"keys": [
+"completions/passingAttempts",
+"passingYards",
+"yardsPerPassAttempt",
+"passingTouchdowns",
+"interceptions",
+"sacks-sackYardsLost",
+"adjQBR",
+"QBRating"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Josh Allen"
+},
+"stats": [
+"17/28",
+"296",
+"10.6",
+"4",
+"1",
+"3-21",
+"88.9",
+"121.4"
+]
+}
+]
+},
+{
+"name": "rushing",
+"keys": [
+"rushingAttempts",
+"rushingYards",
+"yardsPerRushAttempt",
+"rushingTouchdowns",
+"longRushing"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "James Cook III"
+},
+"stats": [
+"20",
+"115",
+"5.8",
+"0",
+"48"
+]
+},
+{
+"athlete": {
+"displayName": "Josh Allen"
+},
+"stats": [
+"7",
+"47",
+"6.7",
+"0",
+"21"
+]
+},
+{
+"athlete": {
+"displayName": "Khalil Shakir"
+},
+"stats": [
+"1",
+"10",
+"10.0",
+"0",
+"10"
+]
+},
+{
+"athlete": {
+"displayName": "Ray Davis"
+},
+"stats": [
+"1",
+"-3",
+"-3.0",
+"0",
+"-3"
+]
+}
+]
+},
+{
+"name": "receiving",
+"keys": [
+"receptions",
+"receivingYards",
+"yardsPerReception",
+"receivingTouchdowns",
+"longReception",
+"receivingTargets"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Khalil Shakir"
+},
+"stats": [
+"5",
+"130",
+"26.0",
+"1",
+"50",
+"5"
+]
+},
+{
+"athlete": {
+"displayName": "DJ Moore"
+},
+"stats": [
+"6",
+"113",
+"18.8",
+"2",
+"42",
+"8"
+]
+},
+{
+"athlete": {
+"displayName": "Ty Johnson"
+},
+"stats": [
+"2",
+"24",
+"12.0",
+"0",
+"15",
+"2"
+]
+},
+{
+"athlete": {
+"displayName": "Keon Coleman"
+},
+"stats": [
+"3",
+"23",
+"7.7",
+"1",
+"10",
+"6"
+]
+},
+{
+"athlete": {
+"displayName": "Dalton Kincaid"
+},
+"stats": [
+"1",
+"6",
+"6.0",
+"0",
+"6",
+"4"
+]
+},
+{
+"athlete": {
+"displayName": "Dawson Knox"
+},
+"stats": [
+"0",
+"0",
+"0.0",
+"0",
+"0",
+"1"
+]
+},
+{
+"athlete": {
+"displayName": "Jackson Hawes"
+},
+"stats": [
+"0",
+"0",
+"0.0",
+"0",
+"0",
+"1"
+]
+}
+]
+},
+{
+"name": "fumbles",
+"keys": [
+"fumbles",
+"fumblesLost",
+"fumblesRecovered"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Reid Ferguson"
+},
+"stats": [
+"1",
+"0",
+"0"
+]
+}
+]
+},
+{
+"name": "defensive",
+"keys": [
+"totalTackles",
+"soloTackles",
+"sacks",
+"tacklesForLoss",
+"passesDefended",
+"QBHits",
+"defensiveTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Terrel Bernard"
+},
+"stats": [
+"10",
+"6",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Cole Bishop"
+},
+"stats": [
+"8",
+"7",
+"0",
+"1",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Te'Cory Couch"
+},
+"stats": [
+"8",
+"6",
+"1",
+"1",
+"1",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Dorian Williams"
+},
+"stats": [
+"7",
+"3",
+"0",
+"0",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Davison Igbinosun"
+},
+"stats": [
+"5",
+"5",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Damar Hamlin"
+},
+"stats": [
+"4",
+"3",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Deone Walker"
+},
+"stats": [
+"4",
+"2",
+"0.5",
+"0",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Javon Solomon"
+},
+"stats": [
+"3",
+"1",
+"1",
+"1",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Ed Oliver"
+},
+"stats": [
+"2",
+"2",
+"1",
+"1",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Mike Danna"
+},
+"stats": [
+"2",
+"1",
+"1",
+"1",
+"0",
+"1",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Joe Andreessen"
+},
+"stats": [
+"2",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Christian Benford"
+},
+"stats": [
+"2",
+"1",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Jordan Hancock"
+},
+"stats": [
+"2",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "DJ Moore"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Tyrell Shavers"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "DeWayne Carter"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Ray Davis"
+},
+"stats": [
+"1",
+"1",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Greg Gaines"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Michael Hoecht"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Amani Hooker"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"1",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Sam Franklin Jr."
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Landon Jackson"
+},
+"stats": [
+"1",
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "TJ Parker"
+},
+"stats": [
+"1",
+"0",
+"0.5",
+"0",
+"0",
+"3",
+"0"
+]
+}
+]
+},
+{
+"name": "interceptions",
+"keys": [
+"interceptions",
+"interceptionYards",
+"interceptionTouchdowns"
+],
+"athletes": []
+},
+{
+"name": "kickReturns",
+"keys": [
+"kickReturns",
+"kickReturnYards",
+"yardsPerKickReturn",
+"longKickReturn",
+"kickReturnTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Greg Dortch"
+},
+"stats": [
+"2",
+"53",
+"26.5",
+"32",
+"0"
+]
+},
+{
+"athlete": {
+"displayName": "Ray Davis"
+},
+"stats": [
+"1",
+"29",
+"29.0",
+"29",
+"0"
+]
+}
+]
+},
+{
+"name": "puntReturns",
+"keys": [
+"puntReturns",
+"puntReturnYards",
+"yardsPerPuntReturn",
+"longPuntReturn",
+"puntReturnTouchdowns"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Greg Dortch"
+},
+"stats": [
+"2",
+"15",
+"7.5",
+"10",
+"0"
+]
+}
+]
+},
+{
+"name": "kicking",
+"keys": [
+"fieldGoalsMade/fieldGoalAttempts",
+"fieldGoalPct",
+"longFieldGoalMade",
+"extraPointsMade/extraPointAttempts",
+"totalKickingPoints"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Tyler Bass"
+},
+"stats": [
+"2/2",
+"100.0",
+"45",
+"2/3",
+"8"
+]
+}
+]
+},
+{
+"name": "punting",
+"keys": [
+"punts",
+"puntYards",
+"grossAvgPuntYards",
+"touchbacks",
+"puntsInside20",
+"longPunt"
+],
+"athletes": [
+{
+"athlete": {
+"displayName": "Tommy Doman Jr."
+},
+"stats": [
+"3",
+"139",
+"46.3",
+"0",
+"2",
+"59"
+]
+}
+]
+}
+]
+}
+]
+},
+"scoringPlays": [
+{
+"type": {
+"text": "Rushing Touchdown"
+},
+"text": "Kyle Monangai 18 Yd Rush (Cairo Santos Kick)",
+"team": {
+"abbreviation": "CHI"
+}
+},
+{
+"type": {
+"text": "Rushing Touchdown"
+},
+"text": "Caleb Williams 24 Yd Rush (Cairo Santos Kick)",
+"team": {
+"abbreviation": "CHI"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "DJ Moore 22 Yd pass from Josh Allen (Tyler Bass PAT Failed)",
+"team": {
+"abbreviation": "BUF"
+}
+},
+{
+"type": {
+"text": "Field Goal Good"
+},
+"text": "Tyler Bass 37 Yd Field Goal",
+"team": {
+"abbreviation": "BUF"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "DJ Moore 4 Yd pass from Josh Allen (Josh Allen Run for Two-Point Conversion)",
+"team": {
+"abbreviation": "BUF"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "Khalil Shakir 36 Yd pass from Josh Allen (Tyler Bass Kick)",
+"team": {
+"abbreviation": "BUF"
+}
+},
+{
+"type": {
+"text": "Rushing Touchdown"
+},
+"text": "D'Andre Swift 2 Yd Rush (Cairo Santos Kick)",
+"team": {
+"abbreviation": "CHI"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "Keon Coleman 10 Yd pass from Josh Allen (Tyler Bass Kick)",
+"team": {
+"abbreviation": "BUF"
+}
+},
+{
+"type": {
+"text": "Passing Touchdown"
+},
+"text": "Luther Burden III 7 Yd pass from Caleb Williams (Cairo Santos Kick)",
+"team": {
+"abbreviation": "CHI"
+}
+},
+{
+"type": {
+"text": "Field Goal Good"
+},
+"text": "Tyler Bass 45 Yd Field Goal",
+"team": {
+"abbreviation": "BUF"
+}
+}
+]
+},
+"nflverse": {
+"Kalif Raymond": [
+7.6,
+6.1
+],
+"DJ Moore": [
+32.3,
+26.3
+],
+"Josh Allen": [
+33.54,
+33.54
+],
+"Ty Johnson": [
+4.4,
+3.4
+],
+"D'Andre Swift": [
+16.5,
+14.5
+],
+"James Cook": [
+14.5,
+11.5
+],
+"Khalil Shakir": [
+28.0,
+22.5
+],
+"Dalton Kincaid": [
+1.6,
+1.1
+],
+"Ray Davis": [
+-0.3,
+-0.3
+],
+"Keon Coleman": [
+11.3,
+9.8
+],
+"Caleb Williams": [
+35.54,
+32.04
+],
+"Rome Odunze": [
+18.2,
+12.7
+],
+"Kyle Monangai": [
+12.9,
+12.4
+],
+"Jahdae Walker": [
+4.9,
+4.4
+],
+"Luther Burden III": [
+21.2,
+18.2
+],
+"Zavion Thomas": [
+1.6,
+1.1
+],
+"Hayden Large": [
+2.6,
+2.1
+],
+"Sam Roush": [
+5.2,
+3.7
+]
+}
+}
+}
+}

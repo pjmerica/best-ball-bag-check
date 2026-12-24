@@ -73,11 +73,12 @@ class Node_ {
   after(n) { const p = this.parent; if (!p) return; const i = p.children.indexOf(this); n.parent = p; p.children.splice(i + 1, 0, n); }
   all() { const out = []; const walk = (n) => { for (const c of n.children) { out.push(c); walk(c); } }; walk(this); return out; }
   matches(sel) {
-    const m = sel.match(/^([a-z0-9]*)((?:\.[\w-]+)*)$/i);
+    const m = sel.match(/^([a-z0-9]*)((?:\.[\w-]+)*)((?:\[[\w-]+="[^"]*"\])*)$/i);
     if (!m) return false;
     if (m[1] && this.tagName !== m[1].toUpperCase()) return false;
     const cls = m[2].split('.').filter(Boolean);
-    return cls.every((c) => this.classList.contains(c));
+    if (!cls.every((c) => this.classList.contains(c))) return false;
+    return [...m[3].matchAll(/\[([\w-]+)="([^"]*)"\]/g)].every((a) => this.getAttribute(a[1]) === a[2]);
   }
   querySelectorAll(sel) {
     const parts = sel.trim().split(/\s+/);
@@ -92,9 +93,18 @@ class Node_ {
 const body = new Node_('body');
 const byId = {};
 function mk(tag, attrs) { const n = new Node_(tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; }
+const secNav = mk('nav', { class: 'sections' });
+body.append(secNav);
+for (const m of html.matchAll(/<button type="button" data-sec="(\w+)"[^>]*>/g)) secNav.append(mk('button', { 'data-sec': m[1], class: 'sec-btn' }));
 const nav = mk('nav', { class: 'tabs' });
 body.append(nav);
-for (const m of html.matchAll(/<button role="tab" data-tab="(\w+)"[^>]*>/g)) nav.append(mk('button', { 'data-tab': m[1] }));
+const tabSets = {};   // part -> its tabs, in the order of index.html
+for (const m of html.matchAll(/<span class="tab-set" data-sec="(\w+)"[^>]*>([\s\S]*?)<\/span>/g)) {
+  const set = mk('span', { class: 'tab-set', 'data-sec': m[1] }); nav.append(set);
+  const bs = [...m[2].matchAll(/<button role="tab" data-tab="(\w+)"([^>]*)>/g)];
+  tabSets[m[1]] = bs.map((b) => b[1]);
+  for (const b of bs) { const n = mk('button', { 'data-tab': b[1] }); if (/\bhidden\b/.test(b[2])) n.hidden = true; set.append(n); }
+}
 for (const m of html.matchAll(/<section class="tab[^"]*" id="([\w-]+)">([\s\S]*?)<\/section>/g)) {
   const s = mk('section', { class: 'tab', id: m[1] }); body.append(s); byId[m[1]] = s;
   for (const k of m[2].matchAll(/<(\w+)[^>]*\bid="([\w-]+)"/g)) {
@@ -142,7 +152,7 @@ vm.createContext(ctx);
 const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
 
 (async () => {
-  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawUdPod, drawUdBoard, openUdW15, rendered };', ctx, { filename: 'app.js' }); }
+  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawUdPod, drawUdBoard, openUdW15, rendered, SECTIONS, sectionOf, openSection, sectionFirst, hashOf, tabOfHash, shownOr };', ctx, { filename: 'app.js' }); }
   catch (e) { errors.push('load: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'dk_w15.js'), 'utf8') + '\n;globalThis.__DK = { openDkW15, drawDkW15 };', ctx, { filename: 'dk_w15.js' }); }
   catch (e) { errors.push('load dk_w15: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
@@ -157,9 +167,14 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'playoffs.js'), 'utf8') + '\n;globalThis.__PO = { loadPlayoffs, drawPlayoffs, poRoster, udRoster };', ctx, { filename: 'playoffs.js' }); }
   catch (e) { errors.push('load playoffs.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__PO && playoffs) await ctx.__PO.loadPlayoffs();
-  try { vm.runInContext(fs.readFileSync(path.join(dir, 'w16.js'), 'utf8') + '\n;globalThis.__W16 = { loadW16, loadLate, drawW16, drawLate, w16Pod, w16Dk, qlRows, qlWindow, qlLive };', ctx, { filename: 'w16.js' }); }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'w16.js'), 'utf8') + '\n;globalThis.__W16 = { loadW16, loadLate, drawW16, drawLate, w16Pod, w16Dk, qlRows, qlWindow, qlLive, qlRecent, lateLanding };', ctx, { filename: 'w16.js' }); }
   catch (e) { errors.push('load w16.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__W16 && week16) await ctx.__W16.loadW16();
+  if (fs.existsSync(path.join(dir, 'history.js'))) {
+    try { vm.runInContext(fs.readFileSync(path.join(dir, 'history.js'), 'utf8') + '\n;globalThis.__H = { loadGlance, roadOf, fameRows, drawSeasonGlance };', ctx, { filename: 'history.js' }); }
+    catch (e) { errors.push('load history.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
+    if (ctx.__H && seasons) await ctx.__H.loadGlance();
+  } else if (html.includes('history.js')) errors.push('index.html loads history.js, which is missing');
   if (ctx.__W16 && week17) await ctx.__W16.loadLate(17);
   await new Promise((r) => setImmediate(r));
   await new Promise((r) => setImmediate(r));
@@ -420,6 +435,10 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         if (ctx.__W16.qlLive({ schedule: [{ kick: '2020-12-20T18:00:00Z' }], games: ['A at B'] })) errors.push('quick look: a 2020 week counts as being played');
         if (!ctx.__W16.qlLive({ schedule: [{ kick: at(-1) }, { kick: at(30) }], games: ['A at B'] })) errors.push('quick look: a week under way does not count as being played');
         if (ctx.__W16.qlLive({ schedule: [{ kick: at(2) }], games: ['A at B'] })) errors.push('quick look: a week before its first kickoff counts as being played');
+        // with no address the page opens on the newest playoff week from before its kickoff to a week after its last game
+        if (!ctx.__W16.qlRecent({ schedule: [{ kick: at(50) }], games: ['A at B'] })) errors.push('landing: a week before its kickoff does not open the page');
+        if (!ctx.__W16.qlRecent({ schedule: [{ kick: at(-30) }], games: [], built: at(-25) })) errors.push('landing: a week that ended a day ago does not open the page');
+        if (ctx.__W16.qlRecent({ schedule: [{ kick: '2020-12-20T18:00:00Z' }], games: [] })) errors.push('landing: a 2020 week opens the page');
       }
       // the quick look mid-week (made up: the first game final, the second on now with points in) and from an older file
       if (week16 && ctx.__W16 && byId['w16-body'] && week16.schedule && week16.schedule.length > 1) {
@@ -461,6 +480,77 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
       const pb = byId['tab-playoffs'];
       if (pb && pb.all().filter((n) => n.tagName === 'TR').length < 20) errors.push('playoffs tab: almost no table rows');
     } else if (byId['tab-playoffs']) errors.push('playoffs tab without playoffs.json or playoffs.js');
+    // the site's three parts: index.html's tab rows match app.js SECTIONS, every tab is in exactly one part, and each
+    // part's button opens one of its own tabs with only its tab row showing
+    if (T.SECTIONS) {
+      const S = T.SECTIONS;
+      for (const sec of Object.keys(S)) if (JSON.stringify(S[sec]) !== JSON.stringify(tabSets[sec] || [])) errors.push(`part ${sec}: app.js lists ${S[sec].join(',')}, index.html ${(tabSets[sec] || []).join(',')}`);
+      for (const sec of Object.keys(tabSets)) if (!S[sec]) errors.push(`index.html has a tab row for ${sec}, which app.js SECTIONS does not list`);
+      const all = Object.values(S).flat();
+      if (new Set(all).size !== all.length) errors.push('a tab is in two parts');
+      for (const name of Object.keys(T.TABS)) if (!all.includes(name)) errors.push(`tab ${name} is in no part`);
+      for (const name of all) if (!T.TABS[name]) errors.push(`part lists ${name}, which has no tab`);
+      for (const sec of Object.keys(S)) if (!secNav.children.some((b) => b.dataset.sec === sec)) errors.push(`no button for part ${sec}`);
+      for (const b of secNav.children) {
+        const sec = b.dataset.sec;
+        run('part ' + sec, () => b.click());
+        const act = body.querySelector('section.tab.active'), name = act ? act.id.slice(4) : null;
+        if (!(S[sec] || []).includes(name)) errors.push(`part ${sec}: its button opened ${name}`);
+        if (b.getAttribute('aria-pressed') !== 'true') errors.push(`part ${sec}: its button is not marked pressed`);
+        for (const x of secNav.children) if (x !== b && x.getAttribute('aria-pressed') === 'true') errors.push(`part ${sec}: ${x.dataset.sec} still marked pressed`);
+        for (const set of nav.children) if (!!set.hidden !== (set.dataset.sec !== sec)) errors.push(`part ${sec}: the ${set.dataset.sec} tab row is ${set.hidden ? 'hidden' : 'showing'}`);
+        // a tab opened from anywhere switches the part too
+        const other = Object.keys(S).find((x) => x !== sec);
+        run('tab across parts', () => T.activate(S[other][S[other].length - 1]));
+        if (secNav.children.find((x) => x.dataset.sec === other).getAttribute('aria-pressed') !== 'true') errors.push(`opening ${S[other][S[other].length - 1]} did not switch to part ${other}`);
+      }
+      // with Week 17 hidden (no week17.json), the Sweat button opens Week 16
+      const w17b = nav.all().find((n) => n.dataset && n.dataset.tab === 'w17');
+      if (w17b && w17b.hidden) {
+        // (the part's memory is already set by the loop above, so ask which tab it opens fresh)
+        const f = T.sectionFirst('sweat');
+        if (f !== 'w16') errors.push(`with Week 17 hidden the Sweat part would open ${f}`);
+        if (T.shownOr('w17') !== 'w16') errors.push(`with Week 17 hidden the address #w17 would open ${T.shownOr('w17')}`);
+      }
+      // addresses: the 2026 season's page is #2026; the old #overview takes the landing rule
+      {
+        const want = [['overview', '#2026'], ['fame', '#fame']];
+        for (const [t, h] of want) if (T.hashOf(t) !== h) errors.push(`the address of ${t} is ${T.hashOf(t)}, not ${h}`);
+        const back = [['2026', 'overview'], ['overview', ''], ['fame', 'fame'], ['', '']];
+        for (const [h, t] of back) if (T.tabOfHash(h) !== t) errors.push(`#${h} reads as tab '${T.tabOfHash(h)}', not '${t}'`);
+        // a part's own button does nothing while that part is open
+        run('own part button', () => { T.activate('fame'); T.openSection('history'); });
+        const a3 = body.querySelector('section.tab.active');
+        if (!a3 || a3.id !== 'tab-fame') errors.push(`the History button, pressed on the Hall of fame, opened ${a3 ? a3.id : 'nothing'}`);
+      }
+      // a part's button returns to the tab last open in it
+      run('part memory', () => { T.activate('fame'); T.activate('w15'); T.openSection('history'); });
+      const act = body.querySelector('section.tab.active');
+      if (!act || act.id !== 'tab-fame') errors.push(`the History button did not return to Hall of fame (opened ${act ? act.id : 'nothing'})`);
+    } else errors.push('app.js has no SECTIONS');
+    // the two "At a glance" pages
+    if (ctx.__H && seasons) {
+      await new Promise((r) => setImmediate(r));
+      run('history tab', () => T.activate('history'));
+      const hb = byId['history-body'];
+      const cards = hb ? hb.all().filter((n) => n.classList.contains('road-card')) : [];
+      if (cards.length < seasons.seasons.length) errors.push(`history: ${cards.length} season cards for ${seasons.seasons.length} seasons`);
+      if (hb && !hb.all().some((n) => n.tagName === 'OL' && n.children.length)) errors.push('history: no best-finishes list');
+      if (hb && hb.all().filter((n) => n.tagName === 'A').length < 4) errors.push('history: fewer than 4 links to the detail');
+      const G = await ctx.__H.loadGlance();
+      for (const s of seasons.seasons) {
+        const R = ctx.__H.roadOf(G, s.season), dk = R.rows.find((r) => r.site === 'DraftKings');
+        if (!dk) { errors.push(`history ${s.season}: no DraftKings row`); continue; }
+        if (dk.steps[0].n !== s.teams.toLocaleString() || dk.steps[1].n !== String(s.r2.n)) errors.push(`history ${s.season}: DraftKings counts differ from seasons.json`);
+        if (Math.abs(dk.net - s.net) > 0.01) errors.push(`history ${s.season}: DraftKings net differs from seasons.json`);
+        if (s.r4.n && dk.steps[3].n !== String(s.r4.n)) errors.push(`history ${s.season}: ${dk.steps[3].n} finals, seasons.json has ${s.r4.n}`);
+      }
+      const fr = ctx.__H.fameRows(G.J);
+      if (fr.length < (seasons.fame || []).length) errors.push('history: fewer finals than the Hall of fame lists');
+      run('2026 at a glance', () => T.activate('overview'));
+      const sg = byId['season-glance'];
+      if (!sg || !sg.all().some((n) => n.classList.contains('road-card'))) errors.push('2026 at a glance: no season card');
+    }
     // site usability: the links between and within tabs go somewhere, and the money summary adds up
     {
       const idsIn = (box) => new Set(box.all().map((n) => n.id).filter(Boolean));

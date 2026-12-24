@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24 (night): Sweat, 2026 season and History
+
+- **Three parts instead of 16 tabs in a row.** Buttons at the top pick **Sweat** (Week 17 once it exists, Week 16, Week 15), **2026 season** (At a glance, Teams, Why we advanced, Vs the field, Expected vs actual, Season story, Exposures, My teams & pods, Underdog) or **History** (At a glance, Seasons in detail, Hall of fame, Playoff best ball); each has its own row of tabs. Method is beside Theme. The Sweat button says how many teams are alive and gets a red dot while games are on.
+- **The page opens on the week being sweated** (Week 16 now; Week 17 once it exists) from before kickoff until a week after the last game, and leaves the address bare so a bookmark keeps doing that. Old links (`#fame`, `#teams/P053-01` ...) still work and switch the part.
+- **History at a glance (new):** finished seasons +$517 (2023-25; with 2026 so far −$4,009), the best season, 7 finals, the biggest prize, the January playoff contests; one row per season with each site's teams drafted, how many reached week 15, week 16 and the final against equal odds, and its net; your best finishes.
+- **2026 at a glance (new, top of 2026 season):** teams drafted, reached week 15, alive now, net so far, and the same row for 2026 (the final's expected count until week 16 is played, then who reached it).
+- On a phone the title row scrolls away and only the part buttons and tabs stay; the open tab stays in view in its row; Week 16 starts with your teams. Jump links land below the header. The old round-1 tiles no longer repeat "Alive in week 16", and they say where 135 / 137 and 124 / 127 come from.
+- **2026 at a glance has its own address, `#2026`**, so a link to it opens it; old `#overview` links open the week being sweated. Links that jump to another tab (Week 15 from 2026 at a glance, Playoff best ball from Seasons in detail, a pod from Week 15, a team code) can be undone with Back. A tab clicked while the page is still loading is drawn once the data is in (it used to stay blank), and the header shows the right part while loading. `#w17` before Week 17 exists opens Week 16. "Back to the quick look" lands below the header. A minus sign no longer wraps away from its amount. The close-calls chart has a short axis label on a phone.
+- Checked by four agents (browser, readability, every number against the data, code review) before publishing; the smoke test checks the parts, the landing rule, the addresses and the History numbers.
+
 ## 2026-12-24 (evening): a faster rebuild and a safer publish
 
 - `py build/run_all.py` skips every step whose code, inputs and settings haven't changed (`build/stepcache.py` records what each step read and wrote). A run with nothing new takes about a minute instead of 19. It copies your downloads on every run and ends with a summary: what changed on each page, which inputs are old, and what to download next.

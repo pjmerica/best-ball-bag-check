@@ -1,6 +1,6 @@
 # Handoff: Best Ball Bag Check
 
-**Written:** 2026-12-21. **Updated:** 2026-12-22 (week 15 final: DraftKings' entry history matched to the lineups, Underdog's final week-15 pods frozen, Week 15 results section; afternoon: Seasons 2024-26 and Hall of fame tabs; evening: Underdog 2024-25 on the Seasons tab); 2026-12-23 (night: unchanged steps skipped, `--week`, downloads copied on every run, the end-of-run summary, `publish.py`).
+**Written:** 2026-12-21. **Updated:** 2026-12-22 (week 15 final: DraftKings' entry history matched to the lineups, Underdog's final week-15 pods frozen, Week 15 results section; afternoon: Seasons 2024-26 and Hall of fame tabs; evening: Underdog 2024-25 on the Seasons tab); 2026-12-23 (night: unchanged steps skipped, `--week`, downloads copied on every run, the end-of-run summary, `publish.py`); 2026-12-24 (the site split into Sweat / 2026 season / History).
 
 Start with `README.md`, which covers what the site shows, how to rebuild it, and the inputs. This file covers the build pipeline, the decisions behind it, the checks, and what is still open.
 
@@ -16,6 +16,20 @@ Start with `README.md`, which covers what the site shows, how to rebuild it, and
 - **Opponents stay anonymous.** DraftKings pods are `P001`…, Underdog pods `U001`…, teams `P001-01`… Never put a DraftKings or Underdog username into `docs/`. **Ids: one exception, owner's call 2026-12-21:** the owner's own advancing teams show their real ids on the Teams tab, from `docs/data/team_ids.json` (written by `teams.py`: the teams advancing now, id fields only). No other file in `docs/` may carry an entry id, draft id or contest key, and opponents never get theirs. The smoke test fails if `site.json` carries a DraftKings id or any team id, if the Underdog boards carry an entry id, or if `team_ids.json` lists anything but the advancing teams' id fields.
 - **Smoke test:** run `node tests/smoke.js docs` before every push (`run_all.py` does it after `tests/test_*.py`; `publish.py` runs it again before committing).
 - **Props team codes:** the props feed writes the Rams and Jaguars as LAR / JAC (nflverse: LA / JAX). Build game codes with `props_proj.matchup_code`, never `away + home`.
+
+## The page's layout (2026-12-24)
+
+Owner, 2026-12-24: "separate out the historical performance vs this years sweat ... sep tabs for hist vs current ... easy to view at a glance". The 16 tabs are now three parts, picked with buttons at the top, each with its own tab row; Method is a small button beside Theme.
+
+- **Sweat** (`w17`, `w16`, `w15`): this year's playoff weeks. **2026 season** (`overview` = "At a glance", `teams`, `why`, `field`, `expected`, `season`, `exposures`, `pods`, `ud`). **History** (`history` = "At a glance", new; `seasons` = "Seasons in detail"; `fame`; `playoffs` = "Playoff best ball").
+- `app.js` `SECTIONS` lists each part's tabs in the order of `index.html`'s `nav.tabs .tab-set[data-sec]` rows; the smoke test fails if they disagree, if a tab is in no part or two, or if a part's button opens another part's tab. A new tab needs a button in a tab row and its name in `SECTIONS`.
+- `activate(tab)` switches the part too, so every existing link (`#fame`, `#teams/P053-01`, `tabLink`) works unchanged. A part's button returns to the tab last open in it (Sweat skips the hidden Week 17).
+- **Landing:** no address, an unknown one, or `#overview` (the old page wrote it on every visit) opens Sweat's newest week (Week 17 once `week17.json` exists) from before its kickoff until 7 days after its last game (`w16.js` `lateLanding` / `qlRecent`), else the 2026 season. The landing leaves the address bare, so a bookmark keeps following the rule. Any other `#tab` is respected; `#w17` before Week 17 exists opens Week 16 (`shownOr`).
+- **Addresses:** a tab's address is `hashOf(tab)`, the tab name except `overview`, which is **`#2026`** (`HASH` / `tabOfHash` in `app.js`), so a shared link to 2026 at a glance opens it while old `#overview` links land by the rule. In-page links that open another tab use `openTab` / `tabLink` / `pushHash` (a step Back returns to); the tab rows only replace the address. A part's own button does nothing while its part is open.
+- **While site.json loads** the header already shows the address's part and tab (`markTab`); a tab clicked before the data is in is drawn when it arrives (`activate` draws only once `D` is set; `boot` draws the open tab).
+- The header sticks with its title row scrolled away; `setHdr()` writes `--hdr-top` / `--hdr`, and the jump targets' `scroll-margin-top` uses `--hdr`. Up to 1000 px the tab row scrolls sideways and keeps the open tab in view.
+- **The two "At a glance" pages are `docs/history.js`** (no data file of its own): `roadOf(G, season)` gives each site's teams drafted → week 15 → week 16 → final with equal odds and nets (DraftKings from `seasons.json`; Underdog 2024 from the payments, 2025 the tracker, 2026 bbmdb's pods via `week15.json`/`week16.json`/`week17.json`), `fameRows` the finals most won first, `drawHistory` the History page, `drawSeasonGlance` the top of 2026 season › At a glance. Underdog 2026 week 15 is 127 (bbmdb's pods, 3 not exported); its equal odds are scaled from the 359 pods with a known cut (shown with ≈). After week 16 the Final column shows who reached it (`dk.head.won` once settled, `ud.head.reached` once frozen), and the week-17 file's counts once it exists.
+- Reviewed 2026-12-24 by four agents (browser test, readability at five widths in both themes, every number against the data, code review); their findings were fixed before publishing. Left as they were (low, mostly older): `#teams/NOPE99` opens the first team without a note; the Sweat button's "Week 16: 24 teams alive" changes only with a rebuild, not the clock; the tab rows have no arrow-key moves or `aria-controls` / `role="tabpanel"`.
 
 ## Running the pipeline
 
@@ -114,6 +128,7 @@ Times on 2026-12-23/24 (`--no-bbmdb --no-download`, on a machine shared with oth
 
 ## Open
 
+- **Before the 2027 season (found 2026-12-24):** `ud_seasons.py` `season_2026()` sets `current: True`, so the History page's 2026 card keeps reading the newest week16/17 files; when 2026 joins `ud_seasons.py` properly (Best Ball Mania VII public files, summer 2027) give it `known_w16` / `known_w17`, and add Underdog 2026 finalists to `ud.teams` so the Hall of fame and History count them.
 - **To do (the owner will figure it out, 2026-12-24): which 2025 Puppy team advanced, U25-070 or U25-071.** Underdog paid one team in The Puppy for getting out of weeks 1-14 ($5), but the site counts two: U25-071 (marked in the tracker sheet, 57% by its points) and U25-070 (added on the owner's word on its points alone, 93%, unmarked). Once the owner says which, set the other to 0 in `data/external/ud_sheet_2025/mark_fixes.csv` (a U25-070 row is already there) and rebuild `ud_seasons`; the payments check on the Seasons tab then agrees everywhere.
 
 - **Playoffs tab (owner, 2026-12-23: "start adding in playoff best ball results too", "maybe a new tab").** Built from what is on file:

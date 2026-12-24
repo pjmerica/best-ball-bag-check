@@ -61,6 +61,10 @@ function drawLate(J) {
       `${J.questionable.join(', ')}. The books have pulled ${J.questionable.length > 1 ? 'their props' : 'his props'} but nobody has ruled ${J.questionable.length > 1 ? 'them' : 'him'} out, so the simulation plays ${J.questionable.length > 1 ? 'each' : 'him'} in half of its runs on his 2026 numbers. ` +
       'In the sweat table, his effect is him playing against him sitting.']));
   }
+  if (!over && J.noted_out && J.noted_out.length) {
+    box.append(el('p', { cls: 'cap' }, [el('b', { text: 'Out (your news, ahead of the books): ' }),
+      `${J.noted_out.join(', ')}: 0 points in every simulation, even though the props still list ${J.noted_out.length > 1 ? 'them' : 'him'}.`]));
+  }
 
   // ------------------------------------------------ tiles
   const tiles = [];
@@ -96,7 +100,7 @@ function drawLate(J) {
     table(c.appendChild(el('div')), {
       rows, sort: 'abs', maxH: 460,
       cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' },
-        { k: 'src', label: 'Projection from', fmt: (v) => ({ props: 'props', season: '2026 avg', out: 'ruled out', questionable: 'questionable (2026 avg, plays in half)' }[v] || v) },
+        { k: 'src', label: 'Projection from', fmt: (v) => ({ props: 'props', season: '2026 avg', out: 'ruled out', 'out (your note)': 'out (your news)', questionable: 'questionable (2026 avg, plays in half)' }[v] || v) },
         { k: 'm_ud', label: 'Proj UD', num: true, fmt: f1 }, { k: 'm_dk', label: 'Proj DK', num: true, fmt: f1 }, { k: 'root', label: 'Root' },
         { k: 'ud_mine', label: 'Your UD teams', num: true }, { k: 'ud_opp', label: 'UD opp teams', num: true },
         { k: 'ud_lev', label: 'UD effect', num: true, fmt: (v) => signCell(v, 2), title: fin ? 'Change in the share of your Underdog finals you beat, per +1 SD from him' : 'Change in expected Underdog advances per +1 SD from him' },

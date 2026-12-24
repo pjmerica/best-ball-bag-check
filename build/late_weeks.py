@@ -166,6 +166,7 @@ def build(week):
              n_games=n_games, games=left, props=(S.get('props') or {}).get('updated'), n_sim=S.get('n_sim'),
              sweat_built=S.get('built'), pre_built=(PRE or {}).get('built'),
              questionable=sorted(p['name'] for p in S.get('players', []) if p.get('src') == 'questionable'),
+             noted_out=sorted(p['name'] for p in S.get('players', []) if p.get('src') == 'out (your note)'),
              ud=ud, dk=dk, players=S.get('players', []) if left else [])
     s = json.dumps(J, indent=1, default=str)
     assert not re.search(r'\d{9,}', s), f'a 9+ digit number (an id?) in week{week}.json'

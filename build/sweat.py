@@ -35,7 +35,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import NFLVERSE, POS_CODE, PROC, best_ball, dk_alive, dk_round, load_weekly_2026, norm_name  # noqa: E402
+from common import NFLVERSE, POS_CODE, PROC, ROOT, best_ball, dk_alive, dk_round, load_weekly_2026, norm_name  # noqa: E402
 import props_proj  # noqa: E402
 
 N_SIM = 6000
@@ -43,6 +43,8 @@ RHO_PASS, RHO_RUN = 0.5, 0.3
 Q_PLAY = 0.5        # a questionable player (see below) plays in this share of the simulations
 Q_MIN_DK = 8.0      # ... if he averages this many DraftKings points (the books post no props for minor players)
 GROUP = 12          # a DraftKings round-3 group when the real one isn't on file (past seasons: 12, a few 10)
+# the owner's own news, ahead of the books (week,player,status,note; status out or questionable): private, data/ is not published
+STATUS = os.path.join(ROOT, 'data', 'external', 'player_status.csv')
 
 
 def current_week():
@@ -169,6 +171,22 @@ def main():
                           players={P.name[k]: v['stats'] for k, v in pp.items() if k in P.index})
     else:
         props_info = None
+    # the owner's news for this week overrides the books and bbmdb: out = 0 in every simulation; questionable = plays in Q_PLAY of them
+    if os.path.exists(STATUS):
+        st = pd.read_csv(STATUS)
+        for nm, s_, note in zip(st.player[st.week == WEEK], st.status[st.week == WEEK].str.strip().str.lower(), st.note[st.week == WEEK]):
+            k = norm_name(nm)
+            if s_ not in ('out', 'questionable'):
+                raise SystemExit(f'{os.path.basename(STATUS)}: status for {nm} must be out or questionable, not {s_!r}')
+            if k not in P.index:
+                print(f'{os.path.basename(STATUS)}: {nm} has no game left this week (ignored)')
+                continue
+            if s_ == 'out':
+                P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk']] = 0.0
+                P.loc[k, ['out', 'src']] = (True, 'out (your note)')
+            else:
+                P.loc[k, 'src'] = 'questionable'
+            print(f'{os.path.basename(STATUS)}: {nm} {s_} ({note})')
     nP = len(P)
     # correlated draws: one factor per NFL team
     teams = sorted(set(P.team.dropna()))

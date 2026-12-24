@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 (late): your player news overrides the books
+
+- `data/external/player_status.csv` (private): a player you say is out scores 0 in every simulation, a questionable one plays in half, even while the sportsbook props still list him. The Week 16 tab lists them. First use: Davante Adams out for week 16 (the props from 20:27 UTC still had him at 10.2 DraftKings points). P053-01's chance to win its Training Camp group falls from 4.4% to 2.8%; several Underdog teams gain (their opponents had him), 4.4 to 4.5 expected to reach week 17.
+
 ## 2026-12-23 (night): Underdog money from your transactions file
 
 - **Underdog money on the Seasons tab** (`build/ud_money.py` → `docs/data/ud_money.json`): every entry and prize since May 2024 from the transactions file you downloaded. Best ball by season (season-long and playoff contests apart), every tournament that paid you and the round that paid, and Underdog's other games (pick'em, weekly contests, card packs, promotions) by year. Deposits, withdrawals and your balance are not published.

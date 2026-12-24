@@ -17,6 +17,8 @@ const seasPath = path.join(dir, 'data', 'seasons.json');
 const seasons = fs.existsSync(seasPath) ? JSON.parse(fs.readFileSync(seasPath, 'utf8')) : null;
 const udSeasPath = path.join(dir, 'data', 'ud_seasons.json');
 const udSeasons = fs.existsSync(udSeasPath) ? JSON.parse(fs.readFileSync(udSeasPath, 'utf8')) : null;
+const udmPath = path.join(dir, 'data', 'ud_money.json');
+const udMoney = fs.existsSync(udmPath) ? JSON.parse(fs.readFileSync(udmPath, 'utf8')) : null;
 const dk25Path = path.join(dir, 'data', 'dk_2025.json');
 const dk25 = fs.existsSync(dk25Path) ? JSON.parse(fs.readFileSync(dk25Path, 'utf8')) : null;
 const poPath = path.join(dir, 'data', 'playoffs.json');
@@ -125,7 +127,7 @@ const ctx = {
   matchMedia: () => ({ matches: false }),
   setTimeout: (f) => { f(); return 0; }, clearTimeout() {},
   innerWidth: 1200, innerHeight: 800, addEventListener() {},
-  fetch: async (u) => ({ json: async () => (String(u).includes('playoffs.json') ? (playoffs || Promise.reject(new Error('no playoffs.json'))) : String(u).includes('week16.json') ? (week16 || Promise.reject(new Error('no week16.json'))) : String(u).includes('week17.json') ? (week17 || Promise.reject(new Error('no week17.json'))) : String(u).includes('dk_2025.json') ? (dk25 || Promise.reject(new Error('no dk_2025.json'))) : String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
+  fetch: async (u) => ({ json: async () => (String(u).includes('playoffs.json') ? (playoffs || Promise.reject(new Error('no playoffs.json'))) : String(u).includes('week16.json') ? (week16 || Promise.reject(new Error('no week16.json'))) : String(u).includes('week17.json') ? (week17 || Promise.reject(new Error('no week17.json'))) : String(u).includes('ud_money.json') ? (udMoney || Promise.reject(new Error('no ud_money.json'))) : String(u).includes('dk_2025.json') ? (dk25 || Promise.reject(new Error('no dk_2025.json'))) : String(u).includes('ud_seasons.json') ? (udSeasons || Promise.reject(new Error('no ud_seasons.json'))) : String(u).includes('seasons.json') ? seasons : String(u).includes('season.json') ? season : String(u).includes('ud_pods.json') ? udBoards : String(u).includes('team_ids.json') ? teamIds : String(u).includes('week15.json') ? week15 : data) }),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -254,6 +256,12 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         const udFinal = udSeasons ? udSeasons.teams.filter((t) => t.roster && t.known && t.known.reached === 17) : [];
         if (cards.length !== seasons.fame.length + udFinal.length) errors.push(`hall of fame: ${cards.length} cards for ${seasons.fame.length + udFinal.length} finalists`);
         for (const t of udFinal) if (!/Reached the week 17 final/.test(fb.textContent) || t.roster.length < 18) errors.push(`hall of fame ${t.code}: Underdog finalist card incomplete`);
+        if (udMoney) for (const t of udFinal) {
+          const x = udMoney.tours.find((r) => r.kind === 'season' && r.season === t.season && r.tournament === t.tournament);
+          const f = x && x.rounds.find((r) => r.round === 'Week 17 final');
+          if (f && f.n === 1 && !fb.textContent.includes('won $' + f.won.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })))
+            errors.push(`hall of fame ${t.code}: the final's prize from the transactions is not shown`);
+        }
         for (const f of seasons.fame) {
           const b = ctx.__S.fameCard(f);
           if (f.roster && b.all().filter((n) => n.tagName === 'TR').length < f.roster.length + 1) errors.push(`hall of fame ${f.season} ${f.contest}: roster rows missing`);
@@ -289,6 +297,19 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
             if (w && !(w.pick_rate > 0 && w.pick_rate < 1 && w.matched > 0.95 * w.picks)) errors.push(`Underdog ${o.value}: bad field rates (${w.matched} of ${w.picks} picks found)`);
             if (w && w.players.filter((p) => p.n > 0).length < 20) errors.push(`Underdog ${o.value}: too few players`);
             if (w && w.my_known && !/Yours advanced/.test(sb.textContent)) errors.push(`Underdog ${o.value}: real results known but no "Yours advanced" column`);
+          }
+        }
+        // Underdog money from the transactions file: results only (no banking, no ids), and the ledger adds up
+        if (udMoney && udSeasons) {
+          if (!/Money: every entry and prize/.test(sb.textContent)) errors.push('seasons tab: no Underdog money card');
+          const ms = JSON.stringify(udMoney);
+          if (/\d{9,}|[0-9a-f]{8}-[0-9a-f]{4}-|deposit|withdraw|balance|pjmerica/i.test(ms)) errors.push('ud_money.json carries an id or banking');
+          const parts = udMoney.seasons.reduce((a, r) => a + r.net, 0) + udMoney.other.reduce((a, o) => a + o.net, 0);
+          if (Math.abs(parts - udMoney.totals.all) > 0.05) errors.push(`ud_money: seasons and other games add to ${parts.toFixed(2)}, the total is ${udMoney.totals.all}`);
+          for (const r of udMoney.seasons) if (Math.abs(r.won - r.paid.reduce((a, p) => a + p.won, 0)) > 0.05) { errors.push(`ud_money ${r.season} ${r.kind}: prizes by round do not add up`); break; }
+          for (const r of udMoney.seasons) {
+            const tw = udMoney.tours.filter((x) => x.season === r.season && x.kind === r.kind).reduce((a, x) => a + x.won, 0);
+            if (Math.abs(tw - r.won) > 0.05) { errors.push(`ud_money ${r.season} ${r.kind}: tournaments add to ${tw}, the season won ${r.won}`); break; }
           }
         }
         // DraftKings 2025 from DraftKings' exposure exports: real results, no ids

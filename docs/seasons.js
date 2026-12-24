@@ -9,8 +9,10 @@ function loadSeasons() {
     const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json());
     // data/ud_seasons.json (build/ud_seasons.py): Underdog 2024-25 rebuilt from the exposure exports; optional.
     // data/dk_2025.json (build/dk_2025.py): DraftKings 2025 rosters from the owner's tracker sheet with real results; optional.
-    SEAS = Promise.all([get('data/seasons.json'), get('data/ud_seasons.json').catch(() => null), get('data/dk_2025.json').catch(() => null)])
-      .then(([j, ud, dk25]) => { j.ud = ud; j.dk25 = dk25; SEAS = j; return j; });
+    // data/ud_money.json (build/ud_money.py): every Underdog entry and prize from the owner's transactions file; optional.
+    SEAS = Promise.all([get('data/seasons.json'), get('data/ud_seasons.json').catch(() => null), get('data/dk_2025.json').catch(() => null),
+      get('data/ud_money.json').catch(() => null)])
+      .then(([j, ud, dk25, udm]) => { j.ud = ud; j.dk25 = dk25; j.udm = udm; SEAS = j; return j; });
   }
   return Promise.resolve(SEAS);
 }
@@ -190,7 +192,7 @@ function drawSeasons(J) {
     });
     box.append(cP);
   }
-  if (J.ud) drawUdSeasons(J.ud, box);
+  if (J.ud) drawUdSeasons(J.ud, box, J.udm);
 }
 
 // ------------------------------------------------------------------ UNDERDOG 2024-26
@@ -241,7 +243,71 @@ const realCols = (base) => [
   { k: 'my_rate', label: 'Your rate', num: true, fmt: (v) => (isNum(v) ? rateCell(v, base) : '–'), sortVal: (r) => (isNum(r.my_rate) ? r.my_rate : -1),
     title: `Against all your teams with a known result, ${pct(base * 100, 1)}` }];
 
-function drawUdSeasons(U, box) {
+// ------------------------------------------------------------------ UNDERDOG MONEY (build/ud_money.py)
+const UD_KIND = { season: 'Season-long best ball', playoffs: 'Playoff best ball' };
+const UD_GAME = { pickem: "Pick'em", weekly: 'Weekly contests (battle royale, weekly winner)', packs: 'Card packs', promos: 'Promotions and credits' };
+const udNetCell = (v) => el('span', { cls: v > 0 ? 'up' : v < 0 ? 'down' : '', text: usd(v) });
+const udRounds = (paid) => paid.map((p) => `${p.round} ×${p.n} (${usd0(p.won)})`).join(' · ') || '–';
+// the season tile: what the finished seasons netted
+function udMoneyTile(M, seasons) {
+  const R = M.seasons.filter((r) => seasons.includes(r.season));
+  const net = R.reduce((a, r) => a + r.net, 0);
+  return [`Best ball ${seasons.length > 1 ? `${seasons[0]}-${String(seasons[seasons.length - 1]).slice(2)}` : seasons.join('')}`, usd0(net),
+    `won ${usd0(R.reduce((a, r) => a + r.won, 0))} on ${usd0(R.reduce((a, r) => a + r.cost, 0))} in entries (your transactions)`];
+}
+function udMoney(M, box) {
+  const S = M.seasons, T = M.totals;
+  const live = S.filter((r) => r.in_play);
+  const c = cardOf('Money: every entry and prize',
+    `From your Underdog transactions file (Account > Transactions > Download), ${M.first} to ${M.through}. An entry row has no tournament name, so its date decides: ` +
+    'drafted February to October counts for that season\'s season-long best ball, November to January for its playoff best ball. Prizes carry the tournament and the round ' +
+    'that paid them (Weeks 1-14 = the qualifying round; Week 15, Week 16, Week 17 final). Deposits, withdrawals and your balance are left out.');
+  box.append(c);
+  c.append(tilesOf([
+    ['Season-long best ball', usd0(T.season), live.some((r) => r.kind === 'season') ? `${live.filter((r) => r.kind === 'season').map((r) => r.season).join(', ')} still in play` : 'all seasons'],
+    ['Playoff best ball', usd0(T.playoffs), 'every January so far'],
+    ["Pick'em and weekly", usd0(T.pickem + T.weekly), `pick'em ${usd0(T.pickem)} · weekly ${usd0(T.weekly)}`],
+    ['Promotions', usd0(T.promos), 'deposit bonuses, promo credits, refunds'],
+    ['All in', usd0(T.all), 'everything above plus card packs'],
+  ]));
+  const t1 = el('div');
+  c.append(el('h4', { text: 'Best ball by season', style: 'margin:12px 0 4px' }), t1);
+  table(t1, {
+    rows: S.map((r, i) => ({ ...r, order: i, label: UD_KIND[r.kind] })), sort: 'order', desc: false, cols: [
+      { k: 'season', label: 'Season', fmt: (v, r) => (r.in_play ? `${v} (in play)` : String(v)), sortVal: (r) => r.order },
+      { k: 'label', label: 'Contests' }, { k: 'entries', label: 'Entries', num: true, title: 'Paid entries (cancelled drafts refunded and taken off the cost)' },
+      { k: 'cost', label: 'Entry fees', num: true, fmt: usd0 }, { k: 'won', label: 'Won', num: true, fmt: usd },
+      { k: 'net', label: 'Net', num: true, fmt: udNetCell },
+      { k: 'roi', label: 'Return', num: true, fmt: (v) => el('span', { cls: v > 0 ? 'up' : v < 0 ? 'down' : '', text: isNum(v) ? `${sgn(v, 0)}%` : '–' }) },
+      { k: 'paid', label: 'Prizes by round', fmt: udRounds, sortVal: (r) => r.won }],
+  });
+  const t2 = el('div');
+  c.append(el('h4', { text: 'Every tournament that paid you', style: 'margin:12px 0 4px' }),
+    el('p', { cls: 'cap', text: 'The round is the one that paid: a tournament can pay in a round without its team advancing (some pay the entry fee back for a top finish in the pod).' }), t2);
+  table(t2, {
+    rows: M.tours.map((x) => ({ ...x, label: UD_KIND[x.kind] })), sort: 'won', maxH: 520, cols: [
+      { k: 'season', label: 'Season' }, { k: 'label', label: 'Contests' }, { k: 'tournament', label: 'Tournament' },
+      { k: 'won', label: 'Won', num: true, fmt: usd }, { k: 'rounds', label: 'Paid in', fmt: udRounds, sortVal: (r) => r.rounds.length }],
+  });
+  const t3 = el('div');
+  c.append(el('h4', { text: "Underdog's other games, by year", style: 'margin:12px 0 4px' }), t3);
+  table(t3, {
+    rows: M.other.map((o) => ({ ...o, game: UD_GAME[o.product] || o.product })), sort: 'year', desc: false, cols: [
+      { k: 'year', label: 'Year' }, { k: 'game', label: 'Game' }, { k: 'entries', label: 'Entries', num: true, fmt: (v, r) => (r.product === 'promos' ? '–' : String(v)) },
+      { k: 'cost', label: 'Paid', num: true, fmt: (v, r) => (r.product === 'promos' ? '–' : usd(v)) }, { k: 'back', label: 'Back', num: true, fmt: usd },
+      { k: 'net', label: 'Net', num: true, fmt: udNetCell }],
+    foot: 'Card packs: what you paid against card buybacks (some buybacks are credit you can play with but not withdraw).',
+  });
+}
+// a finalist's prize from the transactions, when its tournament paid exactly one team in that season's final
+function udFinalPrize(M, t) {
+  if (!M) return null;
+  const x = M.tours.find((r) => r.kind === 'season' && r.season === t.season && r.tournament === t.tournament);
+  const f = x && x.rounds.find((r) => r.round === 'Week 17 final');
+  return f && f.n === 1 ? f.won : null;
+}
+
+function drawUdSeasons(U, box, M) {
   const S = U.seasons;
   const past = S.filter((s) => !s.current);
   const cur = S.find((s) => s.current);
@@ -251,15 +317,16 @@ function drawUdSeasons(U, box) {
   const best = reg.slice().sort((a, b) => b.p - a.p)[0];
   const sum = (a, f) => a.reduce((x, s) => x + f(s), 0);
   box.append(el('h2', { cls: 'site-head', text: 'Underdog' }),
-    el('p', { cls: 'lead', text: 'Underdog has no contest history to download, and publishes results only for Best Ball Mania and a few playoff contests. ' +
-      'So 2024 and 2025 are rebuilt from your old exposure exports: every roster scored week by week from that season\'s stats, and its chance to reach week 15 ' +
+    el('p', { cls: 'lead', text: (M ? 'The money is real: every entry and prize from your Underdog transactions file (below). Which team won what is not in that file, so ' : 'Underdog has no contest history to download, and publishes results only for Best Ball Mania and a few playoff contests. So ') +
+      '2024 and 2025 are rebuilt from your old exposure exports: every roster scored week by week from that season\'s stats, and its chance to reach week 15 ' +
       'measured against that season\'s real Best Ball Mania pods (Underdog\'s public files). The chances are estimates; the results are real for 2025 ' +
       '(your tracker sheet\'s marks: which teams reached weeks 15, 16 and 17) and for the teams Underdog\'s own files show. ' +
       (cur ? `${cur.season} comes from your real pods (bbmdb).` : '') }));
   box.append(tilesOf([
     ['Teams 2024-25', String(sum(past, (s) => s.teams)), past.map((s) => `${s.season}: ${s.teams}`).join(' · ') + (T.length > reg.length ? ` · + ${T.length - reg.length} playoff` : '')],
     ['Expected to reach week 15', f1(sum(past, (s) => s.expected)), `equal odds ${f1(sum(past, (s) => s.even))}`],
-    ['Entry fees 2024-25', usd0(sum(past, (s) => s.fees)), 'winnings unknown: Underdog does not publish them'],
+    M ? udMoneyTile(M, past.map((s) => s.season))
+      : ['Entry fees 2024-25', usd0(sum(past, (s) => s.fees)), 'winnings unknown: Underdog does not publish them'],
     ['Best shot', best ? P100(best.p, 0) : '–', best ? `${best.code}, ${best.tournament} (${best.season}), ${f1(best.pts)} pts` : ''],
     ['Real results', String(known.length), known.length ? `${known.filter((t) => t.known.adv).length} reached week 15` +
       (known.some((t) => t.known.src === 'tracker') ? ` · ${known.filter((t) => t.known.src === 'tracker').length} from your tracker, ${known.filter((t) => t.known.src !== 'tracker').length} from Underdog's files` : '')
@@ -283,6 +350,7 @@ function drawUdSeasons(U, box) {
     foot: cur ? `† ${cur.season}: ${cur.note}.` : '',
   });
   box.append(c1);
+  if (M) udMoney(M, box);
 
   // ---------------------------------------------- charts: how good a shot each team had; expected vs equal odds
   const g = el('div', { cls: 'grid2' });
@@ -466,7 +534,7 @@ function drawUdSeasons(U, box) {
     `${ck.marks.same_players === ck.marks.found ? 'every one with the same players' : `${ck.marks.same_players} with the same players`}). A blank counts as not advanced. ` +
     (ck.marks.fixed && ck.marks.fixed.length ? `Corrected by you after the sheet: ${ck.marks.fixed.join(', ')} (marked "corrected by you" in the table). ` : '') +
     'The same sheet\'s marks agree with DraftKings\' entry history on all 377 DraftKings teams. Weeks 15-17 points are scored from the stats; the place in the pod is not known.');
-  items.push('Not known: your actual pods and winnings (Underdog does not publish them), and 2024\'s results beyond Underdog\'s files. The field is Best Ball Mania\'s; ' +
+  items.push('Not known: your actual pods, and which team won each prize (your transactions name the tournament and round, not the team), and 2024\'s results beyond Underdog\'s files. The field is Best Ball Mania\'s; ' +
     'smaller tournaments may have been softer, so the chances may run a little low.');
   const cM = cardOf('How this was worked out');
   cM.append(el('ul', { cls: 'notes' }, items.map((t) => el('li', { text: t }))));
@@ -569,34 +637,38 @@ function drawFame(J) {
   const box = $('fame-body');
   const F = J.fame.slice().sort((a, b) => b.season - a.season || a.place - b.place);
   const UF = J.ud ? J.ud.teams.filter((t) => t.roster && t.known && t.known.reached === 17) : [];
+  const udWon = UF.reduce((a, t) => a + (udFinalPrize(J.udm, t) || 0), 0);
   const won = F.reduce((a, f) => a + (f.won || 0), 0);
   const best = F.slice().sort((a, b) => (b.prize || 0) - (a.prize || 0))[0];
   box.append(tilesOf([
     ['Week 17 finals', String(F.length + UF.length), (F.length ? [...new Set(F.map((f) => f.season))].sort().map((y) => `DraftKings ${y}: ${F.filter((f) => f.season === y).length}`).join(' · ') : 'none yet') +
       (UF.length ? ` · Underdog ${[...new Set(UF.map((t) => t.season))].join(', ')}: ${UF.length}` : '')],
-    ['Won in finals', usd0(won), F.length ? `from ${usd0(F.reduce((a, f) => a + (f.fee || 0), 0))} in entry fees` : ''],
+    ['Won in finals', usd0(won + udWon), (F.length ? `DraftKings ${usd0(won)} from ${usd0(F.reduce((a, f) => a + (f.fee || 0), 0))} in entry fees` : '') +
+      (udWon ? ` · Underdog ${usd0(udWon)}` : '')],
     ['Biggest prize', best ? usd0(best.prize) : '–', best ? `${ordinal(best.place)} of ${best.size.toLocaleString()}, ${best.season} ${best.contest}` : ''],
     ['Final seats', usd0(F.reduce((a, f) => a + (f.seat || 0), 0)), 'what the tickets into those finals were worth'],
   ]));
   if (!F.length) box.append(el('p', { cls: 'cap', text: 'No DraftKings team has reached a week 17 final yet.' }));
   for (const f of F) fameCard(f, box);
-  for (const t of UF) udFameCard(t, box);
+  for (const t of UF) udFameCard(t, box, udFinalPrize(J.udm, t));
   if (J.alive && J.alive.length) box.append(aliveCard(J));
 }
 
 // an Underdog finalist: how far it went from the owner's tracker marks, its points from the stats (place and prize not published)
-function udFameCard(t, parent) {
+function udFameCard(t, parent, prize) {
   const c = el('div', { cls: 'card fame' });
   parent.append(c);
   const L = t.known.later;
   c.append(el('h3', { text: `${t.season} · Underdog · ${t.tournament} · ${t.code}` }),
     el('div', { cls: 'fame-result' }, [el('span', { cls: 'fame-place', text: 'Reached the week 17 final' }),
-      el('span', { cls: 'pill', text: 'place and prize not known' })]),
-    el('p', { cls: 'cap', text: `Drafted ${t.date} for a ${usd(t.fee)} entry. Your tracker sheet marks it through week 17. Underdog does not publish this ` +
-      'tournament\'s results, so the place and prize are not known; the points are scored with Underdog\'s rules from nflverse stats.' }));
+      isNum(prize) ? el('span', { cls: 'fame-prize', text: `won ${usd(prize)}` }) : el('span', { cls: 'pill', text: 'place and prize not known' })]),
+    el('p', { cls: 'cap', text: `Drafted ${t.date} for a ${usd(t.fee)} entry. Your tracker sheet marks it through week 17. ` +
+      (isNum(prize) ? `The prize is from your Underdog transactions (this tournament paid one team of yours in its ${t.season} final); the place is not published` :
+        'Underdog does not publish this tournament\'s results, so the place and prize are not known') +
+      '; the points are scored with Underdog\'s rules from nflverse stats.' }));
   const path = el('div', { cls: 'path' });
   const steps = [['Round 1 (wks 1-14)', `${f1(t.pts)} pts`, `chance to reach week 15 ${P100(t.p, 0)} · ${P100(t.pctile, 0)} percentile of Best Ball Mania`],
-    ['Week 15', `${f1(L[0])} pts`, 'advanced'], ['Week 16', `${f1(L[1])} pts`, 'advanced'], ['Final (week 17)', `${f1(L[2])} pts`, 'place not known']];
+    ['Week 15', `${f1(L[0])} pts`, 'advanced'], ['Week 16', `${f1(L[1])} pts`, 'advanced'], ['Final (week 17)', `${f1(L[2])} pts`, isNum(prize) ? `won ${usd(prize)}` : 'place not known']];
   for (const [r, v, d] of steps) path.append(el('div', { cls: 'step' }, [el('div', { cls: 'step-r', text: r }), el('div', { cls: 'step-v', text: v }), el('div', { cls: 'step-d', text: d })]));
   c.append(path);
   const W = t.weeks.concat(L);

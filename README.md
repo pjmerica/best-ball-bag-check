@@ -35,7 +35,7 @@ Live site: https://pjmerica.github.io/best-ball-bag-check/
 py build/run_all.py
 ```
 
-The run downloads the latest nflverse weekly stats and schedule, copies the newest Milly Metrics book out of Chrome, runs every build step, writes `docs/data/` (`site.json`, `ud_pods.json`, `season.json`, `week15.json`, `team_ids.json`, `seasons.json`, `playoffs.json`, `week16.json` (and `week17.json` once week 17 is known), `dk_2025.json`, `ud_seasons.json`), and finishes with the page smoke test (`node tests/smoke.js docs`).
+The run downloads the latest nflverse weekly stats and schedule, copies the newest Milly Metrics book out of Chrome, runs every build step, writes `docs/data/` (`site.json`, `ud_pods.json`, `season.json`, `week15.json`, `team_ids.json`, `seasons.json`, `playoffs.json`, `week16.json` (and `week17.json` once week 17 is known), `dk_2025.json`, `ud_seasons.json`, `ud_money.json`), and finishes with the page smoke test (`node tests/smoke.js docs`).
 
 To refresh the Milly Metrics data, press **Sync Underdog** / **Sync DraftKings** in the extension (on underdogfantasy.com / draftkings.com/mycontests) and rerun: no download needed. Commit and push `docs/` afterwards; Pages redeploys in about a minute.
 

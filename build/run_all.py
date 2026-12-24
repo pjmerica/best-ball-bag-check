@@ -3,7 +3,7 @@
     py build/run_all.py                 # full rebuild
     py build/run_all.py --no-download   # use the nflverse files already in data/nflverse
     py build/run_all.py --no-bbmdb      # skip the bbmdb.com fetch (keeps the last copy; ~10 min for all pods)
-    py build/run_all.py --copy-downloads  # first copy new milly / roster exports, the DraftKings entry history and Underdog exposure exports from Downloads
+    py build/run_all.py --copy-downloads  # first copy new milly / roster exports, the DraftKings entry history, Underdog exposure exports and Underdog's transactions file from Downloads
 
 Writes docs/data/site.json. Commit and push docs/ afterwards.
 """
@@ -31,7 +31,7 @@ PAST = {f'stats_player_week_{y}.csv':
         for y in (2024, 2025)}
 STEPS = ['milly_store', 'load_dk', 'history', 'enrich_dk', 'score_dk', 'dk_history', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb',
          'dk_w15', 'dk_groups', 'sweat', 'analyze', 'season', 'week15', 'late_weeks', 'ud_freeze', 'teams', 'seasons', 'playoffs', 'sheet_2025', 'dk_2025',
-         'fetch_ud_public', 'ud_seasons']
+         'fetch_ud_public', 'ud_seasons', 'ud_money']
 
 
 def download():
@@ -133,6 +133,16 @@ def copy_downloads():
         if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
             shutil.copy2(src, dst)
             n += 1
+    # Underdog's transactions file (Account > Transactions > Download): transactions_{from}_{to}.csv, every entry and prize
+    for src in glob.glob(os.path.join(DOWNLOADS, 'transactions_*.csv')):
+        if not re.match(r'^transactions_\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}\.csv$', os.path.basename(src)):
+            continue
+        dst = os.path.join(RAW, 'ud_transactions', os.path.basename(src))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if not os.path.exists(dst):
+            shutil.copy2(src, dst)
+            n += 1
+            print('copied', os.path.basename(dst))
     print(f'{n} new export(s) copied from Downloads')
 
 

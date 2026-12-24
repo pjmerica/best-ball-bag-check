@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 (night): Underdog money from your transactions file
+
+- **Underdog money on the Seasons tab** (`build/ud_money.py` → `docs/data/ud_money.json`): every entry and prize since May 2024 from the transactions file you downloaded. Best ball by season (season-long and playoff contests apart), every tournament that paid you and the round that paid, and Underdog's other games (pick'em, weekly contests, card packs, promotions) by year. Deposits, withdrawals and your balance are not published.
+- **Results:** season-long best ball 2024 −$660, 2025 +$1,642 (the $2,450 Flock Community Contest 9 final), 2026 −$1,436 so far with 16 teams alive; playoff best ball −$472, −$332 and −$144 so far; pick'em −$344; weekly contests −$123; promotions +$752. All in: −$1,115.
+- **Hall of fame:** the two 2025 Underdog finalists now show their prizes ($2,450 and $20), and "Won in finals" counts them.
+- The transactions confirm the 2025 tracker's 48 teams into week 15 and 7 into week 16, and 2026's 16 teams in week 16.
+
 ## 2026-12-23 (evening): your real week-16 groups, DraftKings results after the week, Week 17
 
 - **Your 8 DraftKings week-16 groups** (the standings exports you downloaded) are on the Week 16 tab: every opponent's roster, anonymous, with the simulation's projection and chance to win the group. Against them your lineups are expected to win 0.48 groups (the stand-in field had said 0.71; equal odds 0.70): most of your opponents project higher.

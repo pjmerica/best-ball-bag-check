@@ -1,0 +1,1494 @@
+{
+ "built": "2026-12-24T02:38:23Z",
+ "first": "2024-05-11",
+ "through": "2026-12-23",
+ "seasons": [
+  {
+   "season": 2024,
+   "kind": "season",
+   "entries": 160,
+   "cancelled": 3,
+   "cost": 991.0,
+   "won": 331.0,
+   "net": -660.0,
+   "roi": -66.6,
+   "in_play": false,
+   "paid": [
+    {
+     "round": "Wk 1-14",
+     "n": 16,
+     "won": 87.0
+    },
+    {
+     "round": "Wk 15",
+     "n": 4,
+     "won": 41.0
+    },
+    {
+     "round": "Wk 16",
+     "n": 3,
+     "won": 148.0
+    },
+    {
+     "round": "other",
+     "n": 5,
+     "won": 55.0
+    }
+   ],
+   "months": [
+    "Jun 2024",
+    "Jul 2024",
+    "Aug 2024"
+   ]
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "entries": 133,
+   "cancelled": 4,
+   "cost": 610.0,
+   "won": 138.0,
+   "net": -472.0,
+   "roi": -77.38,
+   "in_play": false,
+   "paid": [
+    {
+     "round": "Rd 1",
+     "n": 23,
+     "won": 113.0
+    },
+    {
+     "round": "Rd 2",
+     "n": 3,
+     "won": 25.0
+    }
+   ],
+   "months": [
+    "Nov 2024",
+    "Dec 2024",
+    "Jan 2025"
+   ]
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "entries": 252,
+   "cancelled": 21,
+   "cost": 1304.0,
+   "won": 2946.0,
+   "net": 1642.0,
+   "roi": 125.92,
+   "in_play": false,
+   "paid": [
+    {
+     "round": "Wk 1-14",
+     "n": 48,
+     "won": 211.0
+    },
+    {
+     "round": "Wk 15",
+     "n": 7,
+     "won": 32.0
+    },
+    {
+     "round": "Wk 16",
+     "n": 3,
+     "won": 103.0
+    },
+    {
+     "round": "Final",
+     "n": 2,
+     "won": 2470.0
+    },
+    {
+     "round": "other",
+     "n": 4,
+     "won": 130.0
+    }
+   ],
+   "months": [
+    "Feb 2025",
+    "Mar 2025",
+    "May 2025",
+    "Jun 2025",
+    "Jul 2025",
+    "Aug 2025",
+    "Sep 2025"
+   ]
+  },
+  {
+   "season": 2025,
+   "kind": "playoffs",
+   "entries": 60,
+   "cancelled": 3,
+   "cost": 396.0,
+   "won": 64.0,
+   "net": -332.0,
+   "roi": -83.84,
+   "in_play": false,
+   "paid": [
+    {
+     "round": "Rd 1",
+     "n": 15,
+     "won": 64.0
+    }
+   ],
+   "months": [
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026"
+   ]
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "entries": 371,
+   "cancelled": 19,
+   "cost": 2172.0,
+   "won": 736.0,
+   "net": -1436.0,
+   "roi": -66.11,
+   "in_play": true,
+   "paid": [
+    {
+     "round": "Wk 1-14",
+     "n": 116,
+     "won": 607.0
+    },
+    {
+     "round": "Wk 15",
+     "n": 16,
+     "won": 129.0
+    }
+   ],
+   "months": [
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026"
+   ]
+  },
+  {
+   "season": 2026,
+   "kind": "playoffs",
+   "entries": 27,
+   "cancelled": 3,
+   "cost": 144.0,
+   "won": 0.0,
+   "net": -144.0,
+   "roi": -100.0,
+   "in_play": true,
+   "paid": [],
+   "months": [
+    "Nov 2026",
+    "Dec 2026"
+   ]
+  }
+ ],
+ "tours": [
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "Little Way Too Early Wild Card",
+   "won": 17.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 4,
+     "won": 12.0
+    },
+    {
+     "round": "Round 2",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Round 2"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "Way Too Early Wild Card",
+   "won": 10.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 2,
+     "won": 10.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Little Mitten",
+   "won": 12.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 4,
+     "won": 12.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Little Mitten 2",
+   "won": 9.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 3,
+     "won": 9.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Little Mitten 4",
+   "won": 3.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Little Mitten 5",
+   "won": 6.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 2,
+     "won": 6.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Little Gauntlet",
+   "won": 10.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 1,
+     "won": 10.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Little Gauntlet 2",
+   "won": 50.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 3,
+     "won": 30.0
+    },
+    {
+     "round": "Round 2",
+     "n": 2,
+     "won": 20.0
+    }
+   ],
+   "deepest": "Round 2"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Summit",
+   "won": 15.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 1,
+     "won": 15.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Mitten",
+   "won": 3.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "playoffs",
+   "tournament": "The Mitten 2",
+   "won": 3.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2025,
+   "kind": "playoffs",
+   "tournament": "The Mitten",
+   "won": 3.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2025,
+   "kind": "playoffs",
+   "tournament": "The Little Mitten",
+   "won": 15.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 5,
+     "won": 15.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2025,
+   "kind": "playoffs",
+   "tournament": "Way Too Early Wild Card",
+   "won": 5.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2025,
+   "kind": "playoffs",
+   "tournament": "The Mitten 3",
+   "won": 21.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 7,
+     "won": 21.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2025,
+   "kind": "playoffs",
+   "tournament": "The Gauntlet Returns",
+   "won": 20.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 1,
+     "won": 20.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "The Eliminator",
+   "won": 55.0,
+   "rounds": [
+    {
+     "round": "Round 7",
+     "n": 2,
+     "won": 30.0
+    },
+    {
+     "round": "Round 8",
+     "n": 1,
+     "won": 5.0
+    },
+    {
+     "round": "Round 9",
+     "n": 1,
+     "won": 10.0
+    },
+    {
+     "round": "Round 10",
+     "n": 1,
+     "won": 10.0
+    }
+   ],
+   "deepest": "Round 10"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "The Mini Schnauzer 3",
+   "won": 9.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 6.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "The Poodle",
+   "won": 100.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 14.0
+    },
+    {
+     "round": "Week 15",
+     "n": 2,
+     "won": 14.0
+    },
+    {
+     "round": "Week 16",
+     "n": 2,
+     "won": 72.0
+    }
+   ],
+   "deepest": "Week 16"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "MMG's Best Ball League",
+   "won": 15.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 15.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "The Slow Puppy",
+   "won": 5.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "The Fast Puppy",
+   "won": 25.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 5,
+     "won": 25.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "The Hound Dog 2",
+   "won": 12.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 12.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "Mr Unlimited's Wild Ride",
+   "won": 10.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 10.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2024,
+   "kind": "season",
+   "tournament": "The Dachshund",
+   "won": 100.0,
+   "rounds": [
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 24.0
+    },
+    {
+     "round": "Week 16",
+     "n": 1,
+     "won": 76.0
+    }
+   ],
+   "deepest": "Week 16"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The First Quarter",
+   "won": 10.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 5.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Little Board",
+   "won": 108.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 8,
+     "won": 24.0
+    },
+    {
+     "round": "Week 15",
+     "n": 2,
+     "won": 14.0
+    },
+    {
+     "round": "Week 16",
+     "n": 1,
+     "won": 50.0
+    },
+    {
+     "round": "Week 17 final",
+     "n": 1,
+     "won": 20.0
+    }
+   ],
+   "deepest": "Week 17 final"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "Rookies and Sophomores",
+   "won": 5.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Pug 2",
+   "won": 12.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 12.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Husky",
+   "won": 40.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 40.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Hound Dog",
+   "won": 6.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 6.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The German Shepherd 2",
+   "won": 10.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 10.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Pomeranian 3",
+   "won": 3.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Chihuahua 2",
+   "won": 8.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 8.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Chihuahua",
+   "won": 4.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 4.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Pomeranian",
+   "won": 6.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 6.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Pomeranian 2",
+   "won": 9.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 6.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Little Dalmatian",
+   "won": 11.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 7,
+     "won": 7.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 4.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Schnauzer",
+   "won": 9.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 9.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Schnauzer 2",
+   "won": 30.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 7,
+     "won": 21.0
+    },
+    {
+     "round": "Week 15",
+     "n": 2,
+     "won": 6.0
+    },
+    {
+     "round": "Week 16",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Week 16"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Puppy",
+   "won": 5.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Puppy 3",
+   "won": 5.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Puppy 4",
+   "won": 20.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 4,
+     "won": 20.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Puppy 2",
+   "won": 15.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 15.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "Flock Community Contest 9",
+   "won": 2500.0,
+   "rounds": [
+    {
+     "round": "Week 16",
+     "n": 1,
+     "won": 50.0
+    },
+    {
+     "round": "Week 17 final",
+     "n": 1,
+     "won": 2450.0
+    }
+   ],
+   "deepest": "Week 17 final"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Sprint",
+   "won": 60.0,
+   "rounds": [
+    {
+     "round": "Round 2",
+     "n": 2,
+     "won": 60.0
+    }
+   ],
+   "deepest": "Round 2"
+  },
+  {
+   "season": 2025,
+   "kind": "season",
+   "tournament": "The Marathon",
+   "won": 70.0,
+   "rounds": [
+    {
+     "round": "Round 1",
+     "n": 2,
+     "won": 70.0
+    }
+   ],
+   "deepest": "Round 1"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Eliminator",
+   "won": 31.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 31.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Puppy",
+   "won": 15.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 15.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Puppy 2",
+   "won": 5.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Puppy 3",
+   "won": 15.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 15.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Puppy 4",
+   "won": 5.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 5.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Doberman",
+   "won": 130.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 110.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 20.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Frenchie 5",
+   "won": 5.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 2.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Boxer",
+   "won": 18.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 18.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Boxer 2",
+   "won": 9.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 9.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Husky",
+   "won": 40.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 40.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Basset Hound",
+   "won": 3.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Basset Hound 2",
+   "won": 7.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 4,
+     "won": 4.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Pointer",
+   "won": 41.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 22.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 19.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The UDFA 3",
+   "won": 6.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 3.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The UDFA",
+   "won": 7.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 4,
+     "won": 4.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Field General",
+   "won": 3.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 1,
+     "won": 3.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Mini Schnauzer",
+   "won": 6.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 6.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "Best Ball Mania VII",
+   "won": 75.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 3,
+     "won": 75.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Fast Puppy",
+   "won": 20.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 4,
+     "won": 20.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Little Dalmatian",
+   "won": 7.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 7,
+     "won": 7.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Little Dalmatian 2",
+   "won": 33.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 17,
+     "won": 17.0
+    },
+    {
+     "round": "Week 15",
+     "n": 4,
+     "won": 16.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Little Dalmatian 3",
+   "won": 18.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 14,
+     "won": 14.0
+    },
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 4.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Little Dalmatian 5",
+   "won": 2.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 2.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Little Dalmatian 4",
+   "won": 11.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 11,
+     "won": 11.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Little Board",
+   "won": 12.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 4,
+     "won": 12.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Big Board",
+   "won": 140.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 14,
+     "won": 140.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Poodle",
+   "won": 14.0,
+   "rounds": [
+    {
+     "round": "Weeks 1-14",
+     "n": 2,
+     "won": 14.0
+    }
+   ],
+   "deepest": "Weeks 1-14"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Hound Dog 2",
+   "won": 18.0,
+   "rounds": [
+    {
+     "round": "Week 15",
+     "n": 3,
+     "won": 18.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Frenchie 3",
+   "won": 20.0,
+   "rounds": [
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 20.0
+    }
+   ],
+   "deepest": "Week 15"
+  },
+  {
+   "season": 2026,
+   "kind": "season",
+   "tournament": "The Frenchie 3 but Superflex",
+   "won": 20.0,
+   "rounds": [
+    {
+     "round": "Week 15",
+     "n": 1,
+     "won": 20.0
+    }
+   ],
+   "deepest": "Week 15"
+  }
+ ],
+ "other": [
+  {
+   "product": "packs",
+   "year": 2026,
+   "entries": 15,
+   "cost": 380.0,
+   "back": 381.0,
+   "net": 1.0
+  },
+  {
+   "product": "pickem",
+   "year": 2024,
+   "entries": 22,
+   "cost": 552.0,
+   "back": 170.12,
+   "net": -381.88
+  },
+  {
+   "product": "pickem",
+   "year": 2025,
+   "entries": 4,
+   "cost": 30.0,
+   "back": 25.05,
+   "net": -4.95
+  },
+  {
+   "product": "pickem",
+   "year": 2026,
+   "entries": 2,
+   "cost": 20.0,
+   "back": 63.12,
+   "net": 43.12
+  },
+  {
+   "product": "promos",
+   "year": 2024,
+   "entries": 0,
+   "cost": -0.0,
+   "back": 472.4,
+   "net": 472.4
+  },
+  {
+   "product": "promos",
+   "year": 2025,
+   "entries": 0,
+   "cost": -0.0,
+   "back": 130.0,
+   "net": 130.0
+  },
+  {
+   "product": "promos",
+   "year": 2026,
+   "entries": 0,
+   "cost": -0.0,
+   "back": 150.0,
+   "net": 150.0
+  },
+  {
+   "product": "weekly",
+   "year": 2024,
+   "entries": 1,
+   "cost": 10.0,
+   "back": 0.0,
+   "net": -10.0
+  },
+  {
+   "product": "weekly",
+   "year": 2025,
+   "entries": 4,
+   "cost": 40.0,
+   "back": 7.0,
+   "net": -33.0
+  },
+  {
+   "product": "weekly",
+   "year": 2026,
+   "entries": 13,
+   "cost": 140.0,
+   "back": 60.0,
+   "net": -80.0
+  }
+ ],
+ "totals": {
+  "season": -454.0,
+  "playoffs": -948.0,
+  "weekly": -123.0,
+  "pickem": -343.71,
+  "packs": 1.0,
+  "promos": 752.4,
+  "best_ball_settled": 178.0,
+  "all": -1115.31
+ }
+}

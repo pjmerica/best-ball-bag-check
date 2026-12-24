@@ -31,19 +31,32 @@ Live site: https://pjmerica.github.io/best-ball-bag-check/
 
 ## Rebuilding
 
+The routine, after downloading anything new (it stays in Downloads; the run copies it):
+
 ```
-py build/run_all.py
+py build/run_all.py --week                 # weeks 16-17: bbmdb, DraftKings history and groups, sweat, Week 16/17 tabs
+py build/run_all.py                        # everything (unchanged steps are skipped, so this is quick too)
+py build/publish.py "Week 16: Sunday"      # drop build-time-only changes, smoke test, privacy scan, commit docs/, push
 ```
 
-The run downloads the latest nflverse weekly stats and schedule, copies the newest Milly Metrics book out of Chrome, runs every build step, writes `docs/data/` (`site.json`, `ud_pods.json`, `season.json`, `week15.json`, `team_ids.json`, `seasons.json`, `playoffs.json`, `week16.json` (and `week17.json` once week 17 is known), `dk_2025.json`, `ud_seasons.json`, `ud_money.json`), and finishes with the page smoke test (`node tests/smoke.js docs`).
+`run_all.py` copies new downloads from Downloads into `data/raw/` (never over a newer copy; see `build/downloads.py`), downloads the latest nflverse weekly stats and schedule, copies the newest Milly Metrics book out of Chrome, runs the build steps, runs the tests and the page smoke test (`node tests/smoke.js docs`), and ends with a summary: which pages changed and how ("Week 16: Underdog expected to reach week 17 4.51 -> 4.44"), inputs that are getting old (props, the bbmdb read, the entry history, missing standings exports), and what to download next. `py build/summary.py` prints just the last two parts.
 
-To refresh the Milly Metrics data, press **Sync Underdog** / **Sync DraftKings** in the extension (on underdogfantasy.com / draftkings.com/mycontests) and rerun: no download needed. Commit and push `docs/` afterwards; Pages redeploys in about a minute.
+A step whose code and inputs haven't changed since its last run is skipped (`build/stepcache.py`; it records what each step read and wrote in `data/processed/run_cache.json`). The bbmdb fetch, the sweat, the Week 16/17 tabs and `ud_freeze.py` always run.
+
+It writes `docs/data/` (`site.json`, `ud_pods.json`, `season.json`, `week15.json`, `team_ids.json`, `seasons.json`, `playoffs.json`, `week16.json` (and `week17.json` once week 17 is known), `dk_2025.json`, `ud_seasons.json`, `ud_money.json`).
+
+To refresh the Milly Metrics data, press **Sync Underdog** / **Sync DraftKings** in the extension (on underdogfantasy.com / draftkings.com/mycontests) and rerun: no download needed.
 
 | Flag | Effect |
 |------|--------|
-| `--copy-downloads` | Copies new `milly_portfolio*.json` and `dk_bb_my_rosters_*.csv` files, `draftkings-contest-entry-history.csv` (dated), `contest-standings-*.csv`, the Underdog exposure exports and DraftKings exposure exports of past seasons (`dk_exposure*.csv`, the newest file per draft), from Downloads first |
-| `--no-bbmdb` | Keeps the last bbmdb copy (the bbmdb fetch takes 30-45 minutes: one request per week-15 pod, about 20 s each) |
+| `--week` | Only what weeks 16 and 17 need: `dk_history`, the bbmdb fetch, `ud_bbmdb`, `dk_groups`, `sweat`, `late_weeks`, `ud_freeze`, `teams`, `seasons`, `ud_money`. The season-long tabs keep their last build |
+| `--no-bbmdb` | Keeps the last bbmdb copy (the bbmdb fetch makes one request per pod of the current round, about 20 s each) |
 | `--no-download` | Keeps the current nflverse files |
+| `--no-copy` | Copies nothing from Downloads. Copied by default: new `milly_portfolio*.json` and `dk_bb_my_rosters_*.csv` files, `draftkings-contest-entry-history.csv` (dated), `contest-standings-*.csv`, the Underdog exposure exports and transactions file, and DraftKings exposure exports of past seasons (`dk_exposure*.csv`, the newest file per draft). `--copy-downloads` is still accepted |
+| `--force` | Runs every step, changed or not |
+| `--only STEP ...` | Just these steps, in pipeline order (`--only sweat late_weeks`) |
+
+`publish.py --dry-run` does every check and changes nothing. A real publish refuses to run off `master`, refuses if anything outside `docs/` is staged, and stops on any privacy hit (another user's name, the owner's user name, an email, a Google sheet address, a banking word, or an id outside `team_ids.json`). It then waits for GitHub Pages to build the pushed commit.
 
 The simulation (`build/sim.py`) takes about 7 minutes at 2,000 seasons. Set `N_SIMS` for a quicker or larger run.
 

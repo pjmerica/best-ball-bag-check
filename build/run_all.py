@@ -1,23 +1,28 @@
-"""Rebuild everything: fresh nflverse stats, every build step, then the page smoke test.
+"""Rebuild the site: copy new downloads, fresh nflverse stats, every build step that has something new to read,
+the tests, then a summary of what changed and what to download next.
 
-    py build/run_all.py                 # full rebuild
-    py build/run_all.py --no-download   # use the nflverse files already in data/nflverse
-    py build/run_all.py --no-bbmdb      # skip the bbmdb.com fetch (keeps the last copy; ~10 min for all pods)
-    py build/run_all.py --copy-downloads  # first copy new milly / roster exports, the DraftKings entry history, Underdog exposure exports and Underdog's transactions file from Downloads
+    py build/run_all.py                 # the usual run (steps whose inputs and code are unchanged are skipped)
+    py build/run_all.py --week          # the late-week refresh only: bbmdb, the DraftKings history and groups, the
+                                        # sweat, the Week 16 / 17 tabs, the saved results, ids, Seasons, Underdog money
+    py build/run_all.py --no-bbmdb      # keep the last bbmdb copy (the fetch takes ~10 minutes)
+    py build/run_all.py --no-download   # keep the nflverse files in data/nflverse
+    py build/run_all.py --no-copy       # don't copy anything from Downloads (copied by default; see downloads.py)
+    py build/run_all.py --force         # run every step, changed or not
+    py build/run_all.py --only sweat late_weeks   # just these steps (in pipeline order)
 
-Writes docs/data/site.json. Commit and push docs/ afterwards.
+Writes docs/data/. Then publish with `py build/publish.py "what changed"` (it drops build-time-only changes, runs the
+smoke test and a privacy scan, commits docs/ and pushes).
 """
 import argparse
-import glob
-import re
 import os
-import shutil
 import subprocess
 import sys
+import tempfile
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DOWNLOADS, NFLVERSE, RAW, ROOT, SEASON  # noqa: E402
+from common import NFLVERSE, ROOT, SEASON, write_schedule  # noqa: E402
 
 UA = 'bestball-portfolio-analysis/1.0 (personal research; low volume)'
 SOURCES = {
@@ -32,6 +37,31 @@ PAST = {f'stats_player_week_{y}.csv':
 STEPS = ['milly_store', 'load_dk', 'history', 'enrich_dk', 'score_dk', 'dk_history', 'sim', 'fetch_bbmdb', 'ud', 'ud_bbmdb',
          'dk_w15', 'dk_groups', 'sweat', 'analyze', 'season', 'week15', 'late_weeks', 'ud_freeze', 'teams', 'seasons', 'playoffs', 'sheet_2025', 'dk_2025',
          'fetch_ud_public', 'ud_seasons', 'ud_money']
+# --week: what weeks 16 and 17 need. The season-long steps keep their last outputs.
+WEEK_STEPS = [s for s in STEPS if s in {'dk_history', 'fetch_bbmdb', 'ud_bbmdb', 'dk_groups', 'sweat', 'late_weeks', 'ud_freeze',
+                                         'teams', 'seasons', 'ud_money'}]
+BUILD = os.path.dirname(os.path.abspath(__file__))
+# games.csv columns that change all week and that no step reads: betting lines, weather, the expected quarterbacks, the
+# referee. A new games.csv that differs from the copy on file only in these is not saved, so the 15 steps that read
+# games.csv don't re-run for a new betting line. A step that starts reading one of them must take it off this list.
+GAMES_VOLATILE = ['away_moneyline', 'home_moneyline', 'spread_line', 'away_spread_odds', 'home_spread_odds', 'total_line',
+                  'under_odds', 'over_odds', 'temp', 'wind', 'away_qb_id', 'home_qb_id', 'away_qb_name', 'home_qb_name',
+                  'referee']
+
+
+def same_games(path, data):
+    """the games.csv on file and a new download are the same apart from GAMES_VOLATILE"""
+    import io
+    import pandas as pd
+    try:
+        a = pd.read_csv(path, dtype=str, keep_default_na=False)
+        b = pd.read_csv(io.BytesIO(data), dtype=str, keep_default_na=False)
+    except (OSError, ValueError):
+        return False
+    if list(a.columns) != list(b.columns) or len(a) != len(b):
+        return False
+    keep = [c for c in a.columns if c not in GAMES_VOLATILE]
+    return a[keep].equals(b[keep])
 
 
 def download():
@@ -44,131 +74,114 @@ def download():
             data = r.read()
         if len(data) < 10_000:
             raise SystemExit(f'{name}: only {len(data)} bytes from {url}; refusing to overwrite')
-        tmp = os.path.join(NFLVERSE, name + '.part')
+        dst = os.path.join(NFLVERSE, name)
+        if os.path.exists(dst) and open(dst, 'rb').read() == data:
+            print(f'nflverse {name}: unchanged')
+            continue
+        if name == 'games.csv' and os.path.exists(dst) and same_games(dst, data):
+            print('nflverse games.csv: only betting lines, weather or expected quarterbacks changed; kept the copy on file')
+            continue
+        tmp = dst + '.part'
         with open(tmp, 'wb') as f:
             f.write(data)
-        os.replace(tmp, os.path.join(NFLVERSE, name))
+        os.replace(tmp, dst)
         print(f'downloaded {name} ({len(data) / 1e6:.1f} MB)')
 
 
-PLAYOFF_RE = re.compile(r'\((?:Playoff|Divisional-Super Bowl) Tournament\)')
-
-
-def copy_dk_exposure_past():
-    """DraftKings exposure exports of finished seasons (Downloads/dk_exposure*.csv: draftId, pick, player, position):
-    every roster of a past season, and every playoff draft. Each draft counts from the newest export that has it, and only those exports are
-    copied, to data/raw/dk_exposure_past/dk_exposure_{file date}.csv. Returns how many were copied."""
-    import csv
-    import filecmp
-    import time
-    newest = {}
-    for src in sorted(glob.glob(os.path.join(DOWNLOADS, 'dk_exposure*.csv')), key=os.path.getmtime):
+def run_steps(steps, force=False):
+    """Runs each step through stepcache.py, skipping the unchanged ones. Returns [(step, 'ran'/'skipped', seconds, why)]."""
+    import stepcache
+    cache = stepcache.load_cache()
+    chk = stepcache.Checker()
+    log = []
+    for step in steps:
+        rec = cache['steps'].get(step)
+        why = chk.why_run(step, rec, force)
+        if why is None:
+            print(f'-- {step}: unchanged, skipped (took {rec.get("seconds", 0):.0f} s last time)', flush=True)
+            log.append((step, 'skipped', 0.0, None))
+            continue
+        print(f'-- {step} ({why})', flush=True)
+        fd, trace = tempfile.mkstemp(prefix=f'bbbc_{step}_', suffix='.json')
+        os.close(fd)
+        t0 = time.time()
         try:
-            with open(src, newline='', encoding='utf-8-sig') as fh:
-                drafts = {r['draftId']: (r['timestamp'][:7], PLAYOFF_RE.search(r.get('contestName') or '') is not None)
-                          for r in csv.DictReader(fh) if r.get('draftId') and r.get('timestamp')}
-        except (OSError, KeyError, csv.Error, UnicodeDecodeError):
-            continue
-        for d, (ym, playoff) in drafts.items():
-            # drafted before this season's year (December playoff drafts belong to that year), or a playoff draft of
-            # any year (build/playoffs.py: this December's drafts for the January contests)
-            if int(ym[:4]) < SEASON or playoff:
-                newest[d] = src
-    n, used = 0, set()
-    for src in sorted(set(newest.values()), key=os.path.getmtime):
-        day = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(src)))
-        if day in used:                 # two exports of one day: the later one gets its time too
-            day = time.strftime('%Y-%m-%d_%H%M%S', time.localtime(os.path.getmtime(src)))
-        used.add(day)
-        dst = os.path.join(RAW, 'dk_exposure_past', f'dk_exposure_{day}.csv')
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        if not (os.path.exists(dst) and filecmp.cmp(src, dst, shallow=False)):
-            shutil.copy2(src, dst)
-            n += 1
-            print('copied', os.path.basename(src), '->', os.path.relpath(dst, ROOT))
-    return n
+            r = subprocess.run([sys.executable, '-I', os.path.join(BUILD, 'stepcache.py'), os.path.join(BUILD, step + '.py'),
+                                trace], cwd=ROOT)
+            if r.returncode:
+                cache['steps'].pop(step, None)
+                stepcache.save_cache(cache)
+                raise SystemExit(f'\n{step}.py failed (exit {r.returncode}). Fix it and run again: the steps before it '
+                                 'are kept and will be skipped if nothing changed.')
+            import json
+            with open(trace, encoding='utf-8') as f:
+                cache['steps'][step] = json.load(f)
+        finally:
+            os.remove(trace)
+        stepcache.save_cache(cache)
+        dt = time.time() - t0
+        print(f'   {step}: {dt:.1f} s', flush=True)
+        log.append((step, 'ran', dt, why))
+    return log
 
 
-def copy_downloads():
-    """Copy milly portfolio exports and DK roster exports that data/raw doesn't have yet."""
-    import filecmp
-    n = copy_dk_exposure_past()
-    for pat in ('milly_portfolio*.json', 'dk_bb_my_rosters_*.csv'):
-        have = glob.glob(os.path.join(RAW, pat))
-        for src in glob.glob(os.path.join(DOWNLOADS, pat)):
-            dst = os.path.join(RAW, os.path.basename(src))
-            # already saved under another name (books are kept dated): skip the duplicate
-            dup = any(os.path.getsize(h) == os.path.getsize(src) and filecmp.cmp(h, src, shallow=False) for h in have)
-            if not os.path.exists(dst) and not dup:
-                shutil.copy2(src, dst)
-                n += 1
-                print('copied', os.path.basename(src))
-    # DraftKings' contest entry history (My Contests > History > Download): one dated copy per day
-    src = os.path.join(DOWNLOADS, 'draftkings-contest-entry-history.csv')
-    if os.path.exists(src):
-        import time
-        day = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(src)))
-        dst = os.path.join(RAW, 'dk_entry_history', f'draftkings-contest-entry-history_{day}.csv')
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
-            shutil.copy2(src, dst)
-            n += 1
-            print('copied', os.path.basename(dst))
-    # DraftKings contest standings exports (a contest's page > Export Lineups): the finals' rosters for the hall of fame
-    for src in glob.glob(os.path.join(DOWNLOADS, 'contest-standings-*.csv')):
-        dst = os.path.join(RAW, 'dk_standings', os.path.basename(src))
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
-            shutil.copy2(src, dst)
-            n += 1
-            print('copied', os.path.basename(dst))
-    # Underdog exposure exports, every slate and season ({user}_{slate}_{date}.csv): the 2024/2025 rosters
-    uuid = r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
-    ud_name = re.compile(rf'^{uuid}(_{uuid})?_\d{{4}}-\d{{2}}-\d{{2}}\.csv$')
-    for src in glob.glob(os.path.join(DOWNLOADS, '*.csv')):
-        if not ud_name.match(os.path.basename(src)):
-            continue
-        dst = os.path.join(RAW, 'ud_exposure_all', os.path.basename(src))
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
-            shutil.copy2(src, dst)
-            n += 1
-    # Underdog's transactions file (Account > Transactions > Download): transactions_{from}_{to}.csv, every entry and prize
-    for src in glob.glob(os.path.join(DOWNLOADS, 'transactions_*.csv')):
-        if not re.match(r'^transactions_\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}\.csv$', os.path.basename(src)):
-            continue
-        dst = os.path.join(RAW, 'ud_transactions', os.path.basename(src))
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        if not os.path.exists(dst):
-            shutil.copy2(src, dst)
-            n += 1
-            print('copied', os.path.basename(dst))
-    print(f'{n} new export(s) copied from Downloads')
+def quiet(cmd, name):
+    """run a check; print only its last line, or all of it if it fails"""
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    out = (r.stdout + r.stderr).strip()
+    if r.returncode:
+        print(out)
+        raise SystemExit(f'{name} failed (exit {r.returncode})')
+    print(f'   {name}: {out.splitlines()[-1] if out else "ok"}', flush=True)
+
+
+def run_tests():
+    print('-- tests', flush=True)
+    for t in sorted(f for f in os.listdir(os.path.join(ROOT, 'tests')) if f.startswith('test_') and f.endswith('.py')):
+        quiet([sys.executable, '-I', os.path.join(ROOT, 'tests', t)], t)
+    quiet(['node', os.path.join(ROOT, 'tests', 'smoke.js'), os.path.join(ROOT, 'docs')], 'smoke test')
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--no-download', action='store_true')
-    ap.add_argument('--no-bbmdb', action='store_true')
-    ap.add_argument('--copy-downloads', action='store_true')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('--no-download', action='store_true', help='keep the nflverse files in data/nflverse')
+    ap.add_argument('--no-bbmdb', action='store_true', help='keep the last bbmdb copy')
+    ap.add_argument('--no-copy', action='store_true', help="don't copy new files from Downloads")
+    ap.add_argument('--copy-downloads', action='store_true', help=argparse.SUPPRESS)   # the default now; kept for old notes
+    ap.add_argument('--week', action='store_true', help='only the steps weeks 16 and 17 need')
+    ap.add_argument('--only', nargs='+', metavar='STEP', help='only these steps')
+    ap.add_argument('--force', action='store_true', help='run every step even if nothing it reads changed')
+    ap.add_argument('--no-tests', action='store_true', help=argparse.SUPPRESS)
     a = ap.parse_args()
 
-    if a.copy_downloads:
-        copy_downloads()
+    if not sys.flags.isolated:          # downloaded files are read only by isolated Python (-I)
+        sys.exit(subprocess.run([sys.executable, '-I', os.path.abspath(__file__)] + sys.argv[1:]).returncode)
+
+    if a.only:
+        bad = [s for s in a.only if s not in STEPS and not os.path.exists(os.path.join(BUILD, s + '.py'))]
+        if bad:
+            raise SystemExit(f'unknown step(s): {", ".join(bad)}; the steps are: {" ".join(STEPS)}')
+        steps = [s for s in STEPS if s in a.only] + [s for s in a.only if s not in STEPS]
+    else:
+        steps = WEEK_STEPS if a.week else STEPS
+
+    import summary
+    t_all = time.time()
+    before = summary.snapshot()
+    copied = []
+    if not a.no_copy:
+        import downloads
+        copied = downloads.copy_downloads(quiet=True)
     if not a.no_download:
         download()
-    here = os.path.dirname(os.path.abspath(__file__))
-    for step in STEPS:
-        if step == 'fetch_bbmdb' and a.no_bbmdb:
-            print('-- skipping fetch_bbmdb')
-            continue
-        print(f'-- {step}', flush=True)
-        subprocess.run([sys.executable, os.path.join(here, step + '.py')], cwd=ROOT, check=True)
-    print('-- tests', flush=True)
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tests', 'test_props_proj.py')], cwd=ROOT, check=True)
-    print('-- smoke test', flush=True)
-    subprocess.run(['node', os.path.join(ROOT, 'tests', 'smoke.js'), os.path.join(ROOT, 'docs')], cwd=ROOT, check=True)
-    print('done: docs/data/site.json rebuilt')
+    if write_schedule():
+        print('schedule changed (data/nflverse/schedule_*.csv)')
+    if a.no_bbmdb:
+        steps = [s for s in steps if s != 'fetch_bbmdb']
+    log = run_steps(steps, a.force)
+    if not a.no_tests:
+        run_tests()
+    summary.report(before, log, copied=copied, seconds=time.time() - t_all, bbmdb_skipped=a.no_bbmdb)
 
 
 if __name__ == '__main__':

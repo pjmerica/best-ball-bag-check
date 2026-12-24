@@ -24,13 +24,15 @@ Writes (private: they hold entry and contest keys)
   data/processed/dk_round2.parquet       every round-2 row with its lineup, place, prize, ticket
   data/processed/dk_round3.parquet       every round-3 row (week 16), the same columns plus `settled`
   data/processed/dk_round4.parquet       every final row (week 17)
-and fills `contest` / `contest_short` / `entry_fee` in dk_pods_enriched.parquet for the pods the
-roster exports did not label (contest_src = 'dk_history').
+and dk_pods_enriched.parquet: enrich_dk.py's pods (dk_pods_enriched_base.parquet) with `contest` / `contest_short` /
+`entry_fee` filled for the pods the roster exports did not label (contest_src = 'dk_history'). It reads the base
+file, never its own output, so running it again gives the same result.
 Other seasons in the file are counted and left alone (to-do in HANDOFF.md).
 """
 import glob
 import os
 import re
+import shutil
 import sys
 
 import numpy as np
@@ -44,6 +46,8 @@ SRC_DIR = os.path.join(RAW, 'dk_entry_history')
 OUT_WEEKS = os.path.join(PROC, 'dk_hist_weeks.parquet')
 OUT_R2 = os.path.join(PROC, 'dk_round2.parquet')
 OUT_LATE = {3: os.path.join(PROC, 'dk_round3.parquet'), 4: os.path.join(PROC, 'dk_round4.parquet')}
+PODS_IN = os.path.join(PROC, 'dk_pods_enriched_base.parquet')     # enrich_dk.py
+PODS_OUT = os.path.join(PROC, 'dk_pods_enriched.parquet')         # what the later steps read
 STAND = os.path.join(RAW, 'dk_standings')
 APPROX_PTS = 5.0
 MIN_OVERLAP = 0.85
@@ -182,9 +186,12 @@ def late_round(rnd, h, pool, tk_of, w):
 
 
 def main():
+    if not os.path.exists(PODS_IN):
+        raise SystemExit(f'{os.path.relpath(PODS_IN, PROC)} is missing: run enrich_dk.py first')
     src = newest_history()
     if not src:
         print('no DraftKings entry history in', SRC_DIR, '(download it from DraftKings > My Contests > History)')
+        shutil.copyfile(PODS_IN, PODS_OUT)
         return
     h = pd.read_csv(src, dtype={'Entry_Key': str, 'Contest_Key': str})
     print('DraftKings entry history:', os.path.basename(src), len(h), 'rows')
@@ -201,7 +208,7 @@ def main():
 
     tw = np.load(os.path.join(PROC, 'dk_team_weeks.npy'))
     teams = pd.read_parquet(os.path.join(PROC, 'dk_teams.parquet'))
-    pods = pd.read_parquet(os.path.join(PROC, 'dk_pods_enriched.parquet'))
+    pods = pd.read_parquet(PODS_IN)
     teams['ti'] = np.arange(len(teams))
     n_w = tw.shape[1]
     wrank = np.stack([pd.DataFrame({'p': teams.pod_id, 's': tw[:, k]}).groupby('p').s.rank(ascending=False, method='min').values
@@ -353,7 +360,7 @@ def main():
         if c in by_short.index and 'not in roster export' not in str(pods.at[i, 'contest']):
             pods.at[i, 'entry_fee'], pods.at[i, 'fee_src'] = by_short[c], 'tournament'
     print('entry fees:', pods.fee_src.value_counts(dropna=False).to_dict(), f'total ${pods.entry_fee.sum():,.0f}')
-    pods.to_parquet(os.path.join(PROC, 'dk_pods_enriched.parquet'), index=False)
+    pods.to_parquet(PODS_OUT, index=False)
 
     L.to_parquet(OUT_WEEKS, index=False)
     keep = ['team_id', 'tournament', 'Entry', 'Entry_Key', 'Contest_Key', 'Contest_Date_EST', 'Points', 'our_points', 'match',

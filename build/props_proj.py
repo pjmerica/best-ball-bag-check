@@ -23,6 +23,7 @@ from statistics import NormalDist
 from common import ROOT, norm_name
 
 AGENT = os.environ.get('AI_AGENT_WORK', os.path.join(os.path.dirname(ROOT), 'AI_Agent_Work'))
+REF = os.environ.get('PROPS_REF', 'origin/master')    # a commit to pin the props to (a rebuild compared before/after)
 HALF_HOLD, ANYTIME_VIG = 0.0225, 0.94
 YARD_SD = {'pass_yds': 65.0, 'rush_yds': 25.0, 'rec_yds': 25.0}
 # FF Starters "week 15-17 lines" outputs/project.txt, fit on 2026 weeks 1-14
@@ -107,7 +108,7 @@ def load(fetch=False):
         return None
     if fetch:
         subprocess.run(['git', '-C', AGENT, 'fetch', '-q', 'origin', 'master'], capture_output=True, timeout=120)
-    r = subprocess.run(['git', '-C', AGENT, 'show', 'origin/master:nfl-props/oddsapi.json'], capture_output=True,
+    r = subprocess.run(['git', '-C', AGENT, 'show', f'{REF}:nfl-props/oddsapi.json'], capture_output=True,
                        timeout=120)
     if r.returncode:
         return None

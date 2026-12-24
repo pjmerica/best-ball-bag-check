@@ -30,7 +30,6 @@ gap until then. Never contacts DraftKings.
 import argparse
 import gzip
 import json
-import math
 import os
 import re
 import subprocess
@@ -39,7 +38,6 @@ import time
 import urllib.error
 import urllib.request
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

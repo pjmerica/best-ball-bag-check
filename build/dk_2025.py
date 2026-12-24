@@ -26,7 +26,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DOCS, RAW, ROOT, load_weekly, norm_name  # noqa: E402
-from seasons import ROUND_WEEK, cents, load, other_positions, r2, score_roster, tname  # noqa: E402
+from seasons import ROUND_WEEK, cents, load, r2, score_roster, tname  # noqa: E402
 from ud_seasons import BUILD_DIMS, build_of, read_marks  # noqa: E402
 
 SEASON = 2025

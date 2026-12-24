@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import NFLVERSE, PROC, ROOT, SEASON, norm_name  # noqa: E402
+from common import PROC, ROOT, norm_name, week_over_at  # noqa: E402
 
 DOCS = os.path.join(ROOT, 'docs', 'data')
 OUT = os.path.join(DOCS, 'week15.json')
@@ -34,22 +34,12 @@ def r(x, n=2):
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), n)
 
 
-def week_over_at():
-    """When the week's last game ended (UTC), or None while a game has no final score (nfldata games.csv; kickoff in ET)."""
-    g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'), usecols=['season', 'week', 'game_type', 'gameday', 'gametime', 'away_score'])
-    g = g[(g.season == SEASON) & (g.week == WEEK) & (g.game_type == 'REG')]
-    if g.empty or g.away_score.isna().any():
-        return None
-    kick = pd.to_datetime(g.gameday + ' ' + g.gametime).max().tz_localize('America/New_York')
-    return (kick + pd.Timedelta(hours=4.5)).tz_convert('UTC')
-
-
 def ud_source():
     """The final week-15 Underdog copy: freeze ud_real.json when it is stage 15 and was read after the last game ended.
     (bbmdb leaves a player's game status blank when he did not play, so 'pending' rows alone don't mean a live game.)"""
     if os.path.exists(UD_LIVE):
         live = json.load(open(UD_LIVE, encoding='utf-8'))
-        over = week_over_at()
+        over = week_over_at(WEEK)
         read = pd.Timestamp(live['fetched_at'])
         if str(live.get('stage')) == str(WEEK) and over is not None and read >= over:
             shutil.copy2(UD_LIVE, UD_FINAL)
@@ -164,7 +154,6 @@ def ud_part(R):
     players = (P.groupby('key').agg(name=('name', 'first'), pos=('pos', 'first'), pts=('pts', 'max'), n=('name', 'size'),
                                     used=('used', 'sum'), adv=('adv', 'sum')).reset_index().sort_values(['n', 'pts'], ascending=False))
     players = [dict(key=p.key, name=p.name, pos=p.pos, pts=r(p.pts), n=int(p.n), used=int(p.used), adv=int(p.adv)) for p in players.itertuples()]
-    close = df[df.margin.abs() < 5].sort_values('margin')
     head = dict(n=int(len(df)), adv=int(df.adv.sum()), fetched=R.get('fetched_at'), avg_pts=r(df.pts.mean(), 1),
                 close_in=int(((df.margin >= 0) & (df.margin < 5)).sum()), close_out=int(((df.margin < 0) & (df.margin > -5)).sum()),
                 summary={k.replace('-portfolio', ''): v for k, v in (R.get('summary') or {}).items()},

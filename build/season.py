@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import DOCS, NFLVERSE, POS_CODE, PROC, best_ball  # noqa: E402
+from common import DOCS, NFLVERSE, POS_CODE, PROC, best_ball, json_safe  # noqa: E402
 
 WEEKS = 14
 CORE = 10           # a team's first 10 players by ADP: the ones it was built around
@@ -36,20 +36,6 @@ def r(x, n=1):
     except (TypeError, ValueError):
         return None
     return round(x, n) if np.isfinite(x) else None
-
-
-def clean(o):
-    if isinstance(o, dict):
-        return {k: clean(v) for k, v in o.items()}
-    if isinstance(o, (list, tuple)):
-        return [clean(v) for v in o]
-    if isinstance(o, np.integer):
-        return int(o)
-    if isinstance(o, (float, np.floating)):
-        return float(o) if np.isfinite(o) else None
-    if isinstance(o, np.bool_):
-        return bool(o)
-    return o
 
 
 _T0 = [time.time()]
@@ -431,7 +417,7 @@ def main():
         f"Week {dec[-1]['week']} hurt the most: without it you'd have had {-dec[-1]['decided']} more.",
         f"{comebacks['after_w10']} of your {my_adv} advancers were outside the top 2 after week 10; "
         f"{collapses['after_w10']} teams in the top 2 after week 10 missed.",
-        f"Top contributors to your average team: " + ', '.join(f"{c['name']} {c['total']:.1f} pts ({c['share']:.1f}%)" for c in top3) + '.',
+        "Top contributors to your average team: " + ', '.join(f"{c['name']} {c['total']:.1f} pts ({c['share']:.1f}%)" for c in top3) + '.',
         f"{close_counts['adv10']} advances came by under 10 points and {close_counts['miss10']} misses by under 10; "
         f"{close_counts['adv25']} and {close_counts['miss25']} within 25.",
         f"Best draft slot vs the field: your {best_slot['slot']}{'st' if best_slot['slot'] == 1 else 'nd' if best_slot['slot'] == 2 else 'rd' if best_slot['slot'] == 3 else 'th'} player by ADP "
@@ -439,7 +425,7 @@ def main():
         f"({worst_slot['my_over']:+.0f} vs {worst_slot['field_over']:+.0f}).",
         f"Zero-point weeks cost your average team {zero['lost_my']:.0f} pts (field {zero['lost_field']:.0f}); "
         f"with every team's zero weeks filled at ADP expectation you'd have advanced {zero['adv_if_healthy']} instead of {my_adv}."
-        + (f" Costliest: " + ', '.join(f"{z['name']} ({z['cost']} adv.)" for z in zp_top if z['cost']) + '.' if any(z['cost'] for z in zp_top) else ''),
+        + (" Costliest: " + ', '.join(f"{z['name']} ({z['cost']} adv.)" for z in zp_top if z['cost']) + '.' if any(z['cost'] for z in zp_top) else ''),
     ]
     sg = {x['key']: x for x in groups}
     if sg['QB + 2 or more']['mine']['n'] and sg['No QB stack']['mine']['n']:
@@ -467,7 +453,7 @@ def main():
         ud=ud,
     )
     path = os.path.join(DOCS, 'data', 'season.json')
-    s = json.dumps(clean(out), separators=(',', ':'))
+    s = json.dumps(json_safe(out), separators=(',', ':'))
     for bad in ('entry_id', 'draft_id', 'contest_key', 'userKey', 'user_name', 'username'):
         assert bad not in s, f'{bad} would be published'
     open(path, 'w', encoding='utf-8').write(s)

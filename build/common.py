@@ -12,7 +12,8 @@ RAW = os.path.join(ROOT, 'data', 'raw')
 NFLVERSE = os.path.join(ROOT, 'data', 'nflverse')
 PROC = os.path.join(ROOT, 'data', 'processed')
 DOCS = os.path.join(ROOT, 'docs')
-FF_STARTERS = os.path.join(os.path.dirname(ROOT), 'FF Starters', 'data')
+# the FF Starters project beside this repo (FF_STARTERS overrides it, e.g. from a git worktree)
+FF_STARTERS = os.environ.get('FF_STARTERS') or os.path.join(os.path.dirname(ROOT), 'FF Starters', 'data')
 DOWNLOADS = os.path.join(os.path.expanduser('~'), 'Downloads')
 
 SEASON = 2026
@@ -142,6 +143,21 @@ def best_ball(scores, pos, fmt='dk', return_used=False):
     return (total, used) if return_used else total
 
 
+def json_safe(o):
+    """Recursively turn NaN / inf / numpy scalars into JSON-safe values (NaN and inf become null)."""
+    if isinstance(o, dict):
+        return {k: json_safe(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [json_safe(v) for v in o]
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, (float, np.floating)):
+        return float(o) if np.isfinite(o) else None
+    if isinstance(o, np.bool_):
+        return bool(o)
+    return o
+
+
 def ud_variant(*titles):
     """Underdog scoring column for a tournament: full PPR, TE premium or the usual half PPR."""
     t = ' '.join(x or '' for x in titles)
@@ -169,8 +185,25 @@ def load_weekly(season):
     return w
 
 
+# this season's games with only what the bye weeks need: rewritten only when the schedule changes (run_all.py), so
+# a step that needs only the byes (sim.py) isn't re-run for every score, betting line or weather report in games.csv
+SCHEDULE = os.path.join(NFLVERSE, f'schedule_{SEASON}.csv')
+SCHEDULE_COLS = ['season', 'game_type', 'week', 'away_team', 'home_team']
+
+
+def write_schedule():
+    """data/nflverse/schedule_{SEASON}.csv from games.csv; True if it changed"""
+    g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'), usecols=SCHEDULE_COLS)
+    txt = g[g.season == SEASON][SCHEDULE_COLS].to_csv(index=False, lineterminator='\n')
+    if os.path.exists(SCHEDULE) and open(SCHEDULE, encoding='utf-8').read() == txt:
+        return False
+    with open(SCHEDULE, 'w', encoding='utf-8', newline='') as f:
+        f.write(txt)
+    return True
+
+
 def bye_weeks():
-    g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'))
+    g = pd.read_csv(SCHEDULE if os.path.exists(SCHEDULE) else os.path.join(NFLVERSE, 'games.csv'))
     g = g[(g.season == SEASON) & (g.game_type == 'REG')]
     teams = sorted(set(g.home_team) | set(g.away_team))
     out = {}

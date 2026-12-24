@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T03:04:13Z",
+ "built": "2026-12-24T04:18:49Z",
  "week": 16,
  "final_round": false,
  "n_games": 16,
@@ -32340,6 +32340,152 @@
    "dk_mine": 1,
    "dk_field": 9,
    "total": 0.0001
+  }
+ ],
+ "schedule": [
+  {
+   "game": "HOU at PHI",
+   "away": "HOU",
+   "home": "PHI",
+   "kick": "2026-12-25T01:15:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "GB at CHI",
+   "away": "GB",
+   "home": "CHI",
+   "kick": "2026-12-25T18:00:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "BUF at DEN",
+   "away": "BUF",
+   "home": "DEN",
+   "kick": "2026-12-25T21:30:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "LA at SEA",
+   "away": "LA",
+   "home": "SEA",
+   "kick": "2026-12-26T01:15:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "CIN at IND",
+   "away": "CIN",
+   "home": "IND",
+   "kick": "2026-12-26T21:30:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "WAS at MIN",
+   "away": "WAS",
+   "home": "MIN",
+   "kick": "2026-12-27T01:00:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "ARI at NO",
+   "away": "ARI",
+   "home": "NO",
+   "kick": "2026-12-27T18:00:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "CAR at PIT",
+   "away": "CAR",
+   "home": "PIT",
+   "kick": "2026-12-27T18:00:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "CLE at BAL",
+   "away": "CLE",
+   "home": "BAL",
+   "kick": "2026-12-27T18:00:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "LAC at MIA",
+   "away": "LAC",
+   "home": "MIA",
+   "kick": "2026-12-27T18:00:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "NE at NYJ",
+   "away": "NE",
+   "home": "NYJ",
+   "kick": "2026-12-27T18:00:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "TB at ATL",
+   "away": "TB",
+   "home": "ATL",
+   "kick": "2026-12-27T18:00:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "TEN at LV",
+   "away": "TEN",
+   "home": "LV",
+   "kick": "2026-12-27T21:05:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "SF at KC",
+   "away": "SF",
+   "home": "KC",
+   "kick": "2026-12-27T21:25:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "JAX at DAL",
+   "away": "JAX",
+   "home": "DAL",
+   "kick": "2026-12-28T01:20:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
+  },
+  {
+   "game": "NYG at DET",
+   "away": "NYG",
+   "home": "DET",
+   "kick": "2026-12-29T01:15:00Z",
+   "final": false,
+   "away_score": null,
+   "home_score": null
   }
  ]
 }

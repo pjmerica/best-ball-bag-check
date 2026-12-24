@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T15:17:13Z",
+ "built": "2026-12-24T15:24:55Z",
  "week": 16,
  "final_round": false,
  "n_games": 16,
@@ -23,15 +23,15 @@
  ],
  "props": "2026-12-24T08:34:34+00:00",
  "n_sim": 6000,
- "sweat_built": "2026-12-24T15:16:28Z",
- "pre_built": "2026-12-24T15:16:28Z",
+ "sweat_built": "2026-12-24T15:24:53Z",
+ "pre_built": "2026-12-24T15:24:53Z",
  "questionable": [],
  "noted_out": [
   "Davante Adams",
   "Saquon Barkley"
  ],
  "ud": {
-  "fetched": "2026-12-24T15:14:44Z",
+  "fetched": "2026-12-24T15:24:04Z",
   "final": false,
   "teams": [
    {

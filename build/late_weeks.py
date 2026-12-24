@@ -48,6 +48,20 @@ def games(week):
     return len(g), [f'{a} at {h}' for a, h, s in zip(g.away_team, g.home_team, g.home_score) if pd.isna(s)]
 
 
+def schedule(week):
+    """every game of the week with its kickoff (UTC; games.csv gives Eastern time) and the final score once nflverse has
+    it. The page's quick look orders the games by it, and opens the week's tab from the first kickoff to the end of the
+    last game"""
+    g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'), usecols=['season', 'week', 'game_type', 'gameday', 'gametime', 'away_team',
+                                                                  'home_team', 'away_score', 'home_score'])
+    g = g[(g.season == SEASON) & (g.week == week) & (g.game_type == 'REG')].copy()
+    g['kick'] = pd.to_datetime(g.gameday + ' ' + g.gametime).dt.tz_localize('America/New_York').dt.tz_convert('UTC')
+    sc = lambda v: None if pd.isna(v) else int(v)  # noqa: E731
+    return [dict(game=f'{x.away_team} at {x.home_team}', away=x.away_team, home=x.home_team, kick=x.kick.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 final=not pd.isna(x.home_score), away_score=sc(x.away_score), home_score=sc(x.home_score))
+            for x in g.sort_values(['kick', 'away_team']).itertuples()]
+
+
 def freeze(week, R):
     live, final = os.path.join(PROC, f'ud_real_s{week}.json'), os.path.join(PROC, f'ud_week{week}_final.json')
     over = week_over_at(week)
@@ -169,6 +183,7 @@ def build(week, S=None, out=None):
              questionable=sorted(p['name'] for p in S.get('players', []) if p.get('src') == 'questionable'),
              noted_out=sorted(p['name'] for p in S.get('players', []) if p.get('src') == 'out (your note)'),
              ud=ud, dk=dk, players=S.get('players', []) if left else [])
+    J['schedule'] = schedule(week)
     live_fields(J, S)
     s = json.dumps(J, indent=1, default=str)
     assert not re.search(r'\d{9,}', s), f'a 9+ digit number (an id?) in week{week}.json'
@@ -279,6 +294,15 @@ def live_fields(J, S):
                     note(e[0], norm_name(e[0]))
                 c['now'] = r(best_ball(np.array([e[2] or 0.0 for e in c['p']]), np.array([POS_CODE.get(e[1], -1) for e in c['p']]), 'dk'))
     G = sorted(L['games'], key=lambda x: (x.get('kickoff') or '', x['game']))
+    # the quick look reads the schedule: each game's live score, its clock while on (status) and final
+    by_game = {x['game']: x for x in G}
+    for sg in J.get('schedule') or []:
+        x = by_game.get(sg['game'])
+        if not x or x['state'] == 'pre':
+            continue
+        sg['away_score'], sg['home_score'] = x.get('a_score'), x.get('h_score')
+        sg['final'] = sg['final'] or x['state'] == 'final'
+        sg['status'] = None if sg['final'] else (x.get('detail') or 'on now')
     J['live'] = dict(source=L.get('source'), updated=L['updated'],
                      final=sum(x['state'] == 'final' for x in G), in_progress=sum(x['state'] == 'in' for x in G),
                      to_play=sum(x['state'] == 'pre' for x in G),

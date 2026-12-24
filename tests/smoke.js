@@ -402,6 +402,40 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
       const pb = byId['tab-playoffs'];
       if (pb && pb.all().filter((n) => n.tagName === 'TR').length < 20) errors.push('playoffs tab: almost no table rows');
     } else if (byId['tab-playoffs']) errors.push('playoffs tab without playoffs.json or playoffs.js');
+    // site usability: the links between and within tabs go somewhere, and the money summary adds up
+    {
+      const idsIn = (box) => new Set(box.all().map((n) => n.id).filter(Boolean));
+      const jumpsOk = (label, box, min) => {
+        if (!box) return;
+        const links = box.all().filter((n) => n.tagName === 'A' && n.getAttribute('data-jump'));
+        if (links.length < min) errors.push(`${label}: ${links.length} section links, expected ${min}+`);
+        const ids = idsIn(box);
+        for (const a of links) if (!ids.has(a.getAttribute('data-jump')) && !byId[a.getAttribute('data-jump')]) errors.push(`${label}: link to a missing section ${a.getAttribute('data-jump')}`);
+      };
+      for (const m of html.matchAll(/data-jump="([\w-]+)"/g)) if (!html.includes(`id="${m[1]}"`)) errors.push('index.html: a section link to the missing id ' + m[1]);
+      jumpsOk('seasons tab', byId['seasons-body'], 8);
+      if (playoffs && byId['playoffs-body']) jumpsOk('playoffs tab', byId['playoffs-body'], 3);
+      const sh = byId['start-here'];
+      if (sh && sh.all().filter((n) => n.tagName === 'A').length < 5) errors.push('overview: fewer than 5 start-here links');
+      if (week15 && byId['w15-results']) {
+        const n = byId['w15-results'].all().filter((x) => x.tagName === 'A' && x.classList.contains('team-link')).length;
+        if (n < week15.dk.teams.length) errors.push(`week 15 results: ${n} team links for ${week15.dk.teams.length} DraftKings teams`);
+      }
+      if (seasons && typeof ctx.moneyAllTime === 'function') {
+        const A = ctx.moneyAllTime(Object.assign({}, seasons, { udm: udMoney }));
+        const want = seasons.seasons.reduce((a, s) => a + s.cash - s.fees, 0) + (seasons.playoffs || []).reduce((a, p) => a + p.cash - p.fees, 0) +
+          (udMoney ? udMoney.seasons.reduce((a, r) => a + r.won - r.cost, 0) : 0);
+        if (Math.abs(A.total.net - want) > 0.05) errors.push(`money summary: total ${A.total.net.toFixed(2)}, the files add to ${want.toFixed(2)}`);
+        if (Math.abs(A.rows.reduce((a, r) => a + r.net, 0) - A.total.net) > 0.05) errors.push('money summary: the seasons do not add up to the total');
+        const card = byId['seasons-body'] && byId['seasons-body'].all().find((n) => n.id === 'seasons-money');
+        if (!card) errors.push('seasons tab: no money summary card');
+        else {
+          for (const th of card.all().filter((n) => n.tagName === 'TH')) run('money summary sort', () => th.click());
+          const trs = card.all().filter((n) => n.tagName === 'TR');
+          if (!trs.length || !trs[trs.length - 1].classList.contains('total')) errors.push('money summary: the total row is not last after sorting');
+        }
+      } else if (seasons) errors.push('seasons.js has no moneyAllTime');
+    }
     const dk = data.dk_w15;
     if (dk && dk.available) {
       run('all DK week 15 groups', () => dk.pods.forEach((p, i) => ctx.__DK.openDkW15(dk, i)));

@@ -115,37 +115,16 @@ function moneyCard(J) {
     const yrs = [...new Set(M.other.map((o) => o.year))].sort();
     c.append(el('p', { cls: 'cap', style: 'margin-top:8px' }, [el('b', { text: 'Underdog\'s other games and promotions (not best ball), by calendar year: ' }),
       yrs.map((y) => `${y} ${usd(M.other.filter((o) => o.year === y).reduce((a, o) => a + o.net, 0))}`).join(' · ') +
-      `; together ${usd(A.other)}. Pick'em, weekly contests, card packs and promotions, `, el('a', { href: '#seasons', text: 'in the Underdog money card',
-        onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); const t = $('ud-money'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth' }); } }), '.']));
+      `; together ${usd(A.other)}. Pick'em, weekly contests, card packs and promotions, `, el('a', { href: '#seasons', 'data-jump': 'ud-money', text: 'in the Underdog money card' }), '.']));
   }
   return c;
 }
 
-// "On this tab": a link to each section, grouped by site, built from the headings once everything is drawn
+// "On this tab" (sectionNav in app.js): shorter names for some sections, and a fixed id for one the money card links to
 const SEASONS_SHORT = { 'How your teams placed in their pods, week by week': 'Weekly place in the pod', 'Round 2, round 3 and the final': 'Rounds 2, 3 and the final',
   'Playoff best ball (January)': 'Playoffs (January)', 'Money: every entry and prize': 'Money', 'Money, every season, both sites': 'Money, every season',
   'Why: your players against the field': 'Why: players', 'Why: your builds against the field': 'Why: builds' };
 const SEASONS_IDS = { 'Money: every entry and prize': 'ud-money' };
-function seasonsNav(nav, box) {
-  const groups = [];
-  let g = { label: 'Both sites', links: [] };
-  groups.push(g);
-  let n = 0;
-  for (const node of box.children) {
-    if (node === nav) continue;
-    const head = node.matches && node.matches('h2.site-head') ? node : null;
-    if (head) { g = { label: head.textContent, links: [] }; groups.push(g); if (!head.id) head.id = 'sx-' + (++n); continue; }
-    // a section of its own (2025 rosters): its sub-head; a card: its title
-    const h = node.matches && node.matches('div.card') ? node.querySelector('h3') : node.querySelector ? node.querySelector('h3.sub-head') : null;
-    if (!h || !h.textContent) continue;
-    const target = node.matches('div.card') ? node : h;
-    if (!target.id) target.id = SEASONS_IDS[h.textContent] || 'sx-' + (++n);
-    const t = h.textContent.replace(/^(\d{4}): your rosters, with their real results$/, '$1 rosters, real results');
-    g.links.push([SEASONS_SHORT[t] || t, target.id]);
-  }
-  nav.replaceChildren(...groups.filter((x) => x.links.length).map((x) => el('div', { cls: 'jump' }, [el('span', { cls: 'jump-k', text: x.label }),
-    ...x.links.map(([t, id]) => el('a', { href: '#seasons', text: t, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); const tg = $(id); if (tg && tg.scrollIntoView) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }))])));
-}
 
 // ------------------------------------------------------------------ SEASONS
 TABS.seasons = () => withSeasons($('seasons-body'), drawSeasons);
@@ -296,7 +275,8 @@ function drawSeasons(J) {
     box.append(cP);
   }
   if (J.ud) drawUdSeasons(J.ud, box, J.udm);
-  seasonsNav(nav, box);
+  sectionNav(nav, box, { first: 'Both sites', short: SEASONS_SHORT, ids: SEASONS_IDS, prefix: 'sx', tab: 'seasons',
+    label: (t) => t.replace(/^(\d{4}): your rosters, with their real results$/, '$1 rosters, real results') });
 }
 
 // ------------------------------------------------------------------ UNDERDOG 2024-26

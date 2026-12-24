@@ -222,7 +222,7 @@ a.team-link:hover { border-bottom-style: solid; }
 .start-grid a b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
 .start-grid a:hover { border-color: var(--s1); }
 .start-grid a.live { border-left: 3px solid var(--good); }
-#seasons-body .card, #seasons-body h2, #seasons-body h3.sub-head { scroll-margin-top: 150px; }
+section.tab h2, section.tab h3, section.tab .card { scroll-margin-top: 150px; }
 /* a long section folded under its own summary line */
 details.fold { margin: 12px 0; }
 details.fold > summary { cursor: pointer; color: var(--accent-ink); font-size: 14px; padding: 8px 12px; border: 1px dashed var(--axis); border-radius: 10px; list-style: none; }
@@ -257,5 +257,5 @@ details.fold[open] > summary::before { content: "▾ "; }
   input[type=search] { min-width: 0; width: 100%; }
   .jump .jump-k { min-width: 0; width: 100%; }
   .start-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  #seasons-body .card, #seasons-body h2, #seasons-body h3.sub-head { scroll-margin-top: 120px; }
+  section.tab h2, section.tab h3, section.tab .card { scroll-margin-top: 136px; }
 }

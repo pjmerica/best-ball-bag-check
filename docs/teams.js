@@ -163,7 +163,8 @@ function drawW15Line(box, t) {
     const place = t.site === 'DraftKings' ? r.place : r.rank;
     const prize = t.site === 'DraftKings' ? (r.ticket ? ` · won a ${cash(r.ticket)} ticket` : ` · ${cash(r.cash)} prize`) : ` · ${r.k} of ${r.size} went on · margin ${sgn(r.margin, 2)}`;
     line.replaceChildren(el('b', { text: `Week 15: ${r.adv ? 'went on to week 16' : 'out'}. ` }),
-      `${r.pts.toFixed(2)} pts, place ${place} of ${r.size}${prize}. Top scorers: ${topScorers(r.lineup)}.`);
+      `${r.pts.toFixed(2)} pts, place ${place} of ${r.size}${prize}. Top scorers: ${topScorers(r.lineup)}.`,
+      ...(r.adv && typeof tabLink === 'function' ? [' ', tabLink('w16', 'Week 16 tab →')] : []));
   }).catch(() => line.remove());
 }
 

@@ -58,6 +58,9 @@ function drawPlayoffs(J) {
         '(Drafts → Completed); the next build picks both up from Downloads.']));
   }
 
+  const nav = el('div', { cls: 'card', id: 'playoffs-nav' });
+  box.append(nav);
+
   // ------------------------------------------------------------ DraftKings
   box.append(el('h2', { cls: 'site-head', text: 'DraftKings' }));
   if (!S.length) { box.append(el('p', { cls: 'cap', text: 'No playoff contests in your DraftKings history.' })); }
@@ -170,6 +173,7 @@ function drawPlayoffs(J) {
   const U = J.ud && J.ud.teams ? J.ud.teams.filter((t) => t.playoff) : [];
   if (!U.length && !(J.underdog && J.underdog.teams && J.underdog.teams.length)) box.append(el('p', { cls: 'cap', text: 'No Underdog playoff teams on file.' }));
   else drawUdPlayoffs(J.ud, U, J.underdog, box, SN);
+  sectionNav(nav, box, { prefix: 'px', tab: 'playoffs' });
 }
 
 function drawPoRosters(J, R, box) {

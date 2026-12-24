@@ -374,7 +374,11 @@ function teamCodeLink(code, label) {
   if (!teamCodeLink.codes && typeof teamList === 'function' && D) teamCodeLink.codes = new Set(teamList().map((t) => t.code));
   if (!teamCodeLink.codes || !teamCodeLink.codes.has(code)) return label || code;
   return el('a', { href: '#teams/' + code, cls: 'team-link', text: label || code, title: 'Open this team\'s page',
-    onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); openTeam(code); } });
+    onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); pushHash('#teams/' + code); openTeam(code); } });
+}
+// a link (not a tab button) adds a step to the browser history, so Back returns to where you clicked it
+function pushHash(h) {
+  if (typeof history !== 'undefined' && history.pushState && typeof location !== 'undefined' && location.hash !== h) history.pushState(null, '', h);
 }
 // open a tab, then scroll to one of its parts once it has drawn (some tabs load their data first)
 function goTo(tab, id) {
@@ -384,8 +388,43 @@ function goTo(tab, id) {
   const go = () => { const t = $(id); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (!t && ++n < 40) setTimeout(go, 100); };
   go();
 }
+// "On this tab": links to each part of a long tab, built from the page once it is drawn. Groups start at each
+// h2.site-head (the first group is o.first); a card links by its h3 title, a section of its own by its h3.sub-head.
+// o: { first, short: {title: shorter name}, ids: {title: id}, prefix (for new ids), tab, label(title) }
+function sectionNav(nav, box, o = {}) {
+  const short = o.short || {}, ids = o.ids || {}, pre = o.prefix || 'sec';
+  const groups = [{ label: o.first || '', links: [] }];
+  let g = groups[0], n = 0;
+  for (const node of box.children) {
+    if (node === nav || !node.matches) continue;
+    if (node.matches('h2.site-head')) { g = { label: node.textContent, links: [] }; groups.push(g); continue; }
+    const card = node.matches('div.card');
+    const h = card ? node.querySelector('h3') : node.querySelector ? node.querySelector('h3.sub-head') : null;
+    if (!h || !h.textContent) continue;
+    const target = card ? node : h;
+    if (!target.id) target.id = ids[h.textContent] || `${pre}-${++n}`;
+    const t = o.label ? o.label(h.textContent) : h.textContent;
+    g.links.push([short[t] || t, target.id]);
+  }
+  nav.replaceChildren(...groups.filter((x) => x.links.length).map((x) => el('div', { cls: 'jump' }, [x.label ? el('span', { cls: 'jump-k', text: x.label }) : null,
+    ...x.links.map(([t, id]) => el('a', { href: '#' + (o.tab || ''), 'data-jump': id, text: t }))])));
+  return nav;
+}
+// a link with data-jump="id" scrolls to that part of the page (it opens a folded section on the way)
+if (document.addEventListener) {
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[data-jump]') : null;
+    if (!a) return;
+    e.preventDefault();
+    const t = $(a.getAttribute('data-jump'));
+    if (!t) return;
+    const f = t.closest ? t.closest('details') : null;
+    if (f && !f.open) f.open = true;
+    if (t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
 // an in-page link to a tab (and a part of it)
-const tabLink = (tab, textOrKids, id, cls) => el('a', { href: '#' + tab, cls: cls || null, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); goTo(tab, id); } }, textOrKids);
+const tabLink = (tab, textOrKids, id, cls) => el('a', { href: '#' + tab, cls: cls || null, onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); pushHash('#' + tab); goTo(tab, id); } }, textOrKids);
 
 function searchBox(container, placeholder, onInput, extra = []) {
   const c = $(container);
@@ -406,6 +445,8 @@ const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\
 // ------------------------------------------------------------------ tabs
 const TABS = {};
 const tabScroll = {};   // where each tab was scrolled to, so switching back returns there
+// the tabs keep their own scroll (above); the browser's restore on Back would land on another tab's spot
+if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
 function activate(name) {
   const was = document.querySelector('section.tab.active');
   const from = was ? was.id.slice(4) : null;
@@ -437,7 +478,7 @@ window.addEventListener('hashchange', () => {
   if (!D) return;
   const [tab, code] = String(location.hash).slice(1).split('/');
   if (tab === 'teams' && code && typeof openTeam === 'function') openTeam(code);
-  else if (TABS[tab]) activate(tab);
+  else if (TABS[tab || 'overview']) activate(tab || 'overview');
 });
 
 // ------------------------------------------------------------------ OVERVIEW

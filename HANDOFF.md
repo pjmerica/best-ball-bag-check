@@ -114,6 +114,8 @@ Times on 2026-12-23/24 (`--no-bbmdb --no-download`, on a machine shared with oth
 
 ## Open
 
+- **To do (the owner will figure it out, 2026-12-24): which 2025 Puppy team advanced, U25-070 or U25-071.** Underdog paid one team in The Puppy for getting out of weeks 1-14 ($5), but the site counts two: U25-071 (marked in the tracker sheet, 57% by its points) and U25-070 (added on the owner's word on its points alone, 93%, unmarked). Once the owner says which, set the other to 0 in `data/external/ud_sheet_2025/mark_fixes.csv` (a U25-070 row is already there) and rebuild `ud_seasons`; the payments check on the Seasons tab then agrees everywhere.
+
 - **Playoffs tab (owner, 2026-12-23: "start adding in playoff best ball results too", "maybe a new tab").** Built from what is on file:
   - **DraftKings:** every playoff lineup since January 2024 is in the entry history (223 lineups: fees $1,259, cash $493.24, net −$765.76). Rosters only for the 12 January 2026 drafts in the Dec 10, 2025 exposure export.
   - **Next January (2027):** a fresh entry history after each round brings the lineups and results in (DraftKings lists a contest once it starts). An exposure export taken after the owner's last December playoff draft brings the rosters (`run_all.py` copies it from Downloads). The page's top box says what is on file.

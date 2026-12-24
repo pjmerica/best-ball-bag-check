@@ -149,7 +149,7 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'playoffs.js'), 'utf8') + '\n;globalThis.__PO = { loadPlayoffs, drawPlayoffs, poRoster, udRoster };', ctx, { filename: 'playoffs.js' }); }
   catch (e) { errors.push('load playoffs.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__PO && playoffs) await ctx.__PO.loadPlayoffs();
-  try { vm.runInContext(fs.readFileSync(path.join(dir, 'w16.js'), 'utf8') + '\n;globalThis.__W16 = { loadW16, loadLate, drawW16, drawLate, w16Pod, w16Dk };', ctx, { filename: 'w16.js' }); }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'w16.js'), 'utf8') + '\n;globalThis.__W16 = { loadW16, loadLate, drawW16, drawLate, w16Pod, w16Dk, qlRows, qlWindow, qlLive };', ctx, { filename: 'w16.js' }); }
   catch (e) { errors.push('load w16.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__W16 && week16) await ctx.__W16.loadW16();
   if (ctx.__W16 && week17) await ctx.__W16.loadLate(17);
@@ -382,6 +382,46 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         }
         const wb = byId[`tab-w${wk}`];
         if (wb && wb.all().filter((n) => n.tagName === 'TR').length < 20) errors.push(`week ${wk} tab: almost no table rows`);
+        // the quick look at the top: one row per team still alive (each opens its pod or group), a status line, the games
+        if (wb) {
+          const rows = wb.all().filter((n) => n.tagName === 'BUTTON' && n.classList.contains('ql-row'));
+          const want = (W.ud ? W.ud.teams.length : 0) + (W.dk ? W.dk.teams.length : 0);
+          if (rows.length !== want) errors.push(`week ${wk} quick look: ${rows.length} team rows for ${want} teams`);
+          if (!wb.all().some((n) => n.classList.contains('ql-status'))) errors.push(`week ${wk} quick look: no status line`);
+          if ((W.games || []).length && (W.players || []).length && !wb.all().some((n) => n.classList.contains('ql-game'))) errors.push(`week ${wk} quick look: no games`);
+          run(`week ${wk} quick look: open every team`, () => rows.forEach((b) => b.click()));
+          if (W.schedule && W.schedule.length !== W.n_games) errors.push(`week ${wk}: ${W.schedule.length} games in the schedule, ${W.n_games} in the week`);
+          const win = W.schedule ? ctx.__W16.qlWindow(W) : null;
+          if (W.schedule && !(win && win[0] < win[1])) errors.push(`week ${wk}: no first kickoff / last game from the schedule`);
+        }
+      }
+      // the page opens on the week's tab only between its first kickoff and the end of its last game
+      if (ctx.__W16) {
+        const at = (h) => new Date(Date.now() + h * 3600e3).toISOString();
+        if (ctx.__W16.qlLive({ schedule: [{ kick: '2020-12-20T18:00:00Z' }], games: ['A at B'] })) errors.push('quick look: a 2020 week counts as being played');
+        if (!ctx.__W16.qlLive({ schedule: [{ kick: at(-1) }, { kick: at(30) }], games: ['A at B'] })) errors.push('quick look: a week under way does not count as being played');
+        if (ctx.__W16.qlLive({ schedule: [{ kick: at(2) }], games: ['A at B'] })) errors.push('quick look: a week before its first kickoff counts as being played');
+      }
+      // the quick look mid-week (made up: the first game final, the second on now with points in) and from an older file
+      if (week16 && ctx.__W16 && byId['w16-body'] && week16.schedule && week16.schedule.length > 1) {
+        const J = JSON.parse(JSON.stringify(week16)), S = J.schedule;
+        Object.assign(S[0], { final: true, away_score: 24, home_score: 20 });
+        Object.assign(S[1], { status: 'Q2 3:10', kick: new Date(Date.now() - 3600e3).toISOString(), away_score: 7, home_score: 3 });
+        J.games = (J.games || []).filter((g) => g !== S[0].game);
+        for (const p of J.players) if (p.team === S[1].away || p.team === S[1].home) Object.assign(p, { pts: 7.5, status: 'Q2 3:10' });
+        if (J.ud) for (const pod of J.ud.pods) for (const c of pod.cards) c.pts = 10 + (c.exp || 0) / 10;
+        for (const t of J.dk ? J.dk.teams : []) for (const c of t.group || []) c.now = 12.5;
+        const body = byId['w16-body'];
+        body.replaceChildren();
+        run('week 16 quick look mid-week', () => ctx.__W16.drawLate(J));
+        if (!/1 of \d+ games final/.test(body.textContent)) errors.push('week 16 mid-week: no "games final" status');
+        if (!body.all().some((n) => n.classList.contains('ql-game') && n.classList.contains('on'))) errors.push('week 16 mid-week: no game on now');
+        run('week 16 mid-week rows', () => body.all().filter((n) => n.tagName === 'BUTTON').forEach((b) => b.click()));
+        const O = JSON.parse(JSON.stringify(week16));
+        delete O.schedule;
+        body.replaceChildren();
+        run('week 16 from a file without the schedule', () => ctx.__W16.drawLate(O));
+        if (body.all().filter((n) => n.tagName === 'BUTTON' && n.classList.contains('ql-row')).length < 1) errors.push('week 16 without a schedule: no quick look');
       }
       // the same page once the week is over, with results in (made up here: every game final, each lineup a result)
       if (week16 && ctx.__W16 && byId['tab-w16']) {

@@ -199,3 +199,78 @@ h2.site-head { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--
 ul.notes { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); max-width: 980px; }
 ul.notes li { margin: 5px 0; }
 h3.sub-head { margin: 28px 0 4px; font-size: 1.12rem; }
+
+/* quick look (top of the Week 16 / Week 17 tabs, docs/w16.js ql*) and the tab bar */
+@media (min-width: 721px) { nav.tabs button { padding-left: 9px; padding-right: 9px; } }  /* the 2026 row fits at laptop width with both week tabs */
+nav.tabs button.ql-live::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--bad); margin-left: 6px; vertical-align: 2px; }
+.ql { margin: 2px 0 6px; }
+.ql-status { background: var(--surface); border: 1px solid var(--ring); border-left: 3px solid var(--s1); border-radius: 0 10px 10px 0; padding: 8px 12px; margin: 6px 0; font-size: 13.5px; }
+.ql-status.stale { border-left-color: var(--warn); }
+.ql-muted { color: var(--ink-3); font-size: 12.5px; }
+.ql-news { margin: 6px 0 4px; font-size: 13.5px; }
+.ql-tag { display: inline-block; margin-left: 4px; padding: 3px 6px; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1; white-space: nowrap; vertical-align: 1px; }
+.ql-news .ql-tag:first-child, .ql-outs .ql-tag:first-child { margin-left: 0; }
+.ql-tag.out { background: var(--bad); color: #fff; }
+.ql-tag.q { background: var(--warn); color: #191919; }
+.ql-tag.zero { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--grid); }
+.ql-block { margin: 16px 0 4px; }
+.ql-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.ql-head h3 { margin: 0; font-size: 16px; }
+.ql-block > .cap { color: var(--ink-2); font-size: 13px; margin: 4px 0 8px; max-width: 980px; }
+.ql-list { display: flex; flex-direction: column; gap: 4px; }
+.ql-row { display: grid; grid-template-columns: 32px minmax(0, 1.5fr) minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, 1.5fr);
+  grid-template-areas: "site name pts line chance for"; gap: 0 14px; align-items: center; width: 100%; padding: 5px 12px; text-align: left; line-height: 1.3;
+  font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--ring); border-left: 3px solid var(--ring); border-radius: 10px; cursor: pointer; }
+.ql-row:hover { background: var(--s1-wash); }
+.ql-row:focus-visible { outline: 2px solid var(--s1); outline-offset: 1px; }
+.ql-row.in { border-left-color: var(--good); }
+.ql-site { grid-area: site; padding: 3px 0; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-align: center; }
+.ql-c { display: flex; flex-direction: column; min-width: 0; }
+.ql-c b { overflow: hidden; font-size: 14.5px; font-weight: 650; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.ql-c small { color: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ql-name { grid-area: name; }
+.ql-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ql-pts { grid-area: pts; }
+.ql-line { grid-area: line; }
+.ql-chance { grid-area: chance; align-items: flex-end; text-align: right; }
+.ql-chance b { font-size: 18px; }
+.ql-for { grid-area: for; display: block; }
+.ql-for small { display: block; }
+.ql-for .ql-tag { margin: 2px 4px 0 0; }
+.ql-jump { margin: 4px 0 0; font-size: 13px; }
+.ql-jump a { margin-right: 14px; }
+.ql-sub { margin: 14px 0 6px; color: var(--ink-3); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.ql-big { margin: 6px 0 2px; font-size: 13.5px; }
+.ql-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.ql-game { padding: 10px 12px; background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; }
+.ql-game.on { border-color: var(--s1); box-shadow: inset 3px 0 0 var(--s1); }
+.ql-ghead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin-bottom: 4px; }
+.ql-ghead span { color: var(--ink-2); font-size: 12.5px; }
+.ql-pl { list-style: none; margin: 0; padding: 0; }
+.ql-pl li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; grid-template-areas: "dir who eff" ". teams teams"; gap: 0 8px; padding: 5px 0; border-top: 1px solid var(--grid); font-size: 13px; }
+.ql-pl li:first-child { border-top: 0; }
+.ql-dir { grid-area: dir; color: var(--ink-3); font-size: 12px; }
+.ql-pl li.for .ql-dir { color: var(--good-ink); }
+.ql-pl li.against .ql-dir { color: var(--bad-ink); }
+.ql-who { grid-area: who; min-width: 0; color: var(--ink-2); }
+.ql-who b { color: var(--ink); }
+.ql-who small { display: block; color: var(--ink-3); font-size: 12px; }
+.ql-eff { grid-area: eff; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ql-teams { grid-area: teams; color: var(--ink-3); font-size: 12px; overflow-wrap: anywhere; }
+.ql-mine { color: var(--ink-2); }
+.ql-outs { margin: 6px 0 0; }
+.ql-fold { margin-top: 8px; }
+.ql-fold > summary { color: var(--s1); font-size: 13px; cursor: pointer; }
+.ql-back { display: inline-block; margin: 0 0 6px; font-size: 13px; }
+.ql-target { scroll-margin-top: 140px; }
+@media (max-width: 640px) {  /* a phone: each team in four short lines */
+  .ql-row { grid-template-columns: 26px minmax(0, 1fr) auto; grid-template-areas: "site name chance" "site pts chance" "site line line" "site for for";
+    gap: 1px 8px; padding: 6px 10px; align-items: start; }
+  .ql-name, .ql-pts, .ql-line { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+  .ql-name { flex-wrap: nowrap; }
+  .ql-name b { flex: 0 0 auto; }
+  .ql-name small { flex: 1 1 auto; min-width: 0; }
+  .ql-for small { display: inline; margin-right: 4px; }
+  .ql-games { grid-template-columns: 1fr; }
+  .ql-status, .ql-news { font-size: 13px; }
+}

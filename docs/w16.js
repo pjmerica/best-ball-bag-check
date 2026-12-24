@@ -16,18 +16,49 @@ function lateTab(week) {
   const box = $(`w${week}-body`);
   if (!box) return;
   const J = LATE[week];
-  if (J && !(J instanceof Promise)) { box.replaceChildren(); drawLate(J); return; }
+  // drawn once per page load: nothing here depends on the width or the theme, and a phone fires a resize (which redraws
+  // the open tab) whenever its address bar hides on scroll, which would close every fold and reset the quick look
+  if (J && !(J instanceof Promise) && box.dataset.drawn === String(week) && box.children.length) return;
+  if (J && !(J instanceof Promise)) { box.replaceChildren(); drawLate(J); box.dataset.drawn = String(week); return; }
   box.replaceChildren(el('p', { cls: 'cap', text: 'Loading…' }));
-  loadLate(week).then((j) => { box.replaceChildren(); drawLate(j); })
+  loadLate(week).then((j) => { box.replaceChildren(); drawLate(j); box.dataset.drawn = String(week); })
     .catch((e) => box.replaceChildren(el('p', { cls: 'cap', text: `No week ${week} data yet (${e.message}).` })));
 }
 TABS.w16 = () => lateTab(16);
 TABS.w17 = () => lateTab(17);
-// the Week 17 button stays hidden until the build has written week17.json
-(function showW17() {
+// the Week 17 button stays hidden until the build has written week17.json; it resolves to week 17's data or null
+const qlW17 = (function showW17() {
   const b = document.querySelector && document.querySelector('[data-tab="w17"]');
-  if (!b) return;
-  fetch('data/week17.json', { cache: 'no-cache', method: 'HEAD' }).then((r) => { if (r && r.ok) b.hidden = false; }).catch(() => {});
+  return fetch('data/week17.json', { cache: 'no-cache', method: 'HEAD' })
+    .then((r) => { if (!(r && r.ok)) return null; if (b) b.hidden = false; return loadLate(17); }).catch(() => null);
+})();
+// While a week is being played (its first kickoff to the end of its last game, from the JSON's schedule) the page opens
+// on that week's tab, Week 17 before Week 16, and the tab gets a dot. A deep link (#teams/P012-03, #w15 ...) always wins;
+// #overview, which the page writes for itself, does not. A tab clicked before the data arrives is left alone.
+(function qlAutoOpen() {
+  if (!document.querySelectorAll || typeof location === 'undefined') return;
+  // the address the page was opened with: boot() rewrites it to #overview if it runs before this file has loaded
+  let h = location.hash || '';
+  try {
+    const e = typeof performance !== 'undefined' && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (e && typeof e.name === 'string') h = e.name.includes('#') ? '#' + e.name.split('#')[1] : '';
+  } catch (err) { /* an old browser: keep location.hash */ }
+  const deep = /^#w1[67]$/.test(h) ? h.slice(1) : null;
+  if (deep && D != null && $('tab-' + deep) && !$('tab-' + deep).classList.contains('active')) activate(deep);   // boot() ran first
+  if (h && h !== '#overview' && !deep) return;
+  let touched = false;
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => { touched = true; }));
+  Promise.all([loadLate(16).catch(() => null), qlW17]).then(([a, b]) => {
+    for (const [wk, J] of [[16, a], [17, b]]) {
+      const btn = document.querySelector(`[data-tab="w${wk}"]`);
+      if (btn && qlLive(J)) { btn.classList.add('ql-live'); btn.setAttribute('title', `Week ${wk} is being played`); }
+    }
+    const pick = qlLive(b) ? 'w17' : qlLive(a) ? 'w16' : null;
+    if (!pick || touched || deep) return;
+    if (D == null) { history.replaceState(null, '', '#' + pick); return; }   // boot() has not read the address yet
+    const act = document.querySelector('section.tab.active');
+    if (!act || act.id === 'tab-overview') activate(pick);
+  }).catch(() => {});
 })();
 
 const w16time = (s) => (s || '').replace('T', ' ').replace(/(:\d\d)?(\.\d+)?(Z|\+00:00)$/, ' UTC');
@@ -41,9 +72,16 @@ function drawLate(J) {
   const U = J.ud, K = J.dk;
   const uh = U ? U.head : null, kh = K ? K.head : null;
   const left = J.games || [];
-  const started = left.length < (J.n_games || 16) || (U && U.teams.some((t) => t.pts > 0));
+  const started = left.length < (J.n_games || 16) || (U && U.teams.some((t) => t.pts > 0)) ||
+    (K && K.teams.some((t) => (t.group || []).some((c) => c.now > 0)));
   const over = !left.length;
   const goal = fin ? 'win the final' : `reach week ${nxt}`;
+
+  // ------------------------------------------------ quick look (filled in at the end, once the detail views exist)
+  const qlBox = el('div', { cls: 'ql' });
+  const open = {};   // open.ud(team) / open.dk(lineup): show its pod or group below and scroll to it; open.end: where the details start
+  open.end = el('h3', { cls: 'section-sub ql-target', text: over ? `Week ${wk} in full: totals, your ${fin ? 'finals' : 'pods and groups'}` : `The details: totals, every player you're sweating, your ${fin ? 'finals' : 'pods and groups'}` });
+  box.append(qlBox, open.end);
 
   // ------------------------------------------------ status
   const ud_part = !U ? `bbmdb has not served week ${wk} yet, so Underdog isn't here until it does. `
@@ -97,7 +135,8 @@ function drawLate(J) {
         '(against a stand-in field: the other lineups that reached week 15 from your round-1 pods).'));
     const rows = J.players.filter((x) => x.ud_mine + x.ud_opp + x.dk_mine + x.dk_field > 0)
       .map((x) => Object.assign({ root: Math.abs(x.total) < 0.02 ? '–' : x.total > 0 ? 'for' : 'against', abs: Math.abs(x.total) }, x));
-    table(c.appendChild(el('div')), {
+    const fold = c.appendChild(el('details', { cls: 'ql-fold' }, el('summary', { text: `The full table: all ${rows.length} players on your teams or your opponents' (sort by any column)` })));
+    table(fold.appendChild(el('div')), {
       rows, sort: 'abs', maxH: 460,
       cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' },
         { k: 'src', label: 'Projection from', fmt: (v) => ({ props: 'props', season: '2026 avg', out: 'ruled out', 'out (your note)': 'out (your news)', questionable: 'questionable (2026 avg, plays in half)' }[v] || v) },
@@ -122,8 +161,9 @@ function drawLate(J) {
         `DraftKings doesn't show the groups to the site, so a lineup without its real group is measured against a stand-in field: every other lineup from your round-1 pods that reached week 15${fin ? '' : ', in a group of 12'}. Download a group's standings and its chance comes from the real opponents. `) +
       'Projected: the simulation\'s average DraftKings points this week (full PPR, bonuses). Expected place: average finish in the simulations.' +
       (hasRes ? ' "Linked by" says how the history row was tied to the lineup: its standings export, the only lineup of that tournament, its points to the cent, or nearest points within 5 (a stat correction).' : ''));
-    const detD = el('div', { style: 'margin-top:12px' });
+    const detD = el('div', { cls: 'ql-target', style: 'margin-top:12px' });
     const showD = (t) => detD.replaceChildren(w16Dk(t, J));
+    open.dk = (t) => { detD.replaceChildren(qlBack(qlBox), w16Dk(t, J)); if (detD.scrollIntoView) detD.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const resCols = hasRes ? [
       { k: 'res_place', label: 'Result', num: true, sortVal: (t) => (t.res ? t.res.place : 99), fmt: (v, t) => (t.res && t.res.settled ? el('span', { cls: t.res.adv ? 'adv-yes' : '', text: `${ordinal(t.res.place)} of ${t.res.size}${t.res.adv ? ' ✓' : ''}` }) : '–') },
       { k: 'res_pts', label: 'Points', num: true, sortVal: (t) => (t.res ? t.res.pts : -1), fmt: (v, t) => (t.res ? f2(t.res.pts) : '–') },
@@ -160,8 +200,9 @@ function drawLate(J) {
       `Each team you have alive, in its real week ${wk} ${fin ? 'final' : 'pod'} (bbmdb). Chance: the simulation's chance to ${goal}, beside bbmdb's own. Swing players: who moves that team's chance most (points of chance per +1 SD; negative = an opponent's player). Click a row for the ${fin ? 'contest' : 'pod'}.`,
       (fin ? '' : `Spots: how many in the pod go on to week ${nxt} (from bbmdb's chances, which add up to the spots). `) +
       `bbmdb projects from its own numbers; the simulation from sportsbook props. They can differ by team, most where one of your players has no prop (treated as inactive or questionable) or is ruled out.`);
-    const det = el('div', { style: 'margin-top:12px' });
+    const det = el('div', { cls: 'ql-target', style: 'margin-top:12px' });
     const show = (t) => det.replaceChildren(w16Pod(t, U.pods[t.pod], started, J));
+    open.ud = (t) => { det.replaceChildren(qlBack(qlBox), w16Pod(t, U.pods[t.pod], started, J)); if (det.scrollIntoView) det.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     table(cU.appendChild(el('div')), {
       rows: U.teams.map((t) => Object.assign({ swing: isNum(t.p_sim) ? t.p_sim * (1 - t.p_sim) : null, who: w16who(t.sweat) }, t)),
       sort: 'p_sim', maxH: 520, onRow: show,
@@ -182,6 +223,7 @@ function drawLate(J) {
     const firstU = U.teams.slice().sort((a, b) => (b.swing || 0) - (a.swing || 0))[0];
     if (firstU) show(firstU);
   }
+  qlDraw(qlBox, J, open, { started, over });
 }
 const drawW16 = drawLate;
 
@@ -250,5 +292,346 @@ function w16Dk(t, J) {
     c.append(el('p', { cls: 'cap', text: `Your ${fin ? 'final' : 'group'}, from the standings export you downloaded (opponents numbered in DraftKings' order). ` +
       `Cards in order of ${started ? 'best-ball points now' : 'projection'}. "proj": the simulation's average best-ball score (1 QB, 2 RB, 3 WR, 1 TE, a flex, from all 20); "wins": its chance to finish first. Players sorted by points, or projection while their game is to play.` }), grid);
   }
+  return c;
+}
+
+/* ================================================================ quick look
+   The top of the Week 16 / Week 17 tab, for a glance during the games, on a phone or a laptop: one status line, every
+   team still alive in one list (points so far and projection, where it stands against the line, its chance now against
+   before kickoff, what it is playing for; tap one for its pod or group below), and who to root for in the games on now
+   and next. Works on today's JSON and reads, when a gameday refresh adds them, these live fields: a pod or group card's
+   points so far (`now`, else `pts`), a player's points so far and game status (players[].pts, players[].status), a
+   game's status and score (schedule[].status, .away_score, .home_score, .final). Every name here starts with "ql". */
+const QL_GAME_H = 4.5;   // a game counts as over this many hours after kickoff (as build/common.week_over_at)
+const QL_ON_H = 4;       // and as on now for this many hours after kickoff, unless the data says final
+const QL_TOP = 5;        // players shown per game before "more"
+
+const qlMs = (s) => { const t = Date.parse(s || ''); return isFinite(t) ? t : null; };
+function qlWhen(ms) {
+  if (!isNum(ms)) return '–';
+  try { return new Date(ms).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }); }
+  catch (e) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+}
+function qlAgo(ms) {
+  if (!isNum(ms)) return '';
+  const m = Math.round((Date.now() - ms) / 60000), a = Math.abs(m);
+  if (a < 1) return 'just now';
+  const s = a < 60 ? `${a} min` : a < 36 * 60 ? `${Math.round(a / 60)} h` : `${Math.round(a / 1440)} days`;
+  return m > 0 ? `${s} ago` : `in ${s}`;
+}
+// the week's games: the build's schedule (kickoff, final score), else the list of games still to play, in order
+function qlGames(J) {
+  if (J.schedule && J.schedule.length) return J.schedule.map((g) => Object.assign({}, g, { t: qlMs(g.kick) }));
+  return (J.games || []).map((s) => { const [away, home] = String(s).split(' at '); return { game: s, away, home, t: null, final: false }; });
+}
+// [first kickoff, end of the last game] in ms, or null without a schedule; ends at the build once every game is final
+function qlWindow(J) {
+  const ks = ((J && J.schedule) || []).map((g) => qlMs(g.kick)).filter(isNum);
+  if (!ks.length) return null;
+  const end = Math.max(...ks) + QL_GAME_H * 3600e3;
+  return [Math.min(...ks), (J.games || []).length ? end : Math.min(end, qlMs(J.built) || end)];
+}
+function qlLive(J) {
+  const w = J && !(J instanceof Promise) ? qlWindow(J) : null;
+  const t = Date.now();
+  return !!w && t >= w[0] && t <= w[1];
+}
+const qlPts = (c) => (!c ? null : isNum(c.now) ? c.now : isNum(c.pts) ? c.pts : null);
+// players still to play (or playing): Underdog card rows [name, pos, pts, used, out, status, proj];
+// DraftKings group rows [name, pos, pts, proj, status?]: no points yet (or a status other than final) and a projection
+const qlUdLeft = (c) => (c ? c.p.filter((p) => p[5] !== 'final' && p[5] !== 'nogame' && !p[4]).length : null);
+const qlDkLeft = (c) => (c ? c.p.filter((p) => (typeof p[4] === 'string' ? p[4] !== 'final' : !isNum(p[2])) && p[3] > 0).length : null);
+// a link above an opened pod or group, back up to the quick look
+const qlBack = (target) => el('a', { href: '#', cls: 'ql-back', text: '↑ Back to the quick look',
+  onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+const qlLast = (n) => String(n).replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/i, '').split(' ').slice(-1)[0];
+
+// every team still alive, in one shape: where it stands against the line, its chance, what it is playing for
+function qlRows(J, started) {
+  const U = J.ud, K = J.dk, fin = !!J.final_round, rows = [];
+  const P = new Map((J.players || []).map((p) => [norm(p.name), p]));
+  const flags = (names) => names.map((n) => P.get(norm(n))).filter((p) => p && (p.src === 'out (your note)' || p.src === 'questionable'))
+    .map((p) => ({ name: p.name, out: p.src !== 'questionable' }));
+  // the line: the score to beat for the last place that goes on (the k-th best of the others). Ahead of it = in.
+  const stand = (mine, others, k, val) => {
+    const o = others.filter((c) => isNum(val(c))).sort((a, b) => val(b) - val(a));
+    const line = o.length >= k ? o[k - 1] : null;
+    return { line, place: isNum(mine) ? 1 + o.filter((c) => val(c) > mine).length : null, gap: line && isNum(mine) ? mine - val(line) : null };
+  };
+  (U ? U.teams : []).forEach((t, i) => {
+    const pod = U.pods[t.pod];
+    const me = pod && (pod.cards.find((c) => c.sel) || pod.cards.find((c) => c.me));
+    if (!me) return;
+    const k = fin ? 1 : t.slots || 1;
+    const val = (c) => (started ? qlPts(c) : c.exp);
+    const proj = isNum(me.proj) ? me.proj : me.exp;
+    const pts = isNum(qlPts(me)) ? qlPts(me) : t.pts;
+    const s = stand(started ? pts : proj, pod.cards.filter((c) => c !== me), k, val);
+    if (U.final && isNum(t.rank)) s.place = t.rank;   // bbmdb's final place
+    rows.push({ site: 'UD', t, code: t.code || `Underdog ${i + 1}`, contest: t.t, size: t.size, k, pts, proj, ...s,
+      left: qlUdLeft(me), lineLeft: qlUdLeft(s.line), chance: U.final ? null : t.p_sim, pre: t.p_pre, even: t.size ? k / t.size : null,
+      result: U.final ? (t.now ? 'in' : 'out') : null, flags: flags(me.p.map((p) => p[0])),
+      goal: fin ? `Win the final (${t.size} teams)` : `${k} of ${t.size} go${k > 1 ? '' : 'es'} to the week ${J.week + 1} final` });
+  });
+  (K ? K.teams : []).forEach((t) => {
+    const g = t.group, me = g ? g.find((c) => c.me) : null;
+    const k = t.k || 1, size = t.group_size || t.size;
+    const val = (c) => (started ? qlPts(c) : c.proj);
+    const pts = me ? qlPts(me) : isNum(t.now) ? t.now : isNum(t.pts) ? t.pts : null;
+    const s = g ? stand(started ? pts : t.proj, g.filter((c) => !c.me), k, val) : { line: null, place: null, gap: null };
+    const res = t.res && t.res.settled ? t.res : null;
+    rows.push({ site: 'DK', t, code: t.code, contest: t.contest, size, k, pts, proj: t.proj, ...s, expPlace: t.exp_place,
+      left: me ? qlDkLeft(me) : (t.my_pending || []).length, lineLeft: qlDkLeft(s.line), chance: res ? null : t.p_win, pre: t.p_pre,
+      even: size ? k / size : null, result: res ? (res.adv ? 'in' : 'out') : null, res, flags: flags((t.roster || []).map((p) => p[0])),
+      goal: fin ? `Win the final (${isNum(size) ? size.toLocaleString() : '?'} entries)` : `Win the group of ${size}: a seat in its final` });
+  });
+  return rows;
+}
+
+function qlDraw(box, J, open, ctx) {
+  const { started, over } = ctx;
+  box.replaceChildren();
+  qlStatus(box, J, ctx);
+  const jump = box.appendChild(el('p', { cls: 'ql-jump' }));
+  const rows = qlRows(J, started);
+  const parts = [];
+  if (rows.length) parts.push(['Your teams', qlTeams(box, J, rows, open, ctx)]);
+  if (!over) { const r = qlRoot(box, J); if (r) parts.push(['Who to root for', r]); }
+  if (open.end) parts.push(['The details', open.end]);
+  // jump links, for a phone: the list of teams is long
+  for (const [label, target] of parts) {
+    jump.append(el('a', { href: '#', text: label + ' ↓', onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
+  }
+}
+
+// ------------------------------------------------ one status line: when the numbers were built, props, games final
+function qlStatus(box, J, ctx) {
+  const G = qlGames(J), now = Date.now();
+  const done = G.filter((g) => g.final), n = J.n_games || G.length;
+  const built = qlMs(J.built), U = J.ud;
+  const upcoming = G.filter((g) => !g.final && isNum(g.t) && g.t > now).sort((a, b) => a.t - b.t);
+  const missed = G.filter((g) => !g.final && isNum(g.t) && isNum(built) && g.t < now && g.t > built);   // kicked off after the build
+  const kicked = G.some((g) => isNum(g.t) && g.t <= now);
+  const head = ctx.over ? `Week ${J.week} is over.` : !ctx.started ? (kicked ? 'Numbers from before kickoff.' : 'Before kickoff.') : `${done.length} of ${n} games final.`;
+  const bits = [`Numbers built ${qlWhen(built)} (${qlAgo(built)})`];
+  if (!ctx.over && J.props) bits.push(`sportsbook props from ${qlWhen(qlMs(J.props))} (${qlAgo(qlMs(J.props)).replace(' ago', ' old')})`);
+  if (U && U.fetched) bits.push(`Underdog pods read from bbmdb ${qlAgo(qlMs(U.fetched))}`);
+  const s = el('div', { cls: 'ql-status' + (missed.length ? ' stale' : '') }, [el('b', { text: head + ' ' }), bits.join(' · ') + '. ']);
+  if (done.length && !ctx.over) {
+    const sc = (g) => (isNum(g.away_score) && isNum(g.home_score) ? `${g.away} ${g.away_score}, ${g.home} ${g.home_score}` : g.game);
+    const last = done.slice().sort((a, b) => (b.t || 0) - (a.t || 0));
+    s.append(`Final: ${last.slice(0, 4).map(sc).join(' · ')}${last.length > 4 ? ` and ${last.length - 4} more` : ''}. `);
+  }
+  if (upcoming.length && !ctx.over) s.append(`Next kickoff: ${upcoming.filter((g) => g.t === upcoming[0].t).map((g) => g.game).join(', ')}, ${qlWhen(upcoming[0].t)}. `);
+  if (missed.length) s.append(el('b', { text: `${missed.length === 1 ? `${missed[0].game} has` : `${missed.length} games have`} kicked off since this build: not in these numbers yet. ` }));
+  s.append(el('span', { cls: 'ql-muted', text: 'The page shows the last build: rebuild (py build/run_all.py) and reload for newer numbers.' }));
+  box.append(s);
+  const news = [];
+  if (!ctx.over && J.noted_out && J.noted_out.length) news.push(el('span', { cls: 'ql-tag out', text: 'Out' }), ` ${J.noted_out.join(', ')} (your news: 0 points in every simulation). `);
+  if (!ctx.over && J.questionable && J.questionable.length) news.push(el('span', { cls: 'ql-tag q', text: 'Q' }), ` ${J.questionable.join(', ')} (questionable: plays in half the simulations).`);
+  if (news.length) box.append(el('div', { cls: 'ql-news' }, news));
+}
+
+// ------------------------------------------------ every team still alive, most at stake first
+function qlTeams(box, J, rows, open, ctx) {
+  const { started, over } = ctx, fin = !!J.final_round, U = J.ud, K = J.dk;
+  const nu = rows.filter((r) => r.site === 'UD').length, nk = rows.length - nu;
+  const wrap = el('div', { cls: 'ql-block ql-target' });
+  const head = el('div', { cls: 'ql-head' }, [el('h3', { text: over ? `Your ${rows.length} teams in week ${J.week}` : `Your ${rows.length} teams still alive` })]);
+  let mode = 'chance';
+  const list = el('div', { cls: 'ql-list' });
+  const seg = el('div', { cls: 'seg', role: 'group', 'aria-label': 'Order' });
+  const modes = over ? [] : [['chance', 'Best chance first'], ['close', 'Closest to the line']];
+  for (const [m, label] of modes) {
+    seg.append(el('button', { type: 'button', 'aria-pressed': m === mode ? 'true' : 'false', text: label,
+      onclick: () => { mode = m; seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === label ? 'true' : 'false')); draw(); } }));
+  }
+  if (modes.length) head.append(seg);
+  // one line of totals
+  const uh = U && U.head, kh = K && K.head;
+  const tot = [];
+  if (uh) {
+    tot.push(isNum(uh.reached) ? `Underdog: ${uh.reached} of ${nu} ${fin ? 'won' : 'went on'} (${f1(uh.pre)} expected at kickoff)`
+      : `Underdog: ${fin ? f2(uh.sim) : f1(uh.sim)} of ${nu} expected to ${fin ? 'win' : 'go on'}${started && isNum(uh.pre) ? ` (${fin ? f2(uh.pre) : f1(uh.pre)} at kickoff)` : ''}`);
+  }
+  if (kh) {
+    tot.push(kh.results && kh.settled ? `DraftKings: ${fin ? usd(kh.cash) + ' won' : `${kh.won} of ${nk} groups won`} (${f2(kh.pre)} expected at kickoff)`
+      : `DraftKings: ${f2(kh.exp)} of ${nk} ${fin ? 'finals' : 'groups'} expected to be won${started && isNum(kh.pre) ? ` (${f2(kh.pre)} at kickoff)` : ''}`);
+  }
+  const lineDef = fin ? 'over / under the line: points ahead of second place, or behind first' : 'over / under the line: points ahead of the first team out, or behind the last team in';
+  wrap.append(head);
+  capMore(wrap.appendChild(el('div', { cls: 'cap' })), `${tot.join(' · ')}. Tap a team for its ${fin ? 'final' : 'pod or group'} below.`,
+    (started ? `Place: by points so far; ${lineDef}. "left": players still to play or playing. Chance: the simulation's, now and at kickoff.`
+      : `Before kickoff, place and line come from the projections (Underdog: bbmdb's; DraftKings: the simulation's); ${lineDef}. Chance: the simulation's (sportsbook props), so an Underdog team can be under bbmdb's line and still have a good chance. Equal odds: the spots that go on divided by the teams.`) +
+    ' Order: best chance first, or closest to the line (the smallest gap either way).');
+  const order = (a, b) => {
+    if (over) return (b.result === 'in') - (a.result === 'in') || (b.pre || 0) - (a.pre || 0);
+    if (mode === 'close') return (isNum(a.gap) ? Math.abs(a.gap) : 1e9) - (isNum(b.gap) ? Math.abs(b.gap) : 1e9) || (b.chance || 0) - (a.chance || 0);
+    return (b.chance || 0) - (a.chance || 0) || (b.pre || 0) - (a.pre || 0);
+  };
+  const draw = () => {
+    list.replaceChildren(...rows.slice().sort(order).map((r) => qlTeamRow(r, J, ctx, open)));
+  };
+  draw();
+  wrap.append(list);
+  box.append(wrap);
+  return wrap;
+}
+
+function qlTeamRow(r, J, ctx, open) {
+  const { started, over } = ctx, fin = !!J.final_round;
+  const go = r.site === 'UD' ? open.ud : open.dk;
+  const b = el('button', { type: 'button', cls: 'ql-row' + (r.result === 'in' || (!r.result && started && isNum(r.gap) && r.gap > 0) ? ' in' : ''),
+    title: `Open ${r.code}'s ${r.site === 'UD' ? (fin ? 'final' : 'pod') : fin ? 'final' : 'group'} below`, onclick: () => { if (go) go(r.t); } });
+  const cell = (cls, big, small, bigCls) => el('span', { cls: 'ql-c ' + cls }, [el('b', { cls: bigCls || null, text: big }), small == null ? null : el('small', { text: small })]);
+  // points so far / projection
+  const ptsCell = started || over
+    ? cell('ql-pts', f1(r.pts), over ? 'points' : `so far${isNum(r.proj) ? ` · proj ${f1(r.proj)}` : ''}${isNum(r.left) ? ` · ${r.left} left` : ''}`)
+    : cell('ql-pts', f1(r.proj), 'projected points');
+  // where it stands against the line
+  let lineCell;
+  if (r.res) lineCell = cell('ql-line', `${ordinal(r.res.place)} of ${r.res.size}`, `${f1(r.res.pts)} pts, DraftKings' result`);
+  else if (isNum(r.place)) {
+    const g = r.gap;
+    const gapTxt = !isNum(g) ? (r.k >= r.size ? 'everyone goes on' : '') : `${g >= 0 ? '+' : '−'}${Math.abs(g).toFixed(1)} ${g >= 0 ? 'over' : 'under'} the line`;
+    const lefts = started && !over && isNum(r.left) && isNum(r.lineLeft) ? ` · you ${r.left} left, line ${r.lineLeft}` : '';
+    lineCell = el('span', { cls: 'ql-c ql-line' }, [el('b', { text: `${started || over ? '' : 'proj. '}${ordinal(r.place)} of ${r.size}` }),
+      el('small', {}, [el('span', { cls: isNum(g) ? (g >= 0 ? 'up' : 'down') : '', text: gapTxt }), lefts])]);
+  } else lineCell = cell('ql-line', isNum(r.expPlace) ? `exp. ${f1(r.expPlace)}` : '–', isNum(r.expPlace) ? `average place of ${isNum(r.size) ? r.size.toLocaleString() : '?'}` : 'no group on file');
+  // chance now against before kickoff
+  let chanceCell;
+  if (r.result) chanceCell = el('span', { cls: 'ql-c ql-chance' }, [el('b', { cls: r.result === 'in' ? 'adv-yes' : 'adv-no', text: r.result === 'in' ? (fin ? '✓ won' : '✓ went on') : '✗ out' }),
+    el('small', { text: `${w16pct(r.pre)} at kickoff` })]);
+  else {
+    const d = started && isNum(r.chance) && isNum(r.pre) ? r.chance - r.pre : 0;
+    chanceCell = el('span', { cls: 'ql-c ql-chance' }, [el('b', { cls: Math.abs(d) >= 0.005 ? (d > 0 ? 'up' : 'down') : null, text: w16pct(r.chance) }),
+      el('small', { text: started ? `${w16pct(r.pre)} at kickoff` : `equal odds ${w16pct(r.even)}` })]);
+  }
+  // what it is playing for, and its players out or questionable
+  const forCell = el('span', { cls: 'ql-c ql-for' }, [el('small', { text: r.goal })]);
+  for (const f of r.flags) forCell.append(el('span', { cls: 'ql-tag ' + (f.out ? 'out' : 'q'), title: f.out ? `${f.name}: out (your news), 0 points` : `${f.name}: questionable, plays in half the simulations`, text: `${qlLast(f.name)} ${f.out ? 'out' : 'Q'}` }));
+  b.append(el('span', { cls: 'ql-site ' + r.site.toLowerCase(), text: r.site }),
+    el('span', { cls: 'ql-c ql-name' }, [el('b', { text: r.code }), el('small', { text: r.contest })]),
+    ptsCell, lineCell, chanceCell, forCell);
+  return b;
+}
+
+// ------------------------------------------------ who to root for: the games on now and next, the players that matter
+function qlIndex(J) {   // player -> your teams that have him, and your teams whose opponents have him
+  const ix = new Map();
+  const add = (name, code, mine) => {
+    const k = norm(name);
+    if (!ix.has(k)) ix.set(k, { mine: new Set(), opp: new Set() });
+    ix.get(k)[mine ? 'mine' : 'opp'].add(code);
+  };
+  const U = J.ud, K = J.dk;
+  (U ? U.teams : []).forEach((t, i) => {
+    const pod = U.pods[t.pod];
+    for (const c of (pod ? pod.cards : [])) for (const p of c.p) add(p[0], t.code || `Underdog ${i + 1}`, !!c.sel);
+  });
+  for (const t of (K ? K.teams : [])) {
+    for (const p of t.roster || []) add(p[0], t.code, true);
+    for (const c of t.group || []) if (!c.me) for (const p of c.p) add(p[0], t.code, false);
+  }
+  return ix;
+}
+function qlCodes(list, max = 8) {   // team codes, a line break never inside one (P476-07 keeps its hyphen together)
+  const c = list.map((x) => String(x).replace(/-/g, '\u2011'));
+  return c.length > max ? `${c.slice(0, max).join(' ')} +${c.length - max}` : c.join(' ');
+}
+function qlRoot(box, J) {
+  const P = (J.players || []).filter((x) => x.ud_mine + x.ud_opp + x.dk_mine + x.dk_field > 0);
+  if (!P.length) return null;
+  const fin = !!J.final_round, now = Date.now(), ix = qlIndex(J);
+  const sides = (p) => {
+    const x = ix.get(norm(p.name)) || { mine: new Set(), opp: new Set() };
+    return { mine: [...x.mine], opp: [...x.opp].filter((c) => !x.mine.has(c)) };
+  };
+  const G = qlGames(J);
+  const upcoming = G.filter((g) => !g.final && !g.status && (!isNum(g.t) || g.t > now));
+  const nextT = upcoming.length ? (isNum(upcoming[0].t) ? Math.min(...upcoming.map((g) => g.t).filter(isNum)) : null) : undefined;
+  const state = (g) => {
+    if (g.final) return 'final';
+    if (g.status) return 'on';
+    if (isNum(g.t) && g.t <= now) return now < g.t + QL_ON_H * 3600e3 ? 'on' : 'ended';
+    if (isNum(g.t)) return g.t === nextT ? 'next' : 'later';
+    return g === upcoming[0] ? 'next' : 'later';
+  };
+  const inGame = (g) => P.filter((p) => p.team === g.away || p.team === g.home);
+  const wrap = el('div', { cls: 'ql-block ql-target' });
+  wrap.append(el('div', { cls: 'ql-head' }, [el('h3', { text: 'Who to root for' })]));
+  const unit = fin ? 'the share of your finals\' fields you finish ahead of' : `your teams going on to week ${J.week + 1} (expected number)`;
+  capMore(wrap.appendChild(el('div', { cls: 'cap' })),
+    `▲ root for him: a big game helps you more than it helps your opponents. ▼ root against him: your opponents have more of him. Yours: your teams that have him. Against: your teams whose opponents have him.`,
+    `The number beside each player: how much a big game from him (one standard deviation above his projection, everyone else unchanged) moves ${unit}, in the simulation; Underdog and DraftKings added together. ` +
+    `Questionable players: him playing against him sitting. Players marked out by you, or with no props in a game the books cover, score 0 in every simulation, so they move nothing; they are listed under their game.`);
+  // the whole week in one line: the biggest sweats left
+  const liveG = new Set(G.filter((g) => ['on', 'next', 'later'].includes(state(g))).flatMap((g) => [g.away, g.home]));
+  const big = P.filter((p) => liveG.has(p.team) && Math.abs(p.total) >= 0.02).sort((a, b) => Math.abs(b.total) - Math.abs(a.total)).slice(0, 6);
+  if (big.length) {
+    const gOf = (p) => G.find((g) => g.away === p.team || g.home === p.team);
+    wrap.append(el('p', { cls: 'ql-big' }, [el('b', { text: 'Biggest sweats left this week: ' }),
+      ...big.flatMap((p, i) => [i ? ' · ' : '', el('span', { cls: p.total > 0 ? 'up' : 'down', text: `${p.total > 0 ? '▲' : '▼'} ${p.name}` }),
+        ` (${p.team}${gOf(p) && isNum(gOf(p).t) ? ', ' + qlWhen(gOf(p).t) : ''})`])]));
+  }
+  const card = (g) => qlGame(g, state(g), inGame(g), sides, J);
+  const groups = [['on', 'On now'], ['next', isNum(nextT) ? `Next: ${qlWhen(nextT)}` : 'Next']];
+  for (const [k, label] of groups) {
+    const gs = G.filter((g) => state(g) === k);
+    if (!gs.length) continue;
+    wrap.append(el('div', { cls: 'ql-sub', text: label }), el('div', { cls: 'ql-games' }, gs.map(card)));
+  }
+  const later = G.filter((g) => state(g) === 'later');
+  if (later.length) {
+    const d = el('details', { cls: 'ql-fold' }, el('summary', { text: `Later this week: ${later.length} more game${later.length > 1 ? 's' : ''}` }));
+    d.append(el('div', { cls: 'ql-games' }, later.map(card)));
+    wrap.append(d);
+  }
+  const ended = G.filter((g) => state(g) === 'ended');
+  if (ended.length) wrap.append(el('p', { cls: 'cap', text: `Over by the clock but not final in these numbers: ${ended.map((g) => g.game).join(', ')}. Rebuild to bring their stats in.` }));
+  box.append(wrap);
+  return wrap;
+}
+
+function qlGame(g, st, P, sides, J) {
+  const now = Date.now();
+  const c = el('div', { cls: 'ql-game' + (st === 'on' ? ' on' : '') });
+  const score = isNum(g.away_score) && isNum(g.home_score) ? `${g.away} ${g.away_score}, ${g.home} ${g.home_score}` : '';
+  const when = st === 'on' ? [g.status || `kicked off ${qlWhen(g.t)}`, score].filter(Boolean).join(' · ')
+    : isNum(g.t) ? `${qlWhen(g.t)}${g.t - now < 36 * 3600e3 ? ' · ' + qlAgo(g.t) : ''}` : '';
+  c.append(el('div', { cls: 'ql-ghead' }, [el('b', { text: g.game }), el('span', { text: when })]));
+  const zero = (p) => p.src === 'out (your note)' || p.src === 'out' || /no props/.test(p.src || '');
+  const live = P.filter((p) => !zero(p)).sort((a, b) => Math.abs(b.total) - Math.abs(a.total));
+  const li = (p) => {
+    const s = sides(p), dir = Math.abs(p.total) < 0.01 ? 0 : p.total > 0 ? 1 : -1;
+    const pts = isNum(p.pts) ? `${f1(p.pts)} pts so far${p.status ? ' · ' + p.status : ''}` : `proj ${f1(p.m_ud)} UD · ${f1(p.m_dk)} DK`;
+    return el('li', { cls: dir > 0 ? 'for' : dir < 0 ? 'against' : '' }, [
+      el('span', { cls: 'ql-dir', text: dir > 0 ? '▲' : dir < 0 ? '▼' : '·', title: dir > 0 ? 'root for him' : dir < 0 ? 'root against him' : 'hardly matters' }),
+      el('span', { cls: 'ql-who' }, [el('b', { text: p.name }), ` ${p.pos} ${p.team}`,
+        p.src === 'questionable' ? el('span', { cls: 'ql-tag q', title: 'questionable: plays in half the simulations', text: 'Q' }) : null,
+        el('small', { text: pts })]),
+      el('span', { cls: 'ql-eff ' + (dir > 0 ? 'up' : dir < 0 ? 'down' : ''), text: sgn(p.total, 2), title: 'How much a big game from him moves you (see "How this was worked out")' }),
+      el('span', { cls: 'ql-teams' }, [s.mine.length ? el('span', { cls: 'ql-mine', text: 'yours: ' + qlCodes(s.mine) }) : null,
+        s.mine.length && s.opp.length ? ' · ' : '', s.opp.length ? el('span', { cls: 'ql-opp', text: 'against: ' + qlCodes(s.opp) }) : null]),
+    ]);
+  };
+  const top = live.filter((p) => Math.abs(p.total) >= 0.01).slice(0, QL_TOP);
+  c.append(top.length ? el('ul', { cls: 'ql-pl' }, top.map(li)) : el('p', { cls: 'ql-muted', text: 'Nobody here moves your teams much.' }));
+  const rest = live.filter((p) => !top.includes(p));
+  if (rest.length) {
+    const d = el('details', { cls: 'ql-fold' }, el('summary', { text: `${rest.length} more player${rest.length > 1 ? 's' : ''} in this game` }));
+    d.append(el('ul', { cls: 'ql-pl' }, rest.map(li)));
+    c.append(d);
+  }
+  // players who score 0 in every simulation: yours or your opponents'
+  const outs = P.filter(zero);
+  const line = (list, label, cls, tip) => {
+    if (!list.length) return;
+    c.append(el('p', { cls: 'ql-muted ql-outs' }, [el('span', { cls: 'ql-tag ' + cls, text: label, title: tip }), ' ',
+      list.map((p) => { const s = sides(p); return `${p.name}${s.mine.length ? ` (yours: ${qlCodes(s.mine, 4)})` : ''}${!s.mine.length && s.opp.length ? ` (against: ${qlCodes(s.opp, 4)})` : ''}`; }).join(', ')]));
+  };
+  line(outs.filter((p) => p.src === 'out (your note)'), 'Out, your news', 'out', 'You marked him out: 0 points in every simulation');
+  line(outs.filter((p) => p.src !== 'out (your note)' && sides(p).mine.length), 'Counted out', 'zero',
+    'Ruled out, or no props in a game the books cover: 0 points in every simulation. If he plays, rebuild once the books post his props.');
   return c;
 }

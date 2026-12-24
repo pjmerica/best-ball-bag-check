@@ -193,7 +193,9 @@ def live_fields(J, S):
       live                      source, updated, counts, every game (score, state 'pre' | 'in' | 'final', quarter,
                                 clock, ESPN's status text, kickoff, share left) and `players`: every player on a card
                                 or roster whose game has started, name -> [DraftKings pts, Underdog pts, game, state]
-      games / players           the games still to play, and the sweat table while any is left (as in a normal build)
+      games / players           the games still to play, and the sweat table while any is left (as in a normal build);
+                                each row also has now_dk, now_ud (points so far), left (share of his game left), game,
+                                state; its m_dk / m_ud are the week's projection (points so far + the rest)
       ud.pods[].cards[]         pts = now = points now (best ball), p_live = chance to finish in a spot now,
                                 proj_live = projected total; each player [name, pos, pts now, counted now, out,
                                 'final' | 'live' | 'pending' | 'nogame', projection]

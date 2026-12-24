@@ -77,6 +77,31 @@ def ud_source():
     return f if os.path.exists(f) else os.path.join(PROC, 'ud_real.json')
 
 
+_EARLIER = {}
+
+
+def lineup(title, bb, pos, now):
+    """Standard or Superflex: the one that reproduces bbmdb's current totals; while they can't tell (every card at 0
+    before kickoff), the one that reproduced the same tournament's week-15 pods, else the title ('but Superflex')"""
+    err = {f: np.abs(best_ball(bb, pos, f) - now).sum() for f in ('ud', 'ud_sf')}
+    if err['ud'] != err['ud_sf']:
+        return min(err, key=err.get)
+    if not _EARLIER:
+        for f in ('ud_week15_final.json', 'ud_real.json'):
+            path = os.path.join(PROC, f)
+            if os.path.exists(path):
+                for pod in json.load(open(path, encoding='utf-8'))['pods']:
+                    v = np.array([[x[2] for x in c['p']] for c in pod['cards']], dtype=float)
+                    ps = np.array([[POS_CODE.get(x[1], -1) for x in c['p']] for c in pod['cards']])
+                    tot = np.array([c['pts'] for c in pod['cards']])
+                    e = {f_: np.abs(best_ball(v, ps, f_) - tot).sum() for f_ in ('ud', 'ud_sf')}
+                    if e['ud'] != e['ud_sf']:
+                        _EARLIER.setdefault(pod['t'], min(e, key=e.get))
+                break
+        _EARLIER.setdefault(None, None)
+    return _EARLIER.get(title) or ('ud_sf' if 'superflex' in title.lower() else 'ud')
+
+
 def dk_groups():
     f = os.path.join(PROC, f'dk_groups_w{WEEK}.json')
     return json.load(open(f, encoding='utf-8'))['groups'] if os.path.exists(f) else {}
@@ -316,9 +341,8 @@ def main(live=None, out=None):
                     cols.append((ci, j, pidx[k]))           # his game is not over
                 else:                                       # over: nflverse or ESPN (bbmdb's points if neither has him)
                     base[ci, j] = done.ud.get(k, pts if st == 'final' else 0.0)
-        # Standard or Superflex: the one that reproduces bbmdb's current totals
         now = np.array([c['pts'] for c in cards])
-        fmt = min(('ud', 'ud_sf'), key=lambda f: np.abs(best_ball(bb, pos, f) - now).sum())
+        fmt = lineup(pod['t'], bb, pos, now)       # Standard or Superflex
         fin = np.zeros((N_SIM, len(cards)))
         for a0 in range(0, len(cards), CHUNK):
             S = np.repeat(base[None, a0:a0 + CHUNK], N_SIM, 0)

@@ -487,6 +487,30 @@ def publish(J, info, dry):
 
 
 # ---------------------------------------------------------------- main
+def keep_awake(on):
+    """Windows: while a game is on, keep the laptop and its screen from going to sleep on idle (on battery it sleeps
+    after 3 minutes, which stops the updater and its network); let it sleep again between games. Closing the lid or
+    pressing the power button still puts it to sleep. The request ends with the process."""
+    if os.name != 'nt':
+        return
+    try:
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED, ES_DISPLAY_REQUIRED = 0x80000000, 0x00000001, 0x00000002
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ((ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED) if on else 0))
+    except Exception:
+        pass
+
+
+def nap_until(t_end):
+    """Sleep until t_end (UTC) by the clock, in short naps: time.sleep does not count time the laptop spent asleep, so
+    one long sleep could run a pass long after it was due once the laptop wakes."""
+    while True:
+        left = (t_end - pd.Timestamp.now(tz='UTC')).total_seconds()
+        if left <= 0:
+            return
+        time.sleep(min(left, 30))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--every', type=float, help='minutes between passes; stops after the week\'s last game is final')
@@ -499,6 +523,7 @@ def main():
                     help='with --rehearse: how many games are final and how many at halftime (in kickoff order)')
     ap.add_argument('--week', type=int, help='the week (default: the round bbmdb serves)')
     ap.add_argument('--no-fetch', action='store_true', help='don\'t git fetch the props feed')
+    ap.add_argument('--let-sleep', action='store_true', help='with --every: don\'t keep the laptop awake while a game is on')
     args = ap.parse_args()
     sys.stdout.reconfigure(errors='replace')
     if args.rehearse:
@@ -511,7 +536,11 @@ def main():
     sys.argv = [sys.argv[0]] + ([f'--week={args.week}'] if args.week else []) + (['--no-fetch'] if args.no_fetch else [])
     import sweat
     import late_weeks
+    awake = args.every and not args.let_sleep and not args.rehearse
+    on_last = True                  # a pass that fails keeps the laptop awake only if a game was on at the last good one
     while True:
+        if awake:
+            keep_awake(True)        # a pass and its publish take a few minutes: don't let the laptop sleep in the middle
         try:
             J, info = run_pass(args, sweat, late_weeks)
             summary(J, info)
@@ -529,12 +558,17 @@ def main():
             print('every game is final and its box score settled: done')
             return
         wait = args.every * 60
-        if G and not any(x['state'] == 'in' for x in G):     # nothing on: sleep until just before the next kickoff
+        on = any(x['state'] == 'in' for x in G) if G else on_last
+        on_last = on
+        if G and not on:                                     # nothing on: sleep until just before the next kickoff
             nxt = min((pd.Timestamp(x['kickoff']) for x in G if x['state'] == 'pre' and x.get('kickoff')), default=None)
             if nxt is not None:
                 wait = max(wait, min((nxt - pd.Timestamp.now(tz='UTC')).total_seconds() - 120, 3600))
-        print(f"next pass {(pd.Timestamp.now(tz='UTC') + pd.Timedelta(seconds=wait)):%H:%M} UTC\n")
-        time.sleep(wait)
+        if awake:
+            keep_awake(on)
+        t_next = pd.Timestamp.now(tz='UTC') + pd.Timedelta(seconds=wait)
+        print(f"next pass {t_next:%H:%M} UTC" + (' (keeping the laptop awake while the game is on)' if awake and on else '') + '\n')
+        nap_until(t_next)
 
 
 if __name__ == '__main__':

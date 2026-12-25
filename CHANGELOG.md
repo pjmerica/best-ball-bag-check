@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (late): the live refresh keeps going
+
+- **The gameday refresh (`build/live.py --every`) keeps the laptop awake while a game is on.** On battery Windows sleeps after 3 minutes idle, which paused the refresh, so the Week 16 tab stopped updating during HOU at PHI. Between games it lets the laptop sleep and times its next pass by the clock, so it runs as soon as the laptop wakes. `--let-sleep` turns the keep-awake off.
+- **The smoke test takes about 40 seconds (was about 4.5 minutes).** Opening every DraftKings pod through a tab switch walked the test's whole stub DOM each time; it now opens the first pod that way and draws the rest in place. Each live publish runs it, so the site is now about 1 minute behind a pass instead of 5.
+- Zach Charbonnet out (owner's note).
+
 ## 2026-12-24 (night): Sweat, 2026 season and History
 
 - **Three parts instead of 16 tabs in a row.** Buttons at the top pick **Sweat** (Week 17 once it exists, Week 16, Week 15), **2026 season** (At a glance, Teams, Why we advanced, Vs the field, Expected vs actual, Season story, Exposures, My teams & pods, Underdog) or **History** (At a glance, Seasons in detail, Hall of fame, Playoff best ball); each has its own row of tabs. Method is beside Theme. The Sweat button says how many teams are alive and gets a red dot while games are on.

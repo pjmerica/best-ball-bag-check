@@ -152,7 +152,7 @@ vm.createContext(ctx);
 const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
 
 (async () => {
-  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawUdPod, drawUdBoard, openUdW15, rendered, SECTIONS, sectionOf, openSection, sectionFirst, hashOf, tabOfHash, shownOr };', ctx, { filename: 'app.js' }); }
+  try { vm.runInContext(src + '\n;globalThis.__T = { TABS, activate, openPod, drawPod, drawUdPod, drawUdBoard, openUdW15, rendered, SECTIONS, sectionOf, openSection, sectionFirst, hashOf, tabOfHash, shownOr };', ctx, { filename: 'app.js' }); }
   catch (e) { errors.push('load: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'dk_w15.js'), 'utf8') + '\n;globalThis.__DK = { openDkW15, drawDkW15 };', ctx, { filename: 'dk_w15.js' }); }
   catch (e) { errors.push('load dk_w15: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
@@ -198,7 +198,9 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
       });
     }
     for (const b of segExp.children) run('exposure mode ' + b.dataset.v, () => b.click());
-    run('all DK pods', () => { for (const p of data.pods) T.openPod(p.id); });
+    // open the first pod the way a link does (tab switch, Back step); draw the rest in place: a tab switch walks this
+    // stub's whole DOM several times, which made this one step 4 of the test's 4.5 minutes
+    run('all DK pods', () => { T.openPod(data.pods[0].id); for (const p of data.pods.slice(1)) T.drawPod(p.id); });
     run('all UD pods', () => { for (const p of data.ud.pods) T.drawUdBoard(p, udBoards); });
     if (data.ud.pods.some((p) => !udBoards.pods[p.id])) errors.push('a UD pod has no board');
     for (const [id, teams] of Object.entries(udBoards.pods)) if (teams.filter((t) => t.me).length !== 1) errors.push(`UD pod ${id}: ${teams.filter((t) => t.me).length} of your teams`);

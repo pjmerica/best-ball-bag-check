@@ -558,16 +558,20 @@ def main():
             print('every game is final and its box score settled: done')
             return
         wait = args.every * 60
-        on = any(x['state'] == 'in' for x in G) if G else on_last
-        on_last = on
-        if G and not on:                                     # nothing on: sleep until just before the next kickoff
-            nxt = min((pd.Timestamp(x['kickoff']) for x in G if x['state'] == 'pre' and x.get('kickoff')), default=None)
-            if nxt is not None:
-                wait = max(wait, min((nxt - pd.Timestamp.now(tz='UTC')).total_seconds() - 120, 3600))
+        now = pd.Timestamp.now(tz='UTC')
+        nxt = min((pd.Timestamp(x['kickoff']) for x in G if x['state'] == 'pre' and x.get('kickoff')), default=None)
+        playing = any(x['state'] == 'in' for x in G) if G else on_last
+        on_last = playing
+        if G and not playing and nxt is not None:           # nothing on: sleep until just before the next kickoff
+            wait = max(wait, min((nxt - now).total_seconds() - 120, 3600))
+        # also stay awake when the next kickoff is under an hour away or already past (ESPN can say "pre" a few
+        # minutes after the scheduled kickoff): a laptop asleep on battery would miss the start of the game
+        on = playing or (nxt is not None and (nxt - now).total_seconds() < 3600)
         if awake:
             keep_awake(on)
         t_next = pd.Timestamp.now(tz='UTC') + pd.Timedelta(seconds=wait)
-        print(f"next pass {t_next:%H:%M} UTC" + (' (keeping the laptop awake while the game is on)' if awake and on else '') + '\n')
+        why = ' while the game is on' if playing else ' until the next kickoff'
+        print(f"next pass {t_next:%H:%M} UTC" + (f' (keeping the laptop awake{why})' if awake and on else '') + '\n')
         nap_until(t_next)
 
 

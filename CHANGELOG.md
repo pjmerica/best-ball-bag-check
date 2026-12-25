@@ -3,6 +3,8 @@
 ## 2026-12-25: the live refresh past the second game
 
 - **The Week 16 tab stopped updating at 4:10 PM ET Christmas Day, after GB at CHI ended.** The smoke test's mid-week check took the live file, marked its first game final and its second on now, but left the second game's real "final" in place. With two games final it saw "2 of 16 games final" and no game on, so every pass was held back. It now puts every later game back to unplayed before making up the mid-week state. The page itself was fine.
+- **The refresh also keeps the laptop awake when the next kickoff is under an hour away or already past.** ESPN still listed BUF at DEN as not started 8 minutes after its scheduled kickoff, so the laptop was allowed to sleep just as the game began; short gaps between games (BUF at DEN to LA at SEA) are covered too.
+- Two copies of the refresh had been running since 3:27 PM (a background start that looked like it had exited), so the site was published every 5 minutes. Stopped; one copy runs.
 
 ## 2026-12-24 (late): the live refresh keeps going
 

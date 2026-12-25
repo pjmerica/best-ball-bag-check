@@ -445,9 +445,11 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
       // the quick look mid-week (made up: the first game final, the second on now with points in) and from an older file
       if (week16 && ctx.__W16 && byId['w16-body'] && week16.schedule && week16.schedule.length > 1) {
         const J = JSON.parse(JSON.stringify(week16)), S = J.schedule;
+        // the real file may already have more games final: put every later game back to unplayed first
+        for (const g of S.slice(1)) Object.assign(g, { final: false, status: null, away_score: null, home_score: null });
         Object.assign(S[0], { final: true, away_score: 24, home_score: 20 });
         Object.assign(S[1], { status: 'Q2 3:10', kick: new Date(Date.now() - 3600e3).toISOString(), away_score: 7, home_score: 3 });
-        J.games = (J.games || []).filter((g) => g !== S[0].game);
+        J.games = S.slice(1).map((g) => g.game);
         for (const p of J.players) if (p.team === S[1].away || p.team === S[1].home) Object.assign(p, { pts: 7.5, status: 'Q2 3:10' });
         if (J.ud) for (const pod of J.ud.pods) for (const c of pod.cards) c.pts = 10 + (c.exp || 0) / 10;
         for (const t of J.dk ? J.dk.teams : []) for (const c of t.group || []) c.now = 12.5;

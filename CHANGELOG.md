@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25: the live refresh past the second game
+
+- **The Week 16 tab stopped updating at 4:10 PM ET Christmas Day, after GB at CHI ended.** The smoke test's mid-week check took the live file, marked its first game final and its second on now, but left the second game's real "final" in place. With two games final it saw "2 of 16 games final" and no game on, so every pass was held back. It now puts every later game back to unplayed before making up the mid-week state. The page itself was fine.
+
 ## 2026-12-24 (late): the live refresh keeps going
 
 - **The gameday refresh (`build/live.py --every`) keeps the laptop awake while a game is on.** On battery Windows sleeps after 3 minutes idle, which paused the refresh, so the Week 16 tab stopped updating during HOU at PHI. Between games it lets the laptop sleep and times its next pass by the clock, so it runs as soon as the laptop wakes. `--let-sleep` turns the keep-awake off.

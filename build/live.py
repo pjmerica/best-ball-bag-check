@@ -453,7 +453,8 @@ def git(*a, check=False):
 
 
 def publish(J, info, dry):
-    """commit and push docs/data/week{N}.json alone when it changed (timestamps aside)"""
+    """commit and push docs/data/week{N}.json when it changed (timestamps aside), with its snapshot added to
+    docs/data/week{N}_history.json (build/live_history.py)"""
     rel = f'docs/data/week{info["week"]}.json'
     head = git('show', f'HEAD:{rel}')
     old = json.loads(head.stdout) if head.returncode == 0 else None
@@ -463,7 +464,7 @@ def publish(J, info, dry):
     L = J['live']
     msg = (f"Week {info['week']} live: {L['final']} of {len(L['games'])} games final, {L['in_progress']} in progress "
            f"(ESPN {J['live_updated'][11:16]} UTC)")
-    steps = [['node', 'tests/smoke.js', 'docs'], ['git', 'commit', '-m', msg, '--', rel], ['git', 'push']]
+    steps = [['node', 'tests/smoke.js', 'docs'], ['git', 'commit', '-m', msg, '--', rel, rel.replace('.json', '_history.json')], ['git', 'push']]
     if dry:
         print('would run: ' + ' ; '.join(' '.join(f'"{x}"' if ' ' in x else x for x in s) for s in steps))
         return
@@ -475,7 +476,10 @@ def publish(J, info, dry):
     if smoke.returncode:
         print('not pushing: the page smoke test failed\n' + (smoke.stdout + smoke.stderr)[-1500:])
         return
-    c = git('commit', '-m', msg, '--', rel)
+    import live_history                 # the week's chances and expected winnings over time, committed with the page
+    hist = live_history.record(info['week'], J)
+    files = [rel] + ([os.path.relpath(hist, ROOT).replace(os.sep, '/')] if hist else [])
+    c = git('commit', '-m', msg, '--', *files)
     if c.returncode:
         print('commit failed: ' + (c.stdout + c.stderr)[-500:])
         return

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 (night): Week 16 recorded over time
+
+- **The chances and expected winnings are kept pass by pass** (owner: "lets start recording the EV and prob fluctuations so they can be plotted later"): `docs/data/week16_history.json` (`build/live_history.py`). Each point: when, the games final and on (with the score and clock), Underdog teams expected to go on, DraftKings group wins expected, expected winnings for each site, and every team's chance and expected winnings. The live refresh adds a point with each page it publishes and commits the two together. `--backfill` rebuilt the week from the 70 commits of `week16.json` (Dec 23 to halftime of CIN at IND, 67 points); the 55 points from before the page showed expected winnings got them from each team's seat value now (fixed until DraftKings settles a team; the kickoff point matches the page's "at kickoff" figures to the cent) and are marked `ev_from`. Gaps: the laptop asleep Dec 26 02:09-12:05 UTC, and the updater down 22:13-23:02 UTC when the session it ran in ended.
+- The live updater now runs as its own hidden process (output in `data/live/updater.log`), so it survives the session that started it.
+
 ## 2026-12-26 (evening): a player who changed teams
 
 - **Daniel Jones was in the wrong game** (owner: "daniel jones in on atlanta"). A player's team came from the last week nflverse had him (Jones: Indianapolis, week 11), so his Atlanta line was played out in CIN at IND: shrinking with that game's clock, and gone from the sweat once it was final, until Sunday. The owner's status file now also takes `team ATL` (`16,Daniel Jones,team ATL,...`): the player's team is set before anything else, until ESPN lists him in a box score this week. Each pass also prints `TEAM CHECK` for any player whose props line is in another game than his team's (week 16: Craig Reynolds and Jaleel McLaughlin too, on no roster in the pods or groups). The live updater loads `sweat.py` once: restart it after a code change.

@@ -258,8 +258,9 @@ def resolve(df, known):
     return keys, renamed
 
 
-def points_by_key(rows, known):
-    """{key: (dk, ud, team)}: one line per player; two players with one name keep the one on his nflverse team"""
+def points_by_key(rows, known, yds=None):
+    """{key: (dk, ud, team)}: one line per player; two players with one name keep the one on his nflverse team.
+    yds: a dict to fill with key -> [passing, rushing, receiving yards] from the same line (sweat.live_dk_bonus)"""
     out, clash = {}, []
     for k, grp in rows.groupby('key', sort=False):
         if len(grp) > 1:
@@ -268,6 +269,8 @@ def points_by_key(rows, known):
             clash.append(k)
         x = grp.iloc[0]
         out[k] = (float(x.dk), float(x.ud), x.team)
+        if yds is not None:
+            yds[k] = [float(x.get(c, 0) or 0) if pd.notna(x.get(c, 0)) else 0.0 for c in ('passing_yards', 'rushing_yards', 'receiving_yards')]
     return out, clash
 
 
@@ -351,11 +354,12 @@ def run_pass(args, sweat, late_weeks):
         rows = pd.concat(boxes.values(), ignore_index=True) if boxes else pd.DataFrame(columns=['name', 'key', 'team', 'dk', 'ud'])
     rows = rows.copy()
     rows['key'], renamed = resolve(rows, known) if len(rows) else ([], [])
-    pts, clash = points_by_key(rows, known) if len(rows) else ({}, [])
+    yds = {}
+    pts, clash = points_by_key(rows, known, yds) if len(rows) else ({}, [])
     fpath = frozen_path(args.out, week)
     frozen = load_frozen(fpath, sweat.PRE)
     live = dict(updated=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), source='ESPN' + (' (rehearsal)' if args.rehearse else ''),
-                games=games, pts=pts, frozen=frozen)
+                games=games, pts=pts, frozen=frozen, yds=yds)
     sweat_out = os.path.join(args.out, f'sweat_w{week}.json') if args.out else None
     page_out = os.path.join(args.out, f'week{week}.json') if args.out else None
     with contextlib.redirect_stdout(log):

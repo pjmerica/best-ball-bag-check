@@ -104,4 +104,25 @@ assert (t['pts'], t['rank'], t['now'], t['behind'], t['left']) == (12.5, 1, True
 assert J['games'] == ['NE at NYJ', 'TB at ATL']
 s = json.dumps(J)
 assert 'eid' not in s
+
+# ---------------------------------------------------------------- DraftKings' yardage bonuses in a game in progress
+# (sweat.live_dk_bonus): a receiver projected 70 receiving yards, a quarter left, at 95 / 101 / 20 yards; one at kickoff
+sys.argv = [sys.argv[0], '--week=16']
+import numpy as np  # noqa: E402
+from statistics import NormalDist  # noqa: E402
+import sweat  # noqa: E402
+line, sd = 70.0, 12.1 + 0.454 * 70
+pre = 3 * (1 - NormalDist(line, sd).cdf(100))
+Pb = pd.DataFrame(dict(m_dk=[18.0] * 4, s_dk=[8.0] * 4, bonus=[pre] * 4), index=list('abcd'))
+Pb['yd'] = pd.Series([{'rec_yds': [line, sd]}] * 4, index=Pb.index, dtype=object)
+left = np.array([0.25, 0.25, 0.25, 1.0])
+Zb = np.random.default_rng(1).standard_normal((20000, 4))
+Db = {'dk': np.maximum(0, Pb.m_dk.values * left + Pb.s_dk.values * left ** sweat.SPREAD_EXP * Zb)}
+before = Db['dk'].copy()
+adj = sweat.live_dk_bonus(Pb, left, Zb, Db, {'a': [0, 0, 95], 'b': [0, 0, 101], 'c': [0, 0, 20], 'd': [0, 0, 0]})
+assert adj[3] == 0 and (Db['dk'][:, 3] == before[:, 3]).all(), 'at kickoff the line is unchanged'
+assert 1.8 < adj[0] < 2.2, f'95 yards with a quarter left: about a 70% chance of +3 ({adj[0]:.2f})'
+assert -0.25 < adj[1] < -0.1 and -0.25 < adj[2] < -0.1, 'past the mark (already in his points) or far from it: the bonus share comes out'
+bon = Db['dk'][:, 0] - np.maximum(0, (18 - pre) * 0.25 + 8 * 0.5 * Zb[:, 0])
+assert (np.isclose(bon, 0) | np.isclose(bon, 3)).all(), 'the bonus is all or nothing'
 print('live ok')

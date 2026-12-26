@@ -31,6 +31,7 @@ SCALE = {'pass_yds': 0.989, 'rush_yds': 1.057, 'rec_yds': 1.122, 'pass_tds': 0.9
          'any_tds': 0.798}
 SPREAD = {'pass_yds': (70.8, 0.015), 'rush_yds': (10.6, 0.353), 'rec_yds': (12.1, 0.454)}
 INT_QB = 0.70
+BONUS_YDS = {'pass_yds': 300, 'rush_yds': 100, 'rec_yds': 100}     # DraftKings: +3 at each in one game
 FUM = {'QB': 0.151, 'RB': 0.049, 'TE': 0.026, 'WR': 0.018}
 # nflverse team codes the props feed spells differently (its game codes are 'DALLAR', 'JACHOU')
 ODDS_TEAM = {'LA': 'LAR', 'JAX': 'JAC'}
@@ -141,13 +142,17 @@ def projections(d, matchups, season_avg, pos_of):
         rush_rec_yds = e['rush_yds'] + (e['rec_yds'] if pos != 'QB' else 0.0)
         rec = e['receptions'] if pos != 'QB' else 0.0
         core = e['pass_yds'] * 0.04 + e['pass_tds'] * 4 - ints + rush_rec_yds * 0.1 + e['any_tds'] * 6
-        bonus = 0.0
-        for s, thr in (('pass_yds', 300), ('rush_yds', 100), ('rec_yds', 100)):
+        bonus, yd = 0.0, {}
+        for s, thr in BONUS_YDS.items():
             line = st.get(s) or 0.0
             if line > 0 and (s != 'rec_yds' or pos != 'QB'):
                 a, b = SPREAD[s]
-                bonus += 3 * (1 - NormalDist(line, max(a + b * line, 5)).cdf(thr))
-        out[k] = dict(m_ud=core + 0.5 * rec - 2 * fum, m_dk=core + rec - fum + bonus,
+                sd = max(a + b * line, 5)
+                bonus += 3 * (1 - NormalDist(line, sd).cdf(thr))
+                yd[s] = [round(line, 2), round(sd, 2)]
+        # bonus: the expected DraftKings yardage bonuses inside m_dk; yd: each yardage line and its spread, so a game in
+        # progress can re-price the bonus from the yards so far (sweat.py)
+        out[k] = dict(m_ud=core + 0.5 * rec - 2 * fum, m_dk=core + rec - fum + bonus, bonus=bonus, yd=yd,
                       stats={s: round(v, 2) for s, v in st.items() if v is not None}, filled=filled,
                       matchup=mu, kickoff=p.get('kickoffTime'))
     return out

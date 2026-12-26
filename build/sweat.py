@@ -27,7 +27,7 @@ Once every game is final the last sweat file is left as it is.
 
 A game counts as played once nflverse's weekly stats file has it. During the games, build/live.py calls
 main(live=...) with ESPN's live state: a final game's points are fixed, a player in a game in progress has his points
-so far plus his projection times the share of the game left (spread times its square root), and the result carries
+so far plus his projection times the share of the game left (spread times its square root; DraftKings' yardage bonuses he has not reached are drawn from his yards so far, live_dk_bonus), and the result carries
 `live` (the games, everyone's points so far) for late_weeks.py. A game in progress keeps the projections of the last
 pass before its kickoff (live['frozen']). Once his game is on, a player with a line plays: a questionable one is no
 longer a coin flip, and one counted out (no props, bbmdb, your note) gets his 2026 line for the rest of the game; a
@@ -122,6 +122,33 @@ def live_state(live, w, g):
     return state, todo, lp
 
 
+BONUS_IDX = {'pass_yds': (0, 300), 'rush_yds': (1, 100), 'rec_yds': (2, 100)}   # live['yds'] order: pass, rush, rec
+
+
+def live_dk_bonus(P, left, Z, D, yds):
+    """DraftKings' +3 yardage bonuses for a player in a game in progress. Before kickoff his DraftKings line carries the
+    expected bonuses (P.bonus, props_proj); during the game that share of it is taken out and each bonus he has not
+    reached yet is drawn instead: his yards so far (yds: key -> [pass, rush, rec], build/live.py) plus the rest of his
+    yardage line (P.yd: [line, spread], scaled like his points: line x share left, spread x share left ** SPREAD_EXP),
+    with his own draw Z, so the bonus comes with his big games. A bonus already reached is in his points so far.
+    Changes D['dk'] in place; returns the expected bonus still to come minus the share taken out, per player (for the
+    projection the page shows)."""
+    adj = np.zeros(len(P))
+    for i, k in enumerate(P.index):
+        yd = P.yd.iat[i]
+        if left[i] >= 1 or not isinstance(yd, dict) or k not in yds or P.m_dk.iat[i] <= 0:
+            continue
+        cur, b = yds[k], np.zeros(Z.shape[0])
+        for s, (j, thr) in BONUS_IDX.items():
+            if s in yd and (cur[j] or 0) < thr:
+                line, sd = yd[s]
+                b += 3 * ((cur[j] or 0) + line * left[i] + sd * left[i] ** SPREAD_EXP * Z[:, i] >= thr)
+        base = P.m_dk.iat[i] - P.bonus.iat[i]
+        D['dk'][:, i] = np.maximum(0, base * left[i] + P.s_dk.iat[i] * left[i] ** SPREAD_EXP * Z[:, i]) + b
+        adj[i] = b.mean() - P.bonus.iat[i] * left[i]
+    return adj
+
+
 def main(live=None, out=None):
     """live: build/live.py's dict(updated, source, games=[...], pts={key: (dk, ud, team)}) or None (nflverse only).
     out: write here instead of sweat_w{week}.json (and never the before-kickoff copy)."""
@@ -187,7 +214,7 @@ def main(live=None, out=None):
             continue
         team = last_team.get(k)
         r = dict(key=k, name=h.player_display_name.iloc[-1] if len(h) else k, pos=pos, team=team, games=len(h),
-                 out=k in out_keys)
+                 out=k in out_keys, bonus=0.0, yd=None)
         for site in ('ud', 'dk'):
             x = h[site].values
             recent = x[-6:]
@@ -226,6 +253,8 @@ def main(live=None, out=None):
                     m = pp[k][f'm_{site}']
                     r[f'm_{site}'], r[f's_{site}'] = (0.0, 0.0) if r['out'] else (m, max(cv * m, 1.5))
                 r['src'] = 'out' if r['out'] else 'props'
+                if not r['out']:
+                    r['bonus'], r['yd'] = pp[k].get('bonus', 0.0), pp[k].get('yd') or None
             elif game:
                 played = set(hist_by.get(k, no_hist).week)
                 starter_qb = r['pos'] == 'QB' and r['team'] in qb_teams
@@ -239,13 +268,16 @@ def main(live=None, out=None):
                           players={row_of[k]['name']: v['stats'] for k, v in pp.items() if k in row_of})
     else:
         props_info = None
-    P = pd.DataFrame(rows, columns=['key', 'name', 'pos', 'team', 'games', 'out', 'm_ud', 's_ud', 'm_dk', 's_dk', 'src']).set_index('key')
+    P = pd.DataFrame(rows, columns=['key', 'name', 'pos', 'team', 'games', 'out', 'm_ud', 's_ud', 'm_dk', 's_dk', 'src', 'bonus', 'yd']).set_index('key')
+    P['bonus'] = P.bonus.fillna(0.0).astype(float)
+    P['yd'] = P.yd.astype(object)
     if live is not None:
         # a game that has started keeps the projections of the last pass before its kickoff (the books take its
         # props down): live.py hands them back in live['frozen']
         for k, f in (live.get('frozen') or {}).items():
             if k in P.index and (state.get(P.team[k]) or {}).get('state') == 'in':
                 P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk', 'src', 'out']] = [f['m_ud'], f['s_ud'], f['m_dk'], f['s_dk'], f['src'], bool(f['out'])]
+                P.at[k, 'bonus'], P.at[k, 'yd'] = float(f.get('bonus') or 0.0), f.get('yd') or None
     # the owner's news for this week overrides the books and bbmdb: out = 0 in every simulation; questionable = plays in Q_PLAY of them
     if os.path.exists(STATUS):
         st = pd.read_csv(STATUS)
@@ -263,7 +295,8 @@ def main(live=None, out=None):
                 P.loc[k, 'src'] = 'questionable'
             print(f'{os.path.basename(STATUS)}: {nm} {s_} ({note})')
     frozen = {k: dict(m_ud=float(P.m_ud[k]), s_ud=float(P.s_ud[k]), m_dk=float(P.m_dk[k]), s_dk=float(P.s_dk[k]),
-                      src=str(P.src[k]), out=bool(P.out[k]))
+                      src=str(P.src[k]), out=bool(P.out[k]), bonus=float(P.bonus[k]),
+                      yd=P.yd[k] if isinstance(P.yd[k], dict) else None)
               for k in P.index if (state.get(P.team[k]) or {}).get('state', 'pre') == 'pre'}
     # in a game in progress: points so far (fixed) + the rest of his line, scaled to the share of the game left
     left = np.array([(state.get(t) or {}).get('left', 1.0) if (state.get(t) or {}).get('state') == 'in' else 1.0
@@ -278,6 +311,7 @@ def main(live=None, out=None):
             elif P.m_dk[k] == 0 and k in season_line:            # counted out (books, bbmdb, your note) but he plays
                 P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk']] = [season_line[k][c] for c in ('m_ud', 's_ud', 'm_dk', 's_dk')]
                 P.loc[k, ['out', 'src']] = (False, 'playing (was ' + str(P.src[k]) + ')')
+                P.at[k, 'bonus'], P.at[k, 'yd'] = 0.0, None        # a 2026 average: no yardage lines
         for k in P.index[(P.src == 'questionable').values]:     # no line by halftime: he is not playing
             x = state.get(P.team[k]) or {}
             if x.get('state') == 'in' and x.get('left', 1.0) <= 0.5 and k not in done.index:
@@ -293,6 +327,7 @@ def main(live=None, out=None):
     Z = np.where(ti >= 0, a * Zt[:, np.maximum(ti, 0)] + np.sqrt(1 - a ** 2) * Z, Z)
     # what is left of his line (all of it before kickoff), plus his points so far in a game in progress
     D = {s: np.maximum(0, P[f'm_{s}'].values * left + P[f's_{s}'].values * left ** SPREAD_EXP * Z) for s in ('ud', 'dk')}
+    live_bonus = live_dk_bonus(P, left, Z, D, (live or {}).get('yds') or {}) if live is not None else np.zeros(nP)
     qidx = np.flatnonzero((P.src == 'questionable').values)
     plays = (rng.random((N_SIM, len(qidx))) < Q_PLAY).astype(float)
     for s_ in D:
@@ -506,7 +541,7 @@ def main(live=None, out=None):
     out = P[['name', 'pos', 'team', 'out', 'src', 'm_ud', 's_ud', 'm_dk', 's_dk']].copy()
     if live is not None:        # m_ = the week's projection (points so far + the rest), s_ = the spread of what is left
         for s_, nw in (('ud', now_ud), ('dk', now_dk)):
-            out[f'm_{s_}'] = nw + P[f'm_{s_}'].values * left
+            out[f'm_{s_}'] = nw + P[f'm_{s_}'].values * left + (live_bonus if s_ == 'dk' else 0.0)
             out[f's_{s_}'] = P[f's_{s_}'].values * left ** SPREAD_EXP
         out['now_ud'], out['now_dk'], out['left'] = now_ud, now_dk, left
         out['game'] = [(state.get(t) or {}).get('game') for t in P.team]

@@ -52,8 +52,18 @@ Q_PLAY = 0.5        # a questionable player (see below) plays in this share of t
 Q_MIN_DK = 8.0      # ... if he averages this many DraftKings points (the books post no props for minor players)
 GROUP = 12          # a DraftKings round-3 group when the real one isn't on file (past seasons: 12, a few 10)
 SPREAD_EXP = 0.5    # in a game in progress, a player's spread is his full-game spread times (share left) ** this
-# the owner's own news, ahead of the books (week,player,status,note; status out or questionable): private, data/ is not published
+# the owner's own news, ahead of the books (week,player,status,note; status out, questionable or "team ATL" for a player who
+# changed teams and has not played for the new one yet): private, data/ is not published
 STATUS = os.path.join(ROOT, 'data', 'external', 'player_status.csv')
+
+
+def owner_status():
+    """this week's rows of the owner's status file: (player, status lower-cased, note)"""
+    if not os.path.exists(STATUS):
+        return []
+    st = pd.read_csv(STATUS)
+    st = st[st.week == WEEK]
+    return list(zip(st.player, st.status.str.strip().str.lower(), st.note))
 
 
 def current_week():
@@ -183,6 +193,18 @@ def main(live=None, out=None):
         last_team = pd.concat([last_team[~last_team.index.isin(lp.index)], lp.team])
         fixed |= set(lp.index[lp.team.map(lambda t: state[t]['state'] == 'final')])
         done = pd.concat([done, lp[['dk', 'ud']].astype(float)]).groupby(level=0).sum()
+    # the owner's team moves (status "team ATL"): a player who changed teams and has not played for the new one yet
+    # still has his old team in nflverse; ESPN's box score wins once he has a line this week
+    nfl_codes = set(g.home_team) | set(g.away_team) | set(w.team.dropna())
+    for nm, s_, _ in owner_status():
+        if s_.startswith('team '):
+            t_ = s_.split()[1].upper()
+            if t_ not in nfl_codes:
+                raise SystemExit(f'{os.path.basename(STATUS)}: {nm}: {t_!r} is not an NFL team code (nflverse codes, e.g. ATL, LA, JAX)')
+            k = norm_name(nm)
+            if k not in lp.index:
+                print(f'{os.path.basename(STATUS)}: {nm} on {t_} (was {last_team.get(k)})')
+                last_team[k] = t_
     hist = w[w.week < WEEK]
     hist_by = dict(tuple(hist.groupby('key', sort=False)))
     no_hist = hist.iloc[:0]
@@ -241,6 +263,10 @@ def main(live=None, out=None):
         pp = props_proj.projections(odds, matchups, avg.to_dict('index'), {r['key']: r['pos'] for r in rows})
         covered = {v['matchup'] for v in pp.values()}
         print(f"props: {odds.get('lastUpdated')}, {len(pp)} players in {sorted(covered)}")
+        for r in rows:       # a line in another game: he changed teams (nflverse still has his old one)
+            if r['key'] in pp and pp[r['key']]['matchup'] != game_of.get(r['team']):
+                print(f"TEAM CHECK: the books put {r['name']} in {pp[r['key']]['matchup']}, not {r['team']}'s game: "
+                      f"add a row '{WEEK},{r['name']},team XXX,...' to {os.path.basename(STATUS)}")
         qb_teams = {row_of[j]['team'] for j in pp if j in row_of and row_of[j]['pos'] == 'QB'}
         for r in rows:
             k = r['key']
@@ -279,21 +305,21 @@ def main(live=None, out=None):
                 P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk', 'src', 'out']] = [f['m_ud'], f['s_ud'], f['m_dk'], f['s_dk'], f['src'], bool(f['out'])]
                 P.at[k, 'bonus'], P.at[k, 'yd'] = float(f.get('bonus') or 0.0), f.get('yd') or None
     # the owner's news for this week overrides the books and bbmdb: out = 0 in every simulation; questionable = plays in Q_PLAY of them
-    if os.path.exists(STATUS):
-        st = pd.read_csv(STATUS)
-        for nm, s_, note in zip(st.player[st.week == WEEK], st.status[st.week == WEEK].str.strip().str.lower(), st.note[st.week == WEEK]):
-            k = norm_name(nm)
-            if s_ not in ('out', 'questionable'):
-                raise SystemExit(f'{os.path.basename(STATUS)}: status for {nm} must be out or questionable, not {s_!r}')
-            if k not in P.index:
-                print(f'{os.path.basename(STATUS)}: {nm} has no game left this week (ignored)')
-                continue
-            if s_ == 'out':
-                P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk']] = 0.0
-                P.loc[k, ['out', 'src']] = (True, 'out (your note)')
-            else:
-                P.loc[k, 'src'] = 'questionable'
-            print(f'{os.path.basename(STATUS)}: {nm} {s_} ({note})')
+    for nm, s_, note in owner_status():
+        k = norm_name(nm)
+        if s_.startswith('team '):
+            continue                    # applied to last_team above
+        if s_ not in ('out', 'questionable'):
+            raise SystemExit(f'{os.path.basename(STATUS)}: status for {nm} must be out, questionable or team XXX, not {s_!r}')
+        if k not in P.index:
+            print(f'{os.path.basename(STATUS)}: {nm} has no game left this week (ignored)')
+            continue
+        if s_ == 'out':
+            P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk']] = 0.0
+            P.loc[k, ['out', 'src']] = (True, 'out (your note)')
+        else:
+            P.loc[k, 'src'] = 'questionable'
+        print(f'{os.path.basename(STATUS)}: {nm} {s_} ({note})')
     frozen = {k: dict(m_ud=float(P.m_ud[k]), s_ud=float(P.s_ud[k]), m_dk=float(P.m_dk[k]), s_dk=float(P.s_dk[k]),
                       src=str(P.src[k]), out=bool(P.out[k]), bonus=float(P.bonus[k]),
                       yd=P.yd[k] if isinstance(P.yd[k], dict) else None)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 (evening): a player who changed teams
+
+- **Daniel Jones was in the wrong game** (owner: "daniel jones in on atlanta"). A player's team came from the last week nflverse had him (Jones: Indianapolis, week 11), so his Atlanta line was played out in CIN at IND: shrinking with that game's clock, and gone from the sweat once it was final, until Sunday. The owner's status file now also takes `team ATL` (`16,Daniel Jones,team ATL,...`): the player's team is set before anything else, until ESPN lists him in a box score this week. Each pass also prints `TEAM CHECK` for any player whose props line is in another game than his team's (week 16: Craig Reynolds and Jaleel McLaughlin too, on no roster in the pods or groups). The live updater loads `sweat.py` once: restart it after a code change.
+
 ## 2026-12-26: two top lines on Week 16
 
 - **Numbers line** (owner: "UD adv DK adv total adv, UD EV DK EV and total EV"): six boxes at the top of the week's tab: Underdog teams expected to go on, DraftKings group wins expected, the two added, and expected winnings for each site and both, each with its number at kickoff. Results replace the expectations once they are counted. Three to a row on a phone.

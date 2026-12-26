@@ -299,6 +299,7 @@ nav.tabs button.ql-live::after { content: ""; display: inline-block; width: 7px;
   .ql-name b { flex: 0 0 auto; }
   .ql-name small { flex: 1 1 auto; min-width: 0; }
   .ql-for small { display: inline; margin-right: 4px; }
+  .ql-for small.ql-worth { display: block; }
   .ql-games { grid-template-columns: 1fr; }
   .ql-status, .ql-news { font-size: 13px; }
 }

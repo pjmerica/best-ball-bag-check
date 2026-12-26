@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25 (night): expected winnings on Week 16
+
+- **Week 16 shows expected winnings from here** (owner: "yes do that"), updated with every live pass: the total beside the expected teams and group wins (and as a tile in the details), each team's "worth $X ($Y at kickoff) · seat $Z" in the quick look, and a third order, **Most money first**. Worth = the chance times what reaching the final is worth on average, beyond what the team was already paid.
+  - Underdog: the tournament's finals prize pool per seat (the payout table in `data/external/ud_payouts/`) minus the Qual and QF payments. The Frenchie 3 but Superflex borrows The Frenchie 3's pool (its own is not known).
+  - DraftKings (marked ~): no finals payout table is on file, so a seat is the week-16 ticket times the group size; a settled group win counts its real ticket.
+  - At 9 PM Christmas night: $2,873 from here, against $1,722 at kickoff. U359 (The Doberman, a $1,850 seat) and P476-07 ($60K Chain-Mover, ~$2,850) carry the most.
+- On a phone the worth gets its own line under what the team is playing for.
+
 ## 2026-12-25: the live refresh past the second game
 
 - **The Week 16 tab stopped updating at 4:10 PM ET Christmas Day, after GB at CHI ended.** The smoke test's mid-week check took the live file, marked its first game final and its second on now, but left the second game's real "final" in place. With two games final it saw "2 of 16 games final" and no game on, so every pass was held back. It now puts every later game back to unplayed before making up the mid-week state. The page itself was fine.

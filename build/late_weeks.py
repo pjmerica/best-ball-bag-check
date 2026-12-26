@@ -25,13 +25,15 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (DOCS, NFLVERSE, POS_CODE, PROC, SEASON, best_ball, dk_alive, dk_round, load_weekly_2026,  # noqa: E402
-                    norm_name, week_over_at)
+from common import (DOCS, NFLVERSE, POS_CODE, PROC, ROOT, SEASON, best_ball, dk_alive, dk_round,  # noqa: E402
+                    load_weekly_2026, norm_name, week_over_at)
 
 WEEKS = (16, 17)
 ROUND = {16: 3, 17: 4}
 GROUP = 12            # the stand-in group size in week 16 (sweat.py)
 MAX_CARDS = 30        # a group's cards are published up to this size (a final can have a thousand)
+PAYOUTS = os.path.join(ROOT, 'data', 'external', 'ud_payouts', 'ud_payouts.csv')     # private research table (README beside it)
+SEAT_STANDIN = {'The Frenchie 3 but Superflex': 'The Frenchie 3'}   # no prize pool known: its sister contest's final
 
 
 def r(x, n=2):
@@ -60,6 +62,45 @@ def schedule(week):
     return [dict(game=f'{x.away_team} at {x.home_team}', away=x.away_team, home=x.home_team, kick=x.kick.strftime('%Y-%m-%dT%H:%M:%SZ'),
                  final=not pd.isna(x.home_score), away_score=sc(x.away_score), home_score=sc(x.home_score))
             for x in g.sort_values(['kick', 'away_team']).itertuples()]
+
+
+def ud_seats():
+    """tournament -> (dollars a finals seat still pays on average, how it was found). The payout table's average finals
+    prize (the finalists' pool per seat, a tournament total) minus the Qual and QF payments every finalist was already
+    paid. A tournament with no pool on file borrows SEAT_STANDIN's average (and keeps its own payments)."""
+    if not os.path.exists(PAYOUTS):
+        return {}
+    P = pd.read_csv(PAYOUTS, dtype=str)
+    P = P[P.season.str.strip() == str(SEASON)]
+    P = P.assign(prize=pd.to_numeric(P.prize, errors='coerce'))
+    fin = P[(P['round'] == 'Final') & (P.prize_basis == 'cumulative_average')].groupby('tournament').prize.first()
+    paid = P[P['round'].isin(['Qual', 'QF']) & (P.prize_basis == 'round')].groupby(['tournament', 'round']).prize.first() \
+        .groupby(level=0).sum()
+    out = {}
+    for t in set(P.tournament):
+        src = t if t in fin.index and pd.notna(fin.get(t)) else SEAT_STANDIN.get(t)
+        if src is None or src not in fin.index or pd.isna(fin[src]):
+            continue
+        out[t] = (round(float(fin[src]) - float(paid.get(t, 0) or 0), 2),
+                  'payout table' if src == t else f'estimate: {src}\'s finals prize pool (its own is not known)')
+    return out
+
+
+def add_ev(teams, head, p_of, seat_of):
+    """each team's `seat` (dollars reaching the next round is worth from here) and `seat_how`; head `ev` / `ev_pre`:
+    the chance (now, and before kickoff) times the seat, summed. A settled result counts as 1 or 0."""
+    ev = ev_pre = 0.0
+    n = 0
+    for t in teams:
+        seat, how = seat_of(t)
+        t['seat'], t['seat_how'] = r(seat), how
+        p_now, p_pre = p_of(t), t.get('p_pre')
+        if seat is None or p_now is None:
+            continue
+        n += 1
+        ev += p_now * seat
+        ev_pre += (p_pre or 0) * seat
+    head['ev'], head['ev_pre'], head['ev_teams'] = (r(ev), r(ev_pre), n) if n else (None, None, 0)
 
 
 def freeze(week, R):
@@ -107,6 +148,9 @@ def underdog(week, R, S, PRE, proj):
                 bbmdb_exp=summ.get('expected_teams_count-portfolio'), bbmdb_base=summ.get('baseline_teams_count-portfolio'),
                 sim=S.get('ud_expected'), p10=r(S.get('ud_p10'), 1), p90=r(S.get('ud_p90'), 1),
                 pre=(PRE or {}).get('ud_expected'), reached=sum(t['now'] for t in teams) if final else None)
+    if week == 16:          # what reaching the final is worth (the final itself would need each place's prize)
+        seats = ud_seats()
+        add_ev(teams, head, lambda t: float(t['now']) if final else t.get('p_sim'), lambda t: seats.get(t['t'], (None, None)))
     return dict(fetched=R['fetched_at'], final=final, teams=teams, pods=pods, head=head)
 
 
@@ -159,6 +203,22 @@ def draftkings(week, S, PRE, proj):
                 results=len(R_), settled=bool(R_) and all(d['settled'] for d in R_) and not unlinked,
                 won=sum(d['adv'] for d in R_), cash=r(sum(d['cash'] or 0 for d in R_ + unlinked)),
                 tickets=r(sum(d['ticket'] or 0 for d in R_ + unlinked)))
+    if week == 16:
+        # DraftKings has no finals payout table on file: a finals seat is estimated as the week-16 seat's ticket value
+        # times the group size (a week-16 seat is one of `size` chances at it). A settled win counts its real ticket.
+        W15 = {t['team']: t for t in load(os.path.join(DOCS, 'data', 'week15.json'))['dk']['teams']}
+
+        def seat(x):
+            res = x['res'] if x['res'] and x['res']['settled'] else None
+            if res and res['adv'] and res['ticket']:
+                return res['ticket'], 'the finals seat DraftKings paid'
+            v, size = (W15.get(x['code']) or {}).get('ticket'), x.get('group_size') or x.get('size') or GROUP
+            return (v * size, f'estimate: the week-16 ticket (${v:,.2f}) x the group of {size}') if v else (None, None)
+
+        def p(x):
+            res = x['res'] if x['res'] and x['res']['settled'] else None
+            return float(res['adv']) if res else x.get('p_win')
+        add_ev(teams, head, p, seat)
     return dict(teams=teams, unlinked=unlinked, head=head)
 
 

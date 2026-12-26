@@ -426,6 +426,22 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
           if (!wb.all().some((n) => n.classList.contains('ql-status'))) errors.push(`week ${wk} quick look: no status line`);
           if ((W.games || []).length && (W.players || []).length && !wb.all().some((n) => n.classList.contains('ql-game'))) errors.push(`week ${wk} quick look: no games`);
           run(`week ${wk} quick look: open every team`, () => rows.forEach((b) => b.click()));
+          // expected winnings (week 16): the tile, a worth on each team with a seat, the "most money first" order
+          const hev = [W.ud && W.ud.head, W.dk && W.dk.head].filter((h) => h && isFinite(h.ev));
+          if (hev.length) {
+            const evSum = hev.reduce((s, h) => s + h.ev, 0);
+            const want$ = '$' + Math.round(evSum).toLocaleString();
+            if (!wb.textContent.includes(want$)) errors.push(`week ${wk}: expected winnings ${want$} not on the page`);
+            const seats = [...(W.ud ? W.ud.teams : []), ...(W.dk ? W.dk.teams : [])].filter((t) => isFinite(t.seat)).length;
+            const worths = wb.all().filter((n) => n.classList.contains('ql-worth')).length;
+            if (seats && !worths) errors.push(`week ${wk} quick look: no team shows what it is worth`);
+            const mb = wb.all().find((n) => n.tagName === 'BUTTON' && n.textContent === 'Most money first');
+            if (!mb) errors.push(`week ${wk} quick look: no "Most money first" order`);
+            else run(`week ${wk} quick look: most money first`, () => mb.click());
+            for (const t of [...(W.ud ? W.ud.teams : []), ...(W.dk ? W.dk.teams : [])]) {
+              if (isFinite(t.seat) && !(t.seat > 0 && t.seat < 100000)) errors.push(`week ${wk} ${t.code}: a finals seat worth ${t.seat}`);
+            }
+          }
           if (W.schedule && W.schedule.length !== W.n_games) errors.push(`week ${wk}: ${W.schedule.length} games in the schedule, ${W.n_games} in the week`);
           const win = W.schedule ? ctx.__W16.qlWindow(W) : null;
           if (W.schedule && !(win && win[0] < win[1])) errors.push(`week ${wk}: no first kickoff / last game from the schedule`);

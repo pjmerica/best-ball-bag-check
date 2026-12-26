@@ -414,6 +414,8 @@ function qlWorth(r) {   // this team's expected winnings now (a settled result c
 function qlDraw(box, J, open, ctx) {
   const { started, over } = ctx;
   box.replaceChildren();
+  qlTop(box, J, ctx);
+  if (!over) qlRootTop(box, J);
   qlStatus(box, J, ctx);
   const jump = box.appendChild(el('p', { cls: 'ql-jump' }));
   const rows = qlRows(J, started);
@@ -425,6 +427,53 @@ function qlDraw(box, J, open, ctx) {
   for (const [label, target] of parts) {
     jump.append(el('a', { href: '#', text: label + ' ↓', onclick: (e) => { if (e && e.preventDefault) e.preventDefault(); if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
   }
+}
+
+// ------------------------------------------------ the top line: advances and expected winnings, each site and both
+// (owner: "UD adv, DK adv, total adv, UD EV, DK EV and total EV"). Advances: Underdog teams to the next week and
+// DraftKings group wins, expected (or counted once the results are in); EV: expected winnings from here (qlEv).
+function qlTop(box, J, ctx) {
+  const uh = J.ud && J.ud.head, kh = J.dk && J.dk.head, fin = !!J.final_round;
+  const uAdv = uh ? (isNum(uh.reached) ? uh.reached : uh.sim) : null, uDone = uh && isNum(uh.reached);
+  const kAdv = kh ? (kh.results && kh.settled ? kh.won : kh.exp) : null, kDone = kh && kh.results && kh.settled;
+  const sum = (a, b) => (isNum(a) || isNum(b) ? (a || 0) + (b || 0) : null);
+  const cells = [];
+  const fmtA = (v) => (isNum(v) ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : '–');
+  const was = (v, f) => (ctx.started && isNum(v) ? `${f(v)} at kickoff` : '');
+  const adv = fin ? 'wins' : 'adv';
+  const what = fin ? 'finals expected to be won' : `expected to reach week ${J.week + 1}`;
+  if (uh) cells.push([`UD ${adv}`, fmtA(uAdv), uDone ? `of ${uh.alive}, counted` : was(uh.pre, fmtA), `Underdog teams ${uDone ? (fin ? 'that won' : 'that went on') : what}`]);
+  if (kh) cells.push([`DK ${adv}`, fmtA(kAdv), kDone ? `of ${kh.alive}, counted` : was(kh.pre, fmtA), `DraftKings ${fin ? 'finals' : 'group wins'} ${kDone ? 'counted' : 'expected'}`]);
+  if (uh && kh) cells.push([`Total ${adv}`, fmtA(sum(uAdv, kAdv)), was(sum(uh.pre, kh.pre), fmtA), 'Underdog and DraftKings together']);
+  const uEv = uh && isNum(uh.ev) ? uh.ev : null, kEv = kh && isNum(kh.ev) ? kh.ev : null;
+  if (isNum(uEv)) cells.push(['UD EV', usd0(uEv), was(uh.ev_pre, usd0), 'Underdog: expected winnings from here (each team\'s chance times what a finals seat is worth)']);
+  if (isNum(kEv)) cells.push(['DK EV', '~' + usd0(kEv), was(kh.ev_pre, usd0), 'DraftKings: expected winnings from here (finals seats estimated from the week-16 tickets)']);
+  if (isNum(uEv) && isNum(kEv)) cells.push(['Total EV', usd0(uEv + kEv), was(sum(uh.ev_pre, kh.ev_pre), usd0), 'Both sites\' expected winnings from here']);
+  if (!cells.length) return;
+  box.append(el('div', { cls: 'ql-top', role: 'group', 'aria-label': 'Advances and expected winnings' },
+    cells.map(([k, v, sub, title]) => el('div', { cls: 'ql-top-c', title }, [el('small', { text: k }), el('b', { text: v }), sub ? el('small', { text: sub }) : null]))));
+}
+
+// ------------------------------------------------ the second top line: who to root for and against in the rest of the
+// week's games (owner, 2026-12-26), the biggest effects first; the full list is under "Who to root for"
+const QL_ROOT_N = 5;
+function qlRootTop(box, J) {
+  const left = new Set((J.games || []).flatMap((g) => String(g).split(' at ')));
+  const zero = (p) => p.src === 'out (your note)' || p.src === 'out' || /no props/.test(p.src || '');
+  const P = (J.players || []).filter((p) => left.has(p.team) && !zero(p) && isNum(p.total) && Math.abs(p.total) >= 0.02)
+    .sort((a, b) => Math.abs(b.total) - Math.abs(a.total));
+  if (!P.length) return;
+  const G = qlGames(J);
+  const when = (p) => { const g = G.find((x) => !x.final && (x.away === p.team || x.home === p.team)); return g ? (g.status ? 'on now' : isNum(g.t) ? qlWhen(g.t) : '') : ''; };
+  const chip = (p) => el('span', { cls: 'ql-rt-p ' + (p.total > 0 ? 'up' : 'down'), title: `${p.total > 0 ? 'Root for' : 'Root against'} ${p.name}: a big game from him moves your expected advances by ${p.total > 0 ? '+' : '−'}${Math.abs(p.total).toFixed(2)}` },
+    [el('b', { text: `${p.total > 0 ? '▲' : '▼'} ${p.name}` }),
+      p.src === 'questionable' ? el('span', { cls: 'ql-tag q', title: 'questionable: plays in half the simulations', text: 'Q' }) : null,
+      el('small', { text: ` ${p.team}${when(p) ? ' · ' + when(p) : ''}` })]);
+  const row = (label, list) => (list.length ? el('div', { cls: 'ql-rt-row' }, [el('span', { cls: 'ql-rt-k', text: label }), ...list.map(chip)]) : null);
+  box.append(el('div', { cls: 'ql-roottop', role: 'group', 'aria-label': 'Who to root for in the rest of the week' }, [
+    row('Root for', P.filter((p) => p.total > 0).slice(0, QL_ROOT_N)),
+    row('Against', P.filter((p) => p.total < 0).slice(0, QL_ROOT_N)),
+  ]));
 }
 
 // ------------------------------------------------ one status line: when the numbers were built, props, games final

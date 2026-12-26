@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26: two top lines on Week 16
+
+- **Numbers line** (owner: "UD adv DK adv total adv, UD EV DK EV and total EV"): six boxes at the top of the week's tab: Underdog teams expected to go on, DraftKings group wins expected, the two added, and expected winnings for each site and both, each with its number at kickoff. Results replace the expectations once they are counted. Three to a row on a phone.
+- **Who to root for, rest of the week** (owner): the five biggest root-fors and root-againsts among the games not yet final, with team and kickoff (or "on now"); the full list stays under Who to root for.
+
 ## 2026-12-25 (night): expected winnings on Week 16
 
 - **Week 16 shows expected winnings from here** (owner: "yes do that"), updated with every live pass: the total beside the expected teams and group wins (and as a tile in the details), each team's "worth $X ($Y at kickoff) · seat $Z" in the quick look, and a third order, **Most money first**. Worth = the chance times what reaching the final is worth on average, beyond what the team was already paid.

@@ -425,6 +425,7 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
           if (rows.length !== want) errors.push(`week ${wk} quick look: ${rows.length} team rows for ${want} teams`);
           if (!wb.all().some((n) => n.classList.contains('ql-status'))) errors.push(`week ${wk} quick look: no status line`);
           if ((W.games || []).length && (W.players || []).length && !wb.all().some((n) => n.classList.contains('ql-game'))) errors.push(`week ${wk} quick look: no games`);
+          if ((W.games || []).length && (W.players || []).some((p) => Math.abs(p.total) >= 0.02) && !wb.all().some((n) => n.classList.contains('ql-rt-p'))) errors.push(`week ${wk} top line: no one to root for`);
           run(`week ${wk} quick look: open every team`, () => rows.forEach((b) => b.click()));
           // expected winnings (week 16): the tile, a worth on each team with a seat, the "most money first" order
           const hev = [W.ud && W.ud.head, W.dk && W.dk.head].filter((h) => h && isFinite(h.ev));
@@ -435,6 +436,8 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
             const seats = [...(W.ud ? W.ud.teams : []), ...(W.dk ? W.dk.teams : [])].filter((t) => isFinite(t.seat)).length;
             const worths = wb.all().filter((n) => n.classList.contains('ql-worth')).length;
             if (seats && !worths) errors.push(`week ${wk} quick look: no team shows what it is worth`);
+            const topN = wb.all().filter((n) => n.classList.contains('ql-top-c')).length;
+            if (hev.length === 2 && W.ud && W.dk && topN !== 6) errors.push(`week ${wk} top line: ${topN} cells, want 6 (UD / DK / total advances and EV)`);
             const mb = wb.all().find((n) => n.tagName === 'BUTTON' && n.textContent === 'Most money first');
             if (!mb) errors.push(`week ${wk} quick look: no "Most money first" order`);
             else run(`week ${wk} quick look: most money first`, () => mb.click());

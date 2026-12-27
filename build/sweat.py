@@ -363,15 +363,23 @@ def main(live=None, out=None):
     if len(qidx):
         print('questionable (plays in', f'{Q_PLAY:.0%}', 'of the simulations):', P.name.iloc[qidx].tolist())
     pidx = {k: i for i, k in enumerate(P.index)}
-    X = np.column_stack([np.ones(N_SIM), Z, plays])
-    XtX_inv_Xt = np.linalg.solve(X.T @ X, X.T)
+    qpos = {int(i): j for j, i in enumerate(qidx)}
 
-    def lever(y):
+    def lever(y, idx, site):
         """change in y per +1 SD of each player's own line, teammates held fixed (multiple regression); for a
-        questionable player, him playing against him sitting"""
-        c = XtX_inv_Xt @ y
-        e = c[1:1 + nP].copy()
-        e[qidx] = c[1 + nP:]
+        questionable player, him playing against him sitting. Only the players idx (the ones on the rosters that
+        decide y) are in the regression: anyone else cannot move y, and leaving him in gave him a coefficient of
+        pure noise (about +-0.006 a pod, +-0.03 summed over 16 pods). A player whose points cannot change (out, no
+        line) gets 0."""
+        e = np.zeros(nP)
+        idx = np.array(sorted({int(i) for i in idx if int(i) in qpos or D[site][:, i].std() > 0}), dtype=int)
+        if not len(idx):
+            return e
+        qi = np.array([j for j, i in enumerate(idx) if i in qpos], dtype=int)
+        X = np.column_stack([np.ones(N_SIM), Z[:, idx], plays[:, [qpos[i] for i in idx[qi]]]])
+        c = np.linalg.lstsq(X, y, rcond=None)[0]
+        e[idx] = c[1:1 + len(idx)]
+        e[idx[qi]] = c[1 + len(idx):]
         return e
 
     # ---------------------------------------------------------------- Underdog pods
@@ -417,7 +425,7 @@ def main(live=None, out=None):
         above = (fin > fin[:, [sel]]).sum(1)
         adv = (above < k).astype(float)
         share = 1 - above / max(len(cards) - 1, 1)
-        lv = lever(share if FINAL else adv)
+        lv = lever(share if FINAL else adv, [pi for _, _, pi in cols], 'ud')
         ud_lev += lv
         ud_exp += adv
         mine = {P.index[pi] for ci, j, pi in cols if ci == sel}
@@ -483,7 +491,7 @@ def main(live=None, out=None):
         cdf = np.array([np.searchsorted(field[s], my[s]) for s in range(N_SIM)]) / field.shape[1]
         win = cdf ** 11
         dk_exp = win.sum(1)
-        dk_lev = lever(dk_exp)
+        dk_lev = lever(dk_exp, [pidx[k] for k in set(L.key) if k in pidx], 'dk')
         my_keys_dk = L[L.team_id.isin(me_ids)].key.value_counts()
         fld_keys_dk = L[~L.team_id.isin(me_ids)].key.value_counts()
         n_dk_mine = int(mine.sum())
@@ -497,7 +505,8 @@ def main(live=None, out=None):
         field = (np.sort(np.array([dk_sim(t.key.tolist(), t.pos.tolist()) for _, t in L[L.team_id.isin(fld_ids)].groupby('team_id')]).T, axis=1)
                  if any(not G.get(a['code']) for a in alive) else None)
         dk_exp = np.zeros(N_SIM)       # group wins (week 16) or final wins
-        dk_y = np.zeros(N_SIM)         # what the effects are measured on: group wins, or in the final the share beaten
+        dk_lev = np.zeros(nP)          # effects on group wins, or in the final on the share beaten: summed over the teams
+        fld_keys_all = {pidx[k] for k in L[L.team_id.isin(fld_ids)].key if k in pidx}
         my_cnt, fld_cnt = {}, {}
         for a in alive:
             t = lay[(lay.team_id == a['code']) & (lay.slot_order >= 0) & lay.pos.isin(list(POS_CODE))]
@@ -536,8 +545,13 @@ def main(live=None, out=None):
                 src, k_ = 'stand-in', 1
             y = share if FINAL else win
             dk_exp += win
-            dk_y += y
-            lv = lever(y)
+            who = {pidx[k] for k in t.key if k in pidx}
+            if g:
+                who |= {pidx[norm_name(n)] for c in g['cards'] if not c['me'] for n, _ in c['p'] if norm_name(n) in pidx}
+            else:
+                who |= fld_keys_all
+            lv = lever(y, who, 'dk')
+            dk_lev += lv
             top = np.argsort(-np.abs(lv))[:3]
             dk_rows.append(dict(code=a['code'], contest=a['contest'], prev_place=a['prev_place'], prev_size=a['prev_size'],
                                 src=src, size=size, k=k_, p_win=round(float(win.mean()), 4) if size else None,
@@ -548,7 +562,6 @@ def main(live=None, out=None):
         if not G:   # stand-in counts: the field's rosters
             for k, n in L[L.team_id.isin(fld_ids)].key.value_counts().items():
                 fld_cnt[k] = int(n)
-        dk_lev = lever(dk_y)
         my_keys_dk, fld_keys_dk = pd.Series(my_cnt, dtype=int), pd.Series(fld_cnt, dtype=int)
         n_dk_mine = len(alive)
 

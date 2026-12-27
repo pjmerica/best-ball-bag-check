@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27: player effects without the noise
+
+- **Each player's effect on your chances (Who to root for, the swings, each team's sweat) was partly noise** (owner: "how is raridon -.02 when I have him and none of my opponents do"). Each pod's and group's regression took every player of the week, so a player on none of its rosters got a random coefficient (about +-0.006 a pod, +-0.03 over 16 pods) where the real effect is 0: Eli Raridon -0.02 (on one DraftKings team only, its 4th tight end; now +0.0006), inactive Tyler Shough -0.07, Bucky Irving +0.07 (+0.12), Brenton Strange +0.05 (0.00). Now each regression has only the players on that pod's or group's rosters, a player whose points cannot change gets 0, and the DraftKings total is the sum of its groups' effects, as Underdog's already was. Chances and expected winnings are unchanged (the simulations are the same draws).
+
 ## 2026-12-26 (night): Week 16 recorded over time
 
 - **The chances and expected winnings are kept pass by pass** (owner: "lets start recording the EV and prob fluctuations so they can be plotted later"): `docs/data/week16_history.json` (`build/live_history.py`). Each point: when, the games final and on (with the score and clock), Underdog teams expected to go on, DraftKings group wins expected, expected winnings for each site, and every team's chance and expected winnings. The live refresh adds a point with each page it publishes and commits the two together. `--backfill` rebuilt the week from the 70 commits of `week16.json` (Dec 23 to halftime of CIN at IND, 67 points); the 55 points from before the page showed expected winnings got them from each team's seat value now (fixed until DraftKings settles a team; the kickoff point matches the page's "at kickoff" figures to the cent) and are marked `ev_from`. Gaps: the laptop asleep Dec 26 02:09-12:05 UTC, and the updater down 22:13-23:02 UTC when the session it ran in ended.

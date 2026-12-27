@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T23:46:24Z",
+ "built": "2026-12-27T23:57:08Z",
  "week": 16,
  "final_round": false,
  "n_games": 16,
@@ -11,7 +11,7 @@
  ],
  "props": "2026-12-27T23:20:04+00:00",
  "n_sim": 6000,
- "sweat_built": "2026-12-27T23:46:22Z",
+ "sweat_built": "2026-12-27T23:57:07Z",
  "pre_built": "2026-12-24T23:33:11Z",
  "questionable": [],
  "noted_out": [
@@ -37,21 +37,21 @@
     "exp": 124.0,
     "behind": -4.6,
     "pod": 0,
-    "p_sim": 0.4693,
-    "share": 0.792,
-    "exp_place": 1.8,
+    "p_sim": 0.3462,
+    "share": 0.73,
+    "exp_place": 2.1,
     "sweat": [
      [
       "CeeDee Lamb",
-      0.235
+      0.261
      ],
      [
       "Javonte Williams",
-      -0.179
+      -0.156
      ],
      [
       "Sam LaPorta",
-      -0.153
+      -0.143
      ]
     ],
     "left": 6,
@@ -72,11 +72,11 @@
     "now": false,
     "adv": 12.0,
     "exp": 107.0,
-    "behind": 18.8,
+    "behind": 20.6,
     "pod": 1,
     "p_sim": 0.0,
-    "share": 0.525,
-    "exp_place": 2.4,
+    "share": 0.513,
+    "exp_place": 2.5,
     "sweat": [],
     "left": 8,
     "p_pre": 0.3007,
@@ -113,30 +113,30 @@
     "t": "The Frenchie 3 but Superflex",
     "d": "May-29",
     "w15": 110.58,
-    "pts": 57.54,
+    "pts": 57.84,
     "rank": 2,
     "size": 2,
     "slots": 1,
     "now": false,
     "adv": 61.0,
     "exp": 117.5,
-    "behind": 50.8,
+    "behind": 52.9,
     "pod": 3,
-    "p_sim": 0.117,
-    "share": 0.117,
+    "p_sim": 0.0982,
+    "share": 0.098,
     "exp_place": 1.9,
     "sweat": [
      [
       "Jahmyr Gibbs",
-      0.154
+      0.142
      ],
      [
       "Jared Goff",
-      0.111
+      0.101
      ],
      [
       "Jakobi Meyers",
-      0.071
+      0.063
      ]
     ],
     "left": 6,
@@ -150,30 +150,30 @@
     "t": "The Frenchie 5",
     "d": "Jun-07",
     "w15": 159.06,
-    "pts": 123.94,
+    "pts": 130.02,
     "rank": 1,
     "size": 5,
     "slots": 1,
     "now": true,
     "adv": 45.0,
     "exp": 127.7,
-    "behind": -21.6,
+    "behind": -27.4,
     "pod": 4,
-    "p_sim": 0.729,
-    "share": 0.929,
-    "exp_place": 1.3,
+    "p_sim": 0.7955,
+    "share": 0.948,
+    "exp_place": 1.2,
     "sweat": [
      [
       "Jared Goff",
-      -0.181
+      -0.161
      ],
      [
       "Amon-Ra St. Brown",
-      -0.141
+      -0.127
      ],
      [
-      "Malik Nabers",
-      0.105
+      "Trevor Lawrence",
+      -0.089
      ]
     ],
     "left": 7,
@@ -187,18 +187,18 @@
     "t": "The Hound Dog 2",
     "d": "Aug-20",
     "w15": 135.94,
-    "pts": 105.52,
+    "pts": 108.92,
     "rank": 3,
     "size": 5,
     "slots": 2,
     "now": false,
     "adv": 43.0,
     "exp": 116.4,
-    "behind": 19.8,
+    "behind": 16.4,
     "pod": 5,
-    "p_sim": 0.0002,
-    "share": 0.287,
-    "exp_place": 3.9,
+    "p_sim": 0.0007,
+    "share": 0.331,
+    "exp_place": 3.7,
     "sweat": [],
     "left": 5,
     "p_pre": 0.5403,
@@ -211,22 +211,22 @@
     "t": "The Hound Dog 2",
     "d": "Aug-20",
     "w15": 134.84,
-    "pts": 62.4,
+    "pts": 62.7,
     "rank": 5,
     "size": 5,
     "slots": 2,
     "now": false,
     "adv": 22.0,
     "exp": 105.3,
-    "behind": 38.0,
+    "behind": 37.7,
     "pod": 6,
-    "p_sim": 0.001,
-    "share": 0.012,
-    "exp_place": 5.0,
+    "p_sim": 0.0008,
+    "share": 0.014,
+    "exp_place": 4.9,
     "sweat": [
      [
       "Trevor Lawrence",
-      0.012
+      0.01
      ]
     ],
     "left": 5,
@@ -249,7 +249,7 @@
     "exp": 122.7,
     "behind": 32.8,
     "pod": 7,
-    "p_sim": 0.6673,
+    "p_sim": 0.6625,
     "share": 0.691,
     "exp_place": 2.2,
     "sweat": [
@@ -259,11 +259,11 @@
      ],
      [
       "Jared Goff",
-      0.134
+      0.138
      ],
      [
-      "Malik Nabers",
-      -0.113
+      "Jameson Williams",
+      0.117
      ]
     ],
     "left": 7,
@@ -277,18 +277,18 @@
     "t": "The Little Dalmatian 2",
     "d": "Jul-30",
     "w15": 143.0,
-    "pts": 106.48,
+    "pts": 112.02,
     "rank": 3,
     "size": 6,
     "slots": 1,
     "now": false,
     "adv": 17.0,
     "exp": 118.9,
-    "behind": 27.8,
+    "behind": 24.7,
     "pod": 8,
     "p_sim": 0.0,
-    "share": 0.551,
-    "exp_place": 3.2,
+    "share": 0.587,
+    "exp_place": 3.1,
     "sweat": [],
     "left": 5,
     "p_pre": 0.1633,
@@ -301,30 +301,30 @@
     "t": "The Little Dalmatian 2",
     "d": "Jul-30",
     "w15": 148.74,
-    "pts": 123.34,
+    "pts": 125.74,
     "rank": 1,
     "size": 6,
     "slots": 1,
     "now": true,
     "adv": 27.0,
     "exp": 123.7,
-    "behind": -11.7,
+    "behind": -6.5,
     "pod": 9,
-    "p_sim": 0.7898,
-    "share": 0.953,
+    "p_sim": 0.8337,
+    "share": 0.963,
     "exp_place": 1.2,
     "sweat": [
      [
       "Jahmyr Gibbs",
-      -0.225
+      -0.208
      ],
      [
       "CeeDee Lamb",
-      -0.218
+      -0.193
      ],
      [
       "Dak Prescott",
-      -0.171
+      -0.158
      ]
     ],
     "left": 4,
@@ -338,30 +338,26 @@
     "t": "The Little Dalmatian 2",
     "d": "Jul-30",
     "w15": 127.16,
-    "pts": 99.64,
+    "pts": 101.4,
     "rank": 4,
     "size": 6,
     "slots": 1,
     "now": false,
     "adv": 13.0,
     "exp": 113.6,
-    "behind": 24.0,
+    "behind": 31.1,
     "pod": 10,
-    "p_sim": 0.0368,
-    "share": 0.309,
-    "exp_place": 4.5,
+    "p_sim": 0.008,
+    "share": 0.221,
+    "exp_place": 4.9,
     "sweat": [
      [
       "Dak Prescott",
-      0.118
+      0.049
      ],
      [
       "Ryan Flournoy",
-      0.03
-     ],
-     [
-      "Trevor Lawrence",
-      0.026
+      0.009
      ]
     ],
     "left": 8,
@@ -384,17 +380,17 @@
     "exp": 122.0,
     "behind": 11.6,
     "pod": 11,
-    "p_sim": 0.7608,
-    "share": 0.94,
+    "p_sim": 0.7458,
+    "share": 0.935,
     "exp_place": 1.3,
     "sweat": [
      [
-      "Isaiah Likely",
-      -0.166
+      "Jahmyr Gibbs",
+      0.174
      ],
      [
-      "Jahmyr Gibbs",
-      0.166
+      "Isaiah Likely",
+      -0.163
      ],
      [
       "Javonte Williams",
@@ -421,21 +417,21 @@
     "exp": 127.3,
     "behind": 39.6,
     "pod": 12,
-    "p_sim": 0.0295,
-    "share": 0.505,
-    "exp_place": 3.5,
+    "p_sim": 0.0358,
+    "share": 0.511,
+    "exp_place": 3.4,
     "sweat": [
      [
       "Bhayshul Tuten",
-      0.074
+      0.083
      ],
      [
       "George Pickens",
-      0.062
+      0.069
      ],
      [
       "Jahmyr Gibbs",
-      0.033
+      0.04
      ]
     ],
     "left": 5,
@@ -449,19 +445,32 @@
     "t": "The Pointer",
     "d": "Jun-16",
     "w15": 138.76,
-    "pts": 107.04,
-    "rank": 2,
+    "pts": 118.42,
+    "rank": 1,
     "size": 3,
     "slots": 1,
-    "now": false,
+    "now": true,
     "adv": 29.0,
     "exp": 118.9,
-    "behind": 8.5,
+    "behind": -2.9,
     "pod": 13,
-    "p_sim": 0.0022,
-    "share": 0.321,
-    "exp_place": 2.4,
-    "sweat": [],
+    "p_sim": 0.0497,
+    "share": 0.457,
+    "exp_place": 2.1,
+    "sweat": [
+     [
+      "Jahmyr Gibbs",
+      -0.04
+     ],
+     [
+      "George Pickens",
+      -0.036
+     ],
+     [
+      "Patrick Mahomes",
+      0.028
+     ]
+    ],
     "left": 4,
     "p_pre": 0.2902,
     "seat": 1012.71,
@@ -473,30 +482,30 @@
     "t": "The UDFA",
     "d": "-",
     "w15": 129.74,
-    "pts": 84.64,
+    "pts": 87.04,
     "rank": 5,
     "size": 5,
     "slots": 1,
     "now": false,
     "adv": 22.0,
     "exp": 121.7,
-    "behind": 36.3,
+    "behind": 39.2,
     "pod": 14,
-    "p_sim": 0.0137,
-    "share": 0.475,
+    "p_sim": 0.0123,
+    "share": 0.464,
     "exp_place": 3.1,
     "sweat": [
      [
       "Jahmyr Gibbs",
-      0.092
+      0.081
      ],
      [
       "Jared Goff",
-      -0.01
+      -0.009
      ],
      [
       "Jameson Williams",
-      0.007
+      0.005
      ]
     ],
     "left": 7,
@@ -517,10 +526,10 @@
     "now": false,
     "adv": 15.0,
     "exp": 114.2,
-    "behind": 27.0,
+    "behind": 34.1,
     "pod": 15,
     "p_sim": 0.0,
-    "share": 0.001,
+    "share": 0.0,
     "exp_place": 5.0,
     "sweat": [],
     "left": 2,
@@ -545,11 +554,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Daniel Jones",
@@ -603,7 +612,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "CeeDee Lamb",
@@ -630,7 +639,7 @@
         0,
         0,
         "live",
-        6.1
+        5.6
        ],
        [
         "KC Concepcion",
@@ -657,7 +666,7 @@
         1,
         0,
         "live",
-        12.5
+        12.0
        ],
        [
         "Pat Bryant",
@@ -675,7 +684,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Tyler Warren",
@@ -706,8 +715,8 @@
        ]
       ],
       "now": 102.44,
-      "p_live": 0.4693,
-      "proj_live": 120.0
+      "p_live": 0.3462,
+      "proj_live": 116.5
      },
      {
       "me": false,
@@ -720,11 +729,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Jordan Love",
@@ -787,7 +796,7 @@
         0,
         0,
         "live",
-        1.6
+        1.3
        ],
        [
         "Malik Davis",
@@ -881,7 +890,7 @@
        ]
       ],
       "now": 97.8,
-      "p_live": 0.3613,
+      "p_live": 0.4502,
       "proj_live": 119.2
      },
      {
@@ -1052,7 +1061,7 @@
         0,
         0,
         "live",
-        0.5
+        0.2
        ]
       ],
       "now": 82.9,
@@ -1231,7 +1240,7 @@
        ]
       ],
       "now": 81.6,
-      "p_live": 0.1693,
+      "p_live": 0.2037,
       "proj_live": 112.9
      },
      {
@@ -1303,7 +1312,7 @@
         0,
         0,
         "live",
-        1.6
+        1.3
        ],
        [
         "Alvin Kamara",
@@ -1375,7 +1384,7 @@
         0,
         0,
         "live",
-        1.3
+        1.1
        ],
        [
         "Tucker Kraft",
@@ -1393,7 +1402,7 @@
         1,
         0,
         "live",
-        10.4
+        9.7
        ],
        [
         "Pat Freiermuth",
@@ -1407,7 +1416,7 @@
       ],
       "now": 94.94,
       "p_live": 0.0,
-      "proj_live": 96.7
+      "proj_live": 96.0
      }
     ]
    },
@@ -1418,18 +1427,18 @@
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 129.04,
+      "pts": 130.84,
       "exp": 121.0,
       "adv": 45.0,
       "p": [
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Bo Nix",
@@ -1456,16 +1465,16 @@
         0,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Ashton Jeanty",
         "RB",
-        20.9,
+        22.7,
         1,
         0,
         "live",
-        22.1
+        23.2
        ],
        [
         "TreVeyon Henderson",
@@ -1585,9 +1594,9 @@
         null
        ]
       ],
-      "now": 129.04,
-      "p_live": 0.9913,
-      "proj_live": 130.7
+      "now": 130.84,
+      "p_live": 0.9938,
+      "proj_live": 131.7
      },
      {
       "me": false,
@@ -1658,7 +1667,7 @@
         0,
         0,
         "live",
-        3.7
+        3.4
        ],
        [
         "Dylan Sampson",
@@ -1730,7 +1739,7 @@
         0,
         0,
         "live",
-        1.3
+        1.1
        ],
        [
         "Isaiah Likely",
@@ -1761,7 +1770,7 @@
        ]
       ],
       "now": 85.4,
-      "p_live": 0.0087,
+      "p_live": 0.0062,
       "proj_live": 101.5
      },
      {
@@ -1806,7 +1815,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Jacory Croskey-Merritt",
@@ -1937,7 +1946,7 @@
       ],
       "now": 103.04,
       "p_live": 0.0,
-      "proj_live": 109.5
+      "proj_live": 108.6
      },
      {
       "me": true,
@@ -1959,11 +1968,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Christian McCaffrey",
@@ -1972,7 +1981,7 @@
         0,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Omarion Hampton",
@@ -2071,7 +2080,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Germie Bernard",
@@ -2089,7 +2098,7 @@
         0,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "Chig Okonkwo",
@@ -2112,7 +2121,7 @@
       ],
       "now": 110.22,
       "p_live": 0.0,
-      "proj_live": 112.7
+      "proj_live": 111.4
      }
     ]
    },
@@ -2242,7 +2251,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Tank Dell",
@@ -2292,7 +2301,7 @@
       ],
       "now": 105.34,
       "p_live": 1.0,
-      "proj_live": 124.9
+      "proj_live": 124.6
      },
      {
       "me": true,
@@ -2305,11 +2314,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Kyler Murray",
@@ -2467,7 +2476,7 @@
       ],
       "now": 77.96,
       "p_live": 0.0,
-      "proj_live": 78.7
+      "proj_live": 78.6
      }
     ]
    },
@@ -2478,7 +2487,7 @@
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 57.54,
+      "pts": 57.84,
       "exp": 117.5,
       "adv": 61.0,
       "p": [
@@ -2548,11 +2557,11 @@
        [
         "Rashee Rice",
         "WR",
-        14.0,
+        14.3,
         1,
         0,
         "live",
-        14.9
+        14.8
        ],
        [
         "Christian Watson",
@@ -2663,15 +2672,15 @@
         null
        ]
       ],
-      "now": 57.54,
-      "p_live": 0.117,
-      "proj_live": 99.9
+      "now": 57.84,
+      "p_live": 0.0982,
+      "proj_live": 99.8
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 108.32,
+      "pts": 110.72,
       "exp": 110.6,
       "adv": 39.0,
       "p": [
@@ -2754,7 +2763,7 @@
         0,
         0,
         "live",
-        0.1
+        0.0
        ],
        [
         "Kaelon Black",
@@ -2763,7 +2772,7 @@
         0,
         0,
         "live",
-        1.6
+        1.3
        ],
        [
         "Puka Nacua",
@@ -2799,7 +2808,7 @@
         0,
         0,
         "live",
-        6.1
+        5.6
        ],
        [
         "Chris Bell",
@@ -2831,11 +2840,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Dallas Goedert",
@@ -2856,9 +2865,9 @@
         null
        ]
       ],
-      "now": 108.32,
-      "p_live": 0.883,
-      "proj_live": 121.5
+      "now": 110.72,
+      "p_live": 0.9018,
+      "proj_live": 123.2
      }
     ]
    },
@@ -2869,27 +2878,27 @@
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 123.94,
+      "pts": 130.02,
       "exp": 127.7,
       "adv": 45.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
+        14.62,
         1,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
+        11.54,
         0,
         0,
         "live",
-        11.3
+        12.2
        ],
        [
         "Geno Smith",
@@ -2903,11 +2912,11 @@
        [
         "Ashton Jeanty",
         "RB",
-        20.9,
+        22.7,
         1,
         0,
         "live",
-        22.1
+        23.2
        ],
        [
         "Josh Jacobs",
@@ -3024,7 +3033,7 @@
         1,
         0,
         "live",
-        10.4
+        9.7
        ],
        [
         "Dalton Schultz",
@@ -3036,15 +3045,15 @@
         null
        ]
       ],
-      "now": 123.94,
-      "p_live": 0.729,
-      "proj_live": 139.2
+      "now": 130.02,
+      "p_live": 0.7955,
+      "proj_live": 142.1
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 94.08,
+      "pts": 97.64,
       "exp": 120.9,
       "adv": 23.0,
       "p": [
@@ -3069,20 +3078,20 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
+        11.54,
         1,
         0,
         "live",
-        11.3
+        12.2
        ],
        [
         "Ashton Jeanty",
         "RB",
-        20.9,
+        22.7,
         1,
         0,
         "live",
-        22.1
+        23.2
        ],
        [
         "Derrick Henry",
@@ -3211,9 +3220,9 @@
         null
        ]
       ],
-      "now": 94.08,
-      "p_live": 0.059,
-      "proj_live": 120.7
+      "now": 97.64,
+      "p_live": 0.048,
+      "proj_live": 121.9
      },
      {
       "me": false,
@@ -3235,11 +3244,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Christian McCaffrey",
@@ -3248,7 +3257,7 @@
         1,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Chase Brown",
@@ -3266,7 +3275,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Zach Charbonnet",
@@ -3365,7 +3374,7 @@
         0,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "Dallas Goedert",
@@ -3388,7 +3397,7 @@
       ],
       "now": 58.7,
       "p_live": 0.0,
-      "proj_live": 71.6
+      "proj_live": 67.5
      },
      {
       "me": false,
@@ -3410,11 +3419,11 @@
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
+        14.62,
         0,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Jordan Love",
@@ -3432,7 +3441,7 @@
         1,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Saquon Barkley",
@@ -3459,7 +3468,7 @@
         1,
         0,
         "live",
-        4.7
+        4.5
        ],
        [
         "Mike Washington",
@@ -3468,7 +3477,7 @@
         0,
         0,
         "live",
-        3.7
+        3.4
        ],
        [
         "Tetairoa McMillan",
@@ -3513,7 +3522,7 @@
         0,
         0,
         "live",
-        0.5
+        0.4
        ],
        [
         "Antonio Williams",
@@ -3563,13 +3572,13 @@
       ],
       "now": 84.86,
       "p_live": 0.0,
-      "proj_live": 98.8
+      "proj_live": 97.8
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 4",
-      "pts": 102.3,
+      "pts": 102.6,
       "exp": 99.1,
       "adv": 4.0,
       "p": [
@@ -3666,11 +3675,11 @@
        [
         "Rashee Rice",
         "WR",
-        14.0,
+        14.3,
         1,
         0,
         "live",
-        14.9
+        14.8
        ],
        [
         "Khalil Shakir",
@@ -3697,7 +3706,7 @@
         1,
         0,
         "live",
-        1.3
+        1.1
        ],
        [
         "Ryan Flournoy",
@@ -3736,9 +3745,9 @@
         null
        ]
       ],
-      "now": 102.3,
-      "p_live": 0.212,
-      "proj_live": 128.3
+      "now": 102.6,
+      "p_live": 0.1565,
+      "proj_live": 128.2
      }
     ]
    },
@@ -3749,7 +3758,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 142.58,
+      "pts": 144.98,
       "exp": 122.7,
       "adv": 59.0,
       "p": [
@@ -3796,7 +3805,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "J.K. Dobbins",
@@ -3814,7 +3823,7 @@
         0,
         0,
         "live",
-        3.7
+        3.4
        ],
        [
         "Braelon Allen",
@@ -3877,7 +3886,7 @@
         0,
         0,
         "live",
-        1.3
+        1.1
        ],
        [
         "Caleb Douglas",
@@ -3891,11 +3900,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Tyler Warren",
@@ -3916,9 +3925,9 @@
         null
        ]
       ],
-      "now": 142.58,
+      "now": 144.98,
       "p_live": 1.0,
-      "proj_live": 146.2
+      "proj_live": 146.9
      },
      {
       "me": false,
@@ -3998,7 +4007,7 @@
         0,
         0,
         "live",
-        3.7
+        3.4
        ],
        [
         "Braelon Allen",
@@ -4061,7 +4070,7 @@
         0,
         0,
         "live",
-        1.3
+        1.1
        ],
        [
         "Cooper Kupp",
@@ -4099,24 +4108,24 @@
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 105.52,
+      "pts": 108.92,
       "exp": 116.4,
       "adv": 43.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        0,
+        14.62,
+        1,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Sam Darnold",
         "QB",
         11.22,
-        1,
+        0,
         0,
         "final",
         null
@@ -4214,11 +4223,11 @@
        [
         "Cyrus Allen",
         "WR",
-        1.2,
+        2.5,
         0,
         0,
         "live",
-        1.6
+        2.7
        ],
        [
         "Tank Dell",
@@ -4245,7 +4254,7 @@
         1,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "Brenton Strange",
@@ -4266,9 +4275,9 @@
         null
        ]
       ],
-      "now": 105.52,
-      "p_live": 0.0002,
-      "proj_live": 110.9
+      "now": 108.92,
+      "p_live": 0.0007,
+      "proj_live": 113.6
      },
      {
       "me": false,
@@ -4290,11 +4299,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Omarion Hampton",
@@ -4438,11 +4447,11 @@
         0,
         0,
         "live",
-        1.8
+        1.5
        ]
       ],
       "now": 125.32,
-      "p_live": 0.804,
+      "p_live": 0.8035,
       "proj_live": 125.3
      },
      {
@@ -4629,7 +4638,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 106.88,
+      "pts": 111.04,
       "exp": 127.9,
       "adv": 74.0,
       "p": [
@@ -4649,16 +4658,16 @@
         0,
         0,
         "live",
-        10.9
+        10.1
        ],
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
+        11.54,
         1,
         0,
         "live",
-        11.3
+        12.2
        ],
        [
         "Christian McCaffrey",
@@ -4667,7 +4676,7 @@
         0,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Tony Pollard",
@@ -4676,7 +4685,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Chuba Hubbard",
@@ -4766,16 +4775,16 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Mark Andrews",
@@ -4793,12 +4802,12 @@
         0,
         0,
         "live",
-        0.5
+        0.2
        ]
       ],
-      "now": 106.88,
-      "p_live": 0.76,
-      "proj_live": 115.4
+      "now": 111.04,
+      "p_live": 0.7917,
+      "proj_live": 115.1
      },
      {
       "me": false,
@@ -4972,7 +4981,7 @@
        ]
       ],
       "now": 95.6,
-      "p_live": 0.9517,
+      "p_live": 0.9582,
       "proj_live": 135.2
      },
      {
@@ -5116,7 +5125,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Isaac TeSlaa",
@@ -5143,12 +5152,12 @@
         1,
         0,
         "live",
-        10.4
+        9.7
        ]
       ],
       "now": 87.2,
-      "p_live": 0.2785,
-      "proj_live": 109.2
+      "p_live": 0.2447,
+      "proj_live": 108.2
      },
      {
       "me": false,
@@ -5174,7 +5183,7 @@
         1,
         0,
         "live",
-        10.9
+        10.1
        ],
        [
         "Jeremiyah Love",
@@ -5201,7 +5210,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Blake Corum",
@@ -5300,7 +5309,7 @@
         0,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "Juwan Johnson",
@@ -5318,18 +5327,18 @@
         0,
         0,
         "live",
-        1.8
+        1.5
        ]
       ],
       "now": 100.4,
-      "p_live": 0.0088,
-      "proj_live": 104.2
+      "p_live": 0.0047,
+      "proj_live": 102.5
      },
      {
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 62.4,
+      "pts": 62.7,
       "exp": 105.3,
       "adv": 22.0,
       "p": [
@@ -5426,11 +5435,11 @@
        [
         "Rashee Rice",
         "WR",
-        14.0,
+        14.3,
         1,
         0,
         "live",
-        14.9
+        14.8
        ],
        [
         "Luther Burden",
@@ -5496,9 +5505,9 @@
         null
        ]
       ],
-      "now": 62.4,
-      "p_live": 0.001,
-      "proj_live": 83.0
+      "now": 62.7,
+      "p_live": 0.0008,
+      "proj_live": 82.9
      }
     ]
    },
@@ -5677,7 +5686,7 @@
        ]
       ],
       "now": 45.8,
-      "p_live": 0.6673,
+      "p_live": 0.6625,
       "proj_live": 116.4
      },
      {
@@ -5852,7 +5861,7 @@
        ]
       ],
       "now": 95.48,
-      "p_live": 0.9758,
+      "p_live": 0.9763,
       "proj_live": 127.8
      },
      {
@@ -6034,18 +6043,18 @@
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 73.38,
+      "pts": 74.72,
       "exp": 114.6,
       "adv": 36.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        0,
+        14.62,
+        1,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Cam Ward",
@@ -6054,13 +6063,13 @@
         0,
         0,
         "live",
-        10.9
+        10.1
        ],
        [
         "Bryce Young",
         "QB",
         13.28,
-        1,
+        0,
         0,
         "final",
         null
@@ -6099,7 +6108,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Chris Rodriguez",
@@ -6162,7 +6171,7 @@
         1,
         0,
         "live",
-        0.5
+        0.4
        ],
        [
         "Jauan Jennings",
@@ -6189,7 +6198,7 @@
         1,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "Brenton Strange",
@@ -6201,9 +6210,9 @@
         6.0
        ]
       ],
-      "now": 73.38,
-      "p_live": 0.325,
-      "proj_live": 106.3
+      "now": 74.72,
+      "p_live": 0.3372,
+      "proj_live": 106.6
      },
      {
       "me": false,
@@ -6265,7 +6274,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Chuba Hubbard",
@@ -6377,8 +6386,8 @@
        ]
       ],
       "now": 78.56,
-      "p_live": 0.0318,
-      "proj_live": 93.0
+      "p_live": 0.024,
+      "proj_live": 92.1
      }
     ]
    },
@@ -6389,7 +6398,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 134.28,
+      "pts": 136.68,
       "exp": 124.6,
       "adv": 27.0,
       "p": [
@@ -6427,7 +6436,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Aaron Jones",
@@ -6463,7 +6472,7 @@
         0,
         0,
         "live",
-        4.7
+        4.5
        ],
        [
         "Ja'Marr Chase",
@@ -6540,11 +6549,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Kenyon Sadiq",
@@ -6556,15 +6565,15 @@
         null
        ]
       ],
-      "now": 134.28,
-      "p_live": 0.6985,
-      "proj_live": 137.8
+      "now": 136.68,
+      "p_live": 0.6928,
+      "proj_live": 138.6
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 2",
-      "pts": 55.3,
+      "pts": 57.7,
       "exp": 121.1,
       "adv": 18.0,
       "p": [
@@ -6602,7 +6611,7 @@
         0,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Rhamondre Stevenson",
@@ -6638,7 +6647,7 @@
         0,
         0,
         "live",
-        4.7
+        4.5
        ],
        [
         "Malik Nabers",
@@ -6683,7 +6692,7 @@
         1,
         0,
         "live",
-        1.3
+        1.1
        ],
        [
         "Adonai Mitchell",
@@ -6715,11 +6724,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Juwan Johnson",
@@ -6731,15 +6740,15 @@
         null
        ]
       ],
-      "now": 55.3,
+      "now": 57.7,
       "p_live": 0.0,
-      "proj_live": 83.9
+      "proj_live": 85.0
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 121.94,
+      "pts": 123.74,
       "exp": 119.5,
       "adv": 18.0,
       "p": [
@@ -6773,11 +6782,11 @@
        [
         "Ashton Jeanty",
         "RB",
-        20.9,
+        22.7,
         1,
         0,
         "live",
-        22.1
+        23.2
        ],
        [
         "James Cook",
@@ -6903,35 +6912,35 @@
         0,
         0,
         "live",
-        1.8
+        1.5
        ]
       ],
-      "now": 121.94,
-      "p_live": 0.3015,
-      "proj_live": 133.8
+      "now": 123.74,
+      "p_live": 0.3072,
+      "proj_live": 134.9
      },
      {
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 106.48,
+      "pts": 112.02,
       "exp": 118.9,
       "adv": 17.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        0,
+        14.62,
+        1,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Bryce Young",
         "QB",
         13.28,
-        1,
+        0,
         0,
         "final",
         null
@@ -6957,11 +6966,11 @@
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
-        0,
+        15.6,
+        1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "Breece Hall",
@@ -7048,10 +7057,10 @@
         "Keenan Allen",
         "WR",
         11.4,
-        1,
+        0,
         0,
         "live",
-        12.5
+        12.0
        ],
        [
         "Harold Fannin",
@@ -7081,26 +7090,26 @@
         null
        ]
       ],
-      "now": 106.48,
+      "now": 112.02,
       "p_live": 0.0,
-      "proj_live": 110.5
+      "proj_live": 116.8
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 4",
-      "pts": 86.62,
+      "pts": 89.02,
       "exp": 115.7,
       "adv": 11.0,
       "p": [
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Tyler Shough",
@@ -7127,7 +7136,7 @@
         1,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Jonathon Brooks",
@@ -7163,7 +7172,7 @@
         0,
         0,
         "live",
-        1.6
+        1.3
        ],
        [
         "Chris Olave",
@@ -7231,11 +7240,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Greg Dulcich",
@@ -7256,9 +7265,9 @@
         null
        ]
       ],
-      "now": 86.62,
+      "now": 89.02,
       "p_live": 0.0,
-      "proj_live": 104.2
+      "proj_live": 103.3
      },
      {
       "me": false,
@@ -7280,11 +7289,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Bryce Young",
@@ -7302,7 +7311,7 @@
         1,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Derrick Henry",
@@ -7338,7 +7347,7 @@
         0,
         0,
         "live",
-        4.7
+        4.5
        ],
        [
         "DeVonta Smith",
@@ -7410,7 +7419,7 @@
         0,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "AJ Barner",
@@ -7433,7 +7442,7 @@
       ],
       "now": 93.38,
       "p_live": 0.0,
-      "proj_live": 96.2
+      "proj_live": 95.0
      }
     ]
    },
@@ -7444,7 +7453,7 @@
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 123.34,
+      "pts": 125.74,
       "exp": 123.7,
       "adv": 27.0,
       "p": [
@@ -7554,16 +7563,16 @@
         0,
         0,
         "live",
-        1.9
+        1.5
        ],
        [
         "Cyrus Allen",
         "WR",
-        1.2,
+        2.5,
         0,
         0,
         "live",
-        1.6
+        2.7
        ],
        [
         "Ted Hurst",
@@ -7586,11 +7595,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Tucker Kraft",
@@ -7611,15 +7620,15 @@
         null
        ]
       ],
-      "now": 123.34,
-      "p_live": 0.7898,
-      "proj_live": 124.9
+      "now": 125.74,
+      "p_live": 0.8337,
+      "proj_live": 126.6
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 111.64,
+      "pts": 119.24,
       "exp": 122.7,
       "adv": 25.0,
       "p": [
@@ -7644,20 +7653,20 @@
        [
         "Ashton Jeanty",
         "RB",
-        20.9,
+        22.7,
         1,
         0,
         "live",
-        22.1
+        23.2
        ],
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
-        0,
+        15.6,
+        1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "RJ Harvey",
@@ -7672,7 +7681,7 @@
         "Alvin Kamara",
         "RB",
         9.8,
-        1,
+        0,
         0,
         "final",
         null
@@ -7738,7 +7747,7 @@
         0,
         0,
         "live",
-        0.5
+        0.4
        ],
        [
         "Jalen Coker",
@@ -7786,9 +7795,9 @@
         null
        ]
       ],
-      "now": 111.64,
-      "p_live": 0.0,
-      "proj_live": 114.6
+      "now": 119.24,
+      "p_live": 0.0037,
+      "proj_live": 121.5
      },
      {
       "me": false,
@@ -7801,11 +7810,11 @@
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
+        14.62,
         0,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Jordan Love",
@@ -7962,14 +7971,14 @@
        ]
       ],
       "now": 102.36,
-      "p_live": 0.0753,
-      "proj_live": 113.4
+      "p_live": 0.0572,
+      "proj_live": 113.6
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 80.68,
+      "pts": 82.74,
       "exp": 112.1,
       "adv": 12.0,
       "p": [
@@ -7994,11 +8003,11 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
+        11.54,
         1,
         0,
         "live",
-        11.3
+        12.2
        ],
        [
         "Jahmyr Gibbs",
@@ -8039,11 +8048,11 @@
        [
         "Rashee Rice",
         "WR",
-        14.0,
+        14.3,
         1,
         0,
         "live",
-        14.9
+        14.8
        ],
        [
         "D.J. Moore",
@@ -8079,7 +8088,7 @@
         0,
         0,
         "live",
-        1.3
+        1.1
        ],
        [
         "Jerry Jeudy",
@@ -8115,7 +8124,7 @@
         0,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "Pat Freiermuth",
@@ -8136,9 +8145,9 @@
         null
        ]
       ],
-      "now": 80.68,
-      "p_live": 0.1348,
-      "proj_live": 111.5
+      "now": 82.74,
+      "p_live": 0.1055,
+      "proj_live": 111.3
      },
      {
       "me": false,
@@ -8155,7 +8164,7 @@
         0,
         0,
         "live",
-        10.9
+        10.1
        ],
        [
         "Bryce Young",
@@ -8272,7 +8281,7 @@
         1,
         0,
         "live",
-        12.5
+        12.0
        ],
        [
         "Troy Franklin",
@@ -8299,7 +8308,7 @@
         0,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "Jake Ferguson",
@@ -8313,24 +8322,24 @@
       ],
       "now": 88.28,
       "p_live": 0.0,
-      "proj_live": 91.7
+      "proj_live": 90.6
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 5",
-      "pts": 94.34,
+      "pts": 105.72,
       "exp": 110.0,
       "adv": 7.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
+        14.62,
         1,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Matthew Stafford",
@@ -8344,11 +8353,11 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
+        11.54,
         0,
         0,
         "live",
-        11.3
+        12.2
        ],
        [
         "Christian McCaffrey",
@@ -8357,16 +8366,16 @@
         0,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
+        15.6,
         1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "Kyren Williams",
@@ -8447,7 +8456,7 @@
         0,
         0,
         "live",
-        1.9
+        1.5
        ],
        [
         "Keenan Allen",
@@ -8456,7 +8465,7 @@
         1,
         0,
         "live",
-        12.5
+        12.0
        ],
        [
         "Harold Fannin",
@@ -8486,9 +8495,9 @@
         null
        ]
       ],
-      "now": 94.34,
+      "now": 105.72,
       "p_live": 0.0,
-      "proj_live": 102.2
+      "proj_live": 109.7
      }
     ]
    },
@@ -8499,18 +8508,18 @@
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 115.88,
+      "pts": 118.28,
       "exp": 126.3,
       "adv": 32.0,
       "p": [
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Daniel Jones",
@@ -8555,7 +8564,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Blake Corum",
@@ -8650,11 +8659,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Pat Freiermuth",
@@ -8666,9 +8675,9 @@
         null
        ]
       ],
-      "now": 115.88,
-      "p_live": 0.041,
-      "proj_live": 122.8
+      "now": 118.28,
+      "p_live": 0.005,
+      "proj_live": 123.5
      },
      {
       "me": false,
@@ -8721,7 +8730,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "J.K. Dobbins",
@@ -8811,7 +8820,7 @@
         1,
         0,
         "live",
-        1.9
+        1.5
        ],
        [
         "Darnell Mooney",
@@ -8829,7 +8838,7 @@
         1,
         0,
         "live",
-        10.4
+        9.7
        ],
        [
         "AJ Barner",
@@ -8842,14 +8851,14 @@
        ]
       ],
       "now": 98.48,
-      "p_live": 0.1137,
-      "proj_live": 119.8
+      "p_live": 0.0345,
+      "proj_live": 117.9
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 123.64,
+      "pts": 132.54,
       "exp": 118.6,
       "adv": 19.0,
       "p": [
@@ -8869,7 +8878,7 @@
         0,
         0,
         "live",
-        10.9
+        10.1
        ],
        [
         "Jacoby Brissett",
@@ -8883,20 +8892,20 @@
        [
         "Ashton Jeanty",
         "RB",
-        20.9,
+        22.7,
         1,
         0,
         "live",
-        22.1
+        23.2
        ],
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
+        15.6,
         1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "Chuba Hubbard",
@@ -8932,7 +8941,7 @@
         0,
         0,
         "live",
-        3.7
+        3.4
        ],
        [
         "Garrett Wilson",
@@ -9013,18 +9022,18 @@
         0,
         0,
         "live",
-        5.3
+        4.5
        ]
       ],
-      "now": 123.64,
-      "p_live": 0.3878,
-      "proj_live": 128.9
+      "now": 132.54,
+      "p_live": 0.6612,
+      "proj_live": 135.1
      },
      {
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 99.64,
+      "pts": 101.4,
       "exp": 113.6,
       "adv": 13.0,
       "p": [
@@ -9049,11 +9058,11 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
+        11.54,
         1,
         0,
         "live",
-        11.3
+        12.2
        ],
        [
         "Christian McCaffrey",
@@ -9062,7 +9071,7 @@
         0,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "De'Von Achane",
@@ -9134,7 +9143,7 @@
         0,
         0,
         "live",
-        1.9
+        1.5
        ],
        [
         "Ryan Flournoy",
@@ -9161,7 +9170,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Germie Bernard",
@@ -9191,15 +9200,15 @@
         0.0
        ]
       ],
-      "now": 99.64,
-      "p_live": 0.0368,
-      "proj_live": 117.7
+      "now": 101.4,
+      "p_live": 0.008,
+      "proj_live": 116.6
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 4",
-      "pts": 110.2,
+      "pts": 112.6,
       "exp": 112.4,
       "adv": 7.0,
       "p": [
@@ -9237,7 +9246,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Rhamondre Stevenson",
@@ -9341,11 +9350,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Colston Loveland",
@@ -9366,15 +9375,15 @@
         null
        ]
       ],
-      "now": 110.2,
-      "p_live": 0.295,
-      "proj_live": 126.6
+      "now": 112.6,
+      "p_live": 0.1378,
+      "proj_live": 127.4
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 5",
-      "pts": 86.9,
+      "pts": 93.9,
       "exp": 105.3,
       "adv": 4.0,
       "p": [
@@ -9408,11 +9417,11 @@
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
-        0,
+        15.6,
+        1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "Chuba Hubbard",
@@ -9448,7 +9457,7 @@
         0,
         0,
         "live",
-        0.1
+        0.0
        ],
        [
         "Tee Higgins",
@@ -9472,7 +9481,7 @@
         "Rome Odunze",
         "WR",
         8.6,
-        1,
+        0,
         0,
         "final",
         null
@@ -9507,11 +9516,11 @@
        [
         "Cyrus Allen",
         "WR",
-        1.2,
+        2.5,
         0,
         0,
         "live",
-        1.6
+        2.7
        ],
        [
         "Jake Ferguson",
@@ -9541,9 +9550,9 @@
         null
        ]
       ],
-      "now": 86.9,
-      "p_live": 0.1257,
-      "proj_live": 115.8
+      "now": 93.9,
+      "p_live": 0.1535,
+      "proj_live": 121.7
      }
     ]
    },
@@ -9570,11 +9579,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Sam Darnold",
@@ -9691,7 +9700,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Colston Loveland",
@@ -9722,8 +9731,8 @@
        ]
       ],
       "now": 102.72,
-      "p_live": 0.7608,
-      "proj_live": 136.5
+      "p_live": 0.7458,
+      "proj_live": 135.9
      },
      {
       "me": false,
@@ -9749,7 +9758,7 @@
         0,
         0,
         "live",
-        10.9
+        10.1
        ],
        [
         "Bryce Young",
@@ -9803,7 +9812,7 @@
         0,
         0,
         "live",
-        3.7
+        3.4
        ],
        [
         "Tee Higgins",
@@ -9893,12 +9902,12 @@
         0,
         0,
         "live",
-        1.8
+        1.5
        ]
       ],
       "now": 95.98,
       "p_live": 0.0,
-      "proj_live": 98.2
+      "proj_live": 98.1
      },
      {
       "me": false,
@@ -9942,7 +9951,7 @@
         0,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Chase Brown",
@@ -10072,8 +10081,8 @@
        ]
       ],
       "now": 108.84,
-      "p_live": 0.2133,
-      "proj_live": 126.4
+      "p_live": 0.2248,
+      "proj_live": 126.3
      },
      {
       "me": false,
@@ -10247,7 +10256,7 @@
        ]
       ],
       "now": 114.34,
-      "p_live": 0.0258,
+      "p_live": 0.0293,
       "proj_live": 118.9
      },
      {
@@ -10328,7 +10337,7 @@
         0,
         0,
         "live",
-        1.6
+        1.3
        ],
        [
         "Justin Jefferson",
@@ -10373,7 +10382,7 @@
         0,
         0,
         "live",
-        0.5
+        0.4
        ],
        [
         "Khalil Shakir",
@@ -10418,12 +10427,12 @@
         0,
         0,
         "live",
-        1.8
+        1.5
        ]
       ],
       "now": 106.9,
       "p_live": 0.0,
-      "proj_live": 110.7
+      "proj_live": 110.6
      },
      {
       "me": false,
@@ -10436,11 +10445,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "C.J. Stroud",
@@ -10575,7 +10584,7 @@
         1,
         0,
         "live",
-        10.4
+        9.7
        ],
        [
         "T.J. Hockenson",
@@ -10598,7 +10607,7 @@
       ],
       "now": 82.76,
       "p_live": 0.0,
-      "proj_live": 96.7
+      "proj_live": 96.0
      }
     ]
    },
@@ -10665,7 +10674,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Chuba Hubbard",
@@ -10719,7 +10728,7 @@
         1,
         0,
         "live",
-        6.1
+        5.6
        ],
        [
         "Michael Pittman Jr.",
@@ -10742,11 +10751,11 @@
        [
         "Cyrus Allen",
         "WR",
-        1.2,
+        2.5,
         0,
         0,
         "live",
-        1.6
+        2.7
        ],
        [
         "Dalton Kincaid",
@@ -10773,12 +10782,12 @@
         0,
         0,
         "live",
-        1.8
+        1.5
        ]
       ],
       "now": 128.14,
-      "p_live": 0.6137,
-      "proj_live": 137.7
+      "p_live": 0.5832,
+      "proj_live": 136.6
      },
      {
       "me": true,
@@ -10791,11 +10800,11 @@
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
+        14.62,
         0,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Jordan Love",
@@ -10952,14 +10961,14 @@
        ]
       ],
       "now": 88.5,
-      "p_live": 0.0295,
-      "proj_live": 123.3
+      "p_live": 0.0358,
+      "proj_live": 123.5
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 2",
-      "pts": 103.4,
+      "pts": 105.8,
       "exp": 118.5,
       "adv": 18.0,
       "p": [
@@ -10997,7 +11006,7 @@
         1,
         0,
         "live",
-        19.4
+        18.6
        ],
        [
         "Jaylen Warren",
@@ -11101,11 +11110,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Trey McBride",
@@ -11126,9 +11135,9 @@
         null
        ]
       ],
-      "now": 103.4,
+      "now": 105.8,
       "p_live": 0.0,
-      "proj_live": 107.0
+      "proj_live": 107.8
      },
      {
       "me": false,
@@ -11302,7 +11311,7 @@
        ]
       ],
       "now": 117.74,
-      "p_live": 0.3535,
+      "p_live": 0.3802,
       "proj_live": 133.9
      },
      {
@@ -11455,7 +11464,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Colston Loveland",
@@ -11477,8 +11486,8 @@
        ]
       ],
       "now": 126.52,
-      "p_live": 0.0033,
-      "proj_live": 127.3
+      "p_live": 0.0008,
+      "proj_live": 127.0
      },
      {
       "me": false,
@@ -11608,11 +11617,11 @@
        [
         "Cyrus Allen",
         "WR",
-        1.2,
+        2.5,
         0,
         0,
         "live",
-        1.6
+        2.7
        ],
        [
         "Germie Bernard",
@@ -11792,7 +11801,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Cooper Kupp",
@@ -11832,25 +11841,25 @@
        ]
       ],
       "now": 115.56,
-      "p_live": 0.9972,
-      "proj_live": 140.5
+      "p_live": 0.95,
+      "proj_live": 140.3
      },
      {
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 107.04,
+      "pts": 118.42,
       "exp": 118.9,
       "adv": 29.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
+        14.62,
         1,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Kyler Murray",
@@ -11864,11 +11873,11 @@
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
+        15.6,
         1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "Travis Etienne Jr.",
@@ -11949,7 +11958,7 @@
         0,
         0,
         "live",
-        1.9
+        1.5
        ],
        [
         "Tank Dell",
@@ -12006,9 +12015,9 @@
         null
        ]
       ],
-      "now": 107.04,
-      "p_live": 0.0022,
-      "proj_live": 111.7
+      "now": 118.42,
+      "p_live": 0.0497,
+      "proj_live": 121.2
      },
      {
       "me": false,
@@ -12030,11 +12039,11 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
+        5.8,
         0,
         0,
         "live",
-        9.1
+        7.0
        ],
        [
         "Matthew Stafford",
@@ -12079,7 +12088,7 @@
         0,
         0,
         "live",
-        0.1
+        0.0
        ],
        [
         "Tyjae Spears",
@@ -12160,7 +12169,7 @@
         1,
         0,
         "live",
-        5.3
+        4.5
        ],
        [
         "Chig Okonkwo",
@@ -12182,8 +12191,8 @@
        ]
       ],
       "now": 73.42,
-      "p_live": 0.0007,
-      "proj_live": 107.0
+      "p_live": 0.0003,
+      "proj_live": 106.1
      }
     ]
    },
@@ -12194,7 +12203,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 120.9,
+      "pts": 123.3,
       "exp": 126.3,
       "adv": 32.0,
       "p": [
@@ -12340,7 +12349,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Pat Bryant",
@@ -12354,11 +12363,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Isaiah Likely",
@@ -12379,15 +12388,15 @@
         null
        ]
       ],
-      "now": 120.9,
-      "p_live": 0.7567,
-      "proj_live": 139.0
+      "now": 123.3,
+      "p_live": 0.5842,
+      "proj_live": 139.9
      },
      {
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 84.64,
+      "pts": 87.04,
       "exp": 121.7,
       "adv": 22.0,
       "p": [
@@ -12497,7 +12506,7 @@
         0,
         0,
         "live",
-        6.1
+        5.6
        ],
        [
         "Jauan Jennings",
@@ -12524,7 +12533,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Tre Tucker",
@@ -12533,7 +12542,7 @@
         0,
         0,
         "live",
-        1.9
+        1.5
        ],
        [
         "Ted Hurst",
@@ -12547,11 +12556,11 @@
        [
         "Brock Bowers",
         "TE",
-        12.1,
+        14.5,
         1,
         0,
         "live",
-        13.3
+        15.0
        ],
        [
         "Mark Andrews",
@@ -12572,32 +12581,32 @@
         null
        ]
       ],
-      "now": 84.64,
-      "p_live": 0.0137,
-      "proj_live": 116.2
+      "now": 87.04,
+      "p_live": 0.0123,
+      "proj_live": 117.4
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 2",
-      "pts": 89.48,
+      "pts": 90.82,
       "exp": 120.9,
       "adv": 21.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        0,
+        14.62,
+        1,
         0,
         "live",
-        12.3
+        15.7
        ],
        [
         "Bryce Young",
         "QB",
         13.28,
-        1,
+        0,
         0,
         "final",
         null
@@ -12663,7 +12672,7 @@
         0,
         0,
         "live",
-        0.1
+        0.0
        ],
        [
         "Luther Burden",
@@ -12699,7 +12708,7 @@
         0,
         0,
         "live",
-        0.5
+        0.4
        ],
        [
         "Jerry Jeudy",
@@ -12762,12 +12771,12 @@
         1,
         0,
         "live",
-        10.4
+        9.7
        ]
       ],
-      "now": 89.48,
-      "p_live": 0.0008,
-      "proj_live": 108.1
+      "now": 90.82,
+      "p_live": 0.0002,
+      "proj_live": 109.5
      },
      {
       "me": false,
@@ -12811,7 +12820,7 @@
         0,
         0,
         "live",
-        6.8
+        5.8
        ],
        [
         "Rhamondre Stevenson",
@@ -12856,7 +12865,7 @@
         0,
         0,
         "live",
-        0.1
+        0.0
        ],
        [
         "Jaydon Blue",
@@ -12937,7 +12946,7 @@
         0,
         0,
         "live",
-        6.5
+        6.0
        ],
        [
         "Trey McBride",
@@ -12960,13 +12969,13 @@
       ],
       "now": 101.48,
       "p_live": 0.0,
-      "proj_live": 105.2
+      "proj_live": 104.8
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 4",
-      "pts": 117.36,
+      "pts": 126.26,
       "exp": 111.8,
       "adv": 12.0,
       "p": [
@@ -13000,20 +13009,20 @@
        [
         "Ashton Jeanty",
         "RB",
-        20.9,
+        22.7,
         1,
         0,
         "live",
-        22.1
+        23.2
        ],
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
+        15.6,
         1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "Aaron Jones",
@@ -13031,7 +13040,7 @@
         0,
         0,
         "live",
-        3.7
+        3.4
        ],
        [
         "Brian Robinson",
@@ -13151,9 +13160,9 @@
         null
        ]
       ],
-      "now": 117.36,
-      "p_live": 0.2288,
-      "proj_live": 129.3
+      "now": 126.26,
+      "p_live": 0.4033,
+      "proj_live": 136.5
      }
     ]
    },
@@ -13164,7 +13173,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 107.5,
+      "pts": 114.6,
       "exp": 129.7,
       "adv": 57.0,
       "p": [
@@ -13198,11 +13207,11 @@
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
+        15.6,
         1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "Chuba Hubbard",
@@ -13349,9 +13358,9 @@
         null
        ]
       ],
-      "now": 107.5,
-      "p_live": 0.0912,
-      "proj_live": 109.8
+      "now": 114.6,
+      "p_live": 0.171,
+      "proj_live": 116.0
      },
      {
       "me": true,
@@ -13382,11 +13391,11 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
+        11.54,
         0,
         0,
         "live",
-        11.3
+        12.2
        ],
        [
         "James Cook",
@@ -13544,7 +13553,7 @@
       ],
       "now": 80.52,
       "p_live": 0.0,
-      "proj_live": 84.2
+      "proj_live": 84.1
      },
      {
       "me": false,
@@ -13736,14 +13745,14 @@
        ]
       ],
       "now": 87.3,
-      "p_live": 0.1033,
+      "p_live": 0.0473,
       "proj_live": 106.5
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 91.92,
+      "pts": 99.02,
       "exp": 110.7,
       "adv": 12.0,
       "p": [
@@ -13777,11 +13786,11 @@
        [
         "Kenneth Walker III",
         "RB",
-        8.5,
+        15.6,
         1,
         0,
         "live",
-        10.4
+        16.6
        ],
        [
         "Javonte Williams",
@@ -13928,15 +13937,15 @@
         null
        ]
       ],
-      "now": 91.92,
-      "p_live": 0.5867,
-      "proj_live": 120.7
+      "now": 99.02,
+      "p_live": 0.6473,
+      "proj_live": 126.1
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 4",
-      "pts": 101.64,
+      "pts": 103.44,
       "exp": 97.2,
       "adv": 2.0,
       "p": [
@@ -13979,11 +13988,11 @@
        [
         "Ashton Jeanty",
         "RB",
-        20.9,
+        22.7,
         1,
         0,
         "live",
-        22.1
+        23.2
        ],
        [
         "De'Von Achane",
@@ -14082,7 +14091,7 @@
         1,
         0,
         "live",
-        13.5
+        13.3
        ],
        [
         "Tre Tucker",
@@ -14091,7 +14100,7 @@
         0,
         0,
         "live",
-        1.9
+        1.5
        ],
        [
         "Troy Franklin",
@@ -14121,26 +14130,26 @@
         null
        ]
       ],
-      "now": 101.64,
-      "p_live": 0.2188,
-      "proj_live": 112.3
+      "now": 103.44,
+      "p_live": 0.1343,
+      "proj_live": 113.1
      }
     ]
    }
   ],
   "head": {
    "alive": 16,
-   "now": 3,
+   "now": 4,
    "slots": 19,
    "even": 4.42,
    "bbmdb_exp": "4.7",
    "bbmdb_base": "4.4",
-   "sim": 3.62,
+   "sim": 3.59,
    "p10": 2.0,
    "p90": 5.0,
    "pre": 4.52,
    "reached": null,
-   "ev": 320.32,
+   "ev": 369.55,
    "ev_pre": 997.77,
    "ev_teams": 16
   }
@@ -14157,9 +14166,9 @@
     "size": 10,
     "k": 1,
     "p_win": 0.0,
-    "share": 0.816,
+    "share": 0.813,
     "exp_place": 2.7,
-    "proj": 168.1,
+    "proj": 168.2,
     "my_pending": [
      "Deebo Samuel Sr.",
      "Fernando Mendoza",
@@ -14197,7 +14206,7 @@
       "WR",
       "IND",
       6.2,
-      7.3
+      6.8
      ],
      [
       "Tetairoa McMillan",
@@ -14210,8 +14219,8 @@
       "Rashee Rice",
       "WR",
       "KC",
-      17.0,
-      18.1
+      17.8,
+      18.4
      ],
      [
       "Trey McBride",
@@ -14225,7 +14234,7 @@
       "RB",
       "TEN",
       20.5,
-      22.0
+      21.1
      ],
      [
       "Braelon Allen",
@@ -14273,8 +14282,8 @@
       "Fernando Mendoza",
       "QB",
       "LV",
-      9.78,
-      11.3
+      11.54,
+      12.2
      ],
      [
       "Dylan Sampson",
@@ -14302,7 +14311,7 @@
       "RB",
       "TEN",
       0.0,
-      0.1
+      0.0
      ],
      [
       "Kyle Williams",
@@ -14317,7 +14326,7 @@
       "me": false,
       "label": "Opponent 1",
       "now": 146.74,
-      "proj": 150.2,
+      "proj": 149.7,
       "p_first": 0.0,
       "p": [
        [
@@ -14366,7 +14375,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Joe Burrow",
@@ -14420,7 +14429,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Braelon Allen",
@@ -14445,9 +14454,9 @@
      {
       "me": false,
       "label": "Opponent 2",
-      "now": 164.32,
-      "proj": 192.1,
-      "p_first": 0.9703,
+      "now": 167.72,
+      "proj": 194.5,
+      "p_first": 0.9583,
       "p": [
        [
         "Jayden Daniels",
@@ -14488,14 +14497,14 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Trevor Lawrence",
@@ -14536,8 +14545,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Dalton Schultz",
@@ -14575,7 +14584,7 @@
       "me": false,
       "label": "Opponent 3",
       "now": 142.24,
-      "proj": 142.4,
+      "proj": 142.3,
       "p_first": 0.0,
       "p": [
        [
@@ -14588,7 +14597,7 @@
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Chase Brown",
@@ -14672,7 +14681,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Sean Tucker",
@@ -14704,7 +14713,7 @@
       "me": false,
       "label": "Opponent 4",
       "now": 124.48,
-      "proj": 127.6,
+      "proj": 126.6,
       "p_first": 0.0,
       "p": [
        [
@@ -14771,7 +14780,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Matthew Golden",
@@ -14801,7 +14810,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Jordan James",
@@ -14832,8 +14841,8 @@
      {
       "me": true,
       "label": "You",
-      "now": 154.18,
-      "proj": 168.1,
+      "now": 156.74,
+      "proj": 168.2,
       "p_first": 0.0,
       "p": [
        [
@@ -14857,8 +14866,8 @@
        [
         "Rashee Rice",
         "WR",
-        17.0,
-        18.1
+        17.8,
+        18.4
        ],
        [
         "Tetairoa McMillan",
@@ -14888,13 +14897,13 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Josh Downs",
         "WR",
         6.2,
-        7.3
+        6.8
        ],
        [
         "Khalil Shakir",
@@ -14917,8 +14926,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Deebo Samuel Sr.",
@@ -14936,7 +14945,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Braelon Allen",
@@ -14963,7 +14972,7 @@
       "label": "Opponent 5",
       "now": 142.64,
       "proj": 164.9,
-      "p_first": 0.002,
+      "p_first": 0.0002,
       "p": [
        [
         "Josh Allen",
@@ -15053,7 +15062,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Shedeur Sanders",
@@ -15091,8 +15100,8 @@
       "me": false,
       "label": "Opponent 6",
       "now": 154.58,
-      "proj": 158.6,
-      "p_first": 0.0002,
+      "proj": 158.5,
+      "p_first": 0.0,
       "p": [
        [
         "Baker Mayfield",
@@ -15187,8 +15196,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Emanuel Wilson",
@@ -15219,9 +15228,9 @@
      {
       "me": false,
       "label": "Opponent 7",
-      "now": 124.58,
-      "proj": 150.9,
-      "p_first": 0.0275,
+      "now": 132.18,
+      "proj": 157.4,
+      "p_first": 0.0415,
       "p": [
        [
         "Dak Prescott",
@@ -15232,8 +15241,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Chuba Hubbard",
@@ -15263,7 +15272,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Rome Odunze",
@@ -15305,7 +15314,7 @@
         "Mike Washington Jr.",
         "RB",
         3.7,
-        4.2
+        3.9
        ],
        [
         "Jauan Jennings",
@@ -15316,8 +15325,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Tre' Harris",
@@ -15349,20 +15358,20 @@
       "me": false,
       "label": "Opponent 8",
       "now": 128.78,
-      "proj": 131.9,
+      "proj": 130.2,
       "p_first": 0.0,
       "p": [
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "D'Andre Swift",
@@ -15392,7 +15401,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Chuba Hubbard",
@@ -15452,7 +15461,7 @@
         "Keenan Allen",
         "WR",
         14.9,
-        16.5
+        15.7
        ],
        [
         "Darius Slayton",
@@ -15478,7 +15487,7 @@
       "me": false,
       "label": "Opponent 9",
       "now": 92.28,
-      "proj": 118.3,
+      "proj": 116.0,
       "p_first": 0.0,
       "p": [
        [
@@ -15527,13 +15536,13 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Josh Downs",
         "WR",
         6.2,
-        7.3
+        6.8
        ],
        [
         "KC Concepcion Jr.",
@@ -15545,7 +15554,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "Kenyon Sadiq",
@@ -15575,7 +15584,7 @@
         "Jalen Nailor",
         "WR",
         1.5,
-        1.8
+        1.6
        ],
        [
         "Tua Tagovailoa",
@@ -15587,7 +15596,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Ted Hurst III",
@@ -15610,7 +15619,7 @@
     "seat": 728.35,
     "seat_how": "payout table: 22 seats, $1,188.18 each on average; this lineup's week-17 strength makes its seat $728.35",
     "lose": 15.0,
-    "now": 154.18
+    "now": 156.74
    },
    {
     "code": "P053-01",
@@ -15621,9 +15630,9 @@
     "src": "your group",
     "size": 12,
     "k": 1,
-    "p_win": 0.006,
-    "share": 0.57,
-    "exp_place": 5.7,
+    "p_win": 0.0032,
+    "share": 0.547,
+    "exp_place": 6.0,
     "proj": 143.4,
     "my_pending": [
      "Brock Purdy",
@@ -15635,11 +15644,11 @@
     "sweat": [
      [
       "George Pickens",
-      0.019
+      0.013
      ],
      [
       "Jahmyr Gibbs",
-      0.01
+      0.007
      ]
     ],
     "roster": [
@@ -15647,8 +15656,8 @@
       "Brock Purdy",
       "QB",
       "SF",
-      6.8,
-      9.1
+      5.8,
+      7.0
      ],
      [
       "Jahmyr Gibbs",
@@ -15767,7 +15776,7 @@
       "RB",
       "FA",
       0.0,
-      0.1
+      0.0
      ],
      [
       "Darnell Washington",
@@ -15790,7 +15799,7 @@
       "label": "You",
       "now": 107.54,
       "proj": 143.4,
-      "p_first": 0.006,
+      "p_first": 0.0032,
       "p": [
        [
         "Bo Nix",
@@ -15855,8 +15864,8 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Elijah Sarratt",
@@ -15898,7 +15907,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Germie Bernard",
@@ -15917,8 +15926,8 @@
      {
       "me": false,
       "label": "Opponent 1",
-      "now": 118.88,
-      "proj": 121.5,
+      "now": 126.48,
+      "proj": 128.0,
       "p_first": 0.0,
       "p": [
        [
@@ -15936,8 +15945,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Tetairoa McMillan",
@@ -15991,7 +16000,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Jerry Jeudy",
@@ -16003,7 +16012,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Daniel Jones",
@@ -16015,7 +16024,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Isaiah Bond",
@@ -16048,7 +16057,7 @@
       "label": "Opponent 2",
       "now": 155.84,
       "proj": 166.8,
-      "p_first": 0.5497,
+      "p_first": 0.5475,
       "p": [
        [
         "Josh Allen",
@@ -16156,7 +16165,7 @@
         "Elic Ayomanor",
         "WR",
         7.2,
-        8.1
+        7.6
        ],
        [
         "Keon Coleman",
@@ -16176,8 +16185,8 @@
       "me": false,
       "label": "Opponent 3",
       "now": 127.72,
-      "proj": 138.3,
-      "p_first": 0.0018,
+      "proj": 137.3,
+      "p_first": 0.0008,
       "p": [
        [
         "Jayden Daniels",
@@ -16230,8 +16239,8 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Woody Marks",
@@ -16279,7 +16288,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Jake Tonges",
@@ -16291,7 +16300,7 @@
         "Keenan Allen",
         "WR",
         14.9,
-        16.5
+        15.7
        ],
        [
         "Mac Jones",
@@ -16304,8 +16313,8 @@
      {
       "me": false,
       "label": "Opponent 4",
-      "now": 96.6,
-      "proj": 99.3,
+      "now": 100.0,
+      "proj": 102.8,
       "p_first": 0.0,
       "p": [
        [
@@ -16347,8 +16356,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Colston Loveland",
@@ -16390,7 +16399,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Dylan Sampson",
@@ -16434,8 +16443,8 @@
       "me": false,
       "label": "Opponent 5",
       "now": 107.94,
-      "proj": 155.4,
-      "p_first": 0.1758,
+      "proj": 154.7,
+      "p_first": 0.1603,
       "p": [
        [
         "Josh Allen",
@@ -16519,13 +16528,13 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Calvin Ridley",
         "WR",
         19.1,
-        19.6
+        19.3
        ],
        [
         "Isaiah Likely",
@@ -16537,7 +16546,7 @@
         "Elic Ayomanor",
         "WR",
         7.2,
-        8.1
+        7.6
        ],
        [
         "Eli Stowers",
@@ -16549,7 +16558,7 @@
         "Mike Washington Jr.",
         "RB",
         3.7,
-        4.2
+        3.9
        ],
        [
         "Michael Penix Jr.",
@@ -16564,7 +16573,7 @@
       "label": "Opponent 6",
       "now": 134.84,
       "proj": 154.0,
-      "p_first": 0.0825,
+      "p_first": 0.0822,
       "p": [
        [
         "Matthew Stafford",
@@ -16666,7 +16675,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Cade Otton",
@@ -16678,7 +16687,7 @@
         "Elic Ayomanor",
         "WR",
         7.2,
-        8.1
+        7.6
        ],
        [
         "Geno Smith",
@@ -16691,8 +16700,8 @@
      {
       "me": false,
       "label": "Opponent 7",
-      "now": 124.6,
-      "proj": 129.2,
+      "now": 129.4,
+      "proj": 133.0,
       "p_first": 0.0,
       "p": [
        [
@@ -16704,8 +16713,8 @@
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Blake Corum",
@@ -16777,7 +16786,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Devaughn Vele",
@@ -16820,9 +16829,9 @@
      {
       "me": false,
       "label": "Opponent 8",
-      "now": 80.08,
-      "proj": 152.6,
-      "p_first": 0.1693,
+      "now": 89.44,
+      "proj": 155.0,
+      "p_first": 0.1988,
       "p": [
        [
         "Dak Prescott",
@@ -16839,8 +16848,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "George Pickens",
@@ -16888,31 +16897,31 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Calvin Ridley",
         "WR",
         19.1,
-        19.6
+        19.3
        ],
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Ryan Flournoy",
@@ -16950,7 +16959,7 @@
       "me": false,
       "label": "Opponent 9",
       "now": 100.9,
-      "proj": 108.0,
+      "proj": 104.5,
       "p_first": 0.0,
       "p": [
        [
@@ -16963,7 +16972,7 @@
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Omarion Hampton",
@@ -16993,7 +17002,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "D'Andre Swift",
@@ -17016,8 +17025,8 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Jayden Higgins",
@@ -17053,7 +17062,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "Jake Tonges",
@@ -17079,8 +17088,8 @@
       "me": false,
       "label": "Opponent 10",
       "now": 95.0,
-      "proj": 136.6,
-      "p_first": 0.0143,
+      "proj": 135.6,
+      "p_first": 0.0068,
       "p": [
        [
         "Dak Prescott",
@@ -17098,7 +17107,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Ja'Marr Chase",
@@ -17158,7 +17167,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "J.K. Dobbins",
@@ -17207,9 +17216,9 @@
      {
       "me": false,
       "label": "Opponent 11",
-      "now": 142.38,
-      "proj": 145.1,
-      "p_first": 0.0005,
+      "now": 145.88,
+      "proj": 148.6,
+      "p_first": 0.0003,
       "p": [
        [
         "Matthew Stafford",
@@ -17226,8 +17235,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Tetairoa McMillan",
@@ -17263,7 +17272,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Kayshon Boutte",
@@ -17293,7 +17302,7 @@
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Ollie Gordon II",
@@ -17352,9 +17361,9 @@
     "size": 12,
     "k": 1,
     "p_win": 0.0,
-    "share": 0.588,
-    "exp_place": 5.5,
-    "proj": 155.8,
+    "share": 0.579,
+    "exp_place": 5.6,
+    "proj": 156.4,
     "my_pending": [
      "Cam Skattebo",
      "Jahmyr Gibbs",
@@ -17369,8 +17378,8 @@
       "Patrick Mahomes",
       "QB",
       "KC",
-      10.34,
-      12.4
+      14.62,
+      15.7
      ],
      [
       "Jahmyr Gibbs",
@@ -17433,7 +17442,7 @@
       "WR",
       "IND",
       14.9,
-      16.5
+      15.7
      ],
      [
       "Denzel Boston",
@@ -17503,15 +17512,15 @@
       "WR",
       "KC",
       0.2,
-      0.6
+      0.4
      ]
     ],
     "group": [
      {
       "me": false,
       "label": "Opponent 1",
-      "now": 127.8,
-      "proj": 133.6,
+      "now": 132.6,
+      "proj": 135.9,
       "p_first": 0.0,
       "p": [
        [
@@ -17524,13 +17533,13 @@
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "DeVonta Smith",
@@ -17584,7 +17593,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Khalil Shakir",
@@ -17595,14 +17604,14 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Kirk Cousins",
@@ -17639,15 +17648,15 @@
      {
       "me": true,
       "label": "You",
-      "now": 140.16,
-      "proj": 155.8,
+      "now": 140.72,
+      "proj": 156.4,
       "p_first": 0.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        12.4
+        14.62,
+        15.7
        ],
        [
         "Jahmyr Gibbs",
@@ -17707,7 +17716,7 @@
         "Xavier Worthy",
         "WR",
         0.2,
-        0.6
+        0.4
        ],
        [
         "Khalil Shakir",
@@ -17755,7 +17764,7 @@
         "Keenan Allen",
         "WR",
         14.9,
-        16.5
+        15.7
        ],
        [
         "Darnell Washington",
@@ -17768,9 +17777,9 @@
      {
       "me": false,
       "label": "Opponent 2",
-      "now": 156.54,
-      "proj": 169.6,
-      "p_first": 0.1182,
+      "now": 161.34,
+      "proj": 173.4,
+      "p_first": 0.1458,
       "p": [
        [
         "Josh Allen",
@@ -17781,8 +17790,8 @@
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Bucky Irving",
@@ -17829,8 +17838,8 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Blake Corum",
@@ -17866,7 +17875,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Justice Hill",
@@ -18026,8 +18035,8 @@
      {
       "me": false,
       "label": "Opponent 4",
-      "now": 150.28,
-      "proj": 153.9,
+      "now": 155.08,
+      "proj": 157.7,
       "p_first": 0.0,
       "p": [
        [
@@ -18039,8 +18048,8 @@
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Bucky Irving",
@@ -18124,7 +18133,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Tre' Harris",
@@ -18156,7 +18165,7 @@
       "me": false,
       "label": "Opponent 5",
       "now": 127.84,
-      "proj": 139.6,
+      "proj": 138.7,
       "p_first": 0.0,
       "p": [
        [
@@ -18199,7 +18208,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "DK Metcalf",
@@ -18240,8 +18249,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "AJ Barner",
@@ -18259,7 +18268,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Darnell Mooney",
@@ -18284,9 +18293,9 @@
      {
       "me": false,
       "label": "Opponent 6",
-      "now": 174.28,
-      "proj": 177.1,
-      "p_first": 0.2095,
+      "now": 177.68,
+      "proj": 180.6,
+      "p_first": 0.3095,
       "p": [
        [
         "Joe Burrow",
@@ -18327,8 +18336,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Luther Burden III",
@@ -18364,13 +18373,13 @@
         "Mike Washington Jr.",
         "RB",
         3.7,
-        4.2
+        3.9
        ],
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Tank Bigsby",
@@ -18382,7 +18391,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Pat Freiermuth",
@@ -18413,8 +18422,8 @@
      {
       "me": false,
       "label": "Opponent 7",
-      "now": 153.1,
-      "proj": 157.6,
+      "now": 156.6,
+      "proj": 160.2,
       "p_first": 0.0,
       "p": [
        [
@@ -18432,8 +18441,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Tetairoa McMillan",
@@ -18543,7 +18552,7 @@
       "me": false,
       "label": "Opponent 8",
       "now": 148.78,
-      "proj": 151.0,
+      "proj": 150.0,
       "p_first": 0.0,
       "p": [
        [
@@ -18610,7 +18619,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Khalil Shakir",
@@ -18622,7 +18631,7 @@
         "Mike Washington Jr.",
         "RB",
         3.7,
-        4.2
+        3.9
        ],
        [
         "Jacoby Brissett",
@@ -18672,7 +18681,7 @@
       "me": false,
       "label": "Opponent 9",
       "now": 131.34,
-      "proj": 144.3,
+      "proj": 143.4,
       "p_first": 0.0,
       "p": [
        [
@@ -18684,8 +18693,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Quinshon Judkins",
@@ -18739,7 +18748,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Bryce Young",
@@ -18750,8 +18759,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "T.J. Hockenson",
@@ -18763,7 +18772,7 @@
         "Jalen Nailor",
         "WR",
         1.5,
-        1.8
+        1.6
        ],
        [
         "Dontayvion Wicks",
@@ -18800,8 +18809,8 @@
      {
       "me": false,
       "label": "Opponent 10",
-      "now": 85.74,
-      "proj": 105.8,
+      "now": 89.14,
+      "proj": 108.0,
       "p_first": 0.0,
       "p": [
        [
@@ -18814,7 +18823,7 @@
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Javonte Williams",
@@ -18843,8 +18852,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Quinshon Judkins",
@@ -18861,14 +18870,14 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Xavier Worthy",
         "WR",
         0.2,
-        0.6
+        0.4
        ],
        [
         "Rashid Shaheed",
@@ -18922,7 +18931,7 @@
         "Kaelon Black",
         "RB",
         1.0,
-        1.6
+        1.3
        ]
       ]
      },
@@ -18931,7 +18940,7 @@
       "label": "Opponent 11",
       "now": 165.2,
       "proj": 184.4,
-      "p_first": 0.6723,
+      "p_first": 0.5447,
       "p": [
        [
         "Josh Allen",
@@ -19062,7 +19071,7 @@
     "seat": 340.52,
     "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $340.52",
     "lose": 16.36,
-    "now": 140.16
+    "now": 140.72
    },
    {
     "code": "P291-03",
@@ -19073,10 +19082,10 @@
     "src": "your group",
     "size": 12,
     "k": 1,
-    "p_win": 0.008,
-    "share": 0.48,
-    "exp_place": 6.7,
-    "proj": 145.8,
+    "p_win": 0.0033,
+    "share": 0.449,
+    "exp_place": 7.1,
+    "proj": 144.3,
     "my_pending": [
      "Calvin Ridley",
      "Cam Ward",
@@ -19089,11 +19098,11 @@
     "sweat": [
      [
       "Malik Nabers",
-      0.031
+      0.022
      ],
      [
       "Isaiah Likely",
-      0.028
+      0.019
      ]
     ],
     "roster": [
@@ -19207,14 +19216,14 @@
       "RB",
       "TEN",
       20.5,
-      22.0
+      21.1
      ],
      [
       "Calvin Ridley",
       "WR",
       "TEN",
       19.1,
-      19.6
+      19.3
      ],
      [
       "Kenyon Sadiq",
@@ -19235,34 +19244,34 @@
       "QB",
       "TEN",
       9.5,
-      10.9
+      10.1
      ]
     ],
     "group": [
      {
       "me": false,
       "label": "Opponent 1",
-      "now": 130.44,
-      "proj": 136.2,
+      "now": 135.24,
+      "proj": 138.6,
       "p_first": 0.0,
       "p": [
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Tee Higgins",
@@ -19286,7 +19295,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Bucky Irving",
@@ -19346,13 +19355,13 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Jordan James",
@@ -19373,7 +19382,7 @@
       "label": "Opponent 2",
       "now": 125.0,
       "proj": 162.7,
-      "p_first": 0.1625,
+      "p_first": 0.1452,
       "p": [
        [
         "Jared Goff",
@@ -19500,9 +19509,9 @@
      {
       "me": false,
       "label": "Opponent 3",
-      "now": 166.48,
-      "proj": 168.4,
-      "p_first": 0.0027,
+      "now": 171.28,
+      "proj": 172.2,
+      "p_first": 0.0,
       "p": [
        [
         "Lamar Jackson",
@@ -19519,8 +19528,8 @@
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Tee Higgins",
@@ -19630,8 +19639,8 @@
       "me": true,
       "label": "You",
       "now": 128.08,
-      "proj": 145.8,
-      "p_first": 0.008,
+      "proj": 144.3,
+      "p_first": 0.0033,
       "p": [
        [
         "Jaxson Dart",
@@ -19697,7 +19706,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Isaiah Likely",
@@ -19709,7 +19718,7 @@
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Denzel Boston",
@@ -19727,7 +19736,7 @@
         "Calvin Ridley",
         "WR",
         19.1,
-        19.6
+        19.3
        ],
        [
         "Tyjae Spears",
@@ -19758,9 +19767,9 @@
      {
       "me": false,
       "label": "Opponent 4",
-      "now": 102.14,
-      "proj": 149.4,
-      "p_first": 0.028,
+      "now": 106.42,
+      "proj": 149.3,
+      "p_first": 0.0198,
       "p": [
        [
         "Dak Prescott",
@@ -19813,8 +19822,8 @@
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        12.4
+        14.62,
+        15.7
        ],
        [
         "Matthew Golden",
@@ -19826,7 +19835,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "Chris Rodriguez Jr.",
@@ -19888,7 +19897,7 @@
       "me": false,
       "label": "Opponent 5",
       "now": 104.6,
-      "proj": 111.0,
+      "proj": 109.3,
       "p_first": 0.0,
       "p": [
        [
@@ -19901,7 +19910,7 @@
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "De'Von Achane",
@@ -19961,7 +19970,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "Bryce Young",
@@ -19979,7 +19988,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Germie Bernard",
@@ -20146,7 +20155,7 @@
       "me": false,
       "label": "Opponent 7",
       "now": 142.5,
-      "proj": 145.4,
+      "proj": 144.2,
       "p_first": 0.0,
       "p": [
        [
@@ -20159,7 +20168,7 @@
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Zach Charbonnet",
@@ -20274,8 +20283,8 @@
      {
       "me": false,
       "label": "Opponent 8",
-      "now": 152.18,
-      "proj": 155.5,
+      "now": 153.78,
+      "proj": 157.2,
       "p_first": 0.0,
       "p": [
        [
@@ -20293,8 +20302,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Garrett Wilson",
@@ -20348,7 +20357,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "Jayden Higgins",
@@ -20372,7 +20381,7 @@
         "Calvin Ridley",
         "WR",
         19.1,
-        19.6
+        19.3
        ],
        [
         "Colby Parkinson",
@@ -20403,9 +20412,9 @@
      {
       "me": false,
       "label": "Opponent 9",
-      "now": 173.44,
-      "proj": 179.4,
-      "p_first": 0.7733,
+      "now": 176.84,
+      "proj": 181.5,
+      "p_first": 0.813,
       "p": [
        [
         "Josh Allen",
@@ -20446,8 +20455,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Jayden Reed",
@@ -20459,7 +20468,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Khalil Shakir",
@@ -20501,7 +20510,7 @@
         "Calvin Ridley",
         "WR",
         19.1,
-        19.6
+        19.3
        ],
        [
         "Alvin Kamara",
@@ -20532,27 +20541,27 @@
      {
       "me": false,
       "label": "Opponent 10",
-      "now": 112.72,
-      "proj": 117.1,
+      "now": 117.32,
+      "proj": 120.2,
       "p_first": 0.0,
       "p": [
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Chris Olave",
@@ -20576,7 +20585,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Rome Odunze",
@@ -20618,7 +20627,7 @@
         "Calvin Ridley",
         "WR",
         19.1,
-        19.6
+        19.3
        ],
        [
         "Alvin Kamara",
@@ -20663,7 +20672,7 @@
       "label": "Opponent 11",
       "now": 113.5,
       "proj": 159.7,
-      "p_first": 0.0255,
+      "p_first": 0.0187,
       "p": [
        [
         "Jordan Love",
@@ -20806,8 +20815,8 @@
     "size": 10,
     "k": 1,
     "p_win": 0.0,
-    "share": 0.077,
-    "exp_place": 9.3,
+    "share": 0.059,
+    "exp_place": 9.5,
     "proj": 123.2,
     "my_pending": [
      "Brock Purdy",
@@ -20900,7 +20909,7 @@
       "TE",
       "TEN",
       1.7,
-      2.5
+      2.0
      ],
      [
       "Jerry Jeudy",
@@ -20934,8 +20943,8 @@
       "Brock Purdy",
       "QB",
       "SF",
-      6.8,
-      9.1
+      5.8,
+      7.0
      ],
      [
       "Eli Raridon",
@@ -21043,7 +21052,7 @@
         "Jalen Nailor",
         "WR",
         1.5,
-        1.8
+        1.6
        ],
        [
         "Adonai Mitchell",
@@ -21061,7 +21070,7 @@
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Cooper Kupp",
@@ -21092,9 +21101,9 @@
      {
       "me": false,
       "label": "Opponent 2",
-      "now": 145.98,
-      "proj": 152.9,
-      "p_first": 0.007,
+      "now": 150.78,
+      "proj": 156.7,
+      "p_first": 0.0035,
       "p": [
        [
         "Joe Burrow",
@@ -21111,8 +21120,8 @@
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Tee Higgins",
@@ -21154,7 +21163,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Khalil Shakir",
@@ -21221,9 +21230,9 @@
      {
       "me": false,
       "label": "Opponent 3",
-      "now": 160.14,
-      "proj": 168.8,
-      "p_first": 0.6015,
+      "now": 168.62,
+      "proj": 174.9,
+      "p_first": 0.6852,
       "p": [
        [
         "Caleb Williams",
@@ -21252,8 +21261,8 @@
        [
         "Rashee Rice",
         "WR",
-        17.0,
-        18.1
+        17.8,
+        18.4
        ],
        [
         "Luther Burden III",
@@ -21264,8 +21273,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Jakobi Meyers",
@@ -21276,8 +21285,8 @@
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        12.4
+        14.62,
+        15.7
        ],
        [
         "Matthew Golden",
@@ -21289,7 +21298,7 @@
         "Xavier Worthy",
         "WR",
         0.2,
-        0.6
+        0.4
        ],
        [
         "Woody Marks",
@@ -21306,8 +21315,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Isiah Pacheco",
@@ -21417,8 +21426,8 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Baker Mayfield",
@@ -21460,7 +21469,7 @@
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Chris Brazzell II",
@@ -21480,8 +21489,8 @@
       "me": false,
       "label": "Opponent 4",
       "now": 111.04,
-      "proj": 130.7,
-      "p_first": 0.0002,
+      "proj": 130.1,
+      "p_first": 0.0,
       "p": [
        [
         "Bryce Young",
@@ -21541,7 +21550,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Kenny Gainwell",
@@ -21577,7 +21586,7 @@
         "Tre Tucker",
         "WR",
         1.8,
-        2.5
+        2.1
        ],
        [
         "Shedeur Sanders",
@@ -21608,9 +21617,9 @@
      {
       "me": false,
       "label": "Opponent 5",
-      "now": 114.4,
-      "proj": 145.3,
-      "p_first": 0.0398,
+      "now": 122.0,
+      "proj": 151.7,
+      "p_first": 0.0502,
       "p": [
        [
         "Dak Prescott",
@@ -21621,8 +21630,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Travis Etienne Jr.",
@@ -21738,8 +21747,8 @@
       "me": false,
       "label": "Opponent 6",
       "now": 99.44,
-      "proj": 160.9,
-      "p_first": 0.3488,
+      "proj": 160.5,
+      "p_first": 0.2592,
       "p": [
        [
         "Dak Prescott",
@@ -21829,7 +21838,7 @@
         "Calvin Ridley",
         "WR",
         19.1,
-        19.6
+        19.3
        ],
        [
         "Dylan Sampson",
@@ -21859,16 +21868,16 @@
         "Michael Mayer",
         "TE",
         0.0,
-        0.6
+        0.3
        ]
       ]
      },
      {
       "me": false,
       "label": "Opponent 7",
-      "now": 106.72,
-      "proj": 142.8,
-      "p_first": 0.0027,
+      "now": 110.12,
+      "proj": 146.3,
+      "p_first": 0.002,
       "p": [
        [
         "Jayden Daniels",
@@ -21909,8 +21918,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Quentin Johnston",
@@ -21934,7 +21943,7 @@
         "Xavier Worthy",
         "WR",
         0.2,
-        0.6
+        0.4
        ],
        [
         "Tyrone Tracy Jr.",
@@ -21988,15 +21997,15 @@
         "Kaelon Black",
         "RB",
         1.0,
-        1.6
+        1.3
        ]
       ]
      },
      {
       "me": false,
       "label": "Opponent 8",
-      "now": 131.22,
-      "proj": 133.8,
+      "now": 138.82,
+      "proj": 140.3,
       "p_first": 0.0,
       "p": [
        [
@@ -22008,8 +22017,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "David Montgomery",
@@ -22093,7 +22102,7 @@
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Chris Brazzell II",
@@ -22125,7 +22134,7 @@
       "me": false,
       "label": "Opponent 9",
       "now": 140.48,
-      "proj": 143.4,
+      "proj": 142.2,
       "p_first": 0.0,
       "p": [
        [
@@ -22186,13 +22195,13 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Jacoby Brissett",
@@ -22222,7 +22231,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Darnell Mooney",
@@ -22240,7 +22249,7 @@
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Darius Slayton",
@@ -22268,10 +22277,10 @@
     "src": "your group",
     "size": 12,
     "k": 1,
-    "p_win": 0.0452,
-    "share": 0.527,
-    "exp_place": 6.2,
-    "proj": 150.9,
+    "p_win": 0.0603,
+    "share": 0.556,
+    "exp_place": 5.9,
+    "proj": 153.9,
     "my_pending": [
      "Brock Bowers",
      "Calvin Ridley",
@@ -22284,15 +22293,15 @@
     "sweat": [
      [
       "Malik Nabers",
-      0.107
+      0.123
      ],
      [
       "Cam Skattebo",
-      0.049
+      0.063
      ],
      [
       "Sam LaPorta",
-      0.035
+      0.044
      ]
     ],
     "roster": [
@@ -22342,8 +22351,8 @@
       "Brock Bowers",
       "TE",
       "LV",
-      15.6,
-      17.9
+      19.0,
+      21.4
      ],
      [
       "Jonathon Brooks",
@@ -22399,7 +22408,7 @@
       "WR",
       "TEN",
       19.1,
-      19.6
+      19.3
      ],
      [
       "Aaron Rodgers",
@@ -22442,8 +22451,8 @@
       "me": false,
       "label": "Opponent 1",
       "now": 69.1,
-      "proj": 124.3,
-      "p_first": 0.0005,
+      "proj": 124.1,
+      "p_first": 0.0003,
       "p": [
        [
         "Caleb Williams",
@@ -22485,7 +22494,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Jordan Addison",
@@ -22509,7 +22518,7 @@
         "Xavier Worthy",
         "WR",
         0.2,
-        0.6
+        0.4
        ],
        [
         "Aaron Jones Sr.",
@@ -22551,7 +22560,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Germie Bernard",
@@ -22570,9 +22579,9 @@
      {
       "me": false,
       "label": "Opponent 2",
-      "now": 138.52,
-      "proj": 163.8,
-      "p_first": 0.3403,
+      "now": 143.32,
+      "proj": 167.7,
+      "p_first": 0.4115,
       "p": [
        [
         "Dak Prescott",
@@ -22583,8 +22592,8 @@
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "RJ Harvey",
@@ -22650,7 +22659,7 @@
         "Jalen Nailor",
         "WR",
         1.5,
-        1.8
+        1.6
        ],
        [
         "Dylan Sampson",
@@ -22662,7 +22671,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Adam Randall",
@@ -22700,8 +22709,8 @@
       "me": false,
       "label": "Opponent 3",
       "now": 107.18,
-      "proj": 159.3,
-      "p_first": 0.154,
+      "proj": 158.5,
+      "p_first": 0.1215,
       "p": [
        [
         "Joe Burrow",
@@ -22767,7 +22776,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "C.J. Stroud",
@@ -22830,7 +22839,7 @@
       "label": "Opponent 4",
       "now": 141.18,
       "proj": 166.3,
-      "p_first": 0.3653,
+      "p_first": 0.3263,
       "p": [
        [
         "Jared Goff",
@@ -22902,7 +22911,7 @@
         "Mike Washington Jr.",
         "RB",
         3.7,
-        4.2
+        3.9
        ],
        [
         "Jonah Coleman",
@@ -22957,9 +22966,9 @@
      {
       "me": false,
       "label": "Opponent 5",
-      "now": 138.28,
-      "proj": 146.8,
-      "p_first": 0.0105,
+      "now": 140.04,
+      "proj": 147.6,
+      "p_first": 0.0098,
       "p": [
        [
         "Malik Willis",
@@ -23048,8 +23057,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Ray Davis",
@@ -23087,7 +23096,7 @@
       "me": false,
       "label": "Opponent 6",
       "now": 125.44,
-      "proj": 149.8,
+      "proj": 149.5,
       "p_first": 0.0,
       "p": [
        [
@@ -23172,7 +23181,7 @@
         "Mike Washington Jr.",
         "RB",
         3.7,
-        4.2
+        3.9
        ],
        [
         "Geno Smith",
@@ -23184,7 +23193,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Chris Brooks",
@@ -23215,15 +23224,15 @@
      {
       "me": false,
       "label": "Opponent 7",
-      "now": 87.46,
-      "proj": 117.8,
+      "now": 91.42,
+      "proj": 122.8,
       "p_first": 0.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        12.4
+        14.62,
+        15.7
        ],
        [
         "Jahmyr Gibbs",
@@ -23258,8 +23267,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Carnell Tate",
@@ -23301,19 +23310,19 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Ray Davis",
@@ -23344,9 +23353,9 @@
      {
       "me": false,
       "label": "Opponent 8",
-      "now": 109.04,
-      "proj": 144.3,
-      "p_first": 0.001,
+      "now": 120.92,
+      "proj": 151.2,
+      "p_first": 0.003,
       "p": [
        [
         "Dak Prescott",
@@ -23357,8 +23366,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Bucky Irving",
@@ -23399,14 +23408,14 @@
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        12.4
+        14.62,
+        15.7
        ],
        [
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Khalil Shakir",
@@ -23475,7 +23484,7 @@
       "label": "Opponent 9",
       "now": 135.68,
       "proj": 147.5,
-      "p_first": 0.0035,
+      "p_first": 0.0022,
       "p": [
        [
         "Joe Burrow",
@@ -23535,7 +23544,7 @@
         "Josh Downs",
         "WR",
         6.2,
-        7.3
+        6.8
        ],
        [
         "Jalen Coker",
@@ -23603,8 +23612,8 @@
       "me": false,
       "label": "Opponent 10",
       "now": 153.94,
-      "proj": 156.2,
-      "p_first": 0.067,
+      "proj": 155.3,
+      "p_first": 0.0262,
       "p": [
        [
         "Josh Allen",
@@ -23658,7 +23667,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Michael Pittman Jr.",
@@ -23731,9 +23740,9 @@
      {
       "me": true,
       "label": "You",
-      "now": 105.26,
-      "proj": 150.9,
-      "p_first": 0.0452,
+      "now": 108.66,
+      "proj": 153.9,
+      "p_first": 0.0603,
       "p": [
        [
         "C.J. Stroud",
@@ -23774,8 +23783,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Jaylen Warren",
@@ -23829,7 +23838,7 @@
         "Calvin Ridley",
         "WR",
         19.1,
-        19.6
+        19.3
        ],
        [
         "Adonai Mitchell",
@@ -23860,21 +23869,21 @@
      {
       "me": false,
       "label": "Opponent 11",
-      "now": 141.14,
-      "proj": 149.6,
-      "p_first": 0.0127,
+      "now": 151.02,
+      "proj": 156.1,
+      "p_first": 0.0388,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        12.4
+        14.62,
+        15.7
        ],
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Cam Skattebo",
@@ -23891,8 +23900,8 @@
        [
         "Rashee Rice",
         "WR",
-        17.0,
-        18.1
+        17.8,
+        18.4
        ],
        [
         "Tetairoa McMillan",
@@ -23904,7 +23913,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "RJ Harvey",
@@ -23993,7 +24002,7 @@
     "seat": 717.09,
     "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $717.09",
     "lose": 16.36,
-    "now": 105.26
+    "now": 108.66
    },
    {
     "code": "P433-04",
@@ -24005,9 +24014,9 @@
     "size": 12,
     "k": 1,
     "p_win": 0.0,
-    "share": 0.395,
-    "exp_place": 7.7,
-    "proj": 139.5,
+    "share": 0.443,
+    "exp_place": 7.1,
+    "proj": 144.4,
     "my_pending": [
      "Brock Bowers",
      "Malik Nabers",
@@ -24020,8 +24029,8 @@
       "Patrick Mahomes",
       "QB",
       "KC",
-      10.34,
-      12.4
+      14.62,
+      15.7
      ],
      [
       "Breece Hall",
@@ -24062,8 +24071,8 @@
       "Brock Bowers",
       "TE",
       "LV",
-      15.6,
-      17.9
+      19.0,
+      21.4
      ],
      [
       "Rhamondre Stevenson",
@@ -24162,8 +24171,8 @@
       "me": false,
       "label": "Opponent 1",
       "now": 101.68,
-      "proj": 153.8,
-      "p_first": 0.0418,
+      "proj": 153.7,
+      "p_first": 0.0412,
       "p": [
        [
         "Dak Prescott",
@@ -24247,13 +24256,13 @@
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "Kimani Vidal",
@@ -24265,7 +24274,7 @@
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Terrance Ferguson",
@@ -24291,8 +24300,8 @@
       "me": false,
       "label": "Opponent 2",
       "now": 146.58,
-      "proj": 156.0,
-      "p_first": 0.0187,
+      "proj": 154.8,
+      "p_first": 0.0133,
       "p": [
        [
         "Jalen Hurts",
@@ -24352,7 +24361,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Jayden Higgins",
@@ -24376,7 +24385,7 @@
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Isaac TeSlaa",
@@ -24406,7 +24415,7 @@
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Pat Bryant",
@@ -24419,8 +24428,8 @@
      {
       "me": false,
       "label": "Opponent 3",
-      "now": 132.82,
-      "proj": 137.6,
+      "now": 140.32,
+      "proj": 143.2,
       "p_first": 0.0,
       "p": [
        [
@@ -24438,8 +24447,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Garrett Wilson",
@@ -24493,7 +24502,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "Omar Cooper Jr.",
@@ -24505,7 +24514,7 @@
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Geno Smith",
@@ -24523,7 +24532,7 @@
         "Nick Singleton",
         "RB",
         0.0,
-        0.1
+        0.0
        ],
        [
         "David Njoku",
@@ -24541,7 +24550,7 @@
         "Kaelon Black",
         "RB",
         1.0,
-        1.6
+        1.3
        ]
       ]
      },
@@ -24549,8 +24558,8 @@
       "me": false,
       "label": "Opponent 4",
       "now": 166.36,
-      "proj": 181.3,
-      "p_first": 0.8177,
+      "proj": 181.7,
+      "p_first": 0.8413,
       "p": [
        [
         "Dak Prescott",
@@ -24561,8 +24570,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Chase Brown",
@@ -24639,8 +24648,8 @@
        [
         "Fernando Mendoza",
         "QB",
-        9.78,
-        11.3
+        11.54,
+        12.2
        ],
        [
         "Alvin Kamara",
@@ -24807,7 +24816,7 @@
       "me": false,
       "label": "Opponent 6",
       "now": 107.14,
-      "proj": 124.8,
+      "proj": 124.3,
       "p_first": 0.0,
       "p": [
        [
@@ -24874,7 +24883,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "Bryce Young",
@@ -24936,8 +24945,8 @@
       "me": false,
       "label": "Opponent 7",
       "now": 102.8,
-      "proj": 156.1,
-      "p_first": 0.0567,
+      "proj": 155.9,
+      "p_first": 0.0542,
       "p": [
        [
         "Dak Prescott",
@@ -24997,7 +25006,7 @@
         "Josh Downs",
         "WR",
         6.2,
-        7.3
+        6.8
        ],
        [
         "Khalil Shakir",
@@ -25015,7 +25024,7 @@
         "Mike Washington Jr.",
         "RB",
         3.7,
-        4.2
+        3.9
        ],
        [
         "Keaton Mitchell",
@@ -25065,8 +25074,8 @@
       "me": false,
       "label": "Opponent 8",
       "now": 148.58,
-      "proj": 163.5,
-      "p_first": 0.0643,
+      "proj": 162.7,
+      "p_first": 0.049,
       "p": [
        [
         "Jaxson Dart",
@@ -25168,7 +25177,7 @@
         "Keenan Allen",
         "WR",
         14.9,
-        16.5
+        15.7
        ],
        [
         "MarShawn Lloyd",
@@ -25193,8 +25202,8 @@
      {
       "me": false,
       "label": "Opponent 9",
-      "now": 135.84,
-      "proj": 142.7,
+      "now": 143.44,
+      "proj": 147.5,
       "p_first": 0.0,
       "p": [
        [
@@ -25206,8 +25215,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Josh Jacobs",
@@ -25237,7 +25246,7 @@
         "Travis Kelce",
         "TE",
         12.0,
-        13.7
+        12.9
        ],
        [
         "Bucky Irving",
@@ -25297,7 +25306,7 @@
         "Gunnar Helm",
         "TE",
         1.7,
-        2.5
+        2.0
        ],
        [
         "Deshaun Watson",
@@ -25315,7 +25324,7 @@
         "Keenan Allen",
         "WR",
         14.9,
-        16.5
+        15.7
        ]
       ]
      },
@@ -25390,19 +25399,19 @@
         "Josh Downs",
         "WR",
         6.2,
-        7.3
+        6.8
        ],
        [
         "Xavier Worthy",
         "WR",
         0.2,
-        0.6
+        0.4
        ],
        [
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Keaton Mitchell",
@@ -25414,7 +25423,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Alvin Kamara",
@@ -25451,15 +25460,15 @@
      {
       "me": true,
       "label": "You",
-      "now": 128.58,
-      "proj": 139.5,
+      "now": 132.52,
+      "proj": 144.4,
       "p_first": 0.0,
       "p": [
        [
         "Patrick Mahomes",
         "QB",
-        10.34,
-        12.4
+        14.62,
+        15.7
        ],
        [
         "Breece Hall",
@@ -25494,8 +25503,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Chuba Hubbard",
@@ -25580,9 +25589,9 @@
      {
       "me": false,
       "label": "Opponent 11",
-      "now": 112.7,
-      "proj": 133.7,
-      "p_first": 0.0,
+      "now": 117.5,
+      "proj": 137.6,
+      "p_first": 0.0002,
       "p": [
        [
         "Matthew Stafford",
@@ -25599,8 +25608,8 @@
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Chris Olave",
@@ -25713,7 +25722,7 @@
     "seat": 410.59,
     "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $410.59",
     "lose": 16.36,
-    "now": 128.58
+    "now": 132.52
    },
    {
     "code": "P476-07",
@@ -25724,10 +25733,10 @@
     "src": "your group",
     "size": 12,
     "k": 1,
-    "p_win": 0.0037,
-    "share": 0.587,
-    "exp_place": 5.5,
-    "proj": 157.5,
+    "p_win": 0.0028,
+    "share": 0.62,
+    "exp_place": 5.2,
+    "proj": 160.7,
     "my_pending": [
      "Brock Bowers",
      "Brock Purdy",
@@ -25738,11 +25747,7 @@
     "sweat": [
      [
       "Jared Goff",
-      0.028
-     ],
-     [
-      "Brock Bowers",
-      0.005
+      0.029
      ]
     ],
     "roster": [
@@ -25792,8 +25797,8 @@
       "Brock Bowers",
       "TE",
       "LV",
-      15.6,
-      17.9
+      19.0,
+      21.4
      ],
      [
       "Rico Dowdle",
@@ -25855,8 +25860,8 @@
       "Brock Purdy",
       "QB",
       "SF",
-      6.8,
-      9.1
+      5.8,
+      7.0
      ],
      [
       "Chris Rodriguez Jr.",
@@ -25891,9 +25896,9 @@
      {
       "me": false,
       "label": "Opponent 1",
-      "now": 162.4,
-      "proj": 171.2,
-      "p_first": 0.0073,
+      "now": 166.6,
+      "proj": 175.0,
+      "p_first": 0.0013,
       "p": [
        [
         "Jordan Love",
@@ -25922,8 +25927,8 @@
        [
         "Rashee Rice",
         "WR",
-        17.0,
-        18.1
+        17.8,
+        18.4
        ],
        [
         "Tetairoa McMillan",
@@ -25934,8 +25939,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Jameson Williams",
@@ -25953,7 +25958,7 @@
         "Josh Downs",
         "WR",
         6.2,
-        7.3
+        6.8
        ],
        [
         "Aaron Jones Sr.",
@@ -25977,7 +25982,7 @@
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Travis Hunter",
@@ -26021,7 +26026,7 @@
       "me": false,
       "label": "Opponent 2",
       "now": 104.68,
-      "proj": 123.9,
+      "proj": 123.2,
       "p_first": 0.0,
       "p": [
        [
@@ -26034,7 +26039,7 @@
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Derrick Henry",
@@ -26094,7 +26099,7 @@
         "Cam Ward",
         "QB",
         9.5,
-        10.9
+        10.1
        ],
        [
         "Chig Okonkwo",
@@ -26278,9 +26283,9 @@
      {
       "me": false,
       "label": "Opponent 4",
-      "now": 167.44,
-      "proj": 184.8,
-      "p_first": 0.7787,
+      "now": 172.24,
+      "proj": 187.8,
+      "p_first": 0.836,
       "p": [
        [
         "Bo Nix",
@@ -26292,13 +26297,13 @@
         "Christian McCaffrey",
         "RB",
         6.2,
-        8.6
+        7.5
        ],
        [
         "Ashton Jeanty",
         "RB",
-        24.9,
-        26.4
+        29.7,
+        30.3
        ],
        [
         "Tetairoa McMillan",
@@ -26345,8 +26350,8 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Baker Mayfield",
@@ -26388,7 +26393,7 @@
         "Keenan Allen",
         "WR",
         14.9,
-        16.5
+        15.7
        ],
        [
         "Rashod Bateman",
@@ -26400,7 +26405,7 @@
         "Michael Mayer",
         "TE",
         0.0,
-        0.6
+        0.3
        ]
       ]
      },
@@ -26409,7 +26414,7 @@
       "label": "Opponent 5",
       "now": 66.3,
       "proj": 141.3,
-      "p_first": 0.0103,
+      "p_first": 0.0092,
       "p": [
        [
         "Dak Prescott",
@@ -26511,7 +26516,7 @@
         "Michael Mayer",
         "TE",
         0.0,
-        0.6
+        0.3
        ],
        [
         "Kendre Miller",
@@ -26537,8 +26542,8 @@
       "me": false,
       "label": "Opponent 6",
       "now": 119.92,
-      "proj": 150.3,
-      "p_first": 0.0013,
+      "proj": 150.2,
+      "p_first": 0.0007,
       "p": [
        [
         "Jayden Daniels",
@@ -26591,14 +26596,14 @@
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Xavier Worthy",
         "WR",
         0.2,
-        0.6
+        0.4
        ],
        [
         "Khalil Shakir",
@@ -26628,7 +26633,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Brian Robinson Jr.",
@@ -26666,8 +26671,8 @@
       "me": false,
       "label": "Opponent 7",
       "now": 139.64,
-      "proj": 171.7,
-      "p_first": 0.1735,
+      "proj": 170.8,
+      "p_first": 0.1283,
       "p": [
        [
         "Josh Allen",
@@ -26709,7 +26714,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Tyler Allgeier",
@@ -26796,7 +26801,7 @@
       "label": "Opponent 8",
       "now": 118.38,
       "proj": 159.7,
-      "p_first": 0.0252,
+      "p_first": 0.0217,
       "p": [
        [
         "Joe Burrow",
@@ -26838,7 +26843,7 @@
         "George Kittle",
         "TE",
         4.7,
-        6.6
+        5.7
        ],
        [
         "Chuba Hubbard",
@@ -26923,15 +26928,15 @@
      {
       "me": true,
       "label": "You",
-      "now": 135.7,
-      "proj": 157.5,
-      "p_first": 0.0037,
+      "now": 138.1,
+      "proj": 160.7,
+      "p_first": 0.0028,
       "p": [
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "D'Andre Swift",
@@ -26966,8 +26971,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Rico Dowdle",
@@ -27052,8 +27057,8 @@
      {
       "me": false,
       "label": "Opponent 9",
-      "now": 149.54,
-      "proj": 153.0,
+      "now": 152.94,
+      "proj": 156.4,
       "p_first": 0.0,
       "p": [
        [
@@ -27095,8 +27100,8 @@
        [
         "Brock Bowers",
         "TE",
-        15.6,
-        17.9
+        19.0,
+        21.4
        ],
        [
         "Rhamondre Stevenson",
@@ -27114,7 +27119,7 @@
         "Xavier Worthy",
         "WR",
         0.2,
-        0.6
+        0.4
        ],
        [
         "Mark Andrews",
@@ -27144,7 +27149,7 @@
         "Emmett Johnson",
         "RB",
         5.3,
-        5.8
+        5.6
        ],
        [
         "Pat Bryant",
@@ -27181,15 +27186,15 @@
      {
       "me": false,
       "label": "Opponent 10",
-      "now": 102.4,
-      "proj": 113.5,
+      "now": 105.0,
+      "proj": 115.0,
       "p_first": 0.0,
       "p": [
        [
         "Brock Purdy",
         "QB",
-        6.8,
-        9.1
+        5.8,
+        7.0
        ],
        [
         "Jonathan Taylor",
@@ -27200,8 +27205,8 @@
        [
         "Kenneth Walker III",
         "RB",
-        9.5,
-        11.7
+        17.1,
+        18.2
        ],
        [
         "Tee Higgins",
@@ -27249,7 +27254,7 @@
         "Tony Pollard",
         "RB",
         20.5,
-        22.0
+        21.1
        ],
        [
         "Denzel Boston",
@@ -27443,14 +27448,14 @@
     "seat": 2961.76,
     "seat_how": "payout table: 16 seats, $2,300.00 each on average; this lineup's week-17 strength makes its seat $2,961.76",
     "lose": 50.0,
-    "now": 135.7
+    "now": 138.1
    }
   ],
   "unlinked": [],
   "head": {
    "alive": 8,
    "groups": 8,
-   "exp": 0.063,
+   "exp": 0.07,
    "p10": 0.0,
    "p90": 0.0,
    "even": 0.7,
@@ -27460,7 +27465,7 @@
    "won": 0,
    "cash": 0.0,
    "tickets": 0.0,
-   "ev": 264.37,
+   "ev": 263.78,
    "ev_pre": 589.36,
    "ev_teams": 8
   }
@@ -27481,13 +27486,13 @@
    "left": 1.0,
    "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": 0.3532,
-   "dk_lev": -0.0037,
+   "ud_lev": 0.3565,
+   "dk_lev": -0.0015,
    "ud_mine": 4,
    "ud_opp": 4,
    "dk_mine": 0,
    "dk_field": 7,
-   "total": 0.3495
+   "total": 0.355
   },
   {
    "name": "Javonte Williams",
@@ -27504,13 +27509,13 @@
    "left": 1.0,
    "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": -0.3385,
-   "dk_lev": -0.0047,
+   "ud_lev": -0.3158,
+   "dk_lev": -0.0022,
    "ud_mine": 0,
    "ud_opp": 4,
    "dk_mine": 0,
    "dk_field": 8,
-   "total": -0.3432
+   "total": -0.318
   },
   {
    "name": "Jahmyr Gibbs",
@@ -27527,36 +27532,13 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": 0.2232,
-   "dk_lev": 0.0282,
+   "ud_lev": 0.223,
+   "dk_lev": 0.033,
    "ud_mine": 5,
    "ud_opp": 11,
    "dk_mine": 4,
    "dk_field": 25,
-   "total": 0.2513
-  },
-  {
-   "name": "George Pickens",
-   "pos": "WR",
-   "team": "DAL",
-   "out": false,
-   "src": "props",
-   "m_ud": 13.5233,
-   "s_ud": 9.5739,
-   "m_dk": 17.019,
-   "s_dk": 11.8962,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "JAX at DAL",
-   "state": "pre",
-   "ud_lev": 0.2177,
-   "dk_lev": 0.0013,
-   "ud_mine": 3,
-   "ud_opp": 5,
-   "dk_mine": 1,
-   "dk_field": 16,
-   "total": 0.219
+   "total": 0.256
   },
   {
    "name": "Jakobi Meyers",
@@ -27573,13 +27555,36 @@
    "left": 1.0,
    "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": -0.1915,
-   "dk_lev": -0.0022,
+   "ud_lev": -0.2032,
+   "dk_lev": -0.0012,
    "ud_mine": 2,
    "ud_opp": 9,
    "dk_mine": 0,
    "dk_field": 5,
-   "total": -0.1937
+   "total": -0.2043
+  },
+  {
+   "name": "George Pickens",
+   "pos": "WR",
+   "team": "DAL",
+   "out": false,
+   "src": "props",
+   "m_ud": 13.5233,
+   "s_ud": 9.5739,
+   "m_dk": 17.019,
+   "s_dk": 11.8962,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "JAX at DAL",
+   "state": "pre",
+   "ud_lev": 0.1955,
+   "dk_lev": -0.0052,
+   "ud_mine": 3,
+   "ud_opp": 5,
+   "dk_mine": 1,
+   "dk_field": 16,
+   "total": 0.1903
   },
   {
    "name": "Isaiah Likely",
@@ -27596,220 +27601,13 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.1722,
-   "dk_lev": 0.0257,
+   "ud_lev": -0.1667,
+   "dk_lev": 0.0177,
    "ud_mine": 0,
    "ud_opp": 4,
    "dk_mine": 1,
    "dk_field": 6,
-   "total": -0.1465
-  },
-  {
-   "name": "Amon-Ra St. Brown",
-   "pos": "WR",
-   "team": "DET",
-   "out": false,
-   "src": "props",
-   "m_ud": 14.4464,
-   "s_ud": 6.6667,
-   "m_dk": 18.1894,
-   "s_dk": 8.1852,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": -0.1408,
-   "dk_lev": 0.0,
-   "ud_mine": 0,
-   "ud_opp": 2,
-   "dk_mine": 0,
-   "dk_field": 2,
-   "total": -0.1408
-  },
-  {
-   "name": "Sam LaPorta",
-   "pos": "TE",
-   "team": "DET",
-   "out": false,
-   "src": "props",
-   "m_ud": 9.5176,
-   "s_ud": 6.4123,
-   "m_dk": 11.4614,
-   "s_dk": 7.0692,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": -0.1533,
-   "dk_lev": 0.0345,
-   "ud_mine": 0,
-   "ud_opp": 2,
-   "dk_mine": 1,
-   "dk_field": 5,
-   "total": -0.1188
-  },
-  {
-   "name": "Jameson Williams",
-   "pos": "WR",
-   "team": "DET",
-   "out": false,
-   "src": "props",
-   "m_ud": 12.3641,
-   "s_ud": 7.5365,
-   "m_dk": 14.8566,
-   "s_dk": 8.6723,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": 0.1175,
-   "dk_lev": -0.0045,
-   "ud_mine": 2,
-   "ud_opp": 3,
-   "dk_mine": 1,
-   "dk_field": 7,
-   "total": 0.113
-  },
-  {
-   "name": "Brock Purdy",
-   "pos": "QB",
-   "team": "SF",
-   "out": false,
-   "src": "props",
-   "m_ud": 9.0926,
-   "s_ud": 2.9477,
-   "m_dk": 9.1141,
-   "s_dk": 3.1037,
-   "now_ud": 6.8,
-   "now_dk": 6.8,
-   "left": 0.1225,
-   "game": "SF at KC",
-   "state": "in",
-   "ud_lev": 0.1058,
-   "dk_lev": 0.0,
-   "ud_mine": 4,
-   "ud_opp": 9,
-   "dk_mine": 3,
-   "dk_field": 10,
-   "total": 0.1058
-  },
-  {
-   "name": "Malik Nabers",
-   "pos": "WR",
-   "team": "NYG",
-   "out": false,
-   "src": "props",
-   "m_ud": 12.7935,
-   "s_ud": 7.7005,
-   "m_dk": 16.3438,
-   "s_dk": 9.707,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": -0.0583,
-   "dk_lev": 0.1367,
-   "ud_mine": 2,
-   "ud_opp": 7,
-   "dk_mine": 3,
-   "dk_field": 7,
-   "total": 0.0783
-  },
-  {
-   "name": "Ryan Flournoy",
-   "pos": "WR",
-   "team": "DAL",
-   "out": false,
-   "src": "props",
-   "m_ud": 6.2214,
-   "s_ud": 3.5236,
-   "m_dk": 7.7861,
-   "s_dk": 4.0323,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "JAX at DAL",
-   "state": "pre",
-   "ud_lev": 0.08,
-   "dk_lev": -0.002,
-   "ud_mine": 3,
-   "ud_opp": 4,
-   "dk_mine": 0,
-   "dk_field": 10,
-   "total": 0.078
-  },
-  {
-   "name": "Calvin Ridley",
-   "pos": "WR",
-   "team": "TEN",
-   "out": false,
-   "src": "props",
-   "m_ud": 13.4981,
-   "s_ud": 1.4327,
-   "m_dk": 19.5837,
-   "s_dk": 1.7424,
-   "now_ud": 13.1,
-   "now_dk": 19.1,
-   "left": 0.0772,
-   "game": "TEN at LV",
-   "state": "in",
-   "ud_lev": 0.0658,
-   "dk_lev": 0.0082,
-   "ud_mine": 5,
-   "ud_opp": 7,
-   "dk_mine": 2,
-   "dk_field": 6,
-   "total": 0.074
-  },
-  {
-   "name": "CeeDee Lamb",
-   "pos": "WR",
-   "team": "DAL",
-   "out": false,
-   "src": "props",
-   "m_ud": 16.8459,
-   "s_ud": 8.8326,
-   "m_dk": 21.5509,
-   "s_dk": 11.3515,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "JAX at DAL",
-   "state": "pre",
-   "ud_lev": -0.0603,
-   "dk_lev": -0.0118,
-   "ud_mine": 1,
-   "ud_opp": 5,
-   "dk_mine": 0,
-   "dk_field": 4,
-   "total": -0.0722
-  },
-  {
-   "name": "Trevor Lawrence",
-   "pos": "QB",
-   "team": "JAX",
-   "out": false,
-   "src": "props",
-   "m_ud": 19.7786,
-   "s_ud": 8.9004,
-   "m_dk": 20.8204,
-   "s_dk": 9.3692,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "JAX at DAL",
-   "state": "pre",
-   "ud_lev": -0.0695,
-   "dk_lev": 0.0,
-   "ud_mine": 2,
-   "ud_opp": 4,
-   "dk_mine": 1,
-   "dk_field": 1,
-   "total": -0.0695
+   "total": -0.149
   },
   {
    "name": "Dak Prescott",
@@ -27826,13 +27624,128 @@
    "left": 1.0,
    "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": -0.0525,
-   "dk_lev": -0.016,
+   "ud_lev": -0.1083,
+   "dk_lev": -0.022,
    "ud_mine": 1,
    "ud_opp": 3,
    "dk_mine": 0,
    "dk_field": 15,
-   "total": -0.0685
+   "total": -0.1303
+  },
+  {
+   "name": "Amon-Ra St. Brown",
+   "pos": "WR",
+   "team": "DET",
+   "out": false,
+   "src": "props",
+   "m_ud": 14.4464,
+   "s_ud": 6.6667,
+   "m_dk": 18.1894,
+   "s_dk": 8.1852,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": -0.1273,
+   "dk_lev": 0.0,
+   "ud_mine": 0,
+   "ud_opp": 2,
+   "dk_mine": 0,
+   "dk_field": 2,
+   "total": -0.1273
+  },
+  {
+   "name": "Malik Nabers",
+   "pos": "WR",
+   "team": "NYG",
+   "out": false,
+   "src": "props",
+   "m_ud": 12.7935,
+   "s_ud": 7.7005,
+   "m_dk": 16.3438,
+   "s_dk": 9.707,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": -0.044,
+   "dk_lev": 0.1442,
+   "ud_mine": 2,
+   "ud_opp": 7,
+   "dk_mine": 3,
+   "dk_field": 7,
+   "total": 0.1002
+  },
+  {
+   "name": "Sam LaPorta",
+   "pos": "TE",
+   "team": "DET",
+   "out": false,
+   "src": "props",
+   "m_ud": 9.5176,
+   "s_ud": 6.4123,
+   "m_dk": 11.4614,
+   "s_dk": 7.0692,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": -0.143,
+   "dk_lev": 0.044,
+   "ud_mine": 0,
+   "ud_opp": 2,
+   "dk_mine": 1,
+   "dk_field": 5,
+   "total": -0.099
+  },
+  {
+   "name": "Jameson Williams",
+   "pos": "WR",
+   "team": "DET",
+   "out": false,
+   "src": "props",
+   "m_ud": 12.3641,
+   "s_ud": 7.5365,
+   "m_dk": 14.8566,
+   "s_dk": 8.6723,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": 0.0945,
+   "dk_lev": -0.0025,
+   "ud_mine": 2,
+   "ud_opp": 3,
+   "dk_mine": 1,
+   "dk_field": 7,
+   "total": 0.092
+  },
+  {
+   "name": "Trevor Lawrence",
+   "pos": "QB",
+   "team": "JAX",
+   "out": false,
+   "src": "props",
+   "m_ud": 19.7786,
+   "s_ud": 8.9004,
+   "m_dk": 20.8204,
+   "s_dk": 9.3692,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "JAX at DAL",
+   "state": "pre",
+   "ud_lev": -0.083,
+   "dk_lev": 0.0,
+   "ud_mine": 2,
+   "ud_opp": 4,
+   "dk_mine": 1,
+   "dk_field": 1,
+   "total": -0.083
   },
   {
    "name": "Jared Goff",
@@ -27849,105 +27762,59 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": 0.0538,
-   "dk_lev": 0.0022,
+   "ud_lev": 0.0688,
+   "dk_lev": -0.0023,
    "ud_mine": 2,
    "ud_opp": 3,
    "dk_mine": 1,
    "dk_field": 8,
-   "total": 0.056
+   "total": 0.0665
   },
   {
-   "name": "George Kittle",
-   "pos": "TE",
-   "team": "SF",
+   "name": "Ryan Flournoy",
+   "pos": "WR",
+   "team": "DAL",
    "out": false,
    "src": "props",
-   "m_ud": 5.2892,
-   "s_ud": 2.0433,
-   "m_dk": 6.6233,
-   "s_dk": 2.5848,
-   "now_ud": 3.7,
-   "now_dk": 4.7,
-   "left": 0.1225,
-   "game": "SF at KC",
-   "state": "in",
-   "ud_lev": -0.051,
-   "dk_lev": -0.003,
-   "ud_mine": 2,
-   "ud_opp": 8,
-   "dk_mine": 0,
-   "dk_field": 17,
-   "total": -0.054
-  },
-  {
-   "name": "Brock Bowers",
-   "pos": "TE",
-   "team": "LV",
-   "out": false,
-   "src": "props",
-   "m_ud": 13.3255,
-   "s_ud": 2.0297,
-   "m_dk": 17.8686,
-   "s_dk": 2.592,
-   "now_ud": 12.1,
-   "now_dk": 15.6,
-   "left": 0.0772,
-   "game": "TEN at LV",
-   "state": "in",
-   "ud_lev": 0.0228,
-   "dk_lev": 0.0305,
-   "ud_mine": 2,
-   "ud_opp": 10,
-   "dk_mine": 3,
-   "dk_field": 10,
-   "total": 0.0533
-  },
-  {
-   "name": "Brenton Strange",
-   "pos": "TE",
-   "team": "JAX",
-   "out": false,
-   "src": "props",
-   "m_ud": 6.0194,
-   "s_ud": 3.5023,
-   "m_dk": 7.408,
-   "s_dk": 4.2146,
+   "m_ud": 6.2214,
+   "s_ud": 3.5236,
+   "m_dk": 7.7861,
+   "s_dk": 4.0323,
    "now_ud": 0.0,
    "now_dk": 0.0,
    "left": 1.0,
    "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": -0.0493,
-   "dk_lev": -0.002,
-   "ud_mine": 1,
-   "ud_opp": 3,
+   "ud_lev": 0.0617,
+   "dk_lev": -0.0013,
+   "ud_mine": 3,
+   "ud_opp": 4,
    "dk_mine": 0,
-   "dk_field": 7,
-   "total": -0.0513
+   "dk_field": 10,
+   "total": 0.0603
   },
   {
-   "name": "Keenan Allen",
-   "pos": "WR",
+   "name": "Brock Purdy",
+   "pos": "QB",
    "team": "SF",
    "out": false,
    "src": "props",
-   "m_ud": 12.4884,
-   "s_ud": 2.1422,
-   "m_dk": 16.5337,
-   "s_dk": 2.4616,
-   "now_ud": 11.4,
-   "now_dk": 14.9,
-   "left": 0.1225,
+   "m_ud": 6.9959,
+   "s_ud": 2.1289,
+   "m_dk": 7.0056,
+   "s_dk": 2.2416,
+   "now_ud": 5.8,
+   "now_dk": 5.8,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
-   "ud_lev": 0.0503,
-   "dk_lev": -0.0015,
-   "ud_mine": 2,
-   "ud_opp": 2,
-   "dk_mine": 1,
-   "dk_field": 5,
-   "total": 0.0488
+   "ud_lev": 0.0582,
+   "dk_lev": 0.0,
+   "ud_mine": 4,
+   "ud_opp": 9,
+   "dk_mine": 3,
+   "dk_field": 10,
+   "total": 0.0582
   },
   {
    "name": "Malachi Fields",
@@ -27964,36 +27831,13 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.0338,
-   "dk_lev": -0.0125,
+   "ud_lev": -0.0295,
+   "dk_lev": -0.017,
    "ud_mine": 0,
    "ud_opp": 1,
    "dk_mine": 0,
    "dk_field": 6,
-   "total": -0.0463
-  },
-  {
-   "name": "Isaac TeSlaa",
-   "pos": "WR",
-   "team": "DET",
-   "out": false,
-   "src": "props",
-   "m_ud": 4.5682,
-   "s_ud": 4.5682,
-   "m_dk": 5.1693,
-   "s_dk": 5.1693,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": -0.0458,
-   "dk_lev": 0.0,
-   "ud_mine": 0,
-   "ud_opp": 6,
-   "dk_mine": 0,
-   "dk_field": 7,
-   "total": -0.0458
+   "total": -0.0465
   },
   {
    "name": "Isiah Pacheco",
@@ -28010,13 +27854,151 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.0437,
+   "ud_lev": -0.0455,
    "dk_lev": 0.0,
    "ud_mine": 0,
    "ud_opp": 4,
    "dk_mine": 0,
    "dk_field": 3,
-   "total": -0.0437
+   "total": -0.0455
+  },
+  {
+   "name": "Isaac TeSlaa",
+   "pos": "WR",
+   "team": "DET",
+   "out": false,
+   "src": "props",
+   "m_ud": 4.5682,
+   "s_ud": 4.5682,
+   "m_dk": 5.1693,
+   "s_dk": 5.1693,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": -0.045,
+   "dk_lev": 0.0,
+   "ud_mine": 0,
+   "ud_opp": 6,
+   "dk_mine": 0,
+   "dk_field": 7,
+   "total": -0.045
+  },
+  {
+   "name": "Brenton Strange",
+   "pos": "TE",
+   "team": "JAX",
+   "out": false,
+   "src": "props",
+   "m_ud": 6.0194,
+   "s_ud": 3.5023,
+   "m_dk": 7.408,
+   "s_dk": 4.2146,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "JAX at DAL",
+   "state": "pre",
+   "ud_lev": -0.0435,
+   "dk_lev": -0.0008,
+   "ud_mine": 1,
+   "ud_opp": 3,
+   "dk_mine": 0,
+   "dk_field": 7,
+   "total": -0.0443
+  },
+  {
+   "name": "Brock Bowers",
+   "pos": "TE",
+   "team": "LV",
+   "out": false,
+   "src": "props",
+   "m_ud": 15.0286,
+   "s_ud": 1.3331,
+   "m_dk": 21.3873,
+   "s_dk": 1.7023,
+   "now_ud": 14.5,
+   "now_dk": 19.0,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": 0.0178,
+   "dk_lev": 0.0263,
+   "ud_mine": 2,
+   "ud_opp": 10,
+   "dk_mine": 3,
+   "dk_field": 10,
+   "total": 0.0442
+  },
+  {
+   "name": "Keenan Allen",
+   "pos": "WR",
+   "team": "SF",
+   "out": false,
+   "src": "props",
+   "m_ud": 11.9678,
+   "s_ud": 1.5472,
+   "m_dk": 15.6573,
+   "s_dk": 1.7779,
+   "now_ud": 11.4,
+   "now_dk": 14.9,
+   "left": 0.0639,
+   "game": "SF at KC",
+   "state": "in",
+   "ud_lev": 0.0428,
+   "dk_lev": -0.001,
+   "ud_mine": 2,
+   "ud_opp": 2,
+   "dk_mine": 1,
+   "dk_field": 5,
+   "total": 0.0418
+  },
+  {
+   "name": "Calvin Ridley",
+   "pos": "WR",
+   "team": "TEN",
+   "out": false,
+   "src": "props",
+   "m_ud": 13.2717,
+   "s_ud": 0.941,
+   "m_dk": 19.3086,
+   "s_dk": 1.1444,
+   "now_ud": 13.1,
+   "now_dk": 19.1,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": 0.0313,
+   "dk_lev": 0.0062,
+   "ud_mine": 5,
+   "ud_opp": 7,
+   "dk_mine": 2,
+   "dk_field": 6,
+   "total": 0.0375
+  },
+  {
+   "name": "Patrick Mahomes",
+   "pos": "QB",
+   "team": "KC",
+   "out": false,
+   "src": "props",
+   "m_ud": 15.664,
+   "s_ud": 1.9268,
+   "m_dk": 15.6737,
+   "s_dk": 2.1343,
+   "now_ud": 14.62,
+   "now_dk": 14.62,
+   "left": 0.0639,
+   "game": "SF at KC",
+   "state": "in",
+   "ud_lev": 0.0378,
+   "dk_lev": -0.0027,
+   "ud_mine": 5,
+   "ud_opp": 5,
+   "dk_mine": 2,
+   "dk_field": 5,
+   "total": 0.0352
   },
   {
    "name": "Travis Kelce",
@@ -28024,68 +28006,91 @@
    "team": "KC",
    "out": false,
    "src": "props",
-   "m_ud": 10.3619,
-   "s_ud": 2.208,
-   "m_dk": 13.6937,
-   "s_dk": 2.8087,
+   "m_ud": 9.7104,
+   "s_ud": 1.5947,
+   "m_dk": 12.8709,
+   "s_dk": 2.0286,
    "now_ud": 9.0,
    "now_dk": 12.0,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
-   "ud_lev": 0.0397,
-   "dk_lev": -0.0042,
+   "ud_lev": 0.0287,
+   "dk_lev": -0.0035,
    "ud_mine": 1,
    "ud_opp": 5,
    "dk_mine": 0,
    "dk_field": 11,
-   "total": 0.0355
+   "total": 0.0252
   },
   {
-   "name": "Cam Skattebo",
-   "pos": "RB",
-   "team": "NYG",
+   "name": "CeeDee Lamb",
+   "pos": "WR",
+   "team": "DAL",
    "out": false,
    "src": "props",
-   "m_ud": 9.4987,
-   "s_ud": 5.489,
-   "m_dk": 10.4232,
-   "s_dk": 5.6404,
+   "m_ud": 16.8459,
+   "s_ud": 8.8326,
+   "m_dk": 21.5509,
+   "s_dk": 11.3515,
    "now_ud": 0.0,
    "now_dk": 0.0,
    "left": 1.0,
-   "game": "NYG at DET",
+   "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": -0.0827,
-   "dk_lev": 0.049,
-   "ud_mine": 2,
-   "ud_opp": 2,
-   "dk_mine": 2,
-   "dk_field": 5,
-   "total": -0.0337
+   "ud_lev": -0.0058,
+   "dk_lev": -0.0183,
+   "ud_mine": 1,
+   "ud_opp": 5,
+   "dk_mine": 0,
+   "dk_field": 4,
+   "total": -0.0242
   },
   {
-   "name": "Fernando Mendoza",
-   "pos": "QB",
-   "team": "LV",
+   "name": "George Kittle",
+   "pos": "TE",
+   "team": "SF",
    "out": false,
    "src": "props",
-   "m_ud": 11.2754,
-   "s_ud": 3.1275,
-   "m_dk": 11.294,
-   "s_dk": 3.2428,
-   "now_ud": 9.78,
-   "now_dk": 9.78,
-   "left": 0.0772,
+   "m_ud": 4.529,
+   "s_ud": 1.4758,
+   "m_dk": 5.7033,
+   "s_dk": 1.8669,
+   "now_ud": 3.7,
+   "now_dk": 4.7,
+   "left": 0.0639,
+   "game": "SF at KC",
+   "state": "in",
+   "ud_lev": -0.0207,
+   "dk_lev": -0.0015,
+   "ud_mine": 2,
+   "ud_opp": 8,
+   "dk_mine": 0,
+   "dk_field": 17,
+   "total": -0.0222
+  },
+  {
+   "name": "Tony Pollard",
+   "pos": "RB",
+   "team": "TEN",
+   "out": false,
+   "src": "props",
+   "m_ud": 18.595,
+   "s_ud": 1.9299,
+   "m_dk": 21.1462,
+   "s_dk": 2.2244,
+   "now_ud": 18.0,
+   "now_dk": 20.5,
+   "left": 0.0333,
    "game": "TEN at LV",
    "state": "in",
-   "ud_lev": 0.0327,
-   "dk_lev": -0.0007,
-   "ud_mine": 3,
-   "ud_opp": 4,
-   "dk_mine": 1,
-   "dk_field": 11,
-   "total": 0.032
+   "ud_lev": 0.021,
+   "dk_lev": 0.0002,
+   "ud_mine": 1,
+   "ud_opp": 13,
+   "dk_mine": 2,
+   "dk_field": 10,
+   "total": 0.0212
   },
   {
    "name": "Parker Washington",
@@ -28102,36 +28107,13 @@
    "left": 1.0,
    "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": -0.008,
-   "dk_lev": -0.018,
+   "ud_lev": -0.0012,
+   "dk_lev": -0.02,
    "ud_mine": 0,
    "ud_opp": 5,
    "dk_mine": 0,
    "dk_field": 5,
-   "total": -0.026
-  },
-  {
-   "name": "Patrick Mahomes",
-   "pos": "QB",
-   "team": "KC",
-   "out": false,
-   "src": "props",
-   "m_ud": 12.3414,
-   "s_ud": 2.6678,
-   "m_dk": 12.3614,
-   "s_dk": 2.9551,
-   "now_ud": 10.34,
-   "now_dk": 10.34,
-   "left": 0.1225,
-   "game": "SF at KC",
-   "state": "in",
-   "ud_lev": 0.0233,
-   "dk_lev": -0.0008,
-   "ud_mine": 5,
-   "ud_opp": 5,
-   "dk_mine": 2,
-   "dk_field": 5,
-   "total": 0.0225
+   "total": -0.0212
   },
   {
    "name": "Rashee Rice",
@@ -28139,137 +28121,45 @@
    "team": "KC",
    "out": false,
    "src": "props",
-   "m_ud": 14.8949,
-   "s_ud": 1.2154,
-   "m_dk": 18.1182,
-   "s_dk": 1.446,
-   "now_ud": 14.0,
-   "now_dk": 17.0,
-   "left": 0.1225,
+   "m_ud": 14.7668,
+   "s_ud": 0.8778,
+   "m_dk": 18.3833,
+   "s_dk": 1.0444,
+   "now_ud": 14.3,
+   "now_dk": 17.8,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
-   "ud_lev": -0.0187,
-   "dk_lev": -0.0007,
+   "ud_lev": -0.017,
+   "dk_lev": -0.0012,
    "ud_mine": 2,
    "ud_opp": 2,
    "dk_mine": 1,
    "dk_field": 3,
-   "total": -0.0193
+   "total": -0.0182
   },
   {
-   "name": "Ashton Jeanty",
-   "pos": "RB",
-   "team": "LV",
-   "out": false,
-   "src": "props",
-   "m_ud": 22.1154,
-   "s_ud": 2.1581,
-   "m_dk": 26.4129,
-   "s_dk": 2.3606,
-   "now_ud": 20.9,
-   "now_dk": 24.9,
-   "left": 0.0772,
-   "game": "TEN at LV",
-   "state": "in",
-   "ud_lev": 0.0195,
-   "dk_lev": -0.0053,
-   "ud_mine": 1,
-   "ud_opp": 7,
-   "dk_mine": 0,
-   "dk_field": 11,
-   "total": 0.0142
-  },
-  {
-   "name": "Tyrone Tracy Jr.",
+   "name": "Cam Skattebo",
    "pos": "RB",
    "team": "NYG",
    "out": false,
    "src": "props",
-   "m_ud": 5.1975,
-   "s_ud": 5.1975,
-   "m_dk": 5.9484,
-   "s_dk": 5.9484,
+   "m_ud": 9.4987,
+   "s_ud": 5.489,
+   "m_dk": 10.4232,
+   "s_dk": 5.6404,
    "now_ud": 0.0,
    "now_dk": 0.0,
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.0132,
-   "dk_lev": -0.0007,
-   "ud_mine": 0,
-   "ud_opp": 7,
-   "dk_mine": 0,
-   "dk_field": 4,
-   "total": -0.0138
-  },
-  {
-   "name": "Tony Pollard",
-   "pos": "RB",
-   "team": "TEN",
-   "out": false,
-   "src": "props",
-   "m_ud": 19.3793,
-   "s_ud": 2.9384,
-   "m_dk": 21.9986,
-   "s_dk": 3.3869,
-   "now_ud": 18.0,
-   "now_dk": 20.5,
-   "left": 0.0772,
-   "game": "TEN at LV",
-   "state": "in",
-   "ud_lev": 0.0117,
-   "dk_lev": 0.0002,
-   "ud_mine": 1,
-   "ud_opp": 13,
-   "dk_mine": 2,
-   "dk_field": 10,
-   "total": 0.0118
-  },
-  {
-   "name": "J.K. Dobbins",
-   "pos": "RB",
-   "team": "JAX",
-   "out": false,
-   "src": "props",
-   "m_ud": 5.4593,
-   "s_ud": 3.7079,
-   "m_dk": 5.9065,
-   "s_dk": 4.0359,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "JAX at DAL",
-   "state": "pre",
-   "ud_lev": -0.0115,
-   "dk_lev": 0.0,
-   "ud_mine": 0,
-   "ud_opp": 5,
-   "dk_mine": 0,
-   "dk_field": 7,
-   "total": -0.0115
-  },
-  {
-   "name": "Kenneth Walker III",
-   "pos": "RB",
-   "team": "KC",
-   "out": false,
-   "src": "props",
-   "m_ud": 10.4452,
-   "s_ud": 2.5009,
-   "m_dk": 11.6668,
-   "s_dk": 2.8617,
-   "now_ud": 8.5,
-   "now_dk": 9.5,
-   "left": 0.1225,
-   "game": "SF at KC",
-   "state": "in",
-   "ud_lev": -0.0093,
-   "dk_lev": -0.0015,
+   "ud_lev": -0.0777,
+   "dk_lev": 0.063,
    "ud_mine": 2,
-   "ud_opp": 7,
-   "dk_mine": 0,
-   "dk_field": 15,
-   "total": -0.0108
+   "ud_opp": 2,
+   "dk_mine": 2,
+   "dk_field": 5,
+   "total": -0.0147
   },
   {
    "name": "Chris Rodriguez Jr.",
@@ -28286,59 +28176,105 @@
    "left": 1.0,
    "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": -0.0102,
+   "ud_lev": -0.0128,
    "dk_lev": 0.0,
    "ud_mine": 1,
    "ud_opp": 4,
    "dk_mine": 1,
    "dk_field": 4,
-   "total": -0.0102
+   "total": -0.0128
   },
   {
-   "name": "Christian McCaffrey",
+   "name": "Kenneth Walker III",
    "pos": "RB",
-   "team": "SF",
+   "team": "KC",
    "out": false,
    "src": "props",
-   "m_ud": 6.8365,
-   "s_ud": 2.7469,
-   "m_dk": 8.6095,
-   "s_dk": 3.1604,
-   "now_ud": 4.7,
-   "now_dk": 6.2,
-   "left": 0.1225,
+   "m_ud": 16.6147,
+   "s_ud": 1.8063,
+   "m_dk": 18.2096,
+   "s_dk": 2.0668,
+   "now_ud": 15.6,
+   "now_dk": 17.1,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
-   "ud_lev": 0.0095,
-   "dk_lev": 0.0,
+   "ud_lev": -0.0102,
+   "dk_lev": -0.0015,
    "ud_mine": 2,
-   "ud_opp": 10,
+   "ud_opp": 7,
    "dk_mine": 0,
-   "dk_field": 11,
-   "total": 0.0095
+   "dk_field": 15,
+   "total": -0.0117
   },
   {
-   "name": "Cam Ward",
-   "pos": "QB",
-   "team": "TEN",
+   "name": "Ashton Jeanty",
+   "pos": "RB",
+   "team": "LV",
    "out": false,
    "src": "props",
-   "m_ud": 10.9023,
-   "s_ud": 2.2711,
-   "m_dk": 10.9214,
-   "s_dk": 2.3661,
-   "now_ud": 9.5,
-   "now_dk": 9.5,
-   "left": 0.0772,
+   "m_ud": 23.2243,
+   "s_ud": 1.4174,
+   "m_dk": 30.2922,
+   "s_dk": 1.5504,
+   "now_ud": 22.7,
+   "now_dk": 29.7,
+   "left": 0.0333,
    "game": "TEN at LV",
    "state": "in",
-   "ud_lev": -0.0095,
-   "dk_lev": 0.0017,
+   "ud_lev": -0.0058,
+   "dk_lev": -0.0047,
+   "ud_mine": 1,
+   "ud_opp": 7,
+   "dk_mine": 0,
+   "dk_field": 11,
+   "total": -0.0105
+  },
+  {
+   "name": "J.K. Dobbins",
+   "pos": "RB",
+   "team": "JAX",
+   "out": false,
+   "src": "props",
+   "m_ud": 5.4593,
+   "s_ud": 3.7079,
+   "m_dk": 5.9065,
+   "s_dk": 4.0359,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "JAX at DAL",
+   "state": "pre",
+   "ud_lev": -0.0088,
+   "dk_lev": 0.0,
    "ud_mine": 0,
-   "ud_opp": 6,
-   "dk_mine": 1,
-   "dk_field": 8,
-   "total": -0.0078
+   "ud_opp": 5,
+   "dk_mine": 0,
+   "dk_field": 7,
+   "total": -0.0088
+  },
+  {
+   "name": "Tyrone Tracy Jr.",
+   "pos": "RB",
+   "team": "NYG",
+   "out": false,
+   "src": "props",
+   "m_ud": 5.1975,
+   "s_ud": 5.1975,
+   "m_dk": 5.9484,
+   "s_dk": 5.9484,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": -0.0065,
+   "dk_lev": -0.0002,
+   "ud_mine": 0,
+   "ud_opp": 7,
+   "dk_mine": 0,
+   "dk_field": 4,
+   "total": -0.0067
   },
   {
    "name": "Travis Hunter",
@@ -28355,13 +28291,13 @@
    "left": 1.0,
    "game": "JAX at DAL",
    "state": "pre",
-   "ud_lev": 0.007,
+   "ud_lev": 0.0057,
    "dk_lev": 0.0,
    "ud_mine": 5,
    "ud_opp": 5,
    "dk_mine": 4,
    "dk_field": 5,
-   "total": 0.007
+   "total": 0.0057
   },
   {
    "name": "Josh Downs",
@@ -28369,114 +28305,91 @@
    "team": "KC",
    "out": false,
    "src": "props",
-   "m_ud": 6.0614,
-   "s_ud": 1.4822,
-   "m_dk": 7.2622,
-   "s_dk": 1.7558,
+   "m_ud": 5.6493,
+   "s_ud": 1.0705,
+   "m_dk": 6.7541,
+   "s_dk": 1.2681,
    "now_ud": 5.2,
    "now_dk": 6.2,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
-   "ud_lev": -0.0023,
+   "ud_lev": -0.003,
    "dk_lev": 0.0,
    "ud_mine": 2,
    "ud_opp": 2,
    "dk_mine": 1,
    "dk_field": 5,
-   "total": -0.0023
+   "total": -0.003
   },
   {
-   "name": "Tre Tucker",
-   "pos": "WR",
+   "name": "Fernando Mendoza",
+   "pos": "QB",
    "team": "LV",
    "out": false,
    "src": "props",
-   "m_ud": 1.8586,
-   "s_ud": 1.6158,
-   "m_dk": 2.4696,
-   "s_dk": 1.8923,
-   "now_ud": 1.3,
-   "now_dk": 1.8,
-   "left": 0.0772,
+   "m_ud": 12.185,
+   "s_ud": 2.054,
+   "m_dk": 12.1901,
+   "s_dk": 2.1298,
+   "now_ud": 11.54,
+   "now_dk": 11.54,
+   "left": 0.0333,
    "game": "TEN at LV",
    "state": "in",
-   "ud_lev": -0.0012,
+   "ud_lev": 0.0035,
+   "dk_lev": -0.0005,
+   "ud_mine": 3,
+   "ud_opp": 4,
+   "dk_mine": 1,
+   "dk_field": 11,
+   "total": 0.003
+  },
+  {
+   "name": "Cam Ward",
+   "pos": "QB",
+   "team": "TEN",
+   "out": false,
+   "src": "props",
+   "m_ud": 10.1049,
+   "s_ud": 1.4916,
+   "m_dk": 10.1099,
+   "s_dk": 1.554,
+   "now_ud": 9.5,
+   "now_dk": 9.5,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": -0.0003,
    "dk_lev": 0.0,
-   "ud_mine": 4,
-   "ud_opp": 3,
-   "dk_mine": 0,
-   "dk_field": 10,
-   "total": -0.0012
-  },
-  {
-   "name": "Elic Ayomanor",
-   "pos": "WR",
-   "team": "TEN",
-   "out": false,
-   "src": "props",
-   "m_ud": 6.4663,
-   "s_ud": 1.7362,
-   "m_dk": 8.1312,
-   "s_dk": 2.0763,
-   "now_ud": 5.7,
-   "now_dk": 7.2,
-   "left": 0.0772,
-   "game": "TEN at LV",
-   "state": "in",
-   "ud_lev": 0.0,
-   "dk_lev": -0.0002,
-   "ud_mine": 0,
-   "ud_opp": 1,
-   "dk_mine": 0,
-   "dk_field": 3,
-   "total": -0.0002
-  },
-  {
-   "name": "Gunnar Helm",
-   "pos": "TE",
-   "team": "TEN",
-   "out": false,
-   "src": "props",
-   "m_ud": 1.823,
-   "s_ud": 1.9419,
-   "m_dk": 2.4847,
-   "s_dk": 2.2775,
-   "now_ud": 1.2,
-   "now_dk": 1.7,
-   "left": 0.0772,
-   "game": "TEN at LV",
-   "state": "in",
-   "ud_lev": 0.0,
-   "dk_lev": -0.0002,
    "ud_mine": 0,
    "ud_opp": 6,
    "dk_mine": 1,
-   "dk_field": 9,
-   "total": -0.0002
+   "dk_field": 8,
+   "total": -0.0003
   },
   {
-   "name": "Brashard Smith",
+   "name": "Christian McCaffrey",
    "pos": "RB",
-   "team": "KC",
+   "team": "SF",
    "out": false,
-   "src": "no props (inactive)",
-   "m_ud": 0.0,
-   "s_ud": 0.0,
-   "m_dk": 0.0,
-   "s_dk": 0.0,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 0.1225,
+   "src": "props",
+   "m_ud": 5.8145,
+   "s_ud": 1.9839,
+   "m_dk": 7.4569,
+   "s_dk": 2.2826,
+   "now_ud": 4.7,
+   "now_dk": 6.2,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
-   "ud_lev": 0.0,
+   "ud_lev": -0.0002,
    "dk_lev": 0.0,
-   "ud_mine": 0,
-   "ud_opp": 0,
+   "ud_mine": 2,
+   "ud_opp": 10,
    "dk_mine": 0,
-   "dk_field": 1,
-   "total": 0.0
+   "dk_field": 11,
+   "total": -0.0002
   },
   {
    "name": "Brian Thomas Jr.",
@@ -28502,32 +28415,9 @@
    "total": 0.0
   },
   {
-   "name": "Jalen Nailor",
-   "pos": "WR",
-   "team": "LV",
-   "out": false,
-   "src": "props",
-   "m_ud": 1.2591,
-   "s_ud": 0.9324,
-   "m_dk": 1.821,
-   "s_dk": 1.1029,
-   "now_ud": 1.0,
-   "now_dk": 1.5,
-   "left": 0.0772,
-   "game": "TEN at LV",
-   "state": "in",
-   "ud_lev": 0.0,
-   "dk_lev": 0.0,
-   "ud_mine": 0,
-   "ud_opp": 7,
-   "dk_mine": 0,
-   "dk_field": 4,
-   "total": 0.0
-  },
-  {
-   "name": "Chimere Dike",
-   "pos": "WR",
-   "team": "TEN",
+   "name": "Brashard Smith",
+   "pos": "RB",
+   "team": "KC",
    "out": false,
    "src": "no props (inactive)",
    "m_ud": 0.0,
@@ -28536,38 +28426,61 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.0772,
-   "game": "TEN at LV",
+   "left": 0.0639,
+   "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
    "dk_lev": 0.0,
    "ud_mine": 0,
    "ud_opp": 0,
    "dk_mine": 0,
-   "dk_field": 2,
+   "dk_field": 1,
    "total": 0.0
   },
   {
-   "name": "Carnell Tate",
-   "pos": "WR",
-   "team": "TEN",
-   "out": true,
-   "src": "out (your note)",
+   "name": "Jaxson Dart",
+   "pos": "QB",
+   "team": "NYG",
+   "out": false,
+   "src": "no props (inactive)",
    "m_ud": 0.0,
    "s_ud": 0.0,
    "m_dk": 0.0,
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.0772,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 0,
+   "ud_opp": 0,
+   "dk_mine": 1,
+   "dk_field": 7,
+   "total": 0.0
+  },
+  {
+   "name": "Jalen Nailor",
+   "pos": "WR",
+   "team": "LV",
+   "out": false,
+   "src": "props",
+   "m_ud": 1.1117,
+   "s_ud": 0.6124,
+   "m_dk": 1.6385,
+   "s_dk": 0.7243,
+   "now_ud": 1.0,
+   "now_dk": 1.5,
+   "left": 0.0333,
    "game": "TEN at LV",
    "state": "in",
    "ud_lev": 0.0,
    "dk_lev": 0.0,
-   "ud_mine": 4,
+   "ud_mine": 0,
    "ud_opp": 7,
    "dk_mine": 0,
-   "dk_field": 8,
+   "dk_field": 4,
    "total": 0.0
   },
   {
@@ -28617,29 +28530,6 @@
    "total": 0.0
   },
   {
-   "name": "Cyrus Allen",
-   "pos": "WR",
-   "team": "KC",
-   "out": false,
-   "src": "props",
-   "m_ud": 1.6388,
-   "s_ud": 1.2536,
-   "m_dk": 2.2386,
-   "s_dk": 1.4173,
-   "now_ud": 1.2,
-   "now_dk": 1.7,
-   "left": 0.1225,
-   "game": "SF at KC",
-   "state": "in",
-   "ud_lev": 0.0,
-   "dk_lev": 0.0,
-   "ud_mine": 2,
-   "ud_opp": 3,
-   "dk_mine": 0,
-   "dk_field": 0,
-   "total": 0.0
-  },
-  {
    "name": "Darnell Mooney",
    "pos": "WR",
    "team": "NYG",
@@ -28663,6 +28553,98 @@
    "total": 0.0
   },
   {
+   "name": "Carnell Tate",
+   "pos": "WR",
+   "team": "TEN",
+   "out": true,
+   "src": "out (your note)",
+   "m_ud": 0.0,
+   "s_ud": 0.0,
+   "m_dk": 0.0,
+   "s_dk": 0.0,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 4,
+   "ud_opp": 7,
+   "dk_mine": 0,
+   "dk_field": 8,
+   "total": 0.0
+  },
+  {
+   "name": "Chimere Dike",
+   "pos": "WR",
+   "team": "TEN",
+   "out": false,
+   "src": "no props (inactive)",
+   "m_ud": 0.0,
+   "s_ud": 0.0,
+   "m_dk": 0.0,
+   "s_dk": 0.0,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 0,
+   "ud_opp": 0,
+   "dk_mine": 0,
+   "dk_field": 2,
+   "total": 0.0
+  },
+  {
+   "name": "Cyrus Allen",
+   "pos": "WR",
+   "team": "KC",
+   "out": false,
+   "src": "props",
+   "m_ud": 2.7289,
+   "s_ud": 0.9054,
+   "m_dk": 3.2809,
+   "s_dk": 1.0236,
+   "now_ud": 2.5,
+   "now_dk": 3.0,
+   "left": 0.0639,
+   "game": "SF at KC",
+   "state": "in",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 2,
+   "ud_opp": 3,
+   "dk_mine": 0,
+   "dk_field": 0,
+   "total": 0.0
+  },
+  {
+   "name": "Gunnar Helm",
+   "pos": "TE",
+   "team": "TEN",
+   "out": false,
+   "src": "props",
+   "m_ud": 1.4687,
+   "s_ud": 1.2754,
+   "m_dk": 2.0385,
+   "s_dk": 1.4958,
+   "now_ud": 1.2,
+   "now_dk": 1.7,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 0,
+   "ud_opp": 6,
+   "dk_mine": 1,
+   "dk_field": 9,
+   "total": 0.0
+  },
+  {
    "name": "Deebo Samuel Sr.",
    "pos": "WR",
    "team": "SF",
@@ -28674,7 +28656,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
@@ -28686,18 +28668,41 @@
    "total": 0.0
   },
   {
+   "name": "Elic Ayomanor",
+   "pos": "WR",
+   "team": "TEN",
+   "out": false,
+   "src": "props",
+   "m_ud": 6.0305,
+   "s_ud": 1.1403,
+   "m_dk": 7.6017,
+   "s_dk": 1.3636,
+   "now_ud": 5.7,
+   "now_dk": 7.2,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 0,
+   "ud_opp": 1,
+   "dk_mine": 0,
+   "dk_field": 3,
+   "total": 0.0
+  },
+  {
    "name": "Emmett Johnson",
    "pos": "RB",
    "team": "KC",
    "out": false,
    "src": "props",
-   "m_ud": 4.6998,
-   "s_ud": 1.1421,
-   "m_dk": 5.7925,
-   "s_dk": 1.407,
+   "m_ud": 4.5085,
+   "s_ud": 0.8249,
+   "m_dk": 5.5569,
+   "s_dk": 1.0162,
    "now_ud": 4.3,
    "now_dk": 5.3,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
@@ -28706,52 +28711,6 @@
    "ud_opp": 4,
    "dk_mine": 0,
    "dk_field": 13,
-   "total": 0.0
-  },
-  {
-   "name": "Jaxson Dart",
-   "pos": "QB",
-   "team": "NYG",
-   "out": false,
-   "src": "no props (inactive)",
-   "m_ud": 0.0,
-   "s_ud": 0.0,
-   "m_dk": 0.0,
-   "s_dk": 0.0,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": 0.0,
-   "dk_lev": 0.0,
-   "ud_mine": 0,
-   "ud_opp": 0,
-   "dk_mine": 1,
-   "dk_field": 7,
-   "total": 0.0
-  },
-  {
-   "name": "Mike Washington Jr.",
-   "pos": "RB",
-   "team": "LV",
-   "out": false,
-   "src": "props",
-   "m_ud": 3.6562,
-   "s_ud": 1.216,
-   "m_dk": 4.1704,
-   "s_dk": 1.1992,
-   "now_ud": 3.2,
-   "now_dk": 3.7,
-   "left": 0.0772,
-   "game": "TEN at LV",
-   "state": "in",
-   "ud_lev": 0.0,
-   "dk_lev": 0.0,
-   "ud_mine": 0,
-   "ud_opp": 7,
-   "dk_mine": 0,
-   "dk_field": 7,
    "total": 0.0
   },
   {
@@ -28778,18 +28737,64 @@
    "total": 0.0
   },
   {
+   "name": "Mike Washington Jr.",
+   "pos": "RB",
+   "team": "LV",
+   "out": false,
+   "src": "props",
+   "m_ud": 3.3968,
+   "s_ud": 0.7986,
+   "m_dk": 3.9029,
+   "s_dk": 0.7876,
+   "now_ud": 3.2,
+   "now_dk": 3.7,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 0,
+   "ud_opp": 7,
+   "dk_mine": 0,
+   "dk_field": 7,
+   "total": 0.0
+  },
+  {
+   "name": "Mike Evans",
+   "pos": "WR",
+   "team": "SF",
+   "out": true,
+   "src": "out (your note)",
+   "m_ud": 0.0,
+   "s_ud": 0.0,
+   "m_dk": 0.0,
+   "s_dk": 0.0,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 0.0639,
+   "game": "SF at KC",
+   "state": "in",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 1,
+   "ud_opp": 10,
+   "dk_mine": 1,
+   "dk_field": 6,
+   "total": 0.0
+  },
+  {
    "name": "Michael Mayer",
    "pos": "TE",
    "team": "LV",
    "out": false,
    "src": "props",
-   "m_ud": 0.4828,
-   "s_ud": 1.2667,
-   "m_dk": 0.6029,
-   "s_dk": 1.4286,
+   "m_ud": 0.2082,
+   "s_ud": 0.832,
+   "m_dk": 0.2601,
+   "s_dk": 0.9382,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.0772,
+   "left": 0.0333,
    "game": "TEN at LV",
    "state": "in",
    "ud_lev": 0.0,
@@ -28835,7 +28840,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
@@ -28852,13 +28857,13 @@
    "team": "SF",
    "out": false,
    "src": "props",
-   "m_ud": 1.5789,
-   "s_ud": 1.2751,
-   "m_dk": 1.618,
-   "s_dk": 1.365,
+   "m_ud": 1.302,
+   "s_ud": 0.9209,
+   "m_dk": 1.3224,
+   "s_dk": 0.9859,
    "now_ud": 1.0,
    "now_dk": 1.0,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
@@ -28904,7 +28909,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
@@ -28927,7 +28932,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
@@ -28939,41 +28944,18 @@
    "total": 0.0
   },
   {
-   "name": "Mike Evans",
-   "pos": "WR",
-   "team": "SF",
-   "out": true,
-   "src": "out (your note)",
-   "m_ud": 0.0,
-   "s_ud": 0.0,
-   "m_dk": 0.0,
-   "s_dk": 0.0,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 0.1225,
-   "game": "SF at KC",
-   "state": "in",
-   "ud_lev": 0.0,
-   "dk_lev": 0.0,
-   "ud_mine": 1,
-   "ud_opp": 10,
-   "dk_mine": 1,
-   "dk_field": 6,
-   "total": 0.0
-  },
-  {
    "name": "Nicholas Singleton",
    "pos": "RB",
    "team": "TEN",
    "out": false,
    "src": "props",
-   "m_ud": 0.0689,
-   "s_ud": 0.4168,
-   "m_dk": 0.08,
-   "s_dk": 0.4168,
+   "m_ud": 0.0297,
+   "s_ud": 0.2737,
+   "m_dk": 0.0345,
+   "s_dk": 0.2737,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.0772,
+   "left": 0.0333,
    "game": "TEN at LV",
    "state": "in",
    "ud_lev": 0.0,
@@ -28981,6 +28963,29 @@
    "ud_mine": 0,
    "ud_opp": 5,
    "dk_mine": 2,
+   "dk_field": 10,
+   "total": 0.0
+  },
+  {
+   "name": "Tre Tucker",
+   "pos": "WR",
+   "team": "LV",
+   "out": false,
+   "src": "props",
+   "m_ud": 1.5409,
+   "s_ud": 1.0612,
+   "m_dk": 2.0888,
+   "s_dk": 1.2428,
+   "now_ud": 1.3,
+   "now_dk": 1.8,
+   "left": 0.0333,
+   "game": "TEN at LV",
+   "state": "in",
+   "ud_lev": 0.0,
+   "dk_lev": 0.0,
+   "ud_mine": 4,
+   "ud_opp": 3,
+   "dk_mine": 0,
    "dk_field": 10,
    "total": 0.0
   },
@@ -28996,7 +29001,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.0772,
+   "left": 0.0333,
    "game": "TEN at LV",
    "state": "in",
    "ud_lev": 0.0,
@@ -29019,7 +29024,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
@@ -29042,7 +29047,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.0772,
+   "left": 0.0333,
    "game": "TEN at LV",
    "state": "in",
    "ud_lev": 0.0,
@@ -29059,13 +29064,13 @@
    "team": "KC",
    "out": false,
    "src": "props",
-   "m_ud": 0.5246,
-   "s_ud": 0.7614,
-   "m_dk": 0.6111,
-   "s_dk": 0.9146,
+   "m_ud": 0.3693,
+   "s_ud": 0.5499,
+   "m_dk": 0.4144,
+   "s_dk": 0.6606,
    "now_ud": 0.2,
    "now_dk": 0.2,
-   "left": 0.1225,
+   "left": 0.0639,
    "game": "SF at KC",
    "state": "in",
    "ud_lev": 0.0,
@@ -29206,7 +29211,7 @@
    "final": false,
    "away_score": 10,
    "home_score": 16,
-   "status": "4:38 - 4th"
+   "status": "2:00 - 4th"
   },
   {
    "game": "SF at KC",
@@ -29215,8 +29220,8 @@
    "kick": "2026-12-27T21:25:00Z",
    "final": false,
    "away_score": 9,
-   "home_score": 13,
-   "status": "7:21 - 4th"
+   "home_score": 20,
+   "status": "3:50 - 4th"
   },
   {
    "game": "JAX at DAL",
@@ -29237,10 +29242,10 @@
    "home_score": null
   }
  ],
- "live_updated": "2026-12-27T23:46:05Z",
+ "live_updated": "2026-12-27T23:56:47Z",
  "live": {
   "source": "ESPN",
-  "updated": "2026-12-27T23:46:05Z",
+  "updated": "2026-12-27T23:56:47Z",
   "final": 12,
   "in_progress": 2,
   "to_play": 2,
@@ -29409,23 +29414,23 @@
     "h_score": 16,
     "state": "in",
     "quarter": 4,
-    "clock": "4:38",
-    "detail": "4:38 - 4th",
+    "clock": "2:00",
+    "detail": "2:00 - 4th",
     "kickoff": "2026-12-27T21:05Z",
-    "left": 0.0772
+    "left": 0.0333
    },
    {
     "game": "SF at KC",
     "away": "SF",
     "home": "KC",
     "a_score": 9,
-    "h_score": 13,
+    "h_score": 20,
     "state": "in",
     "quarter": 4,
-    "clock": "7:21",
-    "detail": "7:21 - 4th",
+    "clock": "3:50",
+    "detail": "3:50 - 4th",
     "kickoff": "2026-12-27T21:25Z",
-    "left": 0.1225
+    "left": 0.0639
    },
    {
     "game": "JAX at DAL",
@@ -29510,8 +29515,8 @@
     "final"
    ],
    "Ashton Jeanty": [
-    24.9,
-    20.9,
+    29.7,
+    22.7,
     "TEN at LV",
     "in"
    ],
@@ -29570,14 +29575,14 @@
     "final"
    ],
    "Brock Bowers": [
-    15.6,
-    12.1,
+    19.0,
+    14.5,
     "TEN at LV",
     "in"
    ],
    "Brock Purdy": [
-    6.8,
-    6.8,
+    5.8,
+    5.8,
     "SF at KC",
     "in"
    ],
@@ -29756,8 +29761,8 @@
     "final"
    ],
    "Cyrus Allen": [
-    1.7,
-    1.2,
+    3.0,
+    2.5,
     "SF at KC",
     "in"
    ],
@@ -29990,8 +29995,8 @@
     "final"
    ],
    "Fernando Mendoza": [
-    9.78,
-    9.78,
+    11.54,
+    11.54,
     "TEN at LV",
     "in"
    ],
@@ -30380,8 +30385,8 @@
     "final"
    ],
    "Kenneth Walker III": [
-    9.5,
-    8.5,
+    17.1,
+    15.6,
     "SF at KC",
     "in"
    ],
@@ -30680,8 +30685,8 @@
     "final"
    ],
    "Patrick Mahomes": [
-    10.34,
-    10.34,
+    14.62,
+    14.62,
     "SF at KC",
     "in"
    ],
@@ -30716,8 +30721,8 @@
     "final"
    ],
    "Rashee Rice": [
-    17.0,
-    14.0,
+    17.8,
+    14.3,
     "SF at KC",
     "in"
    ],

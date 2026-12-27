@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T13:04:30Z",
+ "built": "2026-12-27T13:22:02Z",
  "week": 16,
  "final_round": false,
  "n_games": 16,
@@ -17,7 +17,7 @@
  ],
  "props": "2026-12-27T12:20:31+00:00",
  "n_sim": 6000,
- "sweat_built": "2026-12-27T13:04:28Z",
+ "sweat_built": "2026-12-27T13:22:01Z",
  "pre_built": "2026-12-24T23:33:11Z",
  "questionable": [
   "Bijan Robinson",
@@ -68,7 +68,8 @@
     "left": 12,
     "p_pre": 0.3595,
     "seat": 92.98,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U359",
@@ -104,7 +105,8 @@
     "left": 13,
     "p_pre": 0.3007,
     "seat": 1850.3,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U088",
@@ -140,7 +142,8 @@
     "left": 8,
     "p_pre": 0.3432,
     "seat": 66.84,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U093",
@@ -176,7 +179,8 @@
     "left": 13,
     "p_pre": 0.5027,
     "seat": 66.84,
-    "seat_how": "estimate: The Frenchie 3's finals prize pool (its own is not known)"
+    "seat_how": "estimate: The Frenchie 3's finals prize pool (its own is not known)",
+    "lose": 0.0
    },
    {
     "code": "U100",
@@ -212,7 +216,8 @@
     "left": 12,
     "p_pre": 0.4358,
     "seat": 92.98,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U290",
@@ -248,7 +253,8 @@
     "left": 13,
     "p_pre": 0.5403,
     "seat": 85.81,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U285",
@@ -284,7 +290,8 @@
     "left": 12,
     "p_pre": 0.3743,
     "seat": 85.81,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U287",
@@ -320,7 +327,8 @@
     "left": 12,
     "p_pre": 0.3353,
     "seat": 85.81,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U203",
@@ -355,8 +363,9 @@
     ],
     "left": 15,
     "p_pre": 0.1633,
-    "seat": 128.77,
-    "seat_how": "payout table"
+    "seat": 98.53,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $103.52, minus what it was already paid",
+    "lose": 0.0
    },
    {
     "code": "U188",
@@ -391,8 +400,9 @@
     ],
     "left": 10,
     "p_pre": 0.2432,
-    "seat": 128.77,
-    "seat_how": "payout table"
+    "seat": 80.73,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $85.73, minus what it was already paid",
+    "lose": 0.0
    },
    {
     "code": "U212",
@@ -427,8 +437,9 @@
     ],
     "left": 12,
     "p_pre": 0.0987,
-    "seat": 128.77,
-    "seat_how": "payout table"
+    "seat": 58.21,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $63.20, minus what it was already paid",
+    "lose": 0.0
    },
    {
     "code": "U201",
@@ -463,8 +474,9 @@
     ],
     "left": 12,
     "p_pre": 0.2037,
-    "seat": 128.77,
-    "seat_how": "payout table"
+    "seat": 83.08,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $88.07, minus what it was already paid",
+    "lose": 0.0
    },
    {
     "code": "U250",
@@ -499,8 +511,9 @@
     ],
     "left": 12,
     "p_pre": 0.1425,
-    "seat": 128.77,
-    "seat_how": "payout table"
+    "seat": 146.41,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $151.41, minus what it was already paid",
+    "lose": 0.0
    },
    {
     "code": "U107",
@@ -536,7 +549,8 @@
     "left": 7,
     "p_pre": 0.2902,
     "seat": 808.83,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U066",
@@ -572,7 +586,8 @@
     "left": 12,
     "p_pre": 0.1052,
     "seat": 92.98,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    },
    {
     "code": "U074",
@@ -608,7 +623,8 @@
     "left": 10,
     "p_pre": 0.0838,
     "seat": 92.98,
-    "seat_how": "payout table"
+    "seat_how": "payout table",
+    "lose": 0.0
    }
   ],
   "pods": [
@@ -14221,8 +14237,8 @@
    "p90": 7.0,
    "pre": 4.52,
    "reached": null,
-   "ev": 1111.53,
-   "ev_pre": 1156.06,
+   "ev": 1037.69,
+   "ev_pre": 1125.68,
    "ev_teams": 16
   }
  },
@@ -15711,8 +15727,9 @@
     "group_size": 10,
     "p_pre": 0.0765,
     "res": null,
-    "seat": 1323.2,
-    "seat_how": "estimate: the week-16 ticket ($132.32) x the group of 10",
+    "seat": 630.07,
+    "seat_how": "estimate: payout table: 22 seats, $1,053.18 each on average; this lineup's week-17 strength makes its seat $630.07",
+    "lose": 30.0,
     "now": 48.3
    },
    {
@@ -17454,8 +17471,9 @@
     "group_size": 12,
     "p_pre": 0.0192,
     "res": null,
-    "seat": 5373.0,
-    "seat_how": "estimate: the week-16 ticket ($447.75) x the group of 12",
+    "seat": 2595.68,
+    "seat_how": "payout table: 136 seats, $4,822.94 each on average; this lineup's week-17 strength makes its seat $2,595.68",
+    "lose": 50.0,
     "now": 65.04
    },
    {
@@ -19196,8 +19214,9 @@
     "group_size": 12,
     "p_pre": 0.0208,
     "res": null,
-    "seat": 760.92,
-    "seat_how": "estimate: the week-16 ticket ($63.41) x the group of 12",
+    "seat": 330.41,
+    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $330.41",
+    "lose": 16.36,
     "now": 73.86
    },
    {
@@ -20938,8 +20957,9 @@
     "group_size": 12,
     "p_pre": 0.1057,
     "res": null,
-    "seat": 275.88,
-    "seat_how": "estimate: the week-16 ticket ($22.99) x the group of 12",
+    "seat": 228.31,
+    "seat_how": "payout table: 41 seats, $220.85 each on average; this lineup's week-17 strength makes its seat $228.31",
+    "lose": 5.0,
     "now": 30.9
    },
    {
@@ -22410,8 +22430,9 @@
     "group_size": 10,
     "p_pre": 0.0683,
     "res": null,
-    "seat": 1617.9,
-    "seat_how": "estimate: the week-16 ticket ($161.79) x the group of 10",
+    "seat": 894.78,
+    "seat_how": "payout table: 14 seats, $1,302.86 each on average; this lineup's week-17 strength makes its seat $894.78",
+    "lose": 35.0,
     "now": 41.4
    },
    {
@@ -24155,8 +24176,9 @@
     "group_size": 12,
     "p_pre": 0.0233,
     "res": null,
-    "seat": 760.92,
-    "seat_how": "estimate: the week-16 ticket ($63.41) x the group of 12",
+    "seat": 692.4,
+    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $692.40",
+    "lose": 16.36,
     "now": 24.66
    },
    {
@@ -25900,8 +25922,9 @@
     "group_size": 12,
     "p_pre": 0.0538,
     "res": null,
-    "seat": 760.92,
-    "seat_how": "estimate: the week-16 ticket ($63.41) x the group of 12",
+    "seat": 395.45,
+    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $395.45",
+    "lose": 16.36,
     "now": 26.3
    },
    {
@@ -27642,8 +27665,9 @@
     "group_size": 12,
     "p_pre": 0.0518,
     "res": null,
-    "seat": 2850.0,
-    "seat_how": "estimate: the week-16 ticket ($237.50) x the group of 12",
+    "seat": 2884.35,
+    "seat_how": "payout table: 16 seats, $2,300.00 each on average; this lineup's week-17 strength makes its seat $2,884.35",
+    "lose": 50.0,
     "now": 97.1
    }
   ],
@@ -27661,8 +27685,8 @@
    "won": 0,
    "cash": 0.0,
    "tickets": 0.0,
-   "ev": 1046.42,
-   "ev_pre": 566.17,
+   "ev": 993.16,
+   "ev_pre": 585.69,
    "ev_teams": 8
   }
  },
@@ -31799,10 +31823,10 @@
    "home_score": null
   }
  ],
- "live_updated": "2026-12-27T13:03:35Z",
+ "live_updated": "2026-12-27T13:21:34Z",
  "live": {
   "source": "ESPN",
-  "updated": "2026-12-27T13:03:35Z",
+  "updated": "2026-12-27T13:21:34Z",
   "final": 6,
   "in_progress": 0,
   "to_play": 10,

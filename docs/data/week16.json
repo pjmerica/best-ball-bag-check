@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T17:47:41Z",
+ "built": "2026-12-27T17:59:14Z",
  "week": 16,
  "final_round": false,
  "n_games": 16,
@@ -17,7 +17,7 @@
  ],
  "props": "2026-12-27T17:40:05+00:00",
  "n_sim": 6000,
- "sweat_built": "2026-12-27T17:47:38Z",
+ "sweat_built": "2026-12-27T17:59:12Z",
  "pre_built": "2026-12-24T23:33:11Z",
  "questionable": [],
  "noted_out": [
@@ -66,8 +66,8 @@
     ],
     "left": 12,
     "p_pre": 0.3595,
-    "seat": 92.98,
-    "seat_how": "payout table",
+    "seat": 62.36,
+    "seat_how": "payout table: 376 seats, $96.98 each on average (tournament total); this team's week-17 strength makes its seat $66.36, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -103,8 +103,8 @@
     ],
     "left": 13,
     "p_pre": 0.3007,
-    "seat": 1850.3,
-    "seat_how": "payout table",
+    "seat": 1375.53,
+    "seat_how": "payout table: 66 seats, $1,925.30 each on average (tournament total); this team's week-17 strength makes its seat $1,450.54, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -140,8 +140,8 @@
     ],
     "left": 8,
     "p_pre": 0.3432,
-    "seat": 66.84,
-    "seat_how": "payout table",
+    "seat": 15.59,
+    "seat_how": "payout table: 468 seats, $86.84 each on average (tournament total); this team's week-17 strength makes its seat $35.58, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -177,8 +177,8 @@
     ],
     "left": 13,
     "p_pre": 0.5027,
-    "seat": 66.84,
-    "seat_how": "payout table",
+    "seat": 40.94,
+    "seat_how": "payout table: 468 seats, $86.84 each on average (tournament total); this team's week-17 strength makes its seat $60.94, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -214,8 +214,8 @@
     ],
     "left": 12,
     "p_pre": 0.4358,
-    "seat": 92.98,
-    "seat_how": "payout table",
+    "seat": 124.8,
+    "seat_how": "payout table: 376 seats, $96.98 each on average (tournament total); this team's week-17 strength makes its seat $128.80, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -251,8 +251,8 @@
     ],
     "left": 13,
     "p_pre": 0.5403,
-    "seat": 85.81,
-    "seat_how": "payout table",
+    "seat": 82.79,
+    "seat_how": "payout table: 992 seats, $91.81 each on average (tournament total); this team's week-17 strength makes its seat $88.79, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -288,8 +288,8 @@
     ],
     "left": 12,
     "p_pre": 0.3743,
-    "seat": 85.81,
-    "seat_how": "payout table",
+    "seat": 55.61,
+    "seat_how": "payout table: 992 seats, $91.81 each on average (tournament total); this team's week-17 strength makes its seat $61.61, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -325,8 +325,8 @@
     ],
     "left": 12,
     "p_pre": 0.3353,
-    "seat": 85.81,
-    "seat_how": "payout table",
+    "seat": 76.42,
+    "seat_how": "payout table: 992 seats, $91.81 each on average (tournament total); this team's week-17 strength makes its seat $82.41, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -362,8 +362,8 @@
     ],
     "left": 15,
     "p_pre": 0.1633,
-    "seat": 98.53,
-    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $103.52, minus what it was already paid",
+    "seat": 104.7,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $109.69, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -399,8 +399,8 @@
     ],
     "left": 10,
     "p_pre": 0.2432,
-    "seat": 80.73,
-    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $85.73, minus what it was already paid",
+    "seat": 86.23,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $91.23, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -436,8 +436,8 @@
     ],
     "left": 12,
     "p_pre": 0.0987,
-    "seat": 58.21,
-    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $63.20, minus what it was already paid",
+    "seat": 62.35,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $67.35, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -473,8 +473,8 @@
     ],
     "left": 12,
     "p_pre": 0.2037,
-    "seat": 83.08,
-    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $88.07, minus what it was already paid",
+    "seat": 87.03,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $92.02, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -510,8 +510,8 @@
     ],
     "left": 12,
     "p_pre": 0.1425,
-    "seat": 146.41,
-    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $151.41, minus what it was already paid",
+    "seat": 158.2,
+    "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $163.20, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -547,8 +547,8 @@
     ],
     "left": 7,
     "p_pre": 0.2902,
-    "seat": 808.83,
-    "seat_how": "payout table",
+    "seat": 1012.71,
+    "seat_how": "payout table: 188 seats, $838.83 each on average (tournament total); this team's week-17 strength makes its seat $1,042.71, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -584,8 +584,8 @@
     ],
     "left": 12,
     "p_pre": 0.1052,
-    "seat": 92.98,
-    "seat_how": "payout table",
+    "seat": 52.33,
+    "seat_how": "payout table: 376 seats, $96.98 each on average (tournament total); this team's week-17 strength makes its seat $56.32, minus what it was already paid",
     "lose": 0.0
    },
    {
@@ -621,8 +621,8 @@
     ],
     "left": 10,
     "p_pre": 0.0838,
-    "seat": 92.98,
-    "seat_how": "payout table",
+    "seat": 75.82,
+    "seat_how": "payout table: 376 seats, $96.98 each on average (tournament total); this team's week-17 strength makes its seat $79.82, minus what it was already paid",
     "lose": 0.0
    }
   ],
@@ -14236,8 +14236,8 @@
    "p90": 7.0,
    "pre": 4.52,
    "reached": null,
-   "ev": 1074.5,
-   "ev_pre": 1125.68,
+   "ev": 1002.56,
+   "ev_pre": 997.77,
    "ev_teams": 16
   }
  },
@@ -15726,8 +15726,8 @@
     "group_size": 10,
     "p_pre": 0.0765,
     "res": null,
-    "seat": 630.07,
-    "seat_how": "payout table: 22 seats, $1,188.18 each on average; this lineup's week-17 strength makes its seat $630.07",
+    "seat": 728.35,
+    "seat_how": "payout table: 22 seats, $1,188.18 each on average; this lineup's week-17 strength makes its seat $728.35",
     "lose": 15.0,
     "now": 48.3
    },
@@ -17470,8 +17470,8 @@
     "group_size": 12,
     "p_pre": 0.0192,
     "res": null,
-    "seat": 2595.68,
-    "seat_how": "payout table: 136 seats, $4,822.94 each on average; this lineup's week-17 strength makes its seat $2,595.68",
+    "seat": 2716.29,
+    "seat_how": "payout table: 136 seats, $4,822.94 each on average; this lineup's week-17 strength makes its seat $2,716.29",
     "lose": 50.0,
     "now": 65.04
    },
@@ -19213,8 +19213,8 @@
     "group_size": 12,
     "p_pre": 0.0208,
     "res": null,
-    "seat": 330.41,
-    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $330.41",
+    "seat": 340.52,
+    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $340.52",
     "lose": 16.36,
     "now": 73.86
    },
@@ -20956,8 +20956,8 @@
     "group_size": 12,
     "p_pre": 0.1057,
     "res": null,
-    "seat": 228.31,
-    "seat_how": "payout table: 41 seats, $220.85 each on average; this lineup's week-17 strength makes its seat $228.31",
+    "seat": 235.26,
+    "seat_how": "payout table: 41 seats, $220.85 each on average; this lineup's week-17 strength makes its seat $235.26",
     "lose": 5.0,
     "now": 30.9
    },
@@ -22429,8 +22429,8 @@
     "group_size": 10,
     "p_pre": 0.0683,
     "res": null,
-    "seat": 894.78,
-    "seat_how": "payout table: 14 seats, $1,302.86 each on average; this lineup's week-17 strength makes its seat $894.78",
+    "seat": 914.43,
+    "seat_how": "payout table: 14 seats, $1,302.86 each on average; this lineup's week-17 strength makes its seat $914.43",
     "lose": 35.0,
     "now": 41.4
    },
@@ -24175,8 +24175,8 @@
     "group_size": 12,
     "p_pre": 0.0233,
     "res": null,
-    "seat": 692.4,
-    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $692.40",
+    "seat": 717.09,
+    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $717.09",
     "lose": 16.36,
     "now": 24.66
    },
@@ -25921,8 +25921,8 @@
     "group_size": 12,
     "p_pre": 0.0538,
     "res": null,
-    "seat": 395.45,
-    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $395.45",
+    "seat": 410.59,
+    "seat_how": "payout table: 275 seats, $580.91 each on average; this lineup's week-17 strength makes its seat $410.59",
     "lose": 16.36,
     "now": 26.3
    },
@@ -27664,8 +27664,8 @@
     "group_size": 12,
     "p_pre": 0.0518,
     "res": null,
-    "seat": 2884.35,
-    "seat_how": "payout table: 16 seats, $2,300.00 each on average; this lineup's week-17 strength makes its seat $2,884.35",
+    "seat": 2961.76,
+    "seat_how": "payout table: 16 seats, $2,300.00 each on average; this lineup's week-17 strength makes its seat $2,961.76",
     "lose": 50.0,
     "now": 97.1
    }
@@ -27684,8 +27684,8 @@
    "won": 0,
    "cash": 0.0,
    "tickets": 0.0,
-   "ev": 997.96,
-   "ev_pre": 571.83,
+   "ev": 1031.7,
+   "ev_pre": 589.36,
    "ev_teams": 8
   }
  },
@@ -31822,10 +31822,10 @@
    "home_score": null
   }
  ],
- "live_updated": "2026-12-27T17:46:11Z",
+ "live_updated": "2026-12-27T17:58:34Z",
  "live": {
   "source": "ESPN",
-  "updated": "2026-12-27T17:46:11Z",
+  "updated": "2026-12-27T17:58:34Z",
   "final": 6,
   "in_progress": 0,
   "to_play": 10,

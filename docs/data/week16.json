@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T13:22:02Z",
+ "built": "2026-12-27T16:00:42Z",
  "week": 16,
  "final_round": false,
  "n_games": 16,
@@ -17,7 +17,7 @@
  ],
  "props": "2026-12-27T12:20:31+00:00",
  "n_sim": 6000,
- "sweat_built": "2026-12-27T13:22:01Z",
+ "sweat_built": "2026-12-27T16:00:39Z",
  "pre_built": "2026-12-24T23:33:11Z",
  "questionable": [
   "Bijan Robinson",
@@ -179,7 +179,7 @@
     "left": 13,
     "p_pre": 0.5027,
     "seat": 66.84,
-    "seat_how": "estimate: The Frenchie 3's finals prize pool (its own is not known)",
+    "seat_how": "payout table",
     "lose": 0.0
    },
    {
@@ -15728,8 +15728,8 @@
     "p_pre": 0.0765,
     "res": null,
     "seat": 630.07,
-    "seat_how": "estimate: payout table: 22 seats, $1,053.18 each on average; this lineup's week-17 strength makes its seat $630.07",
-    "lose": 30.0,
+    "seat_how": "payout table: 22 seats, $1,188.18 each on average; this lineup's week-17 strength makes its seat $630.07",
+    "lose": 15.0,
     "now": 48.3
    },
    {
@@ -27685,8 +27685,8 @@
    "won": 0,
    "cash": 0.0,
    "tickets": 0.0,
-   "ev": 993.16,
-   "ev_pre": 585.69,
+   "ev": 979.51,
+   "ev_pre": 571.83,
    "ev_teams": 8
   }
  },
@@ -31823,10 +31823,10 @@
    "home_score": null
   }
  ],
- "live_updated": "2026-12-27T13:21:34Z",
+ "live_updated": "2026-12-27T15:59:03Z",
  "live": {
   "source": "ESPN",
-  "updated": "2026-12-27T13:21:34Z",
+  "updated": "2026-12-27T15:59:03Z",
   "final": 6,
   "in_progress": 0,
   "to_play": 10,

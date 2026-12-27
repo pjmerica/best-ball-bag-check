@@ -62,8 +62,8 @@ def snapshot(J):
         res = t.get('res') if t.get('res') and t['res'].get('settled') else None
         x = float(res['adv']) if res else t.get('p_win')
         p[t['code']] = _r(x, 4)
-        ev[t['code']] = _r(x * t['seat'], 2) if x is not None and t.get('seat') else None
-        teams[t['code']] = dict(site='DK', contest=t.get('contest'), seat=t.get('seat'), settled=bool(res))
+        ev[t['code']] = _r(x * t['seat'] + (1 - x) * (t.get('lose') or 0), 2) if x is not None and t.get('seat') else None
+        teams[t['code']] = dict(site='DK', contest=t.get('contest'), seat=t.get('seat'), lose=t.get('lose'), settled=bool(res))
     uh, kh = U.get('head') or {}, K.get('head') or {}
     return dict(t=J.get('live_updated') or J.get('built'), games=games_label(J),
                 ud=_r(uh.get('sim'), 3), dk=_r(kh.get('exp'), 3),

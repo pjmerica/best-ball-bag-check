@@ -392,14 +392,14 @@ function qlRows(J, started) {
     rows.push({ site: 'DK', t, code: t.code, contest: t.contest, size, k, pts, proj: t.proj, ...s, expPlace: t.exp_place,
       left: me ? qlDkLeft(me) : (t.my_pending || []).length, lineLeft: qlDkLeft(s.line), chance: res ? null : t.p_win, pre: t.p_pre,
       even: size ? k / size : null, result: res ? (res.adv ? 'in' : 'out') : null, res, flags: flags((t.roster || []).map((p) => p[0])),
-      seat: t.seat, seatHow: t.seat_how,
+      seat: t.seat, seatHow: t.seat_how, lose: t.lose,
       goal: fin ? `Win the final (${isNum(size) ? size.toLocaleString() : '?'} entries)` : `Win the group of ${size}: a seat in its final` });
   });
   return rows;
 }
 
-// ------------------------------------------------ expected winnings: each team's chance times what its finals seat is worth
-// (late_weeks.py: Underdog from the payout table, DraftKings estimated from the week-16 ticket; week 16 only)
+// ------------------------------------------------ expected winnings: each team's chance times what its finals seat is worth,
+// plus (DraftKings) the cash a week-16 loser gets times the chance of losing (late_weeks.py; week 16 only)
 function qlEv(J) {
   const H = [['Underdog', J.ud && J.ud.head], ['DraftKings', J.dk && J.dk.head]].filter(([, h]) => h && isNum(h.ev));
   if (!H.length) return null;
@@ -408,7 +408,7 @@ function qlEv(J) {
 function qlWorth(r) {   // this team's expected winnings now (a settled result counts as 1 or 0)
   if (!isNum(r.seat)) return null;
   const p = r.result ? (r.result === 'in' ? 1 : 0) : r.chance;
-  return isNum(p) ? p * r.seat : null;
+  return isNum(p) ? p * r.seat + (1 - p) * (r.lose || 0) : null;
 }
 
 function qlDraw(box, J, open, ctx) {
@@ -447,7 +447,8 @@ function qlTop(box, J, ctx) {
   if (uh && kh) cells.push([`Total ${adv}`, fmtA(sum(uAdv, kAdv)), was(sum(uh.pre, kh.pre), fmtA), 'Underdog and DraftKings together']);
   const uEv = uh && isNum(uh.ev) ? uh.ev : null, kEv = kh && isNum(kh.ev) ? kh.ev : null;
   if (isNum(uEv)) cells.push(['UD EV', usd0(uEv), was(uh.ev_pre, usd0), 'Underdog: expected winnings from here (each team\'s chance times what a finals seat is worth)']);
-  if (isNum(kEv)) cells.push(['DK EV', '~' + usd0(kEv), was(kh.ev_pre, usd0), 'DraftKings: expected winnings from here (finals seats estimated from the week-16 tickets)']);
+  const kEst = (J.dk && J.dk.teams || []).some((t) => /^estimate/.test(t.seat_how || '')) ? '~' : '';
+  if (isNum(kEv)) cells.push(['DK EV', kEst + usd0(kEv), was(kh.ev_pre, usd0), 'DraftKings: expected winnings from here (each lineup\'s chance times its finals seat, plus the cash a week-16 loser gets)' + (kEst ? '; ~: a seat value is partly estimated' : '')]);
   if (isNum(uEv) && isNum(kEv)) cells.push(['Total EV', usd0(uEv + kEv), was(sum(uh.ev_pre, kh.ev_pre), usd0), 'Both sites\' expected winnings from here']);
   if (!cells.length) return;
   box.append(el('div', { cls: 'ql-top', role: 'group', 'aria-label': 'Advances and expected winnings' },
@@ -532,9 +533,10 @@ function qlTeams(box, J, rows, open, ctx) {
       : `DraftKings: ${f2(kh.exp)} of ${nk} ${fin ? 'finals' : 'groups'} expected to be won${started && isNum(kh.pre) ? ` (${f2(kh.pre)} at kickoff)` : ''}`);
   }
   if (ev) tot.push(over ? `finals seats worth about ${usd0(ev.now)}` : `expected winnings from here ${usd0(ev.now)}${started ? ` (${usd0(ev.pre)} at kickoff)` : ''}`);
-  const evHow = ev ? ' Worth: the chance times what a seat in the final is worth on average, beyond what the team was already paid. Underdog: the tournament\'s finals prize pool per seat, from its payout table, minus the Qual and QF payments (The Frenchie 3 but Superflex borrows The Frenchie 3\'s pool: its own is not known). ' +
-    'DraftKings: no finals payout table is on file, so a seat is estimated (marked ~) as the lineup\'s week-16 ticket value times its group size; a group win DraftKings has settled counts its real ticket. ' +
-    'Finals pay mostly at the top, so a seat\'s real worth leans on a small chance of a big prize: the average is a midpoint, not what most seats get.' : '';
+  const evHow = ev ? ' Worth: the chance times what a seat in the final is worth to that team beyond what it was already paid, plus (DraftKings) the chance of losing times the cash a week-16 loser gets. ' +
+    'A seat: where the final\'s payout table is on file (DraftKings from its app; Underdog where a whole table is known), its average seat scaled by how the team compares with the likely finalists in a simulation of week 17, so a strong team\'s seat is worth more than average and a weak one\'s less. ' +
+    'Otherwise Underdog: the finals prize pool per seat minus the Qual and QF payments (The Frenchie 3 but Superflex borrows The Frenchie 3\'s pool: its own is not known). Marked ~: partly estimated (hover a seat for how it was found). ' +
+    'Finals pay mostly at the top, so a seat\'s worth leans on a small chance of a big prize: most seats get far less.' : '';
   const lineDef = fin ? 'over / under the line: points ahead of second place, or behind first' : 'over / under the line: points ahead of the first team out, or behind the last team in';
   wrap.append(head);
   capMore(wrap.appendChild(el('div', { cls: 'cap' })), `${tot.join(' · ')}. Tap a team for its ${fin ? 'final' : 'pod or group'} below.`,
@@ -590,9 +592,10 @@ function qlTeamRow(r, J, ctx, open) {
   const worth = qlWorth(r);
   if (isNum(r.seat) && r.result !== 'out') {
     const est = /^estimate/.test(r.seatHow || '') ? '~' : '';
-    const was = started && !r.result && isNum(r.pre) ? ` (${usd0(r.pre * r.seat)} at kickoff)` : '';
+    const was = started && !r.result && isNum(r.pre) ? ` (${usd0(r.pre * r.seat + (1 - r.pre) * (r.lose || 0))} at kickoff)` : '';
+    const lose = !r.result && r.lose ? ` · ${usd0(r.lose)} if it loses` : '';
     forCell.append(el('small', { cls: 'ql-worth', title: r.seatHow ? `Seat value: ${r.seatHow}` : null,
-      text: r.result ? `a finals seat: ${est}${usd0(r.seat)}` : `worth ${est}${usd0(worth)}${was} · seat ${est}${usd0(r.seat)}` }));
+      text: r.result ? `a finals seat: ${est}${usd0(r.seat)}` : `worth ${est}${usd0(worth)}${was} · seat ${est}${usd0(r.seat)}${lose}` }));
   }
   for (const f of r.flags) forCell.append(el('span', { cls: 'ql-tag ' + (f.out ? 'out' : 'q'), title: f.out ? `${f.name}: out (your news), 0 points` : `${f.name}: questionable, plays in half the simulations`, text: `${qlLast(f.name)} ${f.out ? 'out' : 'Q'}` }));
   b.append(el('span', { cls: 'ql-site ' + r.site.toLowerCase(), text: r.site }),

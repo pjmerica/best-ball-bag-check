@@ -34,6 +34,8 @@ GROUP = 12            # the stand-in group size in week 16 (sweat.py)
 MAX_CARDS = 30        # a group's cards are published up to this size (a final can have a thousand)
 PAYOUTS = os.path.join(ROOT, 'data', 'external', 'ud_payouts', 'ud_payouts.csv')     # private research table (README beside it)
 SEAT_STANDIN = {'The Frenchie 3 but Superflex': 'The Frenchie 3'}   # no prize pool known: its sister contest's final
+DK_PAYOUTS = os.path.join(ROOT, 'data', 'external', 'dk_payouts')    # private: week-16 loser cash and finals payout tables
+FINALS_VALUE = os.path.join(PROC, 'finals_value_w17.json')          # finals_value.py: each team's seat for its strength
 
 
 def r(x, n=2):
@@ -86,20 +88,50 @@ def ud_seats():
     return out
 
 
-def add_ev(teams, head, p_of, seat_of):
-    """each team's `seat` (dollars reaching the next round is worth from here) and `seat_how`; head `ev` / `ev_pre`:
-    the chance (now, and before kickoff) times the seat, summed. A settled result counts as 1 or 0."""
+def dk_finals():
+    """DraftKings contest -> dict(lose=cash to a week-16 loser, avg=the final's average seat, seats, est=any part an
+    estimate), from the private payout files (README beside them). {} without them."""
+    f, l_ = os.path.join(DK_PAYOUTS, 'dk_payouts.csv'), os.path.join(DK_PAYOUTS, 'dk_ladders.csv')
+    if not (os.path.exists(f) and os.path.exists(l_)):
+        return {}
+    P = pd.read_csv(f, dtype=str)
+    P = P[(P.season.str.strip() == str(SEASON)) & (P['round'] == 'Round 3')]
+    L = pd.read_csv(l_, dtype=str)
+    L = L[(L.season.str.strip() == str(SEASON)) & (L['round'] == 'Final')]
+    out = {}
+    for x in P.itertuples():
+        lose = pd.to_numeric(x.loser_cash, errors='coerce')
+        g = L[L.contest == x.contest]
+        n = (g.place_to.astype(int) - g.place_from.astype(int) + 1)
+        prize = pd.to_numeric(g.prize, errors='coerce')
+        whole = len(g) and prize.notna().all() and n.sum() == g.place_to.astype(int).max()
+        out[x.contest] = dict(lose=None if pd.isna(lose) else float(lose),
+                              avg=float((n * prize).sum() / n.sum()) if whole else None, seats=int(n.sum()) if whole else None,
+                              est=x.confidence == 'estimate' or g.source.astype(str).str.startswith('estimate').any())
+    return out
+
+
+def finals_value():
+    """team code -> finals_value.py's row (its seat for its week-17 strength), or {} without the file"""
+    return (load(FINALS_VALUE) or {}).get('teams', {})
+
+
+def add_ev(teams, head, p_of, seat_of, lose_of=lambda t: 0.0):
+    """each team's `seat` (dollars reaching the next round is worth from here), `seat_how` and `lose` (dollars if it
+    does not); head `ev` / `ev_pre`: chance x seat + (1 - chance) x lose (now, and before kickoff), summed. A settled
+    result counts as 1 or 0."""
     ev = ev_pre = 0.0
     n = 0
     for t in teams:
         seat, how = seat_of(t)
-        t['seat'], t['seat_how'] = r(seat), how
+        lose = lose_of(t) or 0.0
+        t['seat'], t['seat_how'], t['lose'] = r(seat), how, r(lose)
         p_now, p_pre = p_of(t), t.get('p_pre')
         if seat is None or p_now is None:
             continue
         n += 1
-        ev += p_now * seat
-        ev_pre += (p_pre or 0) * seat
+        ev += p_now * seat + (1 - p_now) * lose
+        ev_pre += (p_pre or 0) * seat + (1 - (p_pre or 0)) * lose
     head['ev'], head['ev_pre'], head['ev_teams'] = (r(ev), r(ev_pre), n) if n else (None, None, 0)
 
 
@@ -148,9 +180,19 @@ def underdog(week, R, S, PRE, proj):
                 bbmdb_exp=summ.get('expected_teams_count-portfolio'), bbmdb_base=summ.get('baseline_teams_count-portfolio'),
                 sim=S.get('ud_expected'), p10=r(S.get('ud_p10'), 1), p90=r(S.get('ud_p90'), 1),
                 pre=(PRE or {}).get('ud_expected'), reached=sum(t['now'] for t in teams) if final else None)
-    if week == 16:          # what reaching the final is worth (the final itself would need each place's prize)
-        seats = ud_seats()
-        add_ev(teams, head, lambda t: float(t['now']) if final else t.get('p_sim'), lambda t: seats.get(t['t'], (None, None)))
+    if week == 16:          # what reaching the final is worth
+        seats, fv = ud_seats(), finals_value()
+
+        def seat(t):
+            s, how = seats.get(t['t'], (None, None))
+            v = fv.get(t['code']) or {}
+            if s is None or v.get('ev_adj') is None or v.get('t') != t['t']:
+                return s, how
+            # the payout table's places: this team's expected total for its week-17 strength, minus what it was paid
+            return s + v['ev_adj'] - v['seat_avg'], (f"payout table: {v['seats']:,} seats, ${v['seat_avg']:,.2f} each on average "
+                                                     f"(tournament total); this team's week-17 strength makes its seat "
+                                                     f"${v['ev_adj']:,.2f}, minus what it was already paid")
+        add_ev(teams, head, lambda t: float(t['now']) if final else t.get('p_sim'), seat)
     return dict(fetched=R['fetched_at'], final=final, teams=teams, pods=pods, head=head)
 
 
@@ -204,21 +246,40 @@ def draftkings(week, S, PRE, proj):
                 won=sum(d['adv'] for d in R_), cash=r(sum(d['cash'] or 0 for d in R_ + unlinked)),
                 tickets=r(sum(d['ticket'] or 0 for d in R_ + unlinked)))
     if week == 16:
-        # DraftKings has no finals payout table on file: a finals seat is estimated as the week-16 seat's ticket value
-        # times the group size (a week-16 seat is one of `size` chances at it). A settled win counts its real ticket.
+        # a finals seat: the final's payout table (dk_payouts/, from the DK app), scaled by the lineup's week-17 strength
+        # (finals_value.py) when it has run; without a table, the week-16 ticket times the group size less the cash the
+        # losers get (a group's tickets add up to what it pays out). A settled result counts what DraftKings paid.
         W15 = {t['team']: t for t in load(os.path.join(DOCS, 'data', 'week15.json'))['dk']['teams']}
+        FIN, fv = dk_finals(), finals_value()
 
         def seat(x):
             res = x['res'] if x['res'] and x['res']['settled'] else None
             if res and res['adv'] and res['ticket']:
                 return res['ticket'], 'the finals seat DraftKings paid'
-            v, size = (W15.get(x['code']) or {}).get('ticket'), x.get('group_size') or x.get('size') or GROUP
-            return (v * size, f'estimate: the week-16 ticket (${v:,.2f}) x the group of {size}') if v else (None, None)
+            f, v = FIN.get(x['contest']) or {}, fv.get(x['code']) or {}
+            est = 'estimate: ' if f.get('est') else ''
+            if f.get('avg') and v.get('ev_adj') is not None and v.get('t') == x['contest']:
+                return v['ev_adj'], (f"{est}payout table: {f['seats']:,} seats, ${f['avg']:,.2f} each on average; this lineup's "
+                                     f"week-17 strength makes its seat ${v['ev_adj']:,.2f}")
+            if f.get('avg'):
+                return f['avg'], f"{est}payout table: {f['seats']:,} seats, ${f['avg']:,.2f} each on average"
+            t_, size = (W15.get(x['code']) or {}).get('ticket'), x.get('group_size') or x.get('size') or GROUP
+            if not t_:
+                return None, None
+            lose = f.get('lose') or 0.0
+            return t_ * size - (size - 1) * lose, (f'estimate: the week-16 ticket (${t_:,.2f}) x the group of {size}'
+                                                    + (f' less {size - 1} x ${lose:,.2f} to the losers' if lose else ''))
+
+        def lose(x):
+            res = x['res'] if x['res'] and x['res']['settled'] else None
+            if res:
+                return 0.0 if res['adv'] else (res['cash'] or 0.0)
+            return (FIN.get(x['contest']) or {}).get('lose') or 0.0
 
         def p(x):
             res = x['res'] if x['res'] and x['res']['settled'] else None
             return float(res['adv']) if res else x.get('p_win')
-        add_ev(teams, head, p, seat)
+        add_ev(teams, head, p, seat, lose)
     return dict(teams=teams, unlinked=unlinked, head=head)
 
 

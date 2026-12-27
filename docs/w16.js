@@ -147,7 +147,7 @@ function drawLate(J) {
     table(fold.appendChild(el('div')), {
       rows, sort: 'abs', maxH: 460,
       cols: [{ k: 'name', label: 'Player' }, { k: 'pos', label: 'Pos' }, { k: 'team', label: 'Team' },
-        { k: 'src', label: 'Projection from', fmt: (v) => ({ props: 'props', season: '2026 avg', out: 'ruled out', 'out (your note)': 'out (your news)', questionable: 'questionable (2026 avg, plays in half)' }[v] || v) },
+        { k: 'src', label: 'Projection from', fmt: (v) => ({ props: 'props', season: '2026 avg', out: 'ruled out', 'out (your note)': 'out (your news)', 'done (your note)': 'hurt: his points so far are final (your news)', questionable: 'questionable (2026 avg, plays in half)' }[v] || v) },
         { k: 'm_ud', label: 'Proj UD', num: true, fmt: f1 }, { k: 'm_dk', label: 'Proj DK', num: true, fmt: f1 }, { k: 'root', label: 'Root' },
         { k: 'ud_mine', label: 'Your UD teams', num: true }, { k: 'ud_opp', label: 'UD opp teams', num: true },
         { k: 'ud_lev', label: 'UD effect', num: true, fmt: (v) => signCell(v, 2), title: fin ? 'Change in the share of your Underdog finals you beat, per +1 SD from him' : 'Change in expected Underdog advances per +1 SD from him' },
@@ -699,6 +699,7 @@ function qlGame(g, st, P, sides, J) {
       el('span', { cls: 'ql-dir', text: dir > 0 ? '▲' : dir < 0 ? '▼' : '·', title: dir > 0 ? 'root for him' : dir < 0 ? 'root against him' : 'hardly matters' }),
       el('span', { cls: 'ql-who' }, [el('b', { text: p.name }), ` ${p.pos} ${p.team}`,
         p.src === 'questionable' ? el('span', { cls: 'ql-tag q', title: 'questionable: plays in half the simulations', text: 'Q' }) : null,
+        p.src === 'done (your note)' ? el('span', { cls: 'ql-tag out', title: 'hurt (your news): his points so far are his final score', text: 'hurt, final' }) : null,
         el('small', { text: pts })]),
       el('span', { cls: 'ql-eff ' + (dir > 0 ? 'up' : dir < 0 ? 'down' : ''), text: sgn(p.total, 2), title: 'How much a big game from him moves you (see "How this was worked out")' }),
       el('span', { cls: 'ql-teams' }, [s.mine.length ? el('span', { cls: 'ql-mine', text: 'yours: ' + qlCodes(s.mine) }) : null,

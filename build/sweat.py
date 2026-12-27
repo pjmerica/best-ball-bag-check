@@ -52,8 +52,9 @@ Q_PLAY = 0.5        # a questionable player (see below) plays in this share of t
 Q_MIN_DK = 8.0      # ... if he averages this many DraftKings points (the books post no props for minor players)
 GROUP = 12          # a DraftKings round-3 group when the real one isn't on file (past seasons: 12, a few 10)
 SPREAD_EXP = 0.5    # in a game in progress, a player's spread is his full-game spread times (share left) ** this
-# the owner's own news, ahead of the books (week,player,status,note; status out, questionable or "team ATL" for a player who
-# changed teams and has not played for the new one yet): private, data/ is not published
+# the owner's own news, ahead of the books (week,player,status,note; status out, questionable, done (hurt in a game in
+# progress: his points so far are his final score) or "team ATL" for a player who changed teams and has not played for
+# the new one yet): private, data/ is not published
 STATUS = os.path.join(ROOT, 'data', 'external', 'player_status.csv')
 
 
@@ -395,14 +396,18 @@ def main(live=None, out=None):
         k = norm_name(nm)
         if s_.startswith('team '):
             continue                    # applied to last_team above
-        if s_ not in ('out', 'questionable'):
-            raise SystemExit(f'{os.path.basename(STATUS)}: status for {nm} must be out, questionable or team XXX, not {s_!r}')
+        if s_ not in ('out', 'questionable', 'done'):
+            raise SystemExit(f'{os.path.basename(STATUS)}: status for {nm} must be out, questionable, done or team XXX, not {s_!r}')
         if k not in P.index:
             print(f'{os.path.basename(STATUS)}: {nm} has no game left this week (ignored)')
             continue
         if s_ == 'out':
             P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk']] = 0.0
             P.loc[k, ['out', 'src']] = (True, 'out (your note)')
+        elif s_ == 'done':              # hurt in his game: nothing more to come, his points so far stand
+            P.loc[k, ['m_ud', 's_ud', 'm_dk', 's_dk', 'bonus']] = 0.0
+            P.at[k, 'yd'] = None
+            P.loc[k, ['out', 'src']] = (False, 'done (your note)')
         else:
             P.loc[k, 'src'] = 'questionable'
         print(f'{os.path.basename(STATUS)}: {nm} {s_} ({note})')
@@ -418,6 +423,8 @@ def main(live=None, out=None):
     if live is not None:
         playing = {k for k in P.index if k in done.index and (state.get(P.team[k]) or {}).get('state') == 'in'}
         for k in playing:
+            if P.src[k] == 'done (your note)':
+                continue                                        # hurt: his line so far is all he gets
             if P.src[k] == 'questionable':
                 P.loc[k, 'src'] = 'questionable, playing'      # he has a line: no coin flip
             elif P.m_dk[k] == 0 and k in season_line:            # counted out (books, bbmdb, your note) but he plays

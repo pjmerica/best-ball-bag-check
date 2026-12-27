@@ -1,6 +1,6 @@
 """What a seat in each week-17 final is worth to each of the owner's teams still alive in week 16, from the final's payout
 table and how strong the team is for week 17. Writes data/processed/finals_value_w17.json; build/late_weeks.py reads it
-for the Week 16 tab's seat values. Run by hand (about 4 minutes): `py build/finals_value.py`. Re-run after a status
+for the Week 16 tab's seat values. Run by hand (a few minutes): `py build/finals_value.py`. Re-run after a status
 change, a new payout table or a week-16 game ending; without the file the site uses each final's average seat.
 
 Value = the final's average seat x (this team's expected prize / an average finalist's expected prize), both from the
@@ -28,6 +28,7 @@ from scipy.stats import binom, norm
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import NFLVERSE, PROC, POS_CODE, ROOT as REPO, best_ball, load_weekly_2026, norm_name  # noqa: E402
+import ladder as lm  # noqa: E402  (expected prize from a payout table, by band)
 
 rng = np.random.default_rng(17)
 NS17, NS16 = 20000, 1500
@@ -371,7 +372,7 @@ for m in mine:
         if lad is not None:
             rng = np.random.default_rng(7)
             js = rng.choice(len(wfin), 400, p=wfin / W)
-            fev = float(np.mean([(binom.pmf(np.arange(Nn)[None, :], Nn - 1, qf[:4000, j][:, None]) @ lad).mean() for j in js]))
+            fev = float(np.mean([lm.ev(qf[:4000, js[c0:c0 + 50]], lad).mean(0) for c0 in range(0, len(js), 50)]))
         wcache[('base', ck)] = (mu, sd, (p1f * wfin).sum() / W, (t1f * wfin).sum() / W, (ownf * wfin).sum() / W, fev)
     mu, sd, p1_avg, t1_avg, own_avg, fev = wcache[('base', ck)]
     qn = norm.sf((mine17 - mu) / sd)
@@ -392,16 +393,12 @@ for m in mine:
     res['own_field'] = own_avg
     res['p_first_fair'] = res['ratio_first'] / Nn
     if lad is not None:
-        ev = np.zeros(len(qn))
-        for s0 in range(0, len(qn), 500):
-            ev[s0:s0 + 500] = binom.pmf(np.arange(Nn)[None, :], Nn - 1, qn[s0:s0 + 500, None]) @ lad
-        pl = np.zeros(Nn)
-        for s0 in range(0, len(qn), 500):
-            pl += binom.pmf(np.arange(Nn)[None, :], Nn - 1, qn[s0:s0 + 500, None]).sum(0)
-        pl /= len(qn)
+        prize_b, pb = lm.band_probs(qn, lad)
+        ev = pb @ prize_b
         res.update(seats=Nn, seat_avg=float(lad.mean()), ev_raw=float(ev.mean()), ev_field=fev, lad_est=lad_est,
-                   ev_adj=float(ev.mean() / fev * lad.mean()), p1_raw=float(pl[0]), p_top5_raw=float(pl[:5].sum()),
-                   p_bottom_band=float(pl[lad == lad.min()].sum()))
+                   ev_adj=float(ev.mean() / fev * lad.mean()), p1_raw=float(lm.place_cdf(qn, Nn, 0).mean()),
+                   p_top5_raw=float(lm.place_cdf(qn, Nn, min(4, Nn - 1)).mean()),
+                   p_bottom_band=float(pb[:, prize_b == prize_b.min()].sum(1).mean()))
     if N:
         res['p_first'] = float(((1 - q) ** (N - 1)).mean())
         res['x_fair'] = res['p_first'] * N
@@ -428,13 +425,15 @@ for m in mine:
     results.append(res)
     print(m['site'], m['code'], m['t'], f"reach {m['p_reach']:.3f} proj {res['proj']:.1f} vs field {field_mean:.1f} "
           f"pctile {pct_proj:.2f} | normal: first {res['p_first_n']:.4f} ratio {res['ratio_first']:.2f} top1 {res['p_top1_n']:.3f} ratio {res['ratio_top1']:.2f} "
-          f"(calib xN {res['calib_first_xN']:.2f}, top1 {res['calib_top1']:.3f}) own {res['own_w']:.3f} vs {own_avg:.3f} ev {res.get('ev_final')}", flush=True)
+          f"(calib xN {res['calib_first_xN']:.2f}, top1 {res['calib_top1']:.3f}) own {res['own_w']:.3f} vs {own_avg:.3f} seat {res.get('ev_adj')}", flush=True)
 
 keep = ('site', 't', 'seats', 'seat_avg', 'ev_adj', 'ratio_first', 'p_first_fair', 'p1_raw', 'p_top5_raw', 'proj', 'field_proj', 'lad_est')
 out = dict(built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), n_sim=NS17,
            week16_lines=W16J.get('live_updated') or W16J.get('built'),
            teams={r['code']: {k: (round(r[k], 6) if isinstance(r.get(k), float) else r.get(k)) for k in keep if k in r} for r in results})
-with open(os.path.join(PROC, 'finals_value_w17.json'), 'w', encoding='utf-8') as f:
+tmp = os.path.join(PROC, 'finals_value_w17.json.tmp')      # whole or not at all: live.py may read it mid-write
+with open(tmp, 'w', encoding='utf-8') as f:
     json.dump(out, f, indent=1)
+os.replace(tmp, os.path.join(PROC, 'finals_value_w17.json'))
 print('wrote', os.path.join(PROC, 'finals_value_w17.json'), sum('ev_adj' in r for r in results), 'teams with a payout table')
 print('pools:', {str(k): len(v[0]) for k, v in pools.items()}, 'ess:', {k: round(float(v[0].sum() ** 2 / (v[0] ** 2).sum())) for k, v in wcache.items()})

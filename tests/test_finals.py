@@ -4,7 +4,8 @@
   * dk_finals: the loser cash and a payout table's average seat and seat count; a table with a blank prize (a ticket
     with no dollar value) has no average; a table whose source starts "estimate" marks the contest as an estimate.
   * The real payout files, when they are on this machine: every whole DraftKings table adds up to exactly what the
-    week-16 groups hold less the losers' cash (the check that found each contest's loser cash)."""
+    week-16 groups hold less the losers' cash (the check that found each contest's loser cash); every whole Underdog
+    final table adds up to the finalists' pool, and its minimum less the Qual and QF payments is the week-16 payment."""
 import os
 import sys
 import tempfile
@@ -69,8 +70,34 @@ if real:
         paid = f['seats'] * f['avg'] + f['seats'] * (g - 1) * f['lose']
         check(abs(held - paid) / held < 0.002, f'{c}: groups hold {held:,.2f}, table + loser cash {paid:,.2f}')
 
+# Underdog: each whole final table (places 1 to the final's last seat) adds up to the finalists' pool, and the week-16
+# payment, where filled in, is the table's minimum less the Qual and QF payments
+n_ud = 0
+if os.path.exists(LW.PAYOUTS):
+    import pandas as pd
+    U = pd.read_csv(LW.PAYOUTS, dtype=str)
+    U = U[U.season.str.strip() == str(LW.SEASON)]
+    for c in ('prize', 'place_from', 'place_to', 'teams_in_round'):
+        U[c] = pd.to_numeric(U[c], errors='coerce')
+    for t, g in U.groupby('tournament'):
+        avg = g[(g['round'] == 'Final') & (g.prize_basis == 'cumulative_average')]
+        lad = g[(g['round'] == 'Final') & (g.prize_basis == 'cumulative')].sort_values('place_from')
+        if not len(avg) or not len(lad) or lad.place_to.max() != avg.teams_in_round.iloc[0]:
+            continue
+        whole = lad.place_from.iloc[0] == 1 and (lad.place_from.values[1:] == lad.place_to.values[:-1] + 1).all()
+        check(whole, f'{t}: payout table has a gap or an overlap')
+        tot = float(((lad.place_to - lad.place_from + 1) * lad.prize).sum())
+        pool = float(avg.prize.iloc[0]) * float(avg.teams_in_round.iloc[0])
+        check(abs(tot - pool) / pool < 0.001, f'{t}: table adds to {tot:,.0f}, finalists hold {pool:,.0f}')
+        sf = g[g['round'] == 'SF'].prize
+        paid = g[g['round'].isin(['Qual', 'QF']) & (g.prize_basis == 'round')].prize.sum()
+        if len(sf) and pd.notna(sf.iloc[0]):
+            check(abs(float(sf.iloc[0]) + paid - float(lad.prize.iloc[-1])) < 0.01,
+                  f'{t}: week-16 payment {sf.iloc[0]} + paid {paid} != the final minimum {lad.prize.iloc[-1]}')
+        n_ud += 1
+
 if fails:
     print('finals: FAILED\n  ' + '\n  '.join(fails))
     sys.exit(1)
-print(f"finals: ok (EV with loser cash; payout files read; {sum(1 for f in real.values() if f['avg'] and not f['est'])} real tables add up)" if real
-      else 'finals: ok (no real payout files on this machine)')
+print(f"finals: ok (EV with loser cash; payout files read; {sum(1 for f in real.values() if f['avg'] and not f['est'])} real DK tables"
+      f" and {n_ud} Underdog tables add up)" if real or n_ud else 'finals: ok (no real payout files on this machine)')

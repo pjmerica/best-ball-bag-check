@@ -159,6 +159,92 @@ def live_dk_bonus(P, left, Z, D, yds):
     return adj
 
 
+# ---------------------------------------------------------------- each player's effect, exact
+# A player's effect is the mean change in an outcome (advances, group wins, or in the final the share of teams
+# beaten) when HIS score alone is one SD (of what is left) higher in every simulation, everyone else's draw unchanged;
+# a questionable player's is him playing (at his own draw) against him sitting. Worked out on the same simulations,
+# so a player on your roster and on no opponent's can never come out below 0 (more points never lower your place),
+# and the other way round. (Until 2026-12-27 it was a regression slope over the simulations, which compared the
+# simulations where a player happened to score more with the rest: 18% of the effects had a sign that is impossible,
+# Raridon -0.0002 from the 4 of 6,000 simulations his team won, and the big ones came out a quarter to a third small,
+# since in best ball a player's extra points count most once he is in the lineup.)
+
+def roster_variants(S, pos, slots, fmt, hi, lo, q):
+    """one roster's best-ball score with each of its players still to play changed alone, in every simulation:
+    {player: [score with him 1 SD higher (questionable: playing), score with him sitting (questionable only) or
+    None]}. S: [N_SIM, n] the roster's points as simulated; slots: [(slot, player index)]; hi: [N_SIM, players]
+    the higher scores; lo: [players] a questionable player's points sitting; q: the questionable players."""
+    V, keys = [], []
+    for j, pi in slots:
+        v = S.copy()
+        v[:, j] = hi[:, pi]
+        V.append(v)
+        keys.append((pi, 0))
+        if pi in q:
+            v = S.copy()
+            v[:, j] = lo[pi]
+            V.append(v)
+            keys.append((pi, 1))
+    out = {}
+    if V:
+        B = best_ball(np.stack(V, 1), pos, fmt)
+        for c, (pi, w) in enumerate(keys):
+            out.setdefault(pi, [None, None])[w] = B[:, c]
+    return out
+
+
+def exact_effects(y_of, F, var, ref, n_players, q):
+    """each player's effect on y = y_of(scores): F: [N_SIM, cards] the cards' scores as simulated (tie-break noise
+    included); var: {card: roster_variants(...)}; ref: {card: the score its variants are measured from (F[:, card]
+    without the noise)}."""
+    e = np.zeros(n_players)
+    y0 = y_of(F)
+    for pi in sorted({p for v in var.values() for p in v}):
+        ys = []
+        for w in (0, 1):
+            if w == 1 and pi not in q:
+                ys.append(y0)
+                continue
+            F2 = F.copy()
+            for ci, v in var.items():
+                if pi in v:
+                    F2[:, ci] = v[pi][w] + (F[:, ci] - ref[ci])
+            ys.append(y_of(F2))
+        e[pi] = float((ys[0] - ys[1]).mean())
+    return e
+
+
+def exact_effects_vs_field(Fm, Ff, vm, vf, rm, rf, y_cnt, n_players, q):
+    """exact_effects for your teams against one field: y = y_cnt(counts [N_SIM, your teams] of field teams below
+    each of yours). Fm, Ff: [N_SIM, teams] scores as simulated; vm, vf: {team column: roster_variants(...)}; rm, rf:
+    what each team's variants are measured from. A changed score moves a count only where it crosses: your team's
+    count is taken again against the field as simulated, and each changed field team adds or takes one off where it
+    moves past yours."""
+    def below(x):
+        return (Ff < x[:, None]).sum(1)
+    c0 = np.stack([below(Fm[:, t]) for t in range(Fm.shape[1])], 1)
+    y0 = y_cnt(c0)
+    e = np.zeros(n_players)
+    for pi in sorted({p for v in (*vm.values(), *vf.values()) for p in v}):
+        ys = []
+        for w in (0, 1):
+            if w == 1 and pi not in q:
+                ys.append(y0)
+                continue
+            M, c = Fm.copy(), c0.copy()
+            for t, v in vm.items():
+                if pi in v:
+                    M[:, t] = v[pi][w] + (Fm[:, t] - rm[t])
+                    c[:, t] = below(M[:, t])
+            for f, v in vf.items():
+                if pi in v:
+                    new = v[pi][w] + (Ff[:, f] - rf[f])
+                    c += (new[:, None] < M).astype(int) - (Ff[:, [f]] < M).astype(int)
+            ys.append(y_cnt(c))
+        e[pi] = float((ys[0] - ys[1]).mean())
+    return e
+
+
 def main(live=None, out=None):
     """live: build/live.py's dict(updated, source, games=[...], pts={key: (dk, ud, team)}) or None (nflverse only).
     out: write here instead of sweat_w{week}.json (and never the before-kickoff copy)."""
@@ -354,44 +440,35 @@ def main(live=None, out=None):
     # what is left of his line (all of it before kickoff), plus his points so far in a game in progress
     D = {s: np.maximum(0, P[f'm_{s}'].values * left + P[f's_{s}'].values * left ** SPREAD_EXP * Z) for s in ('ud', 'dk')}
     live_bonus = live_dk_bonus(P, left, Z, D, (live or {}).get('yds') or {}) if live is not None else np.zeros(nP)
+    # each player's effect (who to root for): the same simulations again with only HIS score one SD (of what is left)
+    # higher, everyone else's draw unchanged. D1 holds those scores; a questionable player's is him playing, at his own
+    # draw, against him sitting (his points so far). No random numbers are drawn for it, so the chances are unchanged.
+    D1 = {s: np.maximum(0, P[f'm_{s}'].values * left + P[f's_{s}'].values * left ** SPREAD_EXP * (Z + 1)) for s in ('ud', 'dk')}
+    if live is not None:
+        live_dk_bonus(P, left, Z + 1, D1, (live or {}).get('yds') or {})
     qidx = np.flatnonzero((P.src == 'questionable').values)
     plays = (rng.random((N_SIM, len(qidx))) < Q_PLAY).astype(float)
     for s_ in D:
+        D1[s_][:, qidx] = D[s_][:, qidx]
         D[s_][:, qidx] *= plays
     D['ud'] += now_ud
     D['dk'] += now_dk
+    D1['ud'] += now_ud
+    D1['dk'] += now_dk
+    sits = {'ud': now_ud, 'dk': now_dk}
     if len(qidx):
         print('questionable (plays in', f'{Q_PLAY:.0%}', 'of the simulations):', P.name.iloc[qidx].tolist())
     pidx = {k: i for i, k in enumerate(P.index)}
-    qpos = {int(i): j for j, i in enumerate(qidx)}
+    qset = {int(i) for i in qidx}
 
-    def lever(y, idx, site):
-        """change in y per +1 SD of each player's own line, teammates held fixed (multiple regression); for a
-        questionable player, him playing against him sitting. Only the players idx (the ones on the rosters that
-        decide y) are in the regression: anyone else cannot move y, and leaving him in gave him a coefficient of
-        pure noise (about +-0.006 a pod, +-0.03 summed over 16 pods). A player whose points cannot change (out, no
-        line) gets 0."""
-        e = np.zeros(nP)
-        idx = np.array(sorted({int(i) for i in idx if int(i) in qpos or D[site][:, i].std() > 0}), dtype=int)
-        if not len(idx):
-            return e
-        qi = np.array([j for j, i in enumerate(idx) if i in qpos], dtype=int)
-        X = np.column_stack([np.ones(N_SIM), Z[:, idx], plays[:, [qpos[i] for i in idx[qi]]]])
-        c = np.linalg.lstsq(X, y, rcond=None)[0]
-        e[idx] = c[1:1 + len(idx)]
-        e[idx[qi]] = c[1 + len(idx):]
-        return e
+    def variants(S, pos, slots, fmt, site):
+        return roster_variants(S, pos, slots, fmt, D1[site], sits[site], qset)
 
-    def signed(e, mine, opp):
-        """a player on your roster and on no opponent's here can only help (more points never lower your
-        place), one on opponents' rosters alone can only hurt: the estimate is held to that sign, since what
-        crosses it is the simulations' noise (owner: "shouldnt he be positive because he can only help?")"""
-        mine, opp = set(mine), set(opp)
-        up = np.array(sorted(mine - opp), dtype=int)
-        dn = np.array(sorted(opp - mine), dtype=int)
-        e[up] = np.maximum(e[up], 0.0)
-        e[dn] = np.minimum(e[dn], 0.0)
-        return e
+    def effects(y_of, F, var, ref):
+        return exact_effects(y_of, F, var, ref, nP, qset)
+
+    def effects_vs_field(Fm, Ff, vm, vf, rm, rf, y_cnt):
+        return exact_effects_vs_field(Fm, Ff, vm, vf, rm, rf, y_cnt, nP, qset)
 
     # ---------------------------------------------------------------- Underdog pods
     ud_lev = np.zeros(nP)
@@ -424,20 +501,29 @@ def main(live=None, out=None):
         now = np.array([c['pts'] for c in cards])
         fmt = lineup(pod['t'], bb, pos, now)       # Standard or Superflex
         fin = np.zeros((N_SIM, len(cards)))
+        var = {}            # card -> its players' changed scores, for the effects
         for a0 in range(0, len(cards), CHUNK):
             S = np.repeat(base[None, a0:a0 + CHUNK], N_SIM, 0)
             for ci, j, pi in cols:
                 if a0 <= ci < a0 + CHUNK:
                     S[:, ci - a0, j] = D['ud'][:, pi]
             fin[:, a0:a0 + CHUNK] = best_ball(S, pos[a0:a0 + CHUNK], fmt)
+            for ci in range(a0, min(a0 + CHUNK, len(cards))):
+                v = variants(S[:, ci - a0], pos[ci], [(j, pi) for cj, j, pi in cols if cj == ci], fmt, 'ud')
+                if v:
+                    var[ci] = v
+        fin0 = fin.copy()
         fin += rng.uniform(0, 1e-6, (N_SIM, len(cards)))
         k = max(int(round(sum(c['adv'] or 0 for c in cards) / 100)), 1)
         sel = [i for i, c in enumerate(cards) if c.get('sel')][0]
         above = (fin > fin[:, [sel]]).sum(1)
         adv = (above < k).astype(float)
         share = 1 - above / max(len(cards) - 1, 1)
-        lv = signed(lever(share if FINAL else adv, [pi for _, _, pi in cols], 'ud'),
-                    [pi for ci, _, pi in cols if ci == sel], [pi for ci, _, pi in cols if ci != sel])
+
+        def y_pod(F, sel=sel, k=k, n=len(cards)):
+            ab = (F > F[:, [sel]]).sum(1)
+            return 1 - ab / max(n - 1, 1) if FINAL else (ab < k).astype(float)
+        lv = effects(y_pod, fin, var, {ci: fin0[:, ci] for ci in var})
         ud_lev += lv
         ud_exp += adv
         mine = {P.index[pi] for ci, j, pi in cols if ci == sel}
@@ -465,47 +551,45 @@ def main(live=None, out=None):
     me_ids = set(dkt.team_id[dkt.advanced & dkt.is_me])
     L = lay[lay.team_id.isin(adv_ids) & (lay.slot_order >= 0) & lay.pos.isin(list(POS_CODE))]
 
-    def dk_sim(keys, pos_list):
-        """DraftKings best ball this week for one roster, per simulation"""
+    def dk_sim(keys, pos_list, with_var=False):
+        """DraftKings best ball this week for one roster, per simulation (with_var: and variants(), for the effects)"""
         pos = np.array([POS_CODE.get(p, -1) for p in pos_list])
         base = np.array([done.dk.get(k, 0.0) for k in keys])
         pc = [(j, pidx[k]) for j, k in enumerate(keys) if k in pidx]
         if not pc:
-            return np.full(N_SIM, best_ball(base, pos, 'dk'))
+            sc = np.full(N_SIM, best_ball(base, pos, 'dk'))
+            return (sc, {}) if with_var else sc
         S = np.repeat(base[None], N_SIM, 0)
         for j, pi in pc:
             S[:, j] = D['dk'][:, pi]
-        return best_ball(S, pos, 'dk')
+        sc = best_ball(S, pos, 'dk')
+        return (sc, variants(S, pos, pc, 'dk', 'dk')) if with_var else sc
 
     dk_rows = []
     if WEEK == 15:
-        fins, ids = [], []
+        fins, fvar, ids = [], [], []
         dk_my_pending = {}
         for tid, t in L.groupby('team_id'):
             keys = t.key.tolist()
-            pos = t.pos.map(POS_CODE).values
-            base = np.array([done.dk.get(k, 0.0) for k in keys])
-            pc = [(j, pidx[k]) for j, k in enumerate(keys) if k in pidx]
-            if pc:
-                S = np.repeat(base[None], N_SIM, 0)
-                for j, pi in pc:
-                    S[:, j] = D['dk'][:, pi]
-                fins.append(best_ball(S, pos, 'dk'))
-            else:
-                fins.append(np.full(N_SIM, best_ball(base, pos, 'dk')))
+            sc, v = dk_sim(keys, t.pos.tolist(), True)
+            fins.append(sc)
+            fvar.append(v)
             ids.append(tid)
             if tid in me_ids:
                 dk_my_pending[tid] = [P.name[k] for k in keys if k in pidx]
-        F = np.array(fins).T + rng.uniform(0, 1e-6, (N_SIM, len(ids)))
+        F0 = np.array(fins).T
+        F = F0 + rng.uniform(0, 1e-6, (N_SIM, len(ids)))
         mine = np.array([i in me_ids for i in ids])
         field = np.sort(F[:, ~mine], axis=1)
         my = F[:, mine]
         cdf = np.array([np.searchsorted(field[s], my[s]) for s in range(N_SIM)]) / field.shape[1]
         win = cdf ** 11
         dk_exp = win.sum(1)
-        dk_lev = signed(lever(dk_exp, [pidx[k] for k in set(L.key) if k in pidx], 'dk'),
-                        [pidx[k] for k in L[L.team_id.isin(me_ids)].key if k in pidx],
-                        [pidx[k] for k in L[~L.team_id.isin(me_ids)].key if k in pidx])
+        mi, fi = np.flatnonzero(mine), np.flatnonzero(~mine)
+        dk_lev = effects_vs_field(F[:, mi], F[:, fi], {a_: fvar[t_] for a_, t_ in enumerate(mi) if fvar[t_]},
+                                  {b_: fvar[t_] for b_, t_ in enumerate(fi) if fvar[t_]},
+                                  {a_: F0[:, t_] for a_, t_ in enumerate(mi)}, {b_: F0[:, t_] for b_, t_ in enumerate(fi)},
+                                  lambda c, n=len(fi): ((c / n) ** 11).sum(1))
         my_keys_dk = L[L.team_id.isin(me_ids)].key.value_counts()
         fld_keys_dk = L[~L.team_id.isin(me_ids)].key.value_counts()
         n_dk_mine = int(mine.sum())
@@ -516,22 +600,27 @@ def main(live=None, out=None):
         # the stand-in field: every other team that reached week 15 from your round-1 pods
         fld_ids = sorted(adv_ids - me_ids)
         # (only needed for a lineup whose real group or final is not on file)
-        field = (np.sort(np.array([dk_sim(t.key.tolist(), t.pos.tolist()) for _, t in L[L.team_id.isin(fld_ids)].groupby('team_id')]).T, axis=1)
-                 if any(not G.get(a['code']) for a in alive) else None)
+        field = fld_u = fld_v = None
+        if any(not G.get(a['code']) for a in alive):
+            fs = [dk_sim(t.key.tolist(), t.pos.tolist(), True) for _, t in L[L.team_id.isin(fld_ids)].groupby('team_id')]
+            fld_u = np.array([sc for sc, _ in fs]).T
+            fld_v = {b_: v for b_, (_, v) in enumerate(fs) if v}
+            field = np.sort(fld_u, axis=1)
         dk_exp = np.zeros(N_SIM)       # group wins (week 16) or final wins
         dk_lev = np.zeros(nP)          # effects on group wins, or in the final on the share beaten: summed over the teams
-        fld_keys_all = {pidx[k] for k in L[L.team_id.isin(fld_ids)].key if k in pidx}
         my_cnt, fld_cnt = {}, {}
         for a in alive:
             t = lay[(lay.team_id == a['code']) & (lay.slot_order >= 0) & lay.pos.isin(list(POS_CODE))]
-            mine_f = dk_sim(t.key.tolist(), t.pos.tolist())
+            mine_f, mine_v = dk_sim(t.key.tolist(), t.pos.tolist(), True)
             for k in t.key:
                 my_cnt[k] = my_cnt.get(k, 0) + 1
             g = G.get(a['code'])
             exp_place, card_rows = None, None
             if g:
-                opp = [dk_sim([norm_name(n) for n, _ in c['p']], [p for _, p in c['p']]) for c in g['cards'] if not c['me']]
-                O = np.array(opp).T + rng.uniform(0, 1e-6, (N_SIM, len(opp)))
+                ov = [dk_sim([norm_name(n) for n, _ in c['p']], [p for _, p in c['p']], True) for c in g['cards'] if not c['me']]
+                opp = [sc for sc, _ in ov]
+                O0 = np.array(opp).T
+                O = O0 + rng.uniform(0, 1e-6, (N_SIM, len(opp)))
                 above = (O > mine_f[:, None]).sum(1)
                 if len(g['cards']) <= 30:      # each card's projection and chance to finish first, in the file's order
                     allc, oi = [], 0
@@ -557,14 +646,21 @@ def main(live=None, out=None):
                 if size:
                     exp_place = round(float(1 + (size - 1) * (1 - cdf.mean())), 1)
                 src, k_ = 'stand-in', 1
-            y = share if FINAL else win
             dk_exp += win
-            mine_i = {pidx[k] for k in t.key if k in pidx}
-            if g:
-                opp_i = {pidx[norm_name(n)] for c in g['cards'] if not c['me'] for n, _ in c['p'] if norm_name(n) in pidx}
+            if g:       # column 0 is your team, then the opponents
+                def y_grp(F, k=g.get('k', 1), n=len(opp)):
+                    ab = (F[:, 1:] > F[:, [0]]).sum(1)
+                    return 1 - ab / max(n, 1) if FINAL else (ab < k).astype(float)
+                var = {0: mine_v} if mine_v else {}
+                var.update({1 + oi: v for oi, (_, v) in enumerate(ov) if v})
+                ref = {0: mine_f} | {1 + oi: O0[:, oi] for oi in range(len(opp))}
+                lv = effects(y_grp, np.column_stack([mine_f, O]), var, ref)
             else:
-                opp_i = fld_keys_all
-            lv = signed(lever(y, mine_i | opp_i, 'dk'), mine_i, opp_i)
+                n_f = fld_u.shape[1]
+                lv = effects_vs_field(mine_f[:, None], fld_u, {0: mine_v} if mine_v else {}, fld_v, {0: mine_f},
+                                      {b_: fld_u[:, b_] for b_ in fld_v},
+                                      lambda c, n=n_f, size=size: (c[:, 0] / n if FINAL else
+                                                                   (c[:, 0] / n) ** (size - 1) if size else np.zeros(N_SIM)))
             dk_lev += lv
             top = np.argsort(-np.abs(lv))[:3]
             dk_rows.append(dict(code=a['code'], contest=a['contest'], prev_place=a['prev_place'], prev_size=a['prev_size'],

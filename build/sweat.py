@@ -382,6 +382,17 @@ def main(live=None, out=None):
         e[idx[qi]] = c[1 + len(idx):]
         return e
 
+    def signed(e, mine, opp):
+        """a player on your roster and on no opponent's here can only help (more points never lower your
+        place), one on opponents' rosters alone can only hurt: the estimate is held to that sign, since what
+        crosses it is the simulations' noise (owner: "shouldnt he be positive because he can only help?")"""
+        mine, opp = set(mine), set(opp)
+        up = np.array(sorted(mine - opp), dtype=int)
+        dn = np.array(sorted(opp - mine), dtype=int)
+        e[up] = np.maximum(e[up], 0.0)
+        e[dn] = np.minimum(e[dn], 0.0)
+        return e
+
     # ---------------------------------------------------------------- Underdog pods
     ud_lev = np.zeros(nP)
     ud_exp = np.zeros(N_SIM)       # advances (week 16) or wins (the final)
@@ -425,7 +436,8 @@ def main(live=None, out=None):
         above = (fin > fin[:, [sel]]).sum(1)
         adv = (above < k).astype(float)
         share = 1 - above / max(len(cards) - 1, 1)
-        lv = lever(share if FINAL else adv, [pi for _, _, pi in cols], 'ud')
+        lv = signed(lever(share if FINAL else adv, [pi for _, _, pi in cols], 'ud'),
+                    [pi for ci, _, pi in cols if ci == sel], [pi for ci, _, pi in cols if ci != sel])
         ud_lev += lv
         ud_exp += adv
         mine = {P.index[pi] for ci, j, pi in cols if ci == sel}
@@ -491,7 +503,9 @@ def main(live=None, out=None):
         cdf = np.array([np.searchsorted(field[s], my[s]) for s in range(N_SIM)]) / field.shape[1]
         win = cdf ** 11
         dk_exp = win.sum(1)
-        dk_lev = lever(dk_exp, [pidx[k] for k in set(L.key) if k in pidx], 'dk')
+        dk_lev = signed(lever(dk_exp, [pidx[k] for k in set(L.key) if k in pidx], 'dk'),
+                        [pidx[k] for k in L[L.team_id.isin(me_ids)].key if k in pidx],
+                        [pidx[k] for k in L[~L.team_id.isin(me_ids)].key if k in pidx])
         my_keys_dk = L[L.team_id.isin(me_ids)].key.value_counts()
         fld_keys_dk = L[~L.team_id.isin(me_ids)].key.value_counts()
         n_dk_mine = int(mine.sum())
@@ -545,12 +559,12 @@ def main(live=None, out=None):
                 src, k_ = 'stand-in', 1
             y = share if FINAL else win
             dk_exp += win
-            who = {pidx[k] for k in t.key if k in pidx}
+            mine_i = {pidx[k] for k in t.key if k in pidx}
             if g:
-                who |= {pidx[norm_name(n)] for c in g['cards'] if not c['me'] for n, _ in c['p'] if norm_name(n) in pidx}
+                opp_i = {pidx[norm_name(n)] for c in g['cards'] if not c['me'] for n, _ in c['p'] if norm_name(n) in pidx}
             else:
-                who |= fld_keys_all
-            lv = lever(y, who, 'dk')
+                opp_i = fld_keys_all
+            lv = signed(lever(y, mine_i | opp_i, 'dk'), mine_i, opp_i)
             dk_lev += lv
             top = np.argsort(-np.abs(lv))[:3]
             dk_rows.append(dict(code=a['code'], contest=a['contest'], prev_place=a['prev_place'], prev_size=a['prev_size'],

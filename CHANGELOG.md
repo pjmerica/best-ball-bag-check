@@ -3,6 +3,7 @@
 ## 2026-12-27: player effects without the noise
 
 - **Each player's effect on your chances (Who to root for, the swings, each team's sweat) was partly noise** (owner: "how is raridon -.02 when I have him and none of my opponents do"). Each pod's and group's regression took every player of the week, so a player on none of its rosters got a random coefficient (about +-0.006 a pod, +-0.03 over 16 pods) where the real effect is 0: Eli Raridon -0.02 (on one DraftKings team only, its 4th tight end; now +0.0006), inactive Tyler Shough -0.07, Bucky Irving +0.07 (+0.12), Brenton Strange +0.05 (0.00). Now each regression has only the players on that pod's or group's rosters, a player whose points cannot change gets 0, and the DraftKings total is the sum of its groups' effects, as Underdog's already was. Chances and expected winnings are unchanged (the simulations are the same draws).
+- **And each effect has the only sign it can have** (owner: "shouldnt he be positive because he can only help?"): in a pod or group, a player on your roster and no opponent's can only help, one on opponents' rosters alone can only hurt, so an estimate across that line (the noise that is left, Raridon -0.0002) is set to 0. Players on both sides keep the estimate as it is.
 
 ## 2026-12-26 (night): Week 16 recorded over time
 

@@ -47,6 +47,9 @@ from common import NFLVERSE, POS_CODE, PROC, ROOT, best_ball, dk_alive, dk_round
 import props_proj  # noqa: E402
 
 N_SIM = 6000
+SEED = None         # the simulations' seed (None: the week, so every call draws the same); a script may set it for more draws
+EFFECTS = True      # False: skip each player's effect (a count-only run, many times faster)
+KEEP = None         # a dict to fill with each team's result in every simulation: ud {pod: advanced}, dk {team: win}
 RHO_PASS, RHO_RUN = 0.5, 0.3
 Q_PLAY = 0.5        # a questionable player (see below) plays in this share of the simulations
 Q_MIN_DK = 8.0      # ... if he averages this many DraftKings points (the books post no props for minor players)
@@ -250,7 +253,7 @@ def main(live=None, out=None):
     """live: build/live.py's dict(updated, source, games=[...], pts={key: (dk, ud, team)}) or None (nflverse only).
     out: write here instead of sweat_w{week}.json (and never the before-kickoff copy)."""
     global rng
-    rng = np.random.default_rng(WEEK)           # the same draws on every call (live.py runs it again and again)
+    rng = np.random.default_rng(WEEK if SEED is None else SEED)   # the same draws on every call (live.py runs it again and again)
     out_path = out or OUT
     w = load_weekly_2026()
     g = pd.read_csv(os.path.join(NFLVERSE, 'games.csv'))
@@ -463,18 +466,26 @@ def main(live=None, out=None):
     D1['ud'] += now_ud
     D1['dk'] += now_dk
     sits = {'ud': now_ud, 'dk': now_dk}
+    if KEEP is not None:            # each pending player's Underdog points in every simulation (float32)
+        KEEP['players'], KEEP['D_ud'] = list(P.name), D['ud'].astype(np.float32)
     if len(qidx):
         print('questionable (plays in', f'{Q_PLAY:.0%}', 'of the simulations):', P.name.iloc[qidx].tolist())
     pidx = {k: i for i, k in enumerate(P.index)}
     qset = {int(i) for i in qidx}
 
     def variants(S, pos, slots, fmt, site):
+        if not EFFECTS:
+            return {}
         return roster_variants(S, pos, slots, fmt, D1[site], sits[site], qset)
 
     def effects(y_of, F, var, ref):
+        if not EFFECTS:
+            return np.zeros(nP)
         return exact_effects(y_of, F, var, ref, nP, qset)
 
     def effects_vs_field(Fm, Ff, vm, vf, rm, rf, y_cnt):
+        if not EFFECTS:
+            return np.zeros(nP)
         return exact_effects_vs_field(Fm, Ff, vm, vf, rm, rf, y_cnt, nP, qset)
 
     # ---------------------------------------------------------------- Underdog pods
@@ -525,6 +536,8 @@ def main(live=None, out=None):
         sel = [i for i, c in enumerate(cards) if c.get('sel')][0]
         above = (fin > fin[:, [sel]]).sum(1)
         adv = (above < k).astype(float)
+        if KEEP is not None:
+            KEEP.setdefault('ud', {})[pi_] = adv.astype(bool)
         share = 1 - above / max(len(cards) - 1, 1)
 
         def y_pod(F, sel=sel, k=k, n=len(cards)):
@@ -656,6 +669,8 @@ def main(live=None, out=None):
                     exp_place = round(float(1 + (size - 1) * (1 - cdf.mean())), 1)
                 src, k_ = 'stand-in', 1
             dk_exp += win
+            if KEEP is not None:
+                KEEP.setdefault('dk', {})[a['code']] = win
             dk_none = dk_none * (1 - win)
             if g:       # column 0 is your team, then the opponents
                 def y_grp(F, k=g.get('k', 1), n=len(opp)):

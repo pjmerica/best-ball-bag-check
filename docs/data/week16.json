@@ -1,5 +1,5 @@
 {
- "built": "2026-12-28T03:15:14Z",
+ "built": "2026-12-28T03:25:49Z",
  "week": 16,
  "final_round": false,
  "n_games": 16,
@@ -9,7 +9,7 @@
  ],
  "props": "2026-12-28T01:00:04+00:00",
  "n_sim": 6000,
- "sweat_built": "2026-12-28T03:15:12Z",
+ "sweat_built": "2026-12-28T03:25:48Z",
  "pre_built": "2026-12-24T23:33:11Z",
  "questionable": [],
  "noted_out": [],
@@ -31,21 +31,21 @@
     "exp": 124.0,
     "behind": -5.8,
     "pod": 0,
-    "p_sim": 0.2167,
-    "share": 0.657,
+    "p_sim": 0.1975,
+    "share": 0.643,
     "exp_place": 2.4,
     "sweat": [
      [
       "CeeDee Lamb",
-      0.208
+      0.191
      ],
      [
       "Jahmyr Gibbs",
-      -0.128
+      -0.119
      ],
      [
       "Sam LaPorta",
-      -0.103
+      -0.099
      ]
     ],
     "left": 1,
@@ -69,7 +69,7 @@
     "behind": 20.6,
     "pod": 1,
     "p_sim": 0.0,
-    "share": 0.318,
+    "share": 0.328,
     "exp_place": 3.0,
     "sweat": [],
     "left": 1,
@@ -116,21 +116,21 @@
     "exp": 117.5,
     "behind": 42.5,
     "pod": 3,
-    "p_sim": 0.2005,
-    "share": 0.201,
+    "p_sim": 0.207,
+    "share": 0.207,
     "exp_place": 1.8,
     "sweat": [
      [
       "Jahmyr Gibbs",
-      0.215
+      0.221
      ],
      [
       "Jared Goff",
-      0.161
+      0.163
      ],
      [
       "CeeDee Lamb",
-      -0.083
+      -0.081
      ]
     ],
     "left": 5,
@@ -153,21 +153,21 @@
     "exp": 127.7,
     "behind": -23.2,
     "pod": 4,
-    "p_sim": 0.737,
-    "share": 0.93,
-    "exp_place": 1.3,
+    "p_sim": 0.7582,
+    "share": 0.938,
+    "exp_place": 1.2,
     "sweat": [
      [
       "Jared Goff",
-      -0.173
+      -0.189
      ],
      [
       "Amon-Ra St. Brown",
-      -0.135
+      -0.153
      ],
      [
       "Malik Nabers",
-      0.123
+      0.106
      ]
     ],
     "left": 2,
@@ -191,8 +191,8 @@
     "behind": 13.9,
     "pod": 5,
     "p_sim": 0.0,
-    "share": 0.36,
-    "exp_place": 3.6,
+    "share": 0.365,
+    "exp_place": 3.5,
     "sweat": [],
     "left": 1,
     "p_pre": 0.5403,
@@ -215,7 +215,7 @@
     "behind": 46.0,
     "pod": 6,
     "p_sim": 0.0,
-    "share": 0.004,
+    "share": 0.002,
     "exp_place": 5.0,
     "sweat": [],
     "left": 4,
@@ -229,7 +229,7 @@
     "t": "The Hound Dog 2",
     "d": "Aug-20",
     "w15": 108.78,
-    "pts": 70.0,
+    "pts": 72.4,
     "rank": 4,
     "size": 5,
     "slots": 2,
@@ -238,21 +238,21 @@
     "exp": 122.7,
     "behind": 28.9,
     "pod": 7,
-    "p_sim": 0.731,
-    "share": 0.787,
-    "exp_place": 1.9,
+    "p_sim": 0.7302,
+    "share": 0.796,
+    "exp_place": 1.8,
     "sweat": [
      [
       "Jared Goff",
-      0.122
+      0.128
      ],
      [
       "Jahmyr Gibbs",
-      0.118
+      0.114
      ],
      [
       "Jameson Williams",
-      0.102
+      0.107
      ]
     ],
     "left": 7,
@@ -276,7 +276,7 @@
     "behind": 23.9,
     "pod": 8,
     "p_sim": 0.0,
-    "share": 0.601,
+    "share": 0.6,
     "exp_place": 3.0,
     "sweat": [],
     "left": 1,
@@ -299,21 +299,21 @@
     "exp": 123.7,
     "behind": -6.5,
     "pod": 9,
-    "p_sim": 0.835,
-    "share": 0.966,
-    "exp_place": 1.2,
+    "p_sim": 0.7373,
+    "share": 0.947,
+    "exp_place": 1.3,
     "sweat": [
      [
       "Jahmyr Gibbs",
-      -0.284
+      -0.331
      ],
      [
       "Dak Prescott",
-      -0.151
+      -0.18
      ],
      [
       "CeeDee Lamb",
-      -0.086
+      -0.038
      ]
     ],
     "left": 0,
@@ -327,22 +327,22 @@
     "t": "The Little Dalmatian 2",
     "d": "Jul-30",
     "w15": 127.16,
-    "pts": 103.38,
+    "pts": 109.3,
     "rank": 4,
     "size": 6,
     "slots": 1,
     "now": false,
     "adv": 13.0,
     "exp": 113.6,
-    "behind": 29.2,
+    "behind": 23.2,
     "pod": 10,
-    "p_sim": 0.0013,
-    "share": 0.225,
-    "exp_place": 4.9,
+    "p_sim": 0.006,
+    "share": 0.337,
+    "exp_place": 4.3,
     "sweat": [
      [
       "Dak Prescott",
-      0.014
+      0.048
      ]
     ],
     "left": 4,
@@ -356,30 +356,30 @@
     "t": "The Little Dalmatian 2",
     "d": "Jul-30",
     "w15": 135.58,
-    "pts": 118.32,
+    "pts": 120.72,
     "rank": 1,
     "size": 6,
     "slots": 1,
     "now": true,
     "adv": 29.0,
     "exp": 122.0,
-    "behind": -1.7,
+    "behind": -4.1,
     "pod": 11,
-    "p_sim": 0.9242,
-    "share": 0.983,
+    "p_sim": 0.9495,
+    "share": 0.989,
     "exp_place": 1.1,
     "sweat": [
      [
       "Isaiah Likely",
-      -0.118
+      -0.105
      ],
      [
       "Jakobi Meyers",
-      -0.065
+      -0.051
      ],
      [
       "Javonte Williams",
-      -0.061
+      -0.045
      ]
     ],
     "left": 5,
@@ -393,7 +393,7 @@
     "t": "The Little Dalmatian 3",
     "d": "Aug-09",
     "w15": 154.3,
-    "pts": 109.3,
+    "pts": 111.7,
     "rank": 4,
     "size": 6,
     "slots": 1,
@@ -402,17 +402,17 @@
     "exp": 127.3,
     "behind": 21.6,
     "pod": 12,
-    "p_sim": 0.2112,
-    "share": 0.743,
-    "exp_place": 2.3,
+    "p_sim": 0.2233,
+    "share": 0.756,
+    "exp_place": 2.2,
     "sweat": [
      [
       "Jahmyr Gibbs",
-      0.215
+      0.239
      ],
      [
       "Bhayshul Tuten",
-      0.173
+      0.164
      ],
      [
       "CeeDee Lamb",
@@ -437,11 +437,11 @@
     "now": false,
     "adv": 29.0,
     "exp": 118.9,
-    "behind": 10.0,
+    "behind": 12.4,
     "pod": 13,
     "p_sim": 0.0,
-    "share": 0.473,
-    "exp_place": 2.1,
+    "share": 0.478,
+    "exp_place": 2.0,
     "sweat": [],
     "left": 0,
     "p_pre": 0.2902,
@@ -463,13 +463,13 @@
     "exp": 121.7,
     "behind": 43.3,
     "pod": 14,
-    "p_sim": 0.0087,
-    "share": 0.447,
+    "p_sim": 0.0092,
+    "share": 0.452,
     "exp_place": 3.2,
     "sweat": [
      [
       "Jahmyr Gibbs",
-      0.07
+      0.076
      ],
      [
       "Jared Goff",
@@ -477,7 +477,7 @@
      ],
      [
       "Jameson Williams",
-      0.005
+      0.006
      ]
     ],
     "left": 2,
@@ -593,7 +593,7 @@
         1,
         0,
         "live",
-        16.4
+        15.3
        ],
        [
         "Tee Higgins",
@@ -687,8 +687,8 @@
        ]
       ],
       "now": 103.64,
-      "p_live": 0.2167,
-      "proj_live": 112.3
+      "p_live": 0.1975,
+      "proj_live": 111.2
      },
      {
       "me": false,
@@ -719,11 +719,11 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
+        3.6,
         0,
         0,
         "live",
-        9.6
+        9.4
        ],
        [
         "David Montgomery",
@@ -862,8 +862,8 @@
        ]
       ],
       "now": 97.8,
-      "p_live": 0.393,
-      "proj_live": 116.4
+      "p_live": 0.4213,
+      "proj_live": 116.2
      },
      {
       "me": false,
@@ -1044,7 +1044,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 87.4,
+      "pts": 88.0,
       "exp": 115.3,
       "adv": 14.0,
       "p": [
@@ -1078,11 +1078,11 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
+        3.6,
         1,
         0,
         "live",
-        9.6
+        9.4
        ],
        [
         "RJ Harvey",
@@ -1100,7 +1100,7 @@
         0,
         0,
         "live",
-        5.6
+        5.2
        ],
        [
         "Keaton Mitchell",
@@ -1163,7 +1163,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Chris Bell",
@@ -1211,9 +1211,9 @@
         null
        ]
       ],
-      "now": 87.4,
-      "p_live": 0.3903,
-      "proj_live": 115.5
+      "now": 88.0,
+      "p_live": 0.3812,
+      "proj_live": 114.6
      },
      {
       "me": false,
@@ -1567,7 +1567,7 @@
        ]
       ],
       "now": 130.84,
-      "p_live": 0.989,
+      "p_live": 0.9895,
       "proj_live": 130.8
      },
      {
@@ -1612,7 +1612,7 @@
         0,
         0,
         "live",
-        5.6
+        5.2
        ],
        [
         "Jacory Croskey-Merritt",
@@ -1742,8 +1742,8 @@
        ]
       ],
       "now": 85.4,
-      "p_live": 0.0108,
-      "proj_live": 101.5
+      "p_live": 0.0105,
+      "proj_live": 101.4
      },
      {
       "me": false,
@@ -1877,7 +1877,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Kyle Williams",
@@ -1917,8 +1917,8 @@
        ]
       ],
       "now": 109.24,
-      "p_live": 0.0002,
-      "proj_live": 114.3
+      "p_live": 0.0,
+      "proj_live": 113.7
      },
      {
       "me": true,
@@ -2551,7 +2551,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Wan'Dale Robinson",
@@ -2645,8 +2645,8 @@
        ]
       ],
       "now": 68.64,
-      "p_live": 0.2005,
-      "proj_live": 107.5
+      "p_live": 0.207,
+      "proj_live": 106.9
      },
      {
       "me": false,
@@ -2762,7 +2762,7 @@
         1,
         0,
         "live",
-        16.4
+        15.3
        ],
        [
         "Carnell Tate",
@@ -2838,8 +2838,8 @@
        ]
       ],
       "now": 111.12,
-      "p_live": 0.7995,
-      "proj_live": 121.5
+      "p_live": 0.793,
+      "proj_live": 120.4
      }
     ]
    },
@@ -2906,7 +2906,7 @@
         0,
         0,
         "live",
-        16.9
+        16.0
        ],
        [
         "RJ Harvey",
@@ -3018,8 +3018,8 @@
        ]
       ],
       "now": 130.24,
-      "p_live": 0.737,
-      "proj_live": 140.4
+      "p_live": 0.7582,
+      "proj_live": 139.5
      },
      {
       "me": false,
@@ -3036,7 +3036,7 @@
         0,
         0,
         "live",
-        18.5
+        17.2
        ],
        [
         "Malik Willis",
@@ -3081,7 +3081,7 @@
         1,
         0,
         "live",
-        16.9
+        16.0
        ],
        [
         "Rico Dowdle",
@@ -3135,7 +3135,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Romeo Doubs",
@@ -3193,8 +3193,8 @@
        ]
       ],
       "now": 107.04,
-      "p_live": 0.0817,
-      "proj_live": 127.1
+      "p_live": 0.0423,
+      "proj_live": 124.4
      },
      {
       "me": false,
@@ -3319,7 +3319,7 @@
         0,
         0,
         "live",
-        3.1
+        2.7
        ],
        [
         "Tank Dell",
@@ -3369,7 +3369,7 @@
       ],
       "now": 61.2,
       "p_live": 0.0,
-      "proj_live": 63.3
+      "proj_live": 63.0
      },
      {
       "me": false,
@@ -3687,7 +3687,7 @@
         0,
         0,
         "live",
-        3.1
+        2.7
        ],
        [
         "Harold Fannin",
@@ -3718,7 +3718,7 @@
        ]
       ],
       "now": 103.9,
-      "p_live": 0.1813,
+      "p_live": 0.1995,
       "proj_live": 128.3
      }
     ]
@@ -3786,7 +3786,7 @@
         0,
         0,
         "live",
-        5.6
+        5.2
        ],
        [
         "Mike Washington",
@@ -4073,7 +4073,7 @@
        ]
       ],
       "now": 99.38,
-      "p_live": 0.1753,
+      "p_live": 0.1755,
       "proj_live": 115.2
      },
      {
@@ -4235,7 +4235,7 @@
         1,
         0,
         "live",
-        9.0
+        8.6
        ],
        [
         "Cade Otton",
@@ -4249,7 +4249,7 @@
       ],
       "now": 111.44,
       "p_live": 0.0,
-      "proj_live": 114.6
+      "proj_live": 114.2
      },
      {
       "me": false,
@@ -4423,7 +4423,7 @@
        ]
       ],
       "now": 125.32,
-      "p_live": 0.8243,
+      "p_live": 0.8245,
       "proj_live": 125.3
      },
      {
@@ -4522,7 +4522,7 @@
         1,
         0,
         "live",
-        16.4
+        15.3
        ],
        [
         "Davante Adams",
@@ -4540,7 +4540,7 @@
         1,
         0,
         "live",
-        4.6
+        4.4
        ],
        [
         "Courtland Sutton",
@@ -4598,8 +4598,8 @@
        ]
       ],
       "now": 94.78,
-      "p_live": 0.0003,
-      "proj_live": 105.4
+      "p_live": 0.0,
+      "proj_live": 104.1
      }
     ]
    },
@@ -4785,18 +4785,18 @@
       "me": false,
       "sel": false,
       "label": "Opponent 2",
-      "pts": 124.52,
+      "pts": 132.84,
       "exp": 117.7,
       "adv": 50.0,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
+        18.64,
         1,
         0,
         "live",
-        22.6
+        27.3
        ],
        [
         "Tyler Shough",
@@ -4855,11 +4855,11 @@
        [
         "George Pickens",
         "WR",
-        19.9,
+        22.3,
         1,
         0,
         "live",
-        26.7
+        28.2
        ],
        [
         "Chris Olave",
@@ -4886,7 +4886,7 @@
         0,
         0,
         "live",
-        8.4
+        7.4
        ],
        [
         "Dontayvion Wicks",
@@ -4904,7 +4904,7 @@
         0,
         0,
         "live",
-        3.1
+        2.7
        ],
        [
         "Pat Bryant",
@@ -4952,9 +4952,9 @@
         null
        ]
       ],
-      "now": 124.52,
+      "now": 132.84,
       "p_live": 1.0,
-      "proj_live": 144.9
+      "proj_live": 150.4
      },
      {
       "me": false,
@@ -5330,7 +5330,7 @@
         1,
         0,
         "live",
-        18.5
+        17.2
        ],
        [
         "Aaron Rodgers",
@@ -5366,7 +5366,7 @@
         0,
         0,
         "live",
-        1.4
+        1.3
        ],
        [
         "Jonah Coleman",
@@ -5479,7 +5479,7 @@
       ],
       "now": 65.2,
       "p_live": 0.0,
-      "proj_live": 81.6
+      "proj_live": 80.3
      }
     ]
    },
@@ -5490,7 +5490,7 @@
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 70.0,
+      "pts": 72.4,
       "exp": 122.6,
       "adv": 55.0,
       "p": [
@@ -5528,7 +5528,7 @@
         1,
         0,
         "live",
-        16.9
+        16.0
        ],
        [
         "Jaylen Warren",
@@ -5560,11 +5560,11 @@
        [
         "George Pickens",
         "WR",
-        19.9,
+        22.3,
         1,
         0,
         "live",
-        26.7
+        28.2
        ],
        [
         "DeVonta Smith",
@@ -5600,7 +5600,7 @@
         0,
         0,
         "live",
-        3.1
+        2.7
        ],
        [
         "Adonai Mitchell",
@@ -5657,9 +5657,9 @@
         null
        ]
       ],
-      "now": 70.0,
-      "p_live": 0.731,
-      "proj_live": 129.9
+      "now": 72.4,
+      "p_live": 0.7302,
+      "proj_live": 130.4
      },
      {
       "me": false,
@@ -5721,7 +5721,7 @@
         1,
         0,
         "live",
-        16.9
+        16.0
        ],
        [
         "Tyler Allgeier",
@@ -5833,8 +5833,8 @@
        ]
       ],
       "now": 105.08,
-      "p_live": 0.8908,
-      "proj_live": 129.6
+      "p_live": 0.8667,
+      "proj_live": 128.7
      },
      {
       "me": false,
@@ -5977,7 +5977,7 @@
         0,
         0,
         "live",
-        3.1
+        2.7
        ],
        [
         "Isaac TeSlaa",
@@ -6009,13 +6009,13 @@
       ],
       "now": 61.4,
       "p_live": 0.0,
-      "proj_live": 81.2
+      "proj_live": 81.0
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 98.94,
+      "pts": 101.34,
       "exp": 114.6,
       "adv": 36.0,
       "p": [
@@ -6089,7 +6089,7 @@
         0,
         0,
         "live",
-        1.4
+        1.3
        ],
        [
         "Sean Tucker",
@@ -6103,11 +6103,11 @@
        [
         "George Pickens",
         "WR",
-        19.9,
+        22.3,
         1,
         0,
         "live",
-        26.7
+        28.2
        ],
        [
         "Malik Nabers",
@@ -6179,12 +6179,12 @@
         1,
         0,
         "live",
-        9.0
+        8.6
        ]
       ],
-      "now": 98.94,
-      "p_live": 0.3777,
-      "proj_live": 119.0
+      "now": 101.34,
+      "p_live": 0.403,
+      "proj_live": 120.2
      },
      {
       "me": false,
@@ -6309,7 +6309,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Travis Hunter",
@@ -6358,8 +6358,8 @@
        ]
       ],
       "now": 89.76,
-      "p_live": 0.0005,
-      "proj_live": 98.3
+      "p_live": 0.0002,
+      "proj_live": 97.7
      }
     ]
    },
@@ -6538,7 +6538,7 @@
        ]
       ],
       "now": 136.68,
-      "p_live": 0.8827,
+      "p_live": 0.9057,
       "proj_live": 136.7
      },
      {
@@ -6821,7 +6821,7 @@
         0,
         0,
         "live",
-        8.4
+        7.4
        ],
        [
         "Chris Godwin",
@@ -6888,8 +6888,8 @@
        ]
       ],
       "now": 123.74,
-      "p_live": 0.1172,
-      "proj_live": 129.2
+      "p_live": 0.0942,
+      "proj_live": 128.6
      },
      {
       "me": true,
@@ -6996,7 +6996,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Khalil Shakir",
@@ -7064,7 +7064,7 @@
       ],
       "now": 112.74,
       "p_live": 0.0,
-      "proj_live": 117.8
+      "proj_live": 117.2
      },
      {
       "me": false,
@@ -7180,7 +7180,7 @@
         0,
         0,
         "live",
-        8.4
+        7.4
        ],
        [
         "KC Concepcion",
@@ -7239,7 +7239,7 @@
       ],
       "now": 91.52,
       "p_live": 0.0,
-      "proj_live": 96.9
+      "proj_live": 96.0
      },
      {
       "me": false,
@@ -7593,7 +7593,7 @@
        ]
       ],
       "now": 125.74,
-      "p_live": 0.835,
+      "p_live": 0.7373,
       "proj_live": 125.7
      },
      {
@@ -7858,7 +7858,7 @@
         1,
         0,
         "live",
-        16.4
+        15.3
        ],
        [
         "Chris Olave",
@@ -7943,25 +7943,25 @@
        ]
       ],
       "now": 104.16,
-      "p_live": 0.0097,
-      "proj_live": 112.8
+      "p_live": 0.0027,
+      "proj_live": 111.7
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 85.22,
+      "pts": 91.14,
       "exp": 112.1,
       "adv": 12.0,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
+        18.64,
         1,
         0,
         "live",
-        22.6
+        27.3
        ],
        [
         "Aaron Rodgers",
@@ -8015,7 +8015,7 @@
         0,
         0,
         "live",
-        1.4
+        1.3
        ],
        [
         "Rashee Rice",
@@ -8117,9 +8117,9 @@
         null
        ]
       ],
-      "now": 85.22,
-      "p_live": 0.1553,
-      "proj_live": 113.7
+      "now": 91.14,
+      "p_live": 0.26,
+      "proj_live": 118.3
      },
      {
       "me": false,
@@ -8181,7 +8181,7 @@
         0,
         0,
         "live",
-        5.6
+        5.2
        ],
        [
         "Jonah Coleman",
@@ -8294,7 +8294,7 @@
       ],
       "now": 88.28,
       "p_live": 0.0,
-      "proj_live": 89.2
+      "proj_live": 89.0
      },
      {
       "me": false,
@@ -8590,7 +8590,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Khalil Shakir",
@@ -8648,8 +8648,8 @@
        ]
       ],
       "now": 122.78,
-      "p_live": 0.0872,
-      "proj_live": 127.8
+      "p_live": 0.0597,
+      "proj_live": 127.2
      },
      {
       "me": false,
@@ -8693,7 +8693,7 @@
         1,
         0,
         "live",
-        16.9
+        16.0
        ],
        [
         "Tony Pollard",
@@ -8711,7 +8711,7 @@
         0,
         0,
         "live",
-        5.6
+        5.2
        ],
        [
         "Sean Tucker",
@@ -8823,8 +8823,8 @@
        ]
       ],
       "now": 99.28,
-      "p_live": 0.0388,
-      "proj_live": 116.0
+      "p_live": 0.0353,
+      "proj_live": 115.4
      },
      {
       "me": false,
@@ -8998,25 +8998,25 @@
        ]
       ],
       "now": 132.54,
-      "p_live": 0.6922,
+      "p_live": 0.7273,
       "proj_live": 132.6
      },
      {
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 103.38,
+      "pts": 109.3,
       "exp": 113.6,
       "adv": 13.0,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
+        18.64,
         1,
         0,
         "live",
-        22.6
+        27.3
        ],
        [
         "Trevor Lawrence",
@@ -9025,7 +9025,7 @@
         0,
         0,
         "live",
-        18.5
+        17.2
        ],
        [
         "Fernando Mendoza",
@@ -9124,7 +9124,7 @@
         0,
         0,
         "live",
-        3.1
+        2.7
        ],
        [
         "Dontayvion Wicks",
@@ -9172,9 +9172,9 @@
         0.0
        ]
       ],
-      "now": 103.38,
-      "p_live": 0.0013,
-      "proj_live": 115.1
+      "now": 109.3,
+      "p_live": 0.006,
+      "proj_live": 118.4
      },
      {
       "me": false,
@@ -9348,7 +9348,7 @@
        ]
       ],
       "now": 112.6,
-      "p_live": 0.1618,
+      "p_live": 0.1655,
       "proj_live": 125.6
      },
      {
@@ -9366,7 +9366,7 @@
         1,
         0,
         "live",
-        18.5
+        17.2
        ],
        [
         "Kyler Murray",
@@ -9465,7 +9465,7 @@
         0,
         0,
         "live",
-        8.4
+        7.4
        ],
        [
         "Khalil Shakir",
@@ -9523,8 +9523,8 @@
        ]
       ],
       "now": 102.5,
-      "p_live": 0.0187,
-      "proj_live": 114.5
+      "p_live": 0.0062,
+      "proj_live": 112.7
      }
     ]
    },
@@ -9535,7 +9535,7 @@
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 118.32,
+      "pts": 120.72,
       "exp": 122.0,
       "adv": 29.0,
       "p": [
@@ -9582,7 +9582,7 @@
         1,
         0,
         "live",
-        16.9
+        16.0
        ],
        [
         "Jaylen Warren",
@@ -9605,11 +9605,11 @@
        [
         "George Pickens",
         "WR",
-        19.9,
+        22.3,
         1,
         0,
         "live",
-        26.7
+        28.2
        ],
        [
         "Malik Nabers",
@@ -9654,7 +9654,7 @@
         0,
         0,
         "live",
-        3.1
+        2.7
        ],
        [
         "Germie Bernard",
@@ -9702,9 +9702,9 @@
         null
        ]
       ],
-      "now": 118.32,
-      "p_live": 0.9242,
-      "proj_live": 147.1
+      "now": 120.72,
+      "p_live": 0.9495,
+      "proj_live": 147.9
      },
      {
       "me": false,
@@ -9865,7 +9865,7 @@
         1,
         0,
         "live",
-        9.0
+        8.6
        ],
        [
         "Gunnar Helm",
@@ -9879,7 +9879,7 @@
       ],
       "now": 97.28,
       "p_live": 0.0,
-      "proj_live": 100.4
+      "proj_live": 100.1
      },
      {
       "me": false,
@@ -9937,11 +9937,11 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
+        3.6,
         0,
         0,
         "live",
-        9.6
+        9.4
        ],
        [
         "Blake Corum",
@@ -9995,7 +9995,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Isaac TeSlaa",
@@ -10053,8 +10053,8 @@
        ]
       ],
       "now": 115.84,
-      "p_live": 0.065,
-      "proj_live": 129.5
+      "p_live": 0.0442,
+      "proj_live": 128.7
      },
      {
       "me": false,
@@ -10179,7 +10179,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Jalen Coker",
@@ -10228,8 +10228,8 @@
        ]
       ],
       "now": 116.64,
-      "p_live": 0.0108,
-      "proj_live": 123.9
+      "p_live": 0.0063,
+      "proj_live": 123.3
      },
      {
       "me": false,
@@ -10410,7 +10410,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 5",
-      "pts": 100.96,
+      "pts": 103.36,
       "exp": 110.8,
       "adv": 9.0,
       "p": [
@@ -10489,11 +10489,11 @@
        [
         "George Pickens",
         "WR",
-        19.9,
+        22.3,
         1,
         0,
         "live",
-        26.7
+        28.2
        ],
        [
         "Davante Adams",
@@ -10577,9 +10577,9 @@
         null
        ]
       ],
-      "now": 100.96,
+      "now": 103.36,
       "p_live": 0.0,
-      "proj_live": 108.3
+      "proj_live": 109.8
      }
     ]
    },
@@ -10758,14 +10758,14 @@
        ]
       ],
       "now": 128.14,
-      "p_live": 0.1212,
+      "p_live": 0.0935,
       "proj_live": 135.5
      },
      {
       "me": true,
       "sel": true,
       "label": "You",
-      "pts": 109.3,
+      "pts": 111.7,
       "exp": 127.4,
       "adv": 27.0,
       "p": [
@@ -10812,7 +10812,7 @@
         1,
         0,
         "live",
-        16.9
+        16.0
        ],
        [
         "Jaylen Warren",
@@ -10853,11 +10853,11 @@
        [
         "George Pickens",
         "WR",
-        19.9,
+        22.3,
         1,
         0,
         "live",
-        26.7
+        28.2
        ],
        [
         "Luther Burden",
@@ -10932,9 +10932,9 @@
         null
        ]
       ],
-      "now": 109.3,
-      "p_live": 0.2112,
-      "proj_live": 138.1
+      "now": 111.7,
+      "p_live": 0.2233,
+      "proj_live": 138.7
      },
      {
       "me": false,
@@ -10996,7 +10996,7 @@
         0,
         0,
         "live",
-        1.4
+        1.3
        ],
        [
         "Jonah Coleman",
@@ -11115,7 +11115,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 130.94,
+      "pts": 133.34,
       "exp": 119.4,
       "adv": 14.0,
       "p": [
@@ -11189,16 +11189,16 @@
         0,
         0,
         "live",
-        16.4
+        15.3
        ],
        [
         "George Pickens",
         "WR",
-        19.9,
+        22.3,
         1,
         0,
         "live",
-        26.7
+        28.2
        ],
        [
         "D.J. Moore",
@@ -11282,9 +11282,9 @@
         null
        ]
       ],
-      "now": 130.94,
-      "p_live": 0.6677,
-      "proj_live": 144.4
+      "now": 133.34,
+      "p_live": 0.6832,
+      "proj_live": 145.0
      },
      {
       "me": false,
@@ -11355,7 +11355,7 @@
         0,
         0,
         "live",
-        1.4
+        1.3
        ],
        [
         "Samaje Perine",
@@ -11645,7 +11645,7 @@
       "me": false,
       "sel": false,
       "label": "Opponent 1",
-      "pts": 128.66,
+      "pts": 131.06,
       "exp": 128.1,
       "adv": 49.0,
       "p": [
@@ -11706,11 +11706,11 @@
        [
         "George Pickens",
         "WR",
-        19.9,
+        22.3,
         1,
         0,
         "live",
-        26.7
+        28.2
        ],
        [
         "Jameson Williams",
@@ -11737,7 +11737,7 @@
         0,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Michael Wilson",
@@ -11812,9 +11812,9 @@
         null
        ]
       ],
-      "now": 128.66,
+      "now": 131.06,
       "p_live": 1.0,
-      "proj_live": 153.3
+      "proj_live": 154.3
      },
      {
       "me": true,
@@ -12123,7 +12123,7 @@
         1,
         0,
         "live",
-        8.4
+        7.4
        ],
        [
         "Malik Washington",
@@ -12164,7 +12164,7 @@
       ],
       "now": 74.32,
       "p_live": 0.0,
-      "proj_live": 99.1
+      "proj_live": 98.2
      }
     ]
    },
@@ -12361,7 +12361,7 @@
        ]
       ],
       "now": 123.3,
-      "p_live": 0.479,
+      "p_live": 0.522,
       "proj_live": 138.6
      },
      {
@@ -12554,7 +12554,7 @@
        ]
       ],
       "now": 87.04,
-      "p_live": 0.0087,
+      "p_live": 0.0092,
       "proj_live": 116.1
      },
      {
@@ -12936,12 +12936,12 @@
         1,
         0,
         "live",
-        9.0
+        8.6
        ]
       ],
       "now": 104.28,
       "p_live": 0.0,
-      "proj_live": 107.4
+      "proj_live": 107.1
      },
      {
       "me": false,
@@ -12958,7 +12958,7 @@
         0,
         0,
         "live",
-        18.5
+        17.2
        ],
        [
         "Jordan Love",
@@ -13084,7 +13084,7 @@
         1,
         0,
         "live",
-        16.8
+        16.2
        ],
        [
         "Chris Brazzell",
@@ -13133,8 +13133,8 @@
        ]
       ],
       "now": 130.3,
-      "p_live": 0.5123,
-      "proj_live": 138.5
+      "p_live": 0.4688,
+      "proj_live": 137.1
      }
     ]
    },
@@ -13331,7 +13331,7 @@
        ]
       ],
       "now": 114.6,
-      "p_live": 0.1622,
+      "p_live": 0.1055,
       "proj_live": 114.6
      },
      {
@@ -13560,7 +13560,7 @@
         1,
         0,
         "live",
-        16.9
+        16.0
        ],
        [
         "Rhamondre Stevenson",
@@ -13717,14 +13717,14 @@
        ]
       ],
       "now": 90.5,
-      "p_live": 0.089,
-      "proj_live": 108.6
+      "p_live": 0.0543,
+      "proj_live": 107.7
      },
      {
       "me": false,
       "sel": false,
       "label": "Opponent 3",
-      "pts": 101.12,
+      "pts": 106.34,
       "exp": 110.7,
       "adv": 12.0,
       "p": [
@@ -13732,7 +13732,7 @@
         "Jayden Daniels",
         "QB",
         13.42,
-        1,
+        0,
         0,
         "final",
         null
@@ -13740,11 +13740,11 @@
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        0,
+        18.64,
+        1,
         0,
         "live",
-        22.6
+        27.3
        ],
        [
         "Matthew Stafford",
@@ -13767,11 +13767,11 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
+        3.6,
         0,
         0,
         "live",
-        9.6
+        9.4
        ],
        [
         "Rachaad White",
@@ -13816,7 +13816,7 @@
         1,
         0,
         "live",
-        16.4
+        15.3
        ],
        [
         "Tetairoa McMillan",
@@ -13909,9 +13909,9 @@
         null
        ]
       ],
-      "now": 101.12,
-      "p_live": 0.688,
-      "proj_live": 123.1
+      "now": 106.34,
+      "p_live": 0.8137,
+      "proj_live": 126.4
      },
      {
       "me": false,
@@ -13928,7 +13928,7 @@
         0,
         0,
         "live",
-        18.5
+        17.2
        ],
        [
         "Kyler Murray",
@@ -14103,8 +14103,8 @@
        ]
       ],
       "now": 103.44,
-      "p_live": 0.0608,
-      "proj_live": 109.9
+      "p_live": 0.0265,
+      "proj_live": 108.8
      }
     ]
    }
@@ -14116,12 +14116,12 @@
    "even": 4.42,
    "bbmdb_exp": "4.7",
    "bbmdb_base": "4.4",
-   "sim": 3.87,
+   "sim": 3.82,
    "p10": 3.0,
    "p90": 5.0,
    "pre": 4.52,
    "reached": null,
-   "ev": 355.94,
+   "ev": 353.61,
    "ev_pre": 997.77,
    "ev_teams": 16
   }
@@ -14138,8 +14138,8 @@
     "size": 10,
     "k": 1,
     "p_win": 0.0,
-    "share": 0.784,
-    "exp_place": 2.9,
+    "share": 0.777,
+    "exp_place": 3.0,
     "proj": 167.2,
     "my_pending": [
      "Jahmyr Gibbs"
@@ -14421,8 +14421,8 @@
       "me": false,
       "label": "Opponent 2",
       "now": 167.72,
-      "proj": 188.3,
-      "p_first": 0.9497,
+      "proj": 186.9,
+      "p_first": 0.925,
       "p": [
        [
         "Jayden Daniels",
@@ -14476,7 +14476,7 @@
         "Trevor Lawrence",
         "QB",
         8.6,
-        18.9
+        17.4
        ],
        [
         "Khalil Shakir",
@@ -14494,7 +14494,7 @@
         "Chris Rodriguez Jr.",
         "RB",
         0.3,
-        1.6
+        1.4
        ],
        [
         "Stefon Diggs",
@@ -14734,7 +14734,7 @@
         "J.K. Dobbins",
         "RB",
         2.8,
-        5.8
+        5.4
        ],
        [
         "Quentin Johnston",
@@ -14938,7 +14938,7 @@
       "label": "Opponent 5",
       "now": 142.64,
       "proj": 165.0,
-      "p_first": 0.002,
+      "p_first": 0.0025,
       "p": [
        [
         "Josh Allen",
@@ -15066,7 +15066,7 @@
       "me": false,
       "label": "Opponent 6",
       "now": 157.88,
-      "proj": 161.8,
+      "proj": 161.3,
       "p_first": 0.0002,
       "p": [
        [
@@ -15133,7 +15133,7 @@
         "J.K. Dobbins",
         "RB",
         2.8,
-        5.8
+        5.4
        ],
        [
         "Jayden Reed",
@@ -15151,7 +15151,7 @@
         "Brenton Strange",
         "TE",
         7.5,
-        11.2
+        10.7
        ],
        [
         "Denzel Boston",
@@ -15194,15 +15194,15 @@
      {
       "me": false,
       "label": "Opponent 7",
-      "now": 134.38,
-      "proj": 157.2,
-      "p_first": 0.0482,
+      "now": 139.74,
+      "proj": 161.0,
+      "p_first": 0.0723,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Kenneth Walker III",
@@ -15220,7 +15220,7 @@
         "CeeDee Lamb",
         "WR",
         9.5,
-        21.5
+        20.0
        ],
        [
         "Tee Higgins",
@@ -15596,10 +15596,10 @@
     "src": "your group",
     "size": 12,
     "k": 1,
-    "p_win": 0.0205,
-    "share": 0.718,
-    "exp_place": 4.1,
-    "proj": 157.8,
+    "p_win": 0.0108,
+    "share": 0.724,
+    "exp_place": 4.0,
+    "proj": 160.4,
     "my_pending": [
      "George Pickens",
      "Jahmyr Gibbs",
@@ -15608,15 +15608,15 @@
     "sweat": [
      [
       "Jahmyr Gibbs",
-      0.048
+      0.025
      ],
      [
       "George Pickens",
-      0.032
+      0.013
      ],
      [
       "Dak Prescott",
-      -0.016
+      -0.009
      ]
     ],
     "roster": [
@@ -15652,8 +15652,8 @@
       "George Pickens",
       "WR",
       "DAL",
-      22.9,
-      32.0
+      26.3,
+      34.6
      ],
      [
       "Jaylen Waddle",
@@ -15765,9 +15765,9 @@
      {
       "me": true,
       "label": "You",
-      "now": 122.14,
-      "proj": 157.8,
-      "p_first": 0.0205,
+      "now": 125.54,
+      "proj": 160.4,
+      "p_first": 0.0108,
       "p": [
        [
         "Bo Nix",
@@ -15790,8 +15790,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Davante Adams",
@@ -16024,8 +16024,8 @@
       "me": false,
       "label": "Opponent 2",
       "now": 159.04,
-      "proj": 167.2,
-      "p_first": 0.4192,
+      "proj": 165.8,
+      "p_first": 0.276,
       "p": [
        [
         "Josh Allen",
@@ -16055,13 +16055,13 @@
         "Parker Washington",
         "WR",
         1.4,
-        10.3
+        9.1
        ],
        [
         "Jakobi Meyers",
         "WR",
         14.1,
-        20.0
+        19.2
        ],
        [
         "Tyler Warren",
@@ -16152,9 +16152,9 @@
      {
       "me": false,
       "label": "Opponent 3",
-      "now": 135.72,
-      "proj": 148.5,
-      "p_first": 0.0073,
+      "now": 139.12,
+      "proj": 151.2,
+      "p_first": 0.0058,
       "p": [
        [
         "Jayden Daniels",
@@ -16177,8 +16177,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "DeVonta Smith",
@@ -16411,8 +16411,8 @@
       "me": false,
       "label": "Opponent 5",
       "now": 107.94,
-      "proj": 150.6,
-      "p_first": 0.046,
+      "proj": 150.3,
+      "p_first": 0.0202,
       "p": [
        [
         "Josh Allen",
@@ -16429,8 +16429,8 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
-        10.3
+        3.6,
+        10.0
        ],
        [
         "Jameson Williams",
@@ -16541,7 +16541,7 @@
       "label": "Opponent 6",
       "now": 134.84,
       "proj": 154.0,
-      "p_first": 0.0493,
+      "p_first": 0.0393,
       "p": [
        [
         "Matthew Stafford",
@@ -16797,15 +16797,15 @@
      {
       "me": false,
       "label": "Opponent 8",
-      "now": 118.42,
-      "proj": 169.1,
-      "p_first": 0.4335,
+      "now": 127.74,
+      "proj": 176.2,
+      "p_first": 0.6007,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Jahmyr Gibbs",
@@ -16822,8 +16822,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Jameson Williams",
@@ -16847,7 +16847,7 @@
         "Bhayshul Tuten",
         "RB",
         9.6,
-        17.8
+        16.7
        ],
        [
         "Chuba Hubbard",
@@ -16895,7 +16895,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Eli Stowers",
@@ -17055,15 +17055,15 @@
      {
       "me": false,
       "label": "Opponent 10",
-      "now": 127.62,
-      "proj": 152.5,
-      "p_first": 0.0242,
+      "now": 136.94,
+      "proj": 160.0,
+      "p_first": 0.0472,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Bucky Irving",
@@ -17086,8 +17086,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Chris Olave",
@@ -17117,7 +17117,7 @@
         "Brenton Strange",
         "TE",
         7.5,
-        11.2
+        10.7
        ],
        [
         "Tyler Shough",
@@ -17141,7 +17141,7 @@
         "J.K. Dobbins",
         "RB",
         2.8,
-        5.8
+        5.4
        ],
        [
         "T.J. Hockenson",
@@ -17159,7 +17159,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Jonathon Brooks",
@@ -17317,7 +17317,7 @@
     "seat": 2716.29,
     "seat_how": "payout table: 136 seats, $4,822.94 each on average; this lineup's week-17 strength makes its seat $2,716.29",
     "lose": 50.0,
-    "now": 122.14
+    "now": 125.54
    },
    {
     "code": "P430-02",
@@ -17329,7 +17329,7 @@
     "size": 12,
     "k": 1,
     "p_win": 0.0,
-    "share": 0.534,
+    "share": 0.541,
     "exp_place": 6.1,
     "proj": 154.4,
     "my_pending": [
@@ -17588,7 +17588,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Germie Bernard",
@@ -17743,8 +17743,8 @@
       "me": false,
       "label": "Opponent 2",
       "now": 161.84,
-      "proj": 168.9,
-      "p_first": 0.0502,
+      "proj": 167.7,
+      "p_first": 0.0288,
       "p": [
        [
         "Josh Allen",
@@ -17774,7 +17774,7 @@
         "Parker Washington",
         "WR",
         1.4,
-        10.3
+        9.1
        ],
        [
         "Carnell Tate",
@@ -17822,7 +17822,7 @@
         "Brenton Strange",
         "TE",
         7.5,
-        11.2
+        10.7
        ],
        [
         "Tyjae Spears",
@@ -18001,7 +18001,7 @@
       "me": false,
       "label": "Opponent 4",
       "now": 155.18,
-      "proj": 161.5,
+      "proj": 160.7,
       "p_first": 0.0,
       "p": [
        [
@@ -18062,7 +18062,7 @@
         "Jakobi Meyers",
         "WR",
         14.1,
-        20.0
+        19.2
        ],
        [
         "Kyle Monangai",
@@ -18259,8 +18259,8 @@
       "me": false,
       "label": "Opponent 6",
       "now": 177.68,
-      "proj": 178.0,
-      "p_first": 0.3255,
+      "proj": 177.9,
+      "p_first": 0.3358,
       "p": [
        [
         "Joe Burrow",
@@ -18332,7 +18332,7 @@
         "Brenton Strange",
         "TE",
         7.5,
-        11.2
+        10.7
        ],
        [
         "Mike Washington Jr.",
@@ -18388,7 +18388,7 @@
       "me": false,
       "label": "Opponent 7",
       "now": 156.6,
-      "proj": 159.2,
+      "proj": 158.5,
       "p_first": 0.0,
       "p": [
        [
@@ -18437,7 +18437,7 @@
         "Bhayshul Tuten",
         "RB",
         9.6,
-        17.8
+        16.7
        ],
        [
         "Kyle Monangai",
@@ -18646,8 +18646,8 @@
       "me": false,
       "label": "Opponent 9",
       "now": 136.74,
-      "proj": 149.1,
-      "p_first": 0.0002,
+      "proj": 148.3,
+      "p_first": 0.0,
       "p": [
        [
         "Jared Goff",
@@ -18707,7 +18707,7 @@
         "Jakobi Meyers",
         "WR",
         14.1,
-        20.0
+        19.2
        ],
        [
         "Tony Pollard",
@@ -18775,7 +18775,7 @@
       "me": false,
       "label": "Opponent 10",
       "now": 92.64,
-      "proj": 99.8,
+      "proj": 99.2,
       "p_first": 0.0,
       "p": [
        [
@@ -18793,8 +18793,8 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
-        10.3
+        3.6,
+        10.0
        ],
        [
         "Tetairoa McMillan",
@@ -18872,7 +18872,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Jake Tonges",
@@ -18905,7 +18905,7 @@
       "label": "Opponent 11",
       "now": 165.2,
       "proj": 183.1,
-      "p_first": 0.6242,
+      "p_first": 0.6353,
       "p": [
        [
         "Josh Allen",
@@ -18922,8 +18922,8 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
-        10.3
+        3.6,
+        10.0
        ],
        [
         "Tetairoa McMillan",
@@ -19047,9 +19047,9 @@
     "src": "your group",
     "size": 12,
     "k": 1,
-    "p_win": 0.0068,
-    "share": 0.38,
-    "exp_place": 7.8,
+    "p_win": 0.0055,
+    "share": 0.371,
+    "exp_place": 7.9,
     "proj": 142.9,
     "my_pending": [
      "Isaiah Likely",
@@ -19059,11 +19059,11 @@
     "sweat": [
      [
       "Malik Nabers",
-      0.02
+      0.016
      ],
      [
       "Isaiah Likely",
-      0.016
+      0.014
      ]
     ],
     "roster": [
@@ -19213,7 +19213,7 @@
       "me": false,
       "label": "Opponent 1",
       "now": 138.74,
-      "proj": 140.6,
+      "proj": 140.2,
       "p_first": 0.0,
       "p": [
        [
@@ -19292,7 +19292,7 @@
         "Brenton Strange",
         "TE",
         7.5,
-        11.2
+        10.7
        ],
        [
         "Juwan Johnson",
@@ -19341,9 +19341,9 @@
      {
       "me": false,
       "label": "Opponent 2",
-      "now": 139.5,
-      "proj": 175.2,
-      "p_first": 0.2923,
+      "now": 142.9,
+      "proj": 177.9,
+      "p_first": 0.3015,
       "p": [
        [
         "Jared Goff",
@@ -19366,8 +19366,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Chris Olave",
@@ -19580,7 +19580,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Pat Bryant",
@@ -19601,7 +19601,7 @@
       "label": "You",
       "now": 128.08,
       "proj": 142.9,
-      "p_first": 0.0068,
+      "p_first": 0.0055,
       "p": [
        [
         "Jaxson Dart",
@@ -19728,15 +19728,15 @@
      {
       "me": false,
       "label": "Opponent 4",
-      "now": 122.54,
-      "proj": 163.3,
-      "p_first": 0.0477,
+      "now": 129.74,
+      "proj": 171.1,
+      "p_first": 0.117,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Jahmyr Gibbs",
@@ -19753,8 +19753,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Nico Collins",
@@ -19802,7 +19802,7 @@
         "Chris Rodriguez Jr.",
         "RB",
         0.3,
-        1.6
+        1.4
        ],
        [
         "Jonah Coleman",
@@ -20375,7 +20375,7 @@
       "label": "Opponent 9",
       "now": 176.84,
       "proj": 176.8,
-      "p_first": 0.5043,
+      "p_first": 0.4302,
       "p": [
        [
         "Josh Allen",
@@ -20631,9 +20631,9 @@
      {
       "me": false,
       "label": "Opponent 11",
-      "now": 136.4,
-      "proj": 173.9,
-      "p_first": 0.1488,
+      "now": 139.8,
+      "proj": 176.6,
+      "p_first": 0.1458,
       "p": [
        [
         "Jordan Love",
@@ -20656,8 +20656,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Chris Olave",
@@ -20776,9 +20776,9 @@
     "size": 10,
     "k": 1,
     "p_win": 0.0,
-    "share": 0.038,
+    "share": 0.028,
     "exp_place": 9.7,
-    "proj": 120.9,
+    "proj": 119.6,
     "my_pending": [
      "Jake Ferguson",
      "Trevor Lawrence"
@@ -20790,7 +20790,7 @@
       "QB",
       "JAX",
       8.6,
-      18.9
+      17.4
      ],
      [
       "Chuba Hubbard",
@@ -20931,7 +20931,7 @@
       "me": false,
       "label": "Opponent 1",
       "now": 139.52,
-      "proj": 140.4,
+      "proj": 140.2,
       "p_first": 0.0,
       "p": [
        [
@@ -20949,8 +20949,8 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
-        10.3
+        3.6,
+        10.0
        ],
        [
         "Drake London",
@@ -21060,7 +21060,7 @@
       "me": false,
       "label": "Opponent 2",
       "now": 150.78,
-      "proj": 153.2,
+      "proj": 153.1,
       "p_first": 0.0,
       "p": [
        [
@@ -21108,8 +21108,8 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
-        10.3
+        3.6,
+        10.0
        ],
        [
         "Bo Nix",
@@ -21189,8 +21189,8 @@
       "me": false,
       "label": "Opponent 3",
       "now": 170.64,
-      "proj": 175.2,
-      "p_first": 0.5183,
+      "proj": 174.5,
+      "p_first": 0.3972,
       "p": [
        [
         "Caleb Williams",
@@ -21238,7 +21238,7 @@
         "Jakobi Meyers",
         "WR",
         14.1,
-        20.0
+        19.2
        ],
        [
         "Patrick Mahomes",
@@ -21318,14 +21318,14 @@
       "me": true,
       "label": "You",
       "now": 115.08,
-      "proj": 120.9,
+      "proj": 119.6,
       "p_first": 0.0,
       "p": [
        [
         "Trevor Lawrence",
         "QB",
         8.6,
-        18.9
+        17.4
        ],
        [
         "Jeremiyah Love",
@@ -21575,15 +21575,15 @@
      {
       "me": false,
       "label": "Opponent 5",
-      "now": 129.32,
-      "proj": 152.1,
-      "p_first": 0.0158,
+      "now": 135.24,
+      "proj": 156.0,
+      "p_first": 0.017,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Kenneth Walker III",
@@ -21601,7 +21601,7 @@
         "CeeDee Lamb",
         "WR",
         9.5,
-        21.5
+        20.0
        ],
        [
         "Tetairoa McMillan",
@@ -21631,7 +21631,7 @@
         "J.K. Dobbins",
         "RB",
         2.8,
-        5.8
+        5.4
        ],
        [
         "Tyler Shough",
@@ -21704,15 +21704,15 @@
      {
       "me": false,
       "label": "Opponent 6",
-      "now": 118.34,
-      "proj": 174.2,
-      "p_first": 0.4653,
+      "now": 126.04,
+      "proj": 180.8,
+      "p_first": 0.5858,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Jahmyr Gibbs",
@@ -21729,8 +21729,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Chris Olave",
@@ -21814,7 +21814,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Cooper Kupp",
@@ -21835,7 +21835,7 @@
       "label": "Opponent 7",
       "now": 110.12,
       "proj": 142.5,
-      "p_first": 0.0005,
+      "p_first": 0.0,
       "p": [
        [
         "Jayden Daniels",
@@ -21931,7 +21931,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Pat Freiermuth",
@@ -22235,9 +22235,9 @@
     "src": "your group",
     "size": 12,
     "k": 1,
-    "p_win": 0.0303,
-    "share": 0.451,
-    "exp_place": 7.0,
+    "p_win": 0.0235,
+    "share": 0.416,
+    "exp_place": 7.4,
     "proj": 150.9,
     "my_pending": [
      "Cam Skattebo",
@@ -22249,15 +22249,15 @@
     "sweat": [
      [
       "Malik Nabers",
-      0.078
+      0.063
      ],
      [
       "Cam Skattebo",
-      0.033
+      0.029
      ],
      [
       "Sam LaPorta",
-      0.027
+      0.024
      ]
     ],
     "roster": [
@@ -22406,9 +22406,9 @@
      {
       "me": false,
       "label": "Opponent 1",
-      "now": 91.12,
-      "proj": 141.2,
-      "p_first": 0.003,
+      "now": 100.44,
+      "proj": 149.3,
+      "p_first": 0.0092,
       "p": [
        [
         "Caleb Williams",
@@ -22437,8 +22437,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Luther Burden III",
@@ -22461,8 +22461,8 @@
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Kyle Monangai",
@@ -22535,15 +22535,15 @@
      {
       "me": false,
       "label": "Opponent 2",
-      "now": 148.72,
-      "proj": 168.5,
-      "p_first": 0.3885,
+      "now": 154.64,
+      "proj": 172.5,
+      "p_first": 0.4855,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Ashton Jeanty",
@@ -22561,7 +22561,7 @@
         "CeeDee Lamb",
         "WR",
         9.5,
-        21.5
+        20.0
        ],
        [
         "DJ Moore",
@@ -22664,9 +22664,9 @@
      {
       "me": false,
       "label": "Opponent 3",
-      "now": 125.78,
-      "proj": 165.2,
-      "p_first": 0.1778,
+      "now": 129.18,
+      "proj": 167.0,
+      "p_first": 0.1668,
       "p": [
        [
         "Joe Burrow",
@@ -22689,8 +22689,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Nico Collins",
@@ -22714,7 +22714,7 @@
         "Parker Washington",
         "WR",
         1.4,
-        10.3
+        9.1
        ],
        [
         "Jaylen Warren",
@@ -22795,7 +22795,7 @@
       "label": "Opponent 4",
       "now": 141.18,
       "proj": 166.2,
-      "p_first": 0.3057,
+      "p_first": 0.2465,
       "p": [
        [
         "Jared Goff",
@@ -22891,7 +22891,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Pat Bryant",
@@ -22923,8 +22923,8 @@
       "me": false,
       "label": "Opponent 5",
       "now": 139.74,
-      "proj": 147.2,
-      "p_first": 0.0063,
+      "proj": 146.0,
+      "p_first": 0.0012,
       "p": [
        [
         "Malik Willis",
@@ -22972,7 +22972,7 @@
         "Bhayshul Tuten",
         "RB",
         9.6,
-        17.8
+        16.7
        ],
        [
         "Carnell Tate",
@@ -23242,7 +23242,7 @@
         "J.K. Dobbins",
         "RB",
         2.8,
-        5.8
+        5.4
        ],
        [
         "C.J. Stroud",
@@ -23309,15 +23309,15 @@
      {
       "me": false,
       "label": "Opponent 8",
-      "now": 121.14,
-      "proj": 149.5,
+      "now": 124.94,
+      "proj": 153.1,
       "p_first": 0.0005,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Kenneth Walker III",
@@ -23335,7 +23335,7 @@
         "CeeDee Lamb",
         "WR",
         9.5,
-        21.5
+        20.0
        ],
        [
         "Tetairoa McMillan",
@@ -23407,7 +23407,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Michael Penix Jr.",
@@ -23438,9 +23438,9 @@
      {
       "me": false,
       "label": "Opponent 9",
-      "now": 149.88,
-      "proj": 160.9,
-      "p_first": 0.0708,
+      "now": 153.28,
+      "proj": 163.5,
+      "p_first": 0.0668,
       "p": [
        [
         "Joe Burrow",
@@ -23469,8 +23469,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Tetairoa McMillan",
@@ -23569,7 +23569,7 @@
       "label": "Opponent 10",
       "now": 153.94,
       "proj": 153.9,
-      "p_first": 0.0142,
+      "p_first": 0.0,
       "p": [
        [
         "Josh Allen",
@@ -23698,7 +23698,7 @@
       "label": "You",
       "now": 108.66,
       "proj": 150.9,
-      "p_first": 0.0303,
+      "p_first": 0.0235,
       "p": [
        [
         "C.J. Stroud",
@@ -23827,7 +23827,7 @@
       "label": "Opponent 11",
       "now": 153.04,
       "proj": 153.6,
-      "p_first": 0.0028,
+      "p_first": 0.0,
       "p": [
        [
         "Patrick Mahomes",
@@ -23970,7 +23970,7 @@
     "size": 12,
     "k": 1,
     "p_win": 0.0,
-    "share": 0.377,
+    "share": 0.372,
     "exp_place": 7.9,
     "proj": 140.6,
     "my_pending": [
@@ -24124,15 +24124,15 @@
      {
       "me": false,
       "label": "Opponent 1",
-      "now": 120.28,
-      "proj": 163.2,
-      "p_first": 0.0212,
+      "now": 129.04,
+      "proj": 170.4,
+      "p_first": 0.0208,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Jahmyr Gibbs",
@@ -24149,8 +24149,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Nico Collins",
@@ -24174,7 +24174,7 @@
         "Parker Washington",
         "WR",
         1.4,
-        10.3
+        9.1
        ],
        [
         "Carnell Tate",
@@ -24198,7 +24198,7 @@
         "Chris Rodriguez Jr.",
         "RB",
         0.3,
-        1.6
+        1.4
        ],
        [
         "Bryce Young",
@@ -24254,7 +24254,7 @@
       "me": false,
       "label": "Opponent 2",
       "now": 146.58,
-      "proj": 148.5,
+      "proj": 147.9,
       "p_first": 0.0,
       "p": [
        [
@@ -24291,7 +24291,7 @@
         "Parker Washington",
         "WR",
         1.4,
-        10.3
+        9.1
        ],
        [
         "Kyle Pitts Sr.",
@@ -24383,7 +24383,7 @@
       "me": false,
       "label": "Opponent 3",
       "now": 140.32,
-      "proj": 140.4,
+      "proj": 140.3,
       "p_first": 0.0,
       "p": [
        [
@@ -24438,7 +24438,7 @@
         "Brian Thomas Jr.",
         "WR",
         3.5,
-        5.5
+        5.2
        ],
        [
         "DK Metcalf",
@@ -24511,15 +24511,15 @@
      {
       "me": false,
       "label": "Opponent 4",
-      "now": 166.36,
-      "proj": 183.1,
-      "p_first": 0.7188,
+      "now": 170.94,
+      "proj": 187.7,
+      "p_first": 0.7097,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Kenneth Walker III",
@@ -24561,7 +24561,7 @@
         "Bhayshul Tuten",
         "RB",
         9.6,
-        17.8
+        16.7
        ],
        [
         "Jordyn Tyson",
@@ -24641,7 +24641,7 @@
       "me": false,
       "label": "Opponent 5",
       "now": 81.92,
-      "proj": 124.5,
+      "proj": 123.3,
       "p_first": 0.0,
       "p": [
        [
@@ -24660,7 +24660,7 @@
         "Bhayshul Tuten",
         "RB",
         9.6,
-        17.8
+        16.7
        ],
        [
         "Drake London",
@@ -24898,15 +24898,15 @@
      {
       "me": false,
       "label": "Opponent 7",
-      "now": 124.4,
-      "proj": 171.9,
-      "p_first": 0.2213,
+      "now": 129.24,
+      "proj": 178.2,
+      "p_first": 0.2537,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Jahmyr Gibbs",
@@ -24918,13 +24918,13 @@
         "Bhayshul Tuten",
         "RB",
         9.6,
-        17.8
+        16.7
        ],
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Nico Collins",
@@ -25014,7 +25014,7 @@
         "Ryan Flournoy",
         "WR",
         0.0,
-        3.8
+        3.3
        ],
        [
         "Mike Gesicki",
@@ -25029,7 +25029,7 @@
       "label": "Opponent 8",
       "now": 148.58,
       "proj": 162.1,
-      "p_first": 0.0387,
+      "p_first": 0.0158,
       "p": [
        [
         "Jaxson Dart",
@@ -25286,7 +25286,7 @@
       "me": false,
       "label": "Opponent 10",
       "now": 99.96,
-      "proj": 134.0,
+      "proj": 133.7,
       "p_first": 0.0,
       "p": [
        [
@@ -25304,8 +25304,8 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
-        10.3
+        3.6,
+        10.0
        ],
        [
         "Malik Nabers",
@@ -25688,8 +25688,8 @@
     "size": 12,
     "k": 1,
     "p_win": 0.0002,
-    "share": 0.486,
-    "exp_place": 6.7,
+    "share": 0.461,
+    "exp_place": 6.9,
     "proj": 157.5,
     "my_pending": [
      "Chris Rodriguez Jr.",
@@ -25699,7 +25699,7 @@
     "sweat": [
      [
       "Jared Goff",
-      0.008
+      0.006
      ]
     ],
     "roster": [
@@ -25820,7 +25820,7 @@
       "RB",
       "JAX",
       0.3,
-      1.6
+      1.4
      ],
      [
       "Khalil Shakir",
@@ -25978,7 +25978,7 @@
       "me": false,
       "label": "Opponent 2",
       "now": 108.18,
-      "proj": 119.9,
+      "proj": 119.6,
       "p_first": 0.0,
       "p": [
        [
@@ -26026,8 +26026,8 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
-        10.3
+        3.6,
+        10.0
        ],
        [
         "Chuba Hubbard",
@@ -26045,7 +26045,7 @@
         "Chris Rodriguez Jr.",
         "RB",
         0.3,
-        1.6
+        1.4
        ],
        [
         "Cam Ward",
@@ -26107,7 +26107,7 @@
       "me": false,
       "label": "Opponent 3",
       "now": 146.54,
-      "proj": 150.5,
+      "proj": 150.0,
       "p_first": 0.0,
       "p": [
        [
@@ -26186,7 +26186,7 @@
         "Brenton Strange",
         "TE",
         7.5,
-        11.2
+        10.7
        ],
        [
         "Jonathon Brooks",
@@ -26236,8 +26236,8 @@
       "me": false,
       "label": "Opponent 4",
       "now": 173.64,
-      "proj": 185.5,
-      "p_first": 0.4988,
+      "proj": 184.8,
+      "p_first": 0.3458,
       "p": [
        [
         "Bo Nix",
@@ -26273,7 +26273,7 @@
         "Brian Thomas Jr.",
         "WR",
         3.5,
-        5.5
+        5.2
        ],
        [
         "Kenyon Sadiq",
@@ -26284,8 +26284,8 @@
        [
         "Javonte Williams",
         "RB",
-        3.0,
-        10.3
+        3.6,
+        10.0
        ],
        [
         "Courtland Sutton",
@@ -26315,7 +26315,7 @@
         "Brenton Strange",
         "TE",
         7.5,
-        11.2
+        10.7
        ],
        [
         "Jonah Coleman",
@@ -26364,15 +26364,15 @@
      {
       "me": false,
       "label": "Opponent 5",
-      "now": 118.52,
-      "proj": 163.9,
-      "p_first": 0.0622,
+      "now": 127.84,
+      "proj": 170.7,
+      "p_first": 0.089,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Bucky Irving",
@@ -26401,8 +26401,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Isaiah Likely",
@@ -26432,13 +26432,13 @@
         "J.K. Dobbins",
         "RB",
         2.8,
-        5.8
+        5.4
        ],
        [
         "Jakobi Meyers",
         "WR",
         14.1,
-        20.0
+        19.2
        ],
        [
         "Chig Okonkwo",
@@ -26494,7 +26494,7 @@
       "me": false,
       "label": "Opponent 6",
       "now": 124.22,
-      "proj": 151.8,
+      "proj": 150.6,
       "p_first": 0.0,
       "p": [
        [
@@ -26513,7 +26513,7 @@
         "Bhayshul Tuten",
         "RB",
         9.6,
-        17.8
+        16.7
        ],
        [
         "Nico Collins",
@@ -26622,9 +26622,9 @@
      {
       "me": false,
       "label": "Opponent 7",
-      "now": 155.24,
-      "proj": 184.6,
-      "p_first": 0.3682,
+      "now": 158.64,
+      "proj": 189.8,
+      "p_first": 0.5077,
       "p": [
        [
         "Josh Allen",
@@ -26647,8 +26647,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Tee Higgins",
@@ -26677,8 +26677,8 @@
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Jadarian Price",
@@ -26751,9 +26751,9 @@
      {
       "me": false,
       "label": "Opponent 8",
-      "now": 139.08,
-      "proj": 175.0,
-      "p_first": 0.0707,
+      "now": 142.48,
+      "proj": 177.7,
+      "p_first": 0.0573,
       "p": [
        [
         "Joe Burrow",
@@ -26782,8 +26782,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "Luther Burden III",
@@ -26948,7 +26948,7 @@
         "Chris Rodriguez Jr.",
         "RB",
         0.3,
-        1.6
+        1.4
        ],
        [
         "Omar Cooper Jr.",
@@ -27267,15 +27267,15 @@
      {
       "me": false,
       "label": "Opponent 11",
-      "now": 122.58,
-      "proj": 142.9,
+      "now": 131.34,
+      "proj": 150.9,
       "p_first": 0.0,
       "p": [
        [
         "Dak Prescott",
         "QB",
-        12.72,
-        23.7
+        18.64,
+        29.0
        ],
        [
         "Bijan Robinson",
@@ -27292,8 +27292,8 @@
        [
         "George Pickens",
         "WR",
-        22.9,
-        32.0
+        26.3,
+        34.6
        ],
        [
         "DJ Moore",
@@ -27323,7 +27323,7 @@
         "J.K. Dobbins",
         "RB",
         2.8,
-        5.8
+        5.4
        ],
        [
         "Daniel Jones",
@@ -27407,7 +27407,7 @@
   "head": {
    "alive": 8,
    "groups": 8,
-   "exp": 0.058,
+   "exp": 0.04,
    "p10": 0.0,
    "p90": 0.0,
    "even": 0.7,
@@ -27417,7 +27417,7 @@
    "won": 0,
    "cash": 0.0,
    "tickets": 0.0,
-   "ev": 282.12,
+   "ev": 251.19,
    "ev_pre": 589.36,
    "ev_teams": 8
   }
@@ -27429,22 +27429,22 @@
    "team": "JAX",
    "out": false,
    "src": "props",
-   "m_ud": 16.9316,
-   "s_ud": 4.6723,
-   "m_dk": 17.8475,
-   "s_dk": 5.2038,
+   "m_ud": 15.9758,
+   "s_ud": 4.3571,
+   "m_dk": 16.6658,
+   "s_dk": 4.8528,
    "now_ud": 9.6,
    "now_dk": 9.6,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
-   "ud_lev": 0.3388,
-   "dk_lev": -0.0088,
+   "ud_lev": 0.3082,
+   "dk_lev": -0.0042,
    "ud_mine": 4,
    "ud_opp": 4,
    "dk_mine": 0,
    "dk_field": 7,
-   "total": 0.33
+   "total": 0.304
   },
   {
    "name": "Jahmyr Gibbs",
@@ -27461,82 +27461,13 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": 0.2615,
-   "dk_lev": 0.0587,
+   "ud_lev": 0.236,
+   "dk_lev": 0.0348,
    "ud_mine": 5,
    "ud_opp": 11,
    "dk_mine": 4,
    "dk_field": 25,
-   "total": 0.3202
-  },
-  {
-   "name": "George Pickens",
-   "pos": "WR",
-   "team": "DAL",
-   "out": false,
-   "src": "props",
-   "m_ud": 26.6616,
-   "s_ud": 6.7792,
-   "m_dk": 31.971,
-   "s_dk": 8.4221,
-   "now_ud": 19.9,
-   "now_dk": 22.9,
-   "left": 0.4986,
-   "game": "JAX at DAL",
-   "state": "in",
-   "ud_lev": 0.1588,
-   "dk_lev": 0.0153,
-   "ud_mine": 3,
-   "ud_opp": 5,
-   "dk_mine": 1,
-   "dk_field": 16,
-   "total": 0.1742
-  },
-  {
-   "name": "Dak Prescott",
-   "pos": "QB",
-   "team": "DAL",
-   "out": false,
-   "src": "props",
-   "m_ud": 22.6447,
-   "s_ud": 6.3249,
-   "m_dk": 23.7005,
-   "s_dk": 6.7035,
-   "now_ud": 12.72,
-   "now_dk": 12.72,
-   "left": 0.4986,
-   "game": "JAX at DAL",
-   "state": "in",
-   "ud_lev": -0.1367,
-   "dk_lev": -0.025,
-   "ud_mine": 1,
-   "ud_opp": 3,
-   "dk_mine": 0,
-   "dk_field": 15,
-   "total": -0.1617
-  },
-  {
-   "name": "Javonte Williams",
-   "pos": "RB",
-   "team": "DAL",
-   "out": false,
-   "src": "props",
-   "m_ud": 9.6388,
-   "s_ud": 4.9098,
-   "m_dk": 10.3323,
-   "s_dk": 5.4604,
-   "now_ud": 3.0,
-   "now_dk": 3.0,
-   "left": 0.4986,
-   "game": "JAX at DAL",
-   "state": "in",
-   "ud_lev": -0.1475,
-   "dk_lev": -0.001,
-   "ud_mine": 0,
-   "ud_opp": 4,
-   "dk_mine": 0,
-   "dk_field": 8,
-   "total": -0.1485
+   "total": 0.2708
   },
   {
    "name": "Amon-Ra St. Brown",
@@ -27553,128 +27484,82 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.1353,
+   "ud_lev": -0.1528,
    "dk_lev": 0.0,
    "ud_mine": 0,
    "ud_opp": 2,
    "dk_mine": 0,
    "dk_field": 2,
-   "total": -0.1353
+   "total": -0.1528
   },
   {
-   "name": "Trevor Lawrence",
+   "name": "Dak Prescott",
    "pos": "QB",
-   "team": "JAX",
+   "team": "DAL",
    "out": false,
    "src": "props",
-   "m_ud": 18.4699,
-   "s_ud": 6.29,
-   "m_dk": 18.9332,
-   "s_dk": 6.6216,
-   "now_ud": 8.6,
-   "now_dk": 8.6,
-   "left": 0.4986,
+   "m_ud": 27.2709,
+   "s_ud": 5.8983,
+   "m_dk": 29.0039,
+   "s_dk": 6.2513,
+   "now_ud": 18.64,
+   "now_dk": 18.64,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
-   "ud_lev": -0.1197,
-   "dk_lev": 0.0,
-   "ud_mine": 2,
-   "ud_opp": 4,
-   "dk_mine": 1,
-   "dk_field": 1,
-   "total": -0.1197
-  },
-  {
-   "name": "Jakobi Meyers",
-   "pos": "WR",
-   "team": "JAX",
-   "out": false,
-   "src": "props",
-   "m_ud": 16.8344,
-   "s_ud": 4.0688,
-   "m_dk": 20.0337,
-   "s_dk": 4.9599,
-   "now_ud": 12.1,
-   "now_dk": 14.1,
-   "left": 0.4986,
-   "game": "JAX at DAL",
-   "state": "in",
-   "ud_lev": -0.111,
-   "dk_lev": -0.0085,
-   "ud_mine": 2,
-   "ud_opp": 9,
+   "ud_lev": -0.1317,
+   "dk_lev": -0.0168,
+   "ud_mine": 1,
+   "ud_opp": 3,
    "dk_mine": 0,
-   "dk_field": 5,
-   "total": -0.1195
+   "dk_field": 15,
+   "total": -0.1485
   },
   {
-   "name": "Isaiah Likely",
-   "pos": "TE",
-   "team": "NYG",
+   "name": "George Pickens",
+   "pos": "WR",
+   "team": "DAL",
    "out": false,
    "src": "props",
-   "m_ud": 10.6217,
-   "s_ud": 7.5222,
-   "m_dk": 13.31,
-   "s_dk": 9.1841,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": -0.1225,
-   "dk_lev": 0.0112,
+   "m_ud": 28.1801,
+   "s_ud": 6.3219,
+   "m_dk": 34.6153,
+   "s_dk": 7.854,
+   "now_ud": 22.3,
+   "now_dk": 26.3,
+   "left": 0.4336,
+   "game": "JAX at DAL",
+   "state": "in",
+   "ud_lev": 0.1358,
+   "dk_lev": -0.0007,
+   "ud_mine": 3,
+   "ud_opp": 5,
+   "dk_mine": 1,
+   "dk_field": 16,
+   "total": 0.1352
+  },
+  {
+   "name": "Javonte Williams",
+   "pos": "RB",
+   "team": "DAL",
+   "out": false,
+   "src": "props",
+   "m_ud": 9.3734,
+   "s_ud": 4.5786,
+   "m_dk": 9.9801,
+   "s_dk": 5.092,
+   "now_ud": 3.6,
+   "now_dk": 3.6,
+   "left": 0.4336,
+   "game": "JAX at DAL",
+   "state": "in",
+   "ud_lev": -0.1243,
+   "dk_lev": -0.0002,
    "ud_mine": 0,
    "ud_opp": 4,
-   "dk_mine": 1,
-   "dk_field": 6,
-   "total": -0.1113
-  },
-  {
-   "name": "Malik Nabers",
-   "pos": "WR",
-   "team": "NYG",
-   "out": false,
-   "src": "props",
-   "m_ud": 12.7935,
-   "s_ud": 7.7005,
-   "m_dk": 16.3438,
-   "s_dk": 9.707,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": 0.0027,
-   "dk_lev": 0.0945,
-   "ud_mine": 2,
-   "ud_opp": 7,
-   "dk_mine": 3,
-   "dk_field": 7,
-   "total": 0.0972
-  },
-  {
-   "name": "Jared Goff",
-   "pos": "QB",
-   "team": "DET",
-   "out": false,
-   "src": "props",
-   "m_ud": 17.8958,
-   "s_ud": 8.0531,
-   "m_dk": 18.9147,
-   "s_dk": 8.5116,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": 0.1032,
-   "dk_lev": -0.0117,
-   "ud_mine": 2,
-   "ud_opp": 3,
-   "dk_mine": 1,
+   "dk_mine": 0,
    "dk_field": 8,
-   "total": 0.0915
+   "total": -0.1245
   },
   {
    "name": "Jameson Williams",
@@ -27691,13 +27576,105 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": 0.107,
-   "dk_lev": -0.0168,
+   "ud_lev": 0.1137,
+   "dk_lev": -0.0102,
    "ud_mine": 2,
    "ud_opp": 3,
    "dk_mine": 1,
    "dk_field": 7,
-   "total": 0.0902
+   "total": 0.1035
+  },
+  {
+   "name": "Isaiah Likely",
+   "pos": "TE",
+   "team": "NYG",
+   "out": false,
+   "src": "props",
+   "m_ud": 10.6217,
+   "s_ud": 7.5222,
+   "m_dk": 13.31,
+   "s_dk": 9.1841,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": -0.1092,
+   "dk_lev": 0.0117,
+   "ud_mine": 0,
+   "ud_opp": 4,
+   "dk_mine": 1,
+   "dk_field": 6,
+   "total": -0.0975
+  },
+  {
+   "name": "Jared Goff",
+   "pos": "QB",
+   "team": "DET",
+   "out": false,
+   "src": "props",
+   "m_ud": 17.8958,
+   "s_ud": 8.0531,
+   "m_dk": 18.9147,
+   "s_dk": 8.5116,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": 0.095,
+   "dk_lev": -0.0068,
+   "ud_mine": 2,
+   "ud_opp": 3,
+   "dk_mine": 1,
+   "dk_field": 8,
+   "total": 0.0882
+  },
+  {
+   "name": "Trevor Lawrence",
+   "pos": "QB",
+   "team": "JAX",
+   "out": false,
+   "src": "props",
+   "m_ud": 17.1832,
+   "s_ud": 5.8657,
+   "m_dk": 17.4232,
+   "s_dk": 6.175,
+   "now_ud": 8.6,
+   "now_dk": 8.6,
+   "left": 0.4336,
+   "game": "JAX at DAL",
+   "state": "in",
+   "ud_lev": -0.0873,
+   "dk_lev": 0.0,
+   "ud_mine": 2,
+   "ud_opp": 4,
+   "dk_mine": 1,
+   "dk_field": 1,
+   "total": -0.0873
+  },
+  {
+   "name": "Jakobi Meyers",
+   "pos": "WR",
+   "team": "JAX",
+   "out": false,
+   "src": "props",
+   "m_ud": 16.2172,
+   "s_ud": 3.7943,
+   "m_dk": 19.1992,
+   "s_dk": 4.6254,
+   "now_ud": 12.1,
+   "now_dk": 14.1,
+   "left": 0.4336,
+   "game": "JAX at DAL",
+   "state": "in",
+   "ud_lev": -0.0823,
+   "dk_lev": -0.004,
+   "ud_mine": 2,
+   "ud_opp": 9,
+   "dk_mine": 0,
+   "dk_field": 5,
+   "total": -0.0863
   },
   {
    "name": "Sam LaPorta",
@@ -27714,36 +27691,13 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.1032,
-   "dk_lev": 0.0273,
+   "ud_lev": -0.0993,
+   "dk_lev": 0.0242,
    "ud_mine": 0,
    "ud_opp": 2,
    "dk_mine": 1,
    "dk_field": 5,
-   "total": -0.0758
-  },
-  {
-   "name": "CeeDee Lamb",
-   "pos": "WR",
-   "team": "DAL",
-   "out": false,
-   "src": "props",
-   "m_ud": 16.4474,
-   "s_ud": 6.2725,
-   "m_dk": 21.4874,
-   "s_dk": 8.0688,
-   "now_ud": 8.0,
-   "now_dk": 9.5,
-   "left": 0.4986,
-   "game": "JAX at DAL",
-   "state": "in",
-   "ud_lev": -0.057,
-   "dk_lev": -0.0078,
-   "ud_mine": 1,
-   "ud_opp": 5,
-   "dk_mine": 0,
-   "dk_field": 4,
-   "total": -0.0648
+   "total": -0.0752
   },
   {
    "name": "Malachi Fields",
@@ -27760,13 +27714,36 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.0493,
-   "dk_lev": -0.0107,
+   "ud_lev": -0.0517,
+   "dk_lev": -0.0092,
    "ud_mine": 0,
    "ud_opp": 1,
    "dk_mine": 0,
    "dk_field": 6,
-   "total": -0.06
+   "total": -0.0608
+  },
+  {
+   "name": "Malik Nabers",
+   "pos": "WR",
+   "team": "NYG",
+   "out": false,
+   "src": "props",
+   "m_ud": 12.7935,
+   "s_ud": 7.7005,
+   "m_dk": 16.3438,
+   "s_dk": 9.707,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": -0.0203,
+   "dk_lev": 0.0772,
+   "ud_mine": 2,
+   "ud_opp": 7,
+   "dk_mine": 3,
+   "dk_field": 7,
+   "total": 0.0568
   },
   {
    "name": "Cam Skattebo",
@@ -27783,59 +27760,36 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.0732,
-   "dk_lev": 0.0327,
+   "ud_lev": -0.0772,
+   "dk_lev": 0.028,
    "ud_mine": 2,
    "ud_opp": 2,
    "dk_mine": 2,
    "dk_field": 5,
-   "total": -0.0405
+   "total": -0.0492
   },
   {
-   "name": "Isiah Pacheco",
-   "pos": "RB",
-   "team": "DET",
+   "name": "CeeDee Lamb",
+   "pos": "WR",
+   "team": "DAL",
    "out": false,
    "src": "props",
-   "m_ud": 9.2429,
-   "s_ud": 7.3943,
-   "m_dk": 10.008,
-   "s_dk": 8.0064,
-   "now_ud": 0.0,
-   "now_dk": 0.0,
-   "left": 1.0,
-   "game": "NYG at DET",
-   "state": "pre",
-   "ud_lev": -0.0308,
-   "dk_lev": 0.0,
-   "ud_mine": 0,
-   "ud_opp": 4,
-   "dk_mine": 0,
-   "dk_field": 3,
-   "total": -0.0308
-  },
-  {
-   "name": "Brenton Strange",
-   "pos": "TE",
-   "team": "JAX",
-   "out": false,
-   "src": "props",
-   "m_ud": 8.9743,
-   "s_ud": 2.4507,
-   "m_dk": 11.2081,
-   "s_dk": 2.9702,
-   "now_ud": 6.0,
-   "now_dk": 7.5,
-   "left": 0.4986,
+   "m_ud": 15.3461,
+   "s_ud": 5.8494,
+   "m_dk": 19.9785,
+   "s_dk": 7.5245,
+   "now_ud": 8.0,
+   "now_dk": 9.5,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
-   "ud_lev": -0.0263,
-   "dk_lev": -0.0005,
+   "ud_lev": -0.0242,
+   "dk_lev": -0.0053,
    "ud_mine": 1,
-   "ud_opp": 3,
+   "ud_opp": 5,
    "dk_mine": 0,
-   "dk_field": 7,
-   "total": -0.0268
+   "dk_field": 4,
+   "total": -0.0295
   },
   {
    "name": "Isaac TeSlaa",
@@ -27853,12 +27807,58 @@
    "game": "NYG at DET",
    "state": "pre",
    "ud_lev": -0.0255,
-   "dk_lev": -0.0002,
+   "dk_lev": -0.0005,
    "ud_mine": 0,
    "ud_opp": 6,
    "dk_mine": 0,
    "dk_field": 7,
-   "total": -0.0257
+   "total": -0.026
+  },
+  {
+   "name": "Isiah Pacheco",
+   "pos": "RB",
+   "team": "DET",
+   "out": false,
+   "src": "props",
+   "m_ud": 9.2429,
+   "s_ud": 7.3943,
+   "m_dk": 10.008,
+   "s_dk": 8.0064,
+   "now_ud": 0.0,
+   "now_dk": 0.0,
+   "left": 1.0,
+   "game": "NYG at DET",
+   "state": "pre",
+   "ud_lev": -0.024,
+   "dk_lev": 0.0,
+   "ud_mine": 0,
+   "ud_opp": 4,
+   "dk_mine": 0,
+   "dk_field": 3,
+   "total": -0.024
+  },
+  {
+   "name": "Brenton Strange",
+   "pos": "TE",
+   "team": "JAX",
+   "out": false,
+   "src": "props",
+   "m_ud": 8.5865,
+   "s_ud": 2.2854,
+   "m_dk": 10.7113,
+   "s_dk": 2.7698,
+   "now_ud": 6.0,
+   "now_dk": 7.5,
+   "left": 0.4336,
+   "game": "JAX at DAL",
+   "state": "in",
+   "ud_lev": -0.0217,
+   "dk_lev": -0.0002,
+   "ud_mine": 1,
+   "ud_opp": 3,
+   "dk_mine": 0,
+   "dk_field": 7,
+   "total": -0.0218
   },
   {
    "name": "Ryan Flournoy",
@@ -27866,22 +27866,22 @@
    "team": "DAL",
    "out": false,
    "src": "props",
-   "m_ud": 3.0518,
-   "s_ud": 2.4478,
-   "m_dk": 3.8335,
-   "s_dk": 2.8116,
+   "m_ud": 2.6539,
+   "s_ud": 2.2827,
+   "m_dk": 3.3337,
+   "s_dk": 2.6219,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
-   "ud_lev": 0.0167,
-   "dk_lev": -0.001,
+   "ud_lev": 0.0132,
+   "dk_lev": -0.0002,
    "ud_mine": 3,
    "ud_opp": 4,
    "dk_mine": 0,
    "dk_field": 10,
-   "total": 0.0157
+   "total": 0.013
   },
   {
    "name": "Parker Washington",
@@ -27889,22 +27889,22 @@
    "team": "JAX",
    "out": false,
    "src": "props",
-   "m_ud": 8.3913,
-   "s_ud": 6.4864,
-   "m_dk": 10.3455,
-   "s_dk": 8.0721,
+   "m_ud": 7.4147,
+   "s_ud": 6.0489,
+   "m_dk": 9.1317,
+   "s_dk": 7.5276,
    "now_ud": 0.9,
    "now_dk": 1.4,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
    "ud_lev": 0.0,
-   "dk_lev": -0.013,
+   "dk_lev": -0.0075,
    "ud_mine": 0,
    "ud_opp": 5,
    "dk_mine": 0,
    "dk_field": 5,
-   "total": -0.013
+   "total": -0.0075
   },
   {
    "name": "J.K. Dobbins",
@@ -27912,22 +27912,22 @@
    "team": "JAX",
    "out": false,
    "src": "props",
-   "m_ud": 5.5861,
-   "s_ud": 2.6799,
-   "m_dk": 5.8083,
-   "s_dk": 2.912,
+   "m_ud": 5.2229,
+   "s_ud": 2.4991,
+   "m_dk": 5.4152,
+   "s_dk": 2.7156,
    "now_ud": 2.8,
    "now_dk": 2.8,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
-   "ud_lev": -0.0048,
-   "dk_lev": -0.0003,
+   "ud_lev": -0.0042,
+   "dk_lev": 0.0,
    "ud_mine": 0,
    "ud_opp": 5,
    "dk_mine": 0,
    "dk_field": 7,
-   "total": -0.0052
+   "total": -0.0042
   },
   {
    "name": "Tyrone Tracy Jr.",
@@ -27944,13 +27944,13 @@
    "left": 1.0,
    "game": "NYG at DET",
    "state": "pre",
-   "ud_lev": -0.0005,
-   "dk_lev": -0.0032,
+   "ud_lev": -0.0008,
+   "dk_lev": -0.0017,
    "ud_mine": 0,
    "ud_opp": 7,
    "dk_mine": 0,
    "dk_field": 4,
-   "total": -0.0037
+   "total": -0.0025
   },
   {
    "name": "Chris Rodriguez Jr.",
@@ -27958,22 +27958,22 @@
    "team": "JAX",
    "out": false,
    "src": "props",
-   "m_ud": 1.4391,
-   "s_ud": 1.4765,
-   "m_dk": 1.5725,
-   "s_dk": 1.6,
+   "m_ud": 1.2906,
+   "s_ud": 1.3769,
+   "m_dk": 1.4066,
+   "s_dk": 1.492,
    "now_ud": 0.3,
    "now_dk": 0.3,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
-   "ud_lev": -0.0027,
+   "ud_lev": -0.0015,
    "dk_lev": 0.0,
    "ud_mine": 1,
    "ud_opp": 4,
    "dk_mine": 1,
    "dk_field": 4,
-   "total": -0.0027
+   "total": -0.0015
   },
   {
    "name": "Darnell Mooney",
@@ -28010,7 +28010,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
    "ud_lev": 0.0,
@@ -28050,13 +28050,13 @@
    "team": "JAX",
    "out": false,
    "src": "props",
-   "m_ud": 4.6309,
-   "s_ud": 2.2304,
-   "m_dk": 5.4805,
-   "s_dk": 2.5524,
+   "m_ud": 4.4183,
+   "s_ud": 2.0799,
+   "m_dk": 5.2224,
+   "s_dk": 2.3802,
    "now_ud": 3.0,
    "now_dk": 3.5,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
    "ud_lev": 0.0,
@@ -28102,7 +28102,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
    "ud_lev": 0.0,
@@ -28125,7 +28125,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
    "ud_lev": 0.0,
@@ -28171,7 +28171,7 @@
    "s_dk": 0.0,
    "now_ud": 0.0,
    "now_dk": 0.0,
-   "left": 0.4986,
+   "left": 0.4336,
    "game": "JAX at DAL",
    "state": "in",
    "ud_lev": 0.0,
@@ -28331,8 +28331,8 @@
    "kick": "2026-12-28T01:20:00Z",
    "final": false,
    "away_score": 20,
-   "home_score": 17,
-   "status": "14:55 - 3rd"
+   "home_score": 24,
+   "status": "11:01 - 3rd"
   },
   {
    "game": "NYG at DET",
@@ -28344,10 +28344,10 @@
    "home_score": null
   }
  ],
- "live_updated": "2026-12-28T03:14:57Z",
+ "live_updated": "2026-12-28T03:25:36Z",
  "live": {
   "source": "ESPN",
-  "updated": "2026-12-28T03:14:57Z",
+  "updated": "2026-12-28T03:25:36Z",
   "final": 14,
   "in_progress": 1,
   "to_play": 1,
@@ -28539,13 +28539,13 @@
     "away": "JAX",
     "home": "DAL",
     "a_score": 20,
-    "h_score": 17,
+    "h_score": 24,
     "state": "in",
     "quarter": 3,
-    "clock": "14:55",
-    "detail": "14:55 - 3rd",
+    "clock": "11:01",
+    "detail": "11:01 - 3rd",
     "kickoff": "2026-12-28T01:20Z",
-    "left": 0.4986
+    "left": 0.4336
    },
    {
     "game": "NYG at DET",
@@ -28941,8 +28941,8 @@
     "final"
    ],
    "Dak Prescott": [
-    12.72,
-    12.72,
+    18.64,
+    18.64,
     "JAX at DAL",
     "in"
    ],
@@ -29175,8 +29175,8 @@
     "final"
    ],
    "George Pickens": [
-    22.9,
-    19.9,
+    26.3,
+    22.3,
     "JAX at DAL",
     "in"
    ],
@@ -29349,8 +29349,8 @@
     "final"
    ],
    "Javonte Williams": [
-    3.0,
-    3.0,
+    3.6,
+    3.6,
     "JAX at DAL",
     "in"
    ],

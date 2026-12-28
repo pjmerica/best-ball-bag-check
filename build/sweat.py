@@ -592,6 +592,7 @@ def main(live=None, out=None):
         cdf = np.array([np.searchsorted(field[s], my[s]) for s in range(N_SIM)]) / field.shape[1]
         win = cdf ** 11
         dk_exp = win.sum(1)
+        dk_none = (1 - win).prod(1)     # chance in each simulation that none of your groups is won
         mi, fi = np.flatnonzero(mine), np.flatnonzero(~mine)
         dk_lev = effects_vs_field(F[:, mi], F[:, fi], {a_: fvar[t_] for a_, t_ in enumerate(mi) if fvar[t_]},
                                   {b_: fvar[t_] for b_, t_ in enumerate(fi) if fvar[t_]},
@@ -614,6 +615,7 @@ def main(live=None, out=None):
             fld_v = {b_: v for b_, (_, v) in enumerate(fs) if v}
             field = np.sort(fld_u, axis=1)
         dk_exp = np.zeros(N_SIM)       # group wins (week 16) or final wins
+        dk_none = np.ones(N_SIM)       # chance in each simulation that none is won (a stand-in group's win is a chance)
         dk_lev = np.zeros(nP)          # effects on group wins, or in the final on the share beaten: summed over the teams
         my_cnt, fld_cnt = {}, {}
         for a in alive:
@@ -654,6 +656,7 @@ def main(live=None, out=None):
                     exp_place = round(float(1 + (size - 1) * (1 - cdf.mean())), 1)
                 src, k_ = 'stand-in', 1
             dk_exp += win
+            dk_none = dk_none * (1 - win)
             if g:       # column 0 is your team, then the opponents
                 def y_grp(F, k=g.get('k', 1), n=len(opp)):
                     ab = (F[:, 1:] > F[:, [0]]).sum(1)
@@ -715,6 +718,10 @@ def main(live=None, out=None):
           f'bbmdb says {sum(c["adv"] or 0 for p in R["pods"] for c in p["cards"] if c.get("sel")) / 100:.1f}')
     print(f'DraftKings: {n_dk_mine} teams, expected group wins {dk_exp.mean():.2f} '
           f'(10-90%: {np.percentile(dk_exp, 10):.1f}-{np.percentile(dk_exp, 90):.1f})')
+    ud_n = np.rint(ud_exp).astype(int)
+    print('Underdog teams through, share of the simulations: ' +
+          ', '.join(f'{c}: {x:.1%}' for c, x in enumerate(np.bincount(ud_n, minlength=1) / N_SIM)) +
+          f' | no DraftKings group won: {dk_none.mean():.1%} | no team at all: {((ud_n == 0) * dk_none).mean():.2%}')
     pd.set_option('display.width', 200)
     print(out.head(25).round(3).to_string())
     pr = pd.DataFrame(pod_rows, columns=None if pod_rows else ['pod', 'p_adv'])
@@ -725,6 +732,10 @@ def main(live=None, out=None):
                    ud_p10=float(np.percentile(ud_exp, 10)), ud_p90=float(np.percentile(ud_exp, 90)),
                    dk_expected=round(float(dk_exp.mean()), 3), dk_p10=float(np.percentile(dk_exp, 10)),
                    dk_p90=float(np.percentile(dk_exp, 90)),
+                   # how many Underdog teams get through (share of the simulations with 0, 1, 2, ...), the chance no DraftKings
+                   # group is won, and the chance of neither: no team at all in the next round
+                   ud_dist=[round(float(x), 4) for x in np.bincount(np.rint(ud_exp).astype(int), minlength=1) / N_SIM],
+                   dk_none=round(float(dk_none.mean()), 4), none=round(float(((np.rint(ud_exp) == 0) * dk_none).mean()), 4),
                    players=out.reset_index(drop=True).round(4).to_dict('records'),
                    ud_pods=pr.drop(columns='swing').to_dict('records'), dk_teams=dk_rows, dk_groups_on_file=len(G))
     if live is not None:        # the live state for late_weeks.py: every game, every player's points so far, rostered players' teams

@@ -42,6 +42,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DOCS, NFLVERSE, ROOT, SEASON, dk_points, norm_name, ud_points  # noqa: E402
+import final_sweat  # noqa: E402
 
 UA = 'bestball-portfolio-analysis/1.0 (personal research; low volume)'      # the same as run_all.py
 API = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl'
@@ -329,6 +330,19 @@ def load_frozen(path, pre_file):
     return {}
 
 
+def last_game(args, sweat, live, J, res):
+    """build/final_sweat.py's section: a count-only run of sweat.py with more simulations, every run kept"""
+    saved = sweat.N_SIM, sweat.EFFECTS, sweat.KEEP
+    tmp = os.path.join(args.out or CACHE, f'sweat_w{sweat.WEEK}_last_game.json')
+    try:
+        sweat.N_SIM, sweat.EFFECTS, sweat.KEEP = final_sweat.FS_N, False, {}
+        sweat.main(live=live, out=tmp)
+        keep = sweat.KEEP
+    finally:
+        sweat.N_SIM, sweat.EFFECTS, sweat.KEEP = saved
+    return final_sweat.build(J, res, keep, final_sweat.FS_N)
+
+
 def run_pass(args, sweat, late_weeks):
     import contextlib
     import io
@@ -365,6 +379,12 @@ def run_pass(args, sweat, late_weeks):
     with contextlib.redirect_stdout(log):
         res = sweat.main(live=live, out=sweat_out)
         J = late_weeks.build(week, S=res, out=page_out)
+        if J is not None and final_sweat.applies(J):     # only the week's last game(s) left: the final sweat section
+            try:
+                J['final_sweat'] = last_game(args, sweat, live, J, res)
+                late_weeks.write(J, page_out or os.path.join(DOCS, 'data', f'week{week}.json'))
+            except Exception as e:      # the section is extra: the pass goes on without it
+                print(f'final sweat failed: {e.__class__.__name__}: {e}')
     os.makedirs(os.path.dirname(fpath), exist_ok=True)
     held = {k: v for k, v in frozen.items() if k not in res['frozen']}
     json.dump(dict(held, **res['frozen']), open(fpath, 'w', encoding='utf-8'))

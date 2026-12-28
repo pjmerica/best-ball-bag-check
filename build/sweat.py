@@ -466,8 +466,8 @@ def main(live=None, out=None):
     D1['ud'] += now_ud
     D1['dk'] += now_dk
     sits = {'ud': now_ud, 'dk': now_dk}
-    if KEEP is not None:            # each pending player's Underdog points in every simulation (float32)
-        KEEP['players'], KEEP['D_ud'] = list(P.name), D['ud'].astype(np.float32)
+    if KEEP is not None:            # each pending player's Underdog and DraftKings points in every simulation (float32)
+        KEEP['players'], KEEP['D_ud'], KEEP['D_dk'] = list(P.name), D['ud'].astype(np.float32), D['dk'].astype(np.float32)
     if len(qidx):
         print('questionable (plays in', f'{Q_PLAY:.0%}', 'of the simulations):', P.name.iloc[qidx].tolist())
     pidx = {k: i for i, k in enumerate(P.index)}

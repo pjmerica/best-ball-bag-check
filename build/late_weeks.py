@@ -283,6 +283,17 @@ def draftkings(week, S, PRE, proj):
     return dict(teams=teams, unlinked=unlinked, head=head)
 
 
+def write(J, out):
+    """week{N}.json, after the privacy checks (build/live.py writes it again with the last game's sweat added)"""
+    week = J['week']
+    s = json.dumps(J, indent=1, default=str)
+    assert not re.search(r'\d{9,}', s), f'a 9+ digit number (an id?) in week{week}.json'
+    assert not re.search(r'[0-9a-f]{8}-[0-9a-f]{4}-', s), f'an id in week{week}.json'
+    assert 'pjmerica' not in s.lower(), f'a user name in week{week}.json'
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(s)
+
+
 def build(week, S=None, out=None):
     """S: the sweat result to use instead of sweat_w{week}.json (build/live.py hands its pass over); out: write here"""
     out = out or os.path.join(DOCS, 'data', f'week{week}.json')
@@ -306,12 +317,7 @@ def build(week, S=None, out=None):
              ud=ud, dk=dk, players=S.get('players', []) if left else [])
     J['schedule'] = schedule(week)
     live_fields(J, S)
-    s = json.dumps(J, indent=1, default=str)
-    assert not re.search(r'\d{9,}', s), f'a 9+ digit number (an id?) in week{week}.json'
-    assert not re.search(r'[0-9a-f]{8}-[0-9a-f]{4}-', s), f'an id in week{week}.json'
-    assert 'pjmerica' not in s.lower(), f'a user name in week{week}.json'
-    with open(out, 'w', encoding='utf-8') as f:
-        f.write(s)
+    write(J, out)
     print(f'wrote {out}: Underdog {len(ud["teams"]) if ud else "not served"}, DraftKings {len(dk["teams"]) if dk else "not known"} lineups '
           f'({dk["head"]["groups"] if dk else 0} real groups, {dk["head"]["results"] if dk else 0} results), {len(J["players"])} players to sweat')
     return J

@@ -418,8 +418,9 @@ function qlDraw(box, J, open, ctx) {
   if (!over) qlRootTop(box, J);
   qlStatus(box, J, ctx);
   const jump = box.appendChild(el('p', { cls: 'ql-jump' }));
+  const fs = !over && J.final_sweat ? qlFinal(box, J) : null;
   const rows = qlRows(J, started);
-  const parts = [];
+  const parts = fs ? [['The final sweat', fs]] : [];
   if (rows.length) parts.push(['Your teams', qlTeams(box, J, rows, open, ctx)]);
   if (!over) { const r = qlRoot(box, J); if (r) parts.push(['Who to root for', r]); }
   if (open.end) parts.push(['The details', open.end]);
@@ -475,6 +476,99 @@ function qlRootTop(box, J) {
     row('Root for', P.filter((p) => p.total > 0).slice(0, QL_ROOT_N)),
     row('Against', P.filter((p) => p.total < 0).slice(0, QL_ROOT_N)),
   ]));
+}
+
+// ------------------------------------------------ the final sweat (owner, 2026-12-28: "a section for the MNF final
+// sweat"): once only the week's last game is left, J.final_sweat (build/final_sweat.py): what the week can still pay,
+// what each team still in doubt needs against each rival, and each player's points in dollars
+const FS_RIVALS = 3;     // rivals shown per team before "more" (the closest first)
+const FS_LONG = 0.01;    // teams under this chance fold into "Long shots"
+function qlFinal(box, J) {
+  const F = J.final_sweat, M = F.money || {};
+  const G = (J.live && J.live.games || []).filter((x) => F.games.includes(x.game));
+  const mon = G.length && G.every((x) => x.kickoff && new Date(x.kickoff).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'America/New_York' }) === 'Monday');
+  const on = G.some((x) => x.state === 'in');
+  const score = G.map((x) => (x.state === 'pre' ? x.game : `${x.away} ${x.a_score}, ${x.home} ${x.h_score}${x.detail ? ` (${x.detail})` : ''}`)).join(' · ');
+  const wrap = el('div', { cls: 'ql-block ql-target fs' });
+  wrap.append(el('div', { cls: 'ql-head' }, [el('h3', { text: `${mon ? 'Monday night' : 'The last game'}: the final sweat` }), el('span', { cls: 'ql-muted', text: score })]));
+  wrap.append(el('p', { cls: 'cap', text: `From ${F.n_sim.toLocaleString()} simulations of what is left${on ? ', re-run every pass while the game is on' : ''}. ` +
+    'Each Underdog team pays its finals seat if it goes through; each DraftKings lineup pays its seat if it wins its group, otherwise the loser\'s cash.' }));
+  const at = (a) => { const x = (M.at_least || []).find((r) => r[0] === a); return x ? x[1] : null; };
+  const cells = [['Average', usd0(M.mean), `UD ${usd0(M.ud)} + DK ${usd0(M.dk)}`], ['Typical', usd0(M.p50), 'half the runs end below'],
+    ['Floor', usd0(M.p10), '9 runs in 10 end above'], ['$1,000+', w16pct(at(1000)), 'of the runs'], ['$3,000+', w16pct(at(3000)), 'of the runs'], ['Best run', usd0(M.best), 'the luckiest simulation']];
+  wrap.append(el('div', { cls: 'fs-money' }, cells.map(([k, v, s]) => el('div', { cls: 'fs-c' }, [el('small', { text: k }), el('b', { text: v }), el('small', { text: s })]))));
+  const cnt = (F.ud_counts || []).filter((r) => r[1] >= 0.0005).sort((a, b) => b[1] - a[1]);
+  if (cnt.length) wrap.append(el('p', { cls: 'fs-line' }, [el('b', { text: 'Underdog teams through: ' }), cnt.map(([n, p]) => `${n} in ${w16pct(p)}`).join(' · ')]));
+
+  // what each team needs
+  if ((F.teams || []).length) {
+    wrap.append(el('h4', { cls: 'fs-h', text: 'What each team needs' }));
+    wrap.append(el('p', { cls: 'cap', text: 'Exact best-ball arithmetic on the points now, the other players still to play at their projections. ' +
+      'A player still to play adds only what he scores over the player he would replace: "(over 4.1)" means his first 4.1 points add nothing. ' +
+      'A player on both lineups cancels once he clears both floors. DraftKings teams in DraftKings points, Underdog teams in Underdog points.' }));
+    const longs = F.teams.filter((t) => t.p < FS_LONG);
+    let longBox = null;
+    for (const t of F.teams) {
+      const site = t.site === 'dk' ? 'DraftKings' : 'Underdog';
+      const spots = t.site === 'dk' ? 'win the group' : (t.k > 1 ? `finish in the top ${t.k} of ${t.size}` : `finish 1st of ${t.size}`);
+      const card = el('div', { cls: 'fs-team' });
+      card.append(el('div', { cls: 'fs-t-head' }, [
+        el('b', { text: t.name }), el('span', { cls: 'ql-muted', text: ` ${site}` }),
+        el('span', { cls: 'fs-p', text: w16pct(t.p) }),
+        el('span', { cls: 'ql-muted', text: `seat ${usd0(t.seat)}${t.lose ? `, else ${usd0(t.lose)}` : ''} · you ${f1(t.you)} now${t.mine.length ? ` · to play: ${t.mine.join(', ')}` : ' · you\'re done'}` }),
+      ]));
+      const li = (r) => {
+        const x = el('li');
+        x.append(el('span', { cls: 'fs-who', text: `${r.label} ${f1(r.now)}${r.theirs.length ? '' : ' (done)'}` }), ': ',
+          el('b', { cls: r.kind === 'them' ? 'down' : 'up', text: r.need }));
+        for (const s of r.shared || []) x.append(el('small', { cls: 'ql-muted', text: ` · ${s.name} is on both: cancels once he clears ${f1(s.floor)}` }));
+        return x;
+      };
+      card.append(el('ul', { cls: 'fs-rivals' }, t.rivals.slice(0, FS_RIVALS).map(li)));
+      if (t.rivals.length > FS_RIVALS) {
+        card.append(el('details', { cls: 'fs-more' }, [el('summary', { text: `${t.rivals.length - FS_RIVALS} more rival${t.rivals.length - FS_RIVALS > 1 ? 's' : ''}, further back` }),
+          el('ul', { cls: 'fs-rivals' }, t.rivals.slice(FS_RIVALS).map(li))]));
+      }
+      const notes = [`You need to ${spots}`];
+      if (t.k > 1) notes.push(`${t.k - 1} of the rivals listed can still finish ahead of you`);
+      if (t.out_of_reach) notes.push(`${t.out_of_reach} already out of reach`);
+      if (t.implied) notes.push(`${t.implied} more ${t.implied > 1 ? 'are' : 'is'} passed whenever the lines above hold`);
+      if (t.safe) notes.push(`${t.safe} other${t.safe > 1 ? 's' : ''} can't realistically pass you`);
+      card.append(el('small', { cls: 'ql-muted', text: notes.join('. ') + '.' }));
+      if (t.p < FS_LONG) {
+        if (!longBox) longBox = el('details', { cls: 'fs-more' }, el('summary', { text: `Long shots, under ${FS_LONG * 100}% (${longs.length})` }));
+        longBox.append(card);
+      } else wrap.append(card);
+    }
+    if (longBox) wrap.append(longBox);
+  }
+
+  // each player, in dollars
+  const P = F.players || [];
+  if (P.length) {
+    wrap.append(el('h4', { cls: 'fs-h', text: 'Root for, in dollars' }));
+    wrap.append(el('p', { cls: 'cap', text: 'Your expected winnings by where each player\'s final points land (the simulations cut at his 10th, 25th, 50th, 75th and 90th percentiles), everyone else left to chance. ' +
+      'Underdog points, with DraftKings points in brackets. Biggest swing first.' }));
+    const rng = (b) => `${f1(b[0])}–${f1(b[1])}`;
+    const tb = el('tbody');
+    for (const p of P) {
+      const b = p.bands[p.best], w = p.bands.reduce((a, x) => (x[5] < a[5] ? x : a), p.bands[0]);
+      const so = isNum(p.left) && p.left < 1 ? `${f1(p.now_ud)} so far` : 'to play';
+      tb.append(el('tr', {}, [
+        el('td', {}, [el('b', { text: p.name }), el('small', { cls: 'ql-muted', text: ` ${p.team} ${p.pos} · ${so}` })]),
+        el('td', {}, [el('b', { cls: 'up', text: rng(b) }), el('small', { cls: 'ql-muted', text: ` (${rng(b.slice(2))})` })]),
+        el('td', { cls: 'num' }, [el('b', { text: usd0(b[5]) })]),
+        el('td', {}, [el('span', { cls: 'down', text: rng(w) }), el('small', { cls: 'ql-muted', text: ` ${usd0(w[5])}` })]),
+        el('td', { cls: 'num', text: usd0(p.swing) }),
+        el('td', { cls: 'fs-bands' }, p.bands.map((x, i) => el('span', { cls: i === p.best ? 'up' : '', title: `${rng(x)} Underdog points (${rng(x.slice(2))} DraftKings), ${w16pct(x[4])} of the runs: ${usd0(x[5])}, ${x[6].toFixed(2)} Underdog teams through, ${w16pct(x[7])} DraftKings group wins`, text: `${rng(x)}: ${usd0(x[5])}` }))),
+      ]));
+    }
+    wrap.append(el('div', { cls: 'tbl-wrap fs-tbl' }, el('table', { cls: 'data' }, [
+      el('thead', {}, el('tr', {}, ['Player', 'Best for you', 'EV there', 'Worst for you', 'Swing', 'Every band'].map((h, i) => el('th', { cls: i === 2 || i === 4 ? 'num' : '', text: h })))),
+      tb])));
+  }
+  box.append(wrap);
+  return wrap;
 }
 
 // ------------------------------------------------ one status line: when the numbers were built, props, games final

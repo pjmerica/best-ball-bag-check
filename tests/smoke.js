@@ -167,7 +167,7 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   try { vm.runInContext(fs.readFileSync(path.join(dir, 'playoffs.js'), 'utf8') + '\n;globalThis.__PO = { loadPlayoffs, drawPlayoffs, poRoster, udRoster };', ctx, { filename: 'playoffs.js' }); }
   catch (e) { errors.push('load playoffs.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__PO && playoffs) await ctx.__PO.loadPlayoffs();
-  try { vm.runInContext(fs.readFileSync(path.join(dir, 'w16.js'), 'utf8') + '\n;globalThis.__W16 = { loadW16, loadLate, drawW16, drawLate, w16Pod, w16Dk, qlRows, qlWindow, qlLive, qlRecent, lateLanding };', ctx, { filename: 'w16.js' }); }
+  try { vm.runInContext(fs.readFileSync(path.join(dir, 'w16.js'), 'utf8') + '\n;globalThis.__W16 = { loadW16, loadLate, drawW16, drawLate, drawPreview, w16Pod, w16Dk, qlRows, qlWindow, qlLive, qlRecent, lateLanding };', ctx, { filename: 'w16.js' }); }
   catch (e) { errors.push('load w16.js: ' + e.stack.split('\n').slice(0, 3).join(' | ')); }
   if (ctx.__W16 && week16) await ctx.__W16.loadW16();
   if (fs.existsSync(path.join(dir, 'history.js'))) {
@@ -402,6 +402,23 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         if (/\d{9,}/.test(sw)) errors.push(`week${wk}.json carries a 9+ digit number (an id?)`);
         if (/[0-9a-f]{8}-[0-9a-f]{4}-/i.test(sw) || /entry_?id|draft_?id|contest_?key|entry_?key|"user"|username|pjmerica/i.test(sw)) errors.push(`week${wk}.json carries an id or a user name`);
         if (W.week !== wk) errors.push(`week${wk}.json says week ${W.week}`);
+        // Week 17 before bbmdb serves the finals (build/week17_preview.py): your finalists' rosters, the shared players
+        if (W.preview && !W.ud && !W.dk) {
+          const pb = byId[`tab-w${wk}`];
+          const P = W.preview;
+          if (!P.teams.length) errors.push(`week ${wk} preview: no finalists`);
+          for (const t of P.teams) {
+            if (t.players.length < 18) errors.push(`week ${wk} preview ${t.code}: ${t.players.length} players`);
+            if (!(t.seat > 0 && t.seat < 100000)) errors.push(`week ${wk} preview ${t.code}: a seat worth ${t.seat}`);
+            for (const r of t.players) if (!P.players[r.name]) errors.push(`week ${wk} preview ${t.code}: no week-17 line for ${r.name}`);
+          }
+          if (pb) {
+            const n = pb.all().filter((x) => x.tagName === 'TR').length, want = P.teams.reduce((s, t) => s + t.players.length + 1, 0);
+            if (n < want) errors.push(`week ${wk} preview: ${n} table rows, want at least ${want}`);
+            if (!pb.all().some((x) => x.classList.contains('ql-status'))) errors.push(`week ${wk} preview: no status line`);
+          }
+          continue;
+        }
         for (const t of (W.ud ? W.ud.teams : [])) {
           run(`week ${wk} pod ` + t.code, () => ctx.__W16.w16Pod(t, W.ud.pods[t.pod], true, W));
           const pod = W.ud.pods[t.pod];

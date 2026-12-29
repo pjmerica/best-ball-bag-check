@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29: Week 17 preview, and the page check after the last game
+
+- **Week 17 tab, before bbmdb posts the finals** (owner: "lets add a week 17 but we will wait to finish it until the pods are up"). `build/week17_preview.py` writes `docs/data/week17.json` with `preview` and no `ud` / `dk`; `docs/w16.js` (`drawPreview`) draws it, so the tab and the Sweat button show week 17 from now on. For each Underdog finalist it shows:
+  - the final's size, what the seat is worth and the finals model's projection against the field (`finals_value_w17.json`, re-run after Monday night);
+  - every player's week-17 game, kickoff, half-PPR line from the props (his 2026 line when the books have none, 0 when he hasn't played since week 13), week-16 points, and how common he was in that tournament's week-16 field (bbmdb).
+  - Below that: the players on two or more finalists, and the games in kickoff order with your roster spots in each.
+  - nflverse lists the Saturday and flexed games at Sunday 1 pm until their times are set, so the preview takes the props feed's kickoff for a game that has one.
+  - Once bbmdb serves the finals (`ud_real_s17.json`), `late_weeks.py --week=17` writes the full page over it, and the preview script refuses to run.
+- **Page check (`tests/smoke.js`) after the week's last game:** with every game final the page draws no order buttons and has no players to sweat, so the "Most money first" and "game on now" checks now apply only while games are left. They had held back the updater's last two passes on Monday night. It also checks the preview: every finalist has 18 players, each with a week-17 line, and a seat value.
+
 ## 2026-12-28: the final sweat (Monday night)
 
 - **New section at the top of the Week 16 tab once only the week's last game is left** (owner: "lets do a section for the MNF final sweat"). `build/final_sweat.py`, called by `live.py` on every pass while every game still to play kicks off in the week's last slot, adds `final_sweat` to `week16.json`; `docs/w16.js` (`qlFinal`) draws it. It has:

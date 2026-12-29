@@ -438,9 +438,10 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
             if (seats && !worths) errors.push(`week ${wk} quick look: no team shows what it is worth`);
             const topN = wb.all().filter((n) => n.classList.contains('ql-top-c')).length;
             if (hev.length === 2 && W.ud && W.dk && topN !== 6) errors.push(`week ${wk} top line: ${topN} cells, want 6 (UD / DK / total advances and EV)`);
+            // the order buttons are drawn only while games are left (a week with every game final has none)
             const mb = wb.all().find((n) => n.tagName === 'BUTTON' && n.textContent === 'Most money first');
-            if (!mb) errors.push(`week ${wk} quick look: no "Most money first" order`);
-            else run(`week ${wk} quick look: most money first`, () => mb.click());
+            if (!mb && (W.games || []).length) errors.push(`week ${wk} quick look: no "Most money first" order`);
+            else if (mb) run(`week ${wk} quick look: most money first`, () => mb.click());
             for (const t of [...(W.ud ? W.ud.teams : []), ...(W.dk ? W.dk.teams : [])]) {
               if (isFinite(t.seat) && !(t.seat > 0 && t.seat < 100000)) errors.push(`week ${wk} ${t.code}: a finals seat worth ${t.seat}`);
             }
@@ -476,7 +477,8 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
         body.replaceChildren();
         run('week 16 quick look mid-week', () => ctx.__W16.drawLate(J));
         if (!/1 of \d+ games final/.test(body.textContent)) errors.push('week 16 mid-week: no "games final" status');
-        if (!body.all().some((n) => n.classList.contains('ql-game') && n.classList.contains('on'))) errors.push('week 16 mid-week: no game on now');
+        // the game cards hang off the players to sweat: a file written after the last game has none left
+        if ((J.players || []).length && !body.all().some((n) => n.classList.contains('ql-game') && n.classList.contains('on'))) errors.push('week 16 mid-week: no game on now');
         run('week 16 mid-week rows', () => body.all().filter((n) => n.tagName === 'BUTTON').forEach((b) => b.click()));
         const O = JSON.parse(JSON.stringify(week16));
         delete O.schedule;

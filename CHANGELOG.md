@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 (evening): the week 17 sweat on the preview
+
+- **Week 17 sweat** (owner: "build out the week 17 sweat with my teams that made it"). `py build/week17_preview.py --sweat` writes the preview, runs `finals_value.py --sweat` on its finalists and puts the result on the Week 17 tab (`preview.sweat`, drawn by `drawFinalsSweat` in `docs/w16.js`):
+  - tiles: what the four finals are worth now ($517 on the 17:37 UTC props, against $411 on season lines after week 16), the chance one of them wins (1 in 91), $1,000 or more (7.3%), the typical result ($112);
+  - each final: worth now, the week-16 seat, chance of first, top 10, a place above the minimum prize, projection against the field, its 1-in-100 score and about what wins the final;
+  - root for (69 players) and root against (107): each player's effect on your expected finals winnings in dollars per +1 SD of his week-17 points, his teammates and game held as simulated, the final it mostly works through, and his share of each final's likely field.
+- **`finals_value.py --sweat`**: only the finalists in the preview; week-17 lines from the sportsbook props where the books have one (props_proj.py, with sweat.py's spread), else the season line; a player the owner marked hurt in week 16 with no prop plays in half the simulations; the owner's week-17 `out` rows play in none (in the normal run too). Keeps every simulation's prize and writes `data/processed/finals_sweat_w17.json`; `finals_value_w17.json` (the week-16 seat values) is left alone. The effects come from one regression of the total on every player your finalists or 1% of a final's field have, so a barely owned teammate of the field's players no longer shows as a big "root against".
+- With a sweat, the preview's team lines (projection, field, chance of first, top five) use the sweat's numbers, and the $411 tile is labelled the seat value after week 16.
+- `tests/smoke.js`: the sweat covers exactly the finalists, has sane chances and players both ways, and is drawn on the tab.
+
 ## 2026-12-29: Week 17 preview, and the page check after the last game
 
 - **Week 17 tab, before bbmdb posts the finals** (owner: "lets add a week 17 but we will wait to finish it until the pods are up"). `build/week17_preview.py` writes `docs/data/week17.json` with `preview` and no `ud` / `dk`; `docs/w16.js` (`drawPreview`) draws it, so the tab and the Sweat button show week 17 from now on. For each Underdog finalist it shows:

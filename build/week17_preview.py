@@ -12,10 +12,17 @@ For each Underdog team that reached week 17 (docs/data/week16.json, the final re
     that had him), the stand-in for the finals' field until bbmdb serves it.
 Then the players on two or more of your finalists and the games your finalists' players are in.
 DraftKings: no lineup reached a final unless week16.json's DraftKings part says one won its group.
+
+The sweat: `py build/week17_preview.py --sweat` writes the preview, runs `finals_value.py --sweat` on its finalists
+(a minute or two) and writes the preview again with the result (data/processed/finals_sweat_w17.json): what the
+finals are worth now with the books' lines, each final's chances, the spread of the total, and the players to root
+for and against (each one's effect on the total in dollars per +1 SD of his week-17 points, his teammates held as
+simulated). Without --sweat an existing sweat file is put in as it is, with its build time.
 """
 import collections
 import json
 import os
+import subprocess
 import sys
 
 import pandas as pd
@@ -70,6 +77,38 @@ def owner_out():
     out = st[(st.week == WEEK) & (s_ == 'out')]
     hurt = st[(st.week == WEEK - 1) & (s_ == 'done') & st.note.str.contains('hurt', case=False, na=False)]
     return {norm_name(p): n for p, n in zip(out.player, out.note)}, {norm_name(p) for p in hurt.player}
+
+
+SWEAT_F = os.path.join(PROC, f'finals_sweat_w{WEEK}.json')
+SWEAT_MIN = 5.0         # a field player with a smaller effect (dollars per +1 SD) is left off the page
+
+
+def sweat_part(players, game_of, last_team, codes):
+    """the sweat file for the page, or None: players keep the cards' spelling, with their game and kickoff"""
+    if not os.path.exists(SWEAT_F):
+        return None
+    S = json.load(open(SWEAT_F, encoding='utf-8'))
+    if set(S['teams']) != set(codes):
+        print(f'{os.path.basename(SWEAT_F)} is for {sorted(S["teams"])}, not this week\'s finalists: left off')
+        return None
+    rows = []
+    for p in S['players']:
+        if not p['mine'] and abs(p['eff']) < SWEAT_MIN:
+            continue
+        k = p['key']
+        team = (players.get(k) or {}).get('team') or p['team'] or last_team.get(k)
+        g, opp = game_of.get(team, (None, 'no game'))
+        rows.append(dict(name=players[k]['name'] if k in players else p['name'], pos=p['pos'], team=team, opp=opp,
+                         kick=g['kick'] if g else None, line=round(p['m'], 1), src=p['src'], mine=p['mine'],
+                         own={t: round(100 * v, 1) for t, v in p['own'].items()}, eff=p['eff'], by=p['by']))
+    def rd(x):          # the page's files carry no long numbers (late_weeks.write refuses 9+ digits: ids)
+        if isinstance(x, float):
+            return round(x, 6) if abs(x) < 1 else round(x, 2)
+        if isinstance(x, dict):
+            return {k: rd(v) for k, v in x.items()}
+        return x
+    return dict(built=S['built'], props=S['props'], n_sim=S['n_sim'], teams=rd(S['teams']), total=rd(S['total']),
+                hurt16=S.get('hurt16', []), players=rows)
 
 
 def main():
@@ -174,7 +213,21 @@ def main():
              preview=dict(teams=teams, players={v['name']: v for v in players.values()}, shared=shared, games=games_, dk_finalists=dk_won,
                           props=(odds or {}).get('lastUpdated'), finals_built=FV.get('built'),
                           field_from='bbmdb week-16 field'))
+    if '--sweat' in sys.argv:
+        late_weeks.write(J, OUT)        # finals_value.py --sweat reads the finalists from it
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finals_value.py'),
+                            '--sweat'] + (['--no-fetch'] if '--no-fetch' in sys.argv else []))
+        if r.returncode:
+            sys.exit('finals_value.py --sweat failed: the preview is written without a new sweat')
+    sw = J['preview']['sweat'] = sweat_part(players, game_of, last_team, [t['code'] for t in teams])
+    if sw:      # one set of numbers on the tab: the teams' projections and chances from the sweat (the books' lines)
+        for t in teams:
+            s_ = sw['teams'][t['code']]
+            t.update(proj=s_['proj'], field_proj=s_['field_proj'], p_first=s_['p_first'], p_top5=s_['p_top5'])
+        J['preview']['team_from'] = 'sweat'
     late_weeks.write(J, OUT)
+    if sw:
+        print(f"sweat (built {sw['built']}): expected ${sw['total']['ev']:,.2f}, {len(sw['players'])} players on the page")
     print(f'wrote {OUT}: preview, {len(teams)} Underdog finalists, {len(shared)} shared players, {len(games_)} games, '
           f'{sum(p["src"] == "props" for p in players.values())} of {len(players)} players on props')
 

@@ -412,10 +412,23 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
             if (!(t.seat > 0 && t.seat < 100000)) errors.push(`week ${wk} preview ${t.code}: a seat worth ${t.seat}`);
             for (const r of t.players) if (!P.players[r.name]) errors.push(`week ${wk} preview ${t.code}: no week-17 line for ${r.name}`);
           }
+          // the sweat (finals_value.py --sweat): the same finalists, sane chances, players both ways
+          const S = P.sweat;
+          if (S) {
+            const codes = P.teams.map((t) => t.code).sort().join();
+            if (Object.keys(S.teams).sort().join() !== codes) errors.push(`week ${wk} sweat: teams ${Object.keys(S.teams)} are not the finalists ${codes}`);
+            if (!(S.total.ev > 0 && S.total.ev < 1e6)) errors.push(`week ${wk} sweat: expected ${S.total.ev}`);
+            for (const [c, t] of Object.entries(S.teams)) if (!(t.p_first >= 0 && t.p_first < 1 && t.ev > 0)) errors.push(`week ${wk} sweat ${c}: chance of first ${t.p_first}, worth ${t.ev}`);
+            if (!S.players.some((p) => p.eff > 0) || !S.players.some((p) => p.eff < 0)) errors.push(`week ${wk} sweat: no one to root for or against`);
+            for (const p of S.players) if (p.mine.some((c) => !S.teams[c])) errors.push(`week ${wk} sweat: ${p.name} is on ${p.mine}, not all finalists`);
+          }
           if (pb) {
-            const n = pb.all().filter((x) => x.tagName === 'TR').length, want = P.teams.reduce((s, t) => s + t.players.length + 1, 0);
+            const n = pb.all().filter((x) => x.tagName === 'TR').length;
+            const want = P.teams.reduce((s, t) => s + t.players.length + 1, 0) + (S ? P.teams.length + 1 + 2 * 2 : 0);
             if (n < want) errors.push(`week ${wk} preview: ${n} table rows, want at least ${want}`);
             if (!pb.all().some((x) => x.classList.contains('ql-status'))) errors.push(`week ${wk} preview: no status line`);
+            if (S && !/The week 17 sweat/.test(pb.textContent)) errors.push(`week ${wk} preview: the sweat is in week17.json but not on the tab`);
+            if (S && !/Root for: \d+ players/.test(pb.textContent)) errors.push(`week ${wk} preview: no root-for table`);
           }
           continue;
         }

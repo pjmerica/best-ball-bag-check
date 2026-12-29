@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T05:09:33Z",
+ "built": "2026-12-29T23:18:44Z",
  "week": 17,
  "final_round": true,
  "n_games": 16,
@@ -183,10 +183,10 @@
     "seat_how": "payout table: 376 seats, $96.98 each on average (tournament total); this team's week-17 strength makes its seat $139.62, minus what it was already paid",
     "fmt": "ud",
     "seats": 376,
-    "proj": 135.769928,
-    "field_proj": 130.425566,
-    "p_first": 0.005893,
-    "p_top5": 0.018377,
+    "proj": 132.87,
+    "field_proj": 128.2,
+    "p_first": 0.005503,
+    "p_top5": 0.019963,
     "lineup": "QB, 2 RB, 3 WR, TE, FLEX",
     "players": [
      {
@@ -312,10 +312,10 @@
     "seat_how": "payout table: 992 seats, $91.81 each on average (tournament total); this team's week-17 strength makes its seat $75.10, minus what it was already paid",
     "fmt": "ud",
     "seats": 992,
-    "proj": 131.19632,
-    "field_proj": 129.52901,
-    "p_first": 0.000387,
-    "p_top5": 0.002449,
+    "proj": 125.19,
+    "field_proj": 127.19,
+    "p_first": 0.000149,
+    "p_top5": 0.001345,
     "lineup": "QB, 2 RB, 3 WR, TE, FLEX",
     "players": [
      {
@@ -445,10 +445,10 @@
     "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $79.42, minus what it was already paid",
     "fmt": "ud",
     "seats": 470,
-    "proj": 137.261078,
-    "field_proj": 132.672988,
-    "p_first": 0.000554,
-    "p_top5": 0.004426,
+    "proj": 132.51,
+    "field_proj": 129.83,
+    "p_first": 0.000395,
+    "p_top5": 0.003391,
     "lineup": "QB, 2 RB, 3 WR, TE, FLEX",
     "players": [
      {
@@ -576,10 +576,10 @@
     "seat_how": "payout table: 470 seats, $133.77 each on average (tournament total); this team's week-17 strength makes its seat $136.61, minus what it was already paid",
     "fmt": "ud",
     "seats": 470,
-    "proj": 133.560806,
-    "field_proj": 132.672988,
-    "p_first": 0.002218,
-    "p_top5": 0.010563,
+    "proj": 137.61,
+    "field_proj": 129.83,
+    "p_first": 0.00505,
+    "p_top5": 0.027173,
     "lineup": "QB, 2 RB, 3 WR, TE, FLEX",
     "players": [
      {
@@ -705,7 +705,7 @@
     "opp": "at LAC",
     "game": "KC at LAC",
     "kick": "2027-01-03T01:00:00Z",
-    "line": 17.1,
+    "line": 17.2,
     "src": "props"
    },
    "Fernando Mendoza": {
@@ -715,7 +715,7 @@
     "opp": "at ARI",
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
-    "line": 13.1,
+    "line": 13.4,
     "src": "props"
    },
    "Geno Smith": {
@@ -725,8 +725,8 @@
     "opp": "vs MIN",
     "game": "MIN at NYJ",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 13.2,
-    "src": "season (hurt in week 16; no line yet)"
+    "line": 13.7,
+    "src": "props"
    },
    "Ashton Jeanty": {
     "name": "Ashton Jeanty",
@@ -735,7 +735,7 @@
     "opp": "at ARI",
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
-    "line": 15.5,
+    "line": 16.1,
     "src": "props"
    },
    "Josh Jacobs": {
@@ -745,7 +745,7 @@
     "opp": "vs HOU",
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
-    "line": 13.1,
+    "line": 12.6,
     "src": "props"
    },
    "Bhayshul Tuten": {
@@ -755,7 +755,7 @@
     "opp": "vs WAS",
     "game": "WAS at JAX",
     "kick": "2027-01-02T21:30:00Z",
-    "line": 12.3,
+    "line": 11.9,
     "src": "props"
    },
    "RJ Harvey": {
@@ -765,7 +765,7 @@
     "opp": "at NE",
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
-    "line": 10.1,
+    "line": 9.6,
     "src": "props"
    },
    "Braelon Allen": {
@@ -775,7 +775,7 @@
     "opp": "vs MIN",
     "game": "MIN at NYJ",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 10.9,
+    "line": 9.6,
     "src": "props"
    },
    "Justin Jefferson": {
@@ -785,7 +785,7 @@
     "opp": "at NYJ",
     "game": "MIN at NYJ",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 14.1,
+    "line": 15.4,
     "src": "props"
    },
    "Malik Nabers": {
@@ -815,7 +815,7 @@
     "opp": "vs DEN",
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
-    "line": 6.6,
+    "line": 4.6,
     "src": "props"
    },
    "Khalil Shakir": {
@@ -825,7 +825,7 @@
     "opp": "at MIA",
     "game": "BUF at MIA",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 11.1,
+    "line": 11.4,
     "src": "props"
    },
    "Deebo Samuel": {
@@ -835,7 +835,7 @@
     "opp": "vs PHI",
     "game": "PHI at SF",
     "kick": "2027-01-03T21:05:00Z",
-    "line": 10.7,
+    "line": 10.9,
     "src": "props"
    },
    "Pat Bryant": {
@@ -845,7 +845,7 @@
     "opp": "at NE",
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
-    "line": 9.5,
+    "line": 11.4,
     "src": "props"
    },
    "Kyle Pitts": {
@@ -875,7 +875,7 @@
     "opp": "at GB",
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
-    "line": 6.5,
+    "line": 4.4,
     "src": "props"
    },
    "Jalen Hurts": {
@@ -895,7 +895,7 @@
     "opp": "at CHI",
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
-    "line": 16.8,
+    "line": 16.1,
     "src": "props"
    },
    "Jahmyr Gibbs": {
@@ -905,7 +905,7 @@
     "opp": "at CHI",
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
-    "line": 24.3,
+    "line": 19.9,
     "src": "props"
    },
    "Jaylen Warren": {
@@ -925,7 +925,7 @@
     "opp": "at NE",
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
-    "line": 12.2,
+    "line": 10.4,
     "src": "props"
    },
    "George Pickens": {
@@ -935,7 +935,7 @@
     "opp": "vs NYG",
     "game": "NYG at DAL",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 14.0,
+    "line": 14.4,
     "src": "props"
    },
    "DeVonta Smith": {
@@ -955,7 +955,7 @@
     "opp": "at CHI",
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
-    "line": 12.5,
+    "line": 11.7,
     "src": "props"
    },
    "Alec Pierce": {
@@ -975,7 +975,7 @@
     "opp": "vs NYG",
     "game": "NYG at DAL",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 7.5,
+    "line": 8.0,
     "src": "props"
    },
    "Adonai Mitchell": {
@@ -985,7 +985,7 @@
     "opp": "vs MIN",
     "game": "MIN at NYJ",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 7.3,
+    "line": 3.2,
     "src": "props"
    },
    "Devaughn Vele": {
@@ -1005,7 +1005,7 @@
     "opp": "vs IND",
     "game": "IND at CLE",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 5.5,
+    "line": 5.6,
     "src": "props"
    },
    "Dalton Kincaid": {
@@ -1015,7 +1015,7 @@
     "opp": "at MIA",
     "game": "BUF at MIA",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 8.2,
+    "line": 8.1,
     "src": "props"
    },
    "Jake Ferguson": {
@@ -1045,7 +1045,7 @@
     "opp": "at MIA",
     "game": "BUF at MIA",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 23.0,
+    "line": 22.9,
     "src": "props"
    },
    "James Cook": {
@@ -1075,7 +1075,7 @@
     "opp": "vs SEA",
     "game": "SEA at CAR",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 15.5,
+    "line": 15.6,
     "src": "props"
    },
    "Jacory Croskey-Merritt": {
@@ -1095,7 +1095,7 @@
     "opp": "vs HOU",
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
-    "line": 4.0,
+    "line": 3.9,
     "src": "props"
    },
    "Ladd McConkey": {
@@ -1105,7 +1105,7 @@
     "opp": "vs KC",
     "game": "KC at LAC",
     "kick": "2027-01-03T01:00:00Z",
-    "line": 10.2,
+    "line": 10.0,
     "src": "props"
    },
    "Rome Odunze": {
@@ -1115,7 +1115,7 @@
     "opp": "vs DET",
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
-    "line": 11.2,
+    "line": 10.2,
     "src": "props"
    },
    "Tre Tucker": {
@@ -1135,7 +1135,7 @@
     "opp": "at LAC",
     "game": "KC at LAC",
     "kick": "2027-01-03T01:00:00Z",
-    "line": 3.3,
+    "line": 3.2,
     "src": "props"
    },
    "Ted Hurst": {
@@ -1145,7 +1145,7 @@
     "opp": "vs LA",
     "game": "LA at TB",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 5.8,
+    "line": 6.3,
     "src": "props"
    },
    "Cooper Kupp": {
@@ -1165,7 +1165,7 @@
     "opp": "at ARI",
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
-    "line": 15.2,
+    "line": 15.5,
     "src": "props"
    },
    "Tucker Kraft": {
@@ -1225,7 +1225,7 @@
     "opp": "vs LV",
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
-    "line": 9.2,
+    "line": 9.3,
     "src": "props"
    },
    "Marvin Harrison": {
@@ -1235,7 +1235,7 @@
     "opp": "at GB",
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
-    "line": 6.0,
+    "line": 7.2,
     "src": "props"
    },
    "Ja'Kobi Lane": {
@@ -1245,7 +1245,7 @@
     "opp": "at CIN",
     "game": "BAL at CIN",
     "kick": "2027-01-01T01:15:00Z",
-    "line": 7.7,
+    "line": 7.8,
     "src": "props"
    },
    "Germie Bernard": {
@@ -1255,7 +1255,7 @@
     "opp": "at TEN",
     "game": "PIT at TEN",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 6.9,
+    "line": 6.8,
     "src": "props"
    },
    "Calvin Ridley": {
@@ -1265,7 +1265,7 @@
     "opp": "vs PIT",
     "game": "PIT at TEN",
     "kick": "2027-01-03T18:00:00Z",
-    "line": 3.3,
+    "line": 3.4,
     "src": "props"
    },
    "Colston Loveland": {
@@ -1275,7 +1275,7 @@
     "opp": "vs DET",
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
-    "line": 7.2,
+    "line": 8.7,
     "src": "props"
    }
   },
@@ -1304,13 +1304,6 @@
     ]
    ],
    [
-    "Jaylen Warren",
-    [
-     "U287",
-     "U201"
-    ]
-   ],
-   [
     "George Pickens",
     [
      "U287",
@@ -1318,9 +1311,9 @@
     ]
    ],
    [
-    "Malik Nabers",
+    "Jaylen Warren",
     [
-     "U100",
+     "U287",
      "U201"
     ]
    ],
@@ -1329,6 +1322,13 @@
     [
      "U100",
      "U188"
+    ]
+   ],
+   [
+    "Malik Nabers",
+    [
+     "U100",
+     "U201"
     ]
    ],
    [
@@ -1694,8 +1694,4116 @@
    }
   ],
   "dk_finalists": [],
-  "props": "2026-12-28T23:28:24+00:00",
+  "props": "2026-12-29T17:37:42+00:00",
   "finals_built": "2026-12-29T04:54:29Z",
-  "field_from": "bbmdb week-16 field"
+  "field_from": "bbmdb week-16 field",
+  "sweat": {
+   "built": "2026-12-29T23:16:08Z",
+   "props": "2026-12-29T17:37:42+00:00",
+   "n_sim": 20000,
+   "teams": {
+    "U100": {
+     "t": "The Frenchie 5",
+     "seats": 376,
+     "first_prize": 10000.0,
+     "min_prize": 14.0,
+     "ev": 143.34,
+     "paid": 4.0,
+     "seat16": 135.62,
+     "p_first": 0.005503,
+     "p_top5": 0.019963,
+     "p_top10": 0.03743,
+     "p_over_min": 0.892095,
+     "places_over_min": 300,
+     "proj": 132.87,
+     "p90": 155.64,
+     "p99": 177.37,
+     "field_proj": 128.2,
+     "win_score": 181.79,
+     "top10_score": 163.96
+    },
+    "U287": {
+     "t": "The Hound Dog 2",
+     "seats": 992,
+     "first_prize": 20000.0,
+     "min_prize": 30.0,
+     "ev": 48.75,
+     "paid": 6.0,
+     "seat16": 69.1,
+     "p_first": 0.000149,
+     "p_top5": 0.001345,
+     "p_top10": 0.003513,
+     "p_over_min": 0.502715,
+     "places_over_min": 550,
+     "proj": 125.19,
+     "p90": 153.33,
+     "p99": 178.31,
+     "field_proj": 127.19,
+     "win_score": 186.85,
+     "top10_score": 170.57
+    },
+    "U188": {
+     "t": "The Little Dalmatian 2",
+     "seats": 470,
+     "first_prize": 20000.0,
+     "min_prize": 20.0,
+     "ev": 56.21,
+     "paid": 5.0,
+     "seat16": 74.42,
+     "p_first": 0.000395,
+     "p_top5": 0.003391,
+     "p_top10": 0.009947,
+     "p_over_min": 0.711125,
+     "places_over_min": 300,
+     "proj": 132.51,
+     "p90": 159.53,
+     "p99": 183.34,
+     "field_proj": 129.83,
+     "win_score": 184.21,
+     "top10_score": 166.91
+    },
+    "U201": {
+     "t": "The Little Dalmatian 2",
+     "seats": 470,
+     "first_prize": 20000.0,
+     "min_prize": 20.0,
+     "ev": 268.58,
+     "paid": 5.0,
+     "seat16": 131.61,
+     "p_first": 0.00505,
+     "p_top5": 0.027173,
+     "p_top10": 0.051505,
+     "p_over_min": 0.78839,
+     "places_over_min": 300,
+     "proj": 137.61,
+     "p90": 164.42,
+     "p99": 186.98,
+     "field_proj": 129.83,
+     "win_score": 184.21,
+     "top10_score": 166.91
+    }
+   },
+   "total": {
+    "ev": 516.88,
+    "p_any_first": 0.010949,
+    "pct": {
+     "10": 82.32,
+     "25": 92.96,
+     "50": 112.33,
+     "75": 173.28,
+     "90": 626.26,
+     "95": 1507.73,
+     "99": 10703.13
+    },
+    "p_over": {
+     "500": 0.133,
+     "1000": 0.0729,
+     "2500": 0.0381,
+     "5000": 0.0223,
+     "10000": 0.01165,
+     "25000": 0.00015
+    },
+    "best": 29041.91
+   },
+   "hurt16": [
+    "geno smith",
+    "travis hunter"
+   ],
+   "players": [
+    {
+     "name": "Malik Nabers",
+     "pos": "WR",
+     "team": "NYG",
+     "opp": "at DAL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 13.6,
+     "src": "props",
+     "mine": [
+      "U100",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 2.2,
+      "The Hound Dog 2": 10.7,
+      "The Little Dalmatian 2": 7.0
+     },
+     "eff": 277.21,
+     "by": {
+      "U100": 106.16,
+      "U287": -6.33,
+      "U188": -1.65,
+      "U201": 179.04
+     }
+    },
+    {
+     "name": "Brock Purdy",
+     "pos": "QB",
+     "team": "SF",
+     "opp": "vs PHI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 22.0,
+     "src": "props",
+     "mine": [
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 5.1,
+      "The Hound Dog 2": 8.4,
+      "The Little Dalmatian 2": 6.4
+     },
+     "eff": 226.56,
+     "by": {
+      "U100": -12.03,
+      "U287": -0.33,
+      "U188": 0.54,
+      "U201": 238.37
+     }
+    },
+    {
+     "name": "Jaylen Warren",
+     "pos": "RB",
+     "team": "PIT",
+     "opp": "at TEN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 14.2,
+     "src": "props",
+     "mine": [
+      "U287",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 11.5,
+      "The Hound Dog 2": 12.8,
+      "The Little Dalmatian 2": 14.1
+     },
+     "eff": 179.44,
+     "by": {
+      "U100": -17.49,
+      "U287": 18.11,
+      "U188": -8.69,
+      "U201": 187.5
+     }
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "pos": "RB",
+     "team": "DET",
+     "opp": "at CHI",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 19.9,
+     "src": "props",
+     "mine": [
+      "U287",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 15.9,
+      "The Hound Dog 2": 30.1,
+      "The Little Dalmatian 2": 17.7
+     },
+     "eff": 169.32,
+     "by": {
+      "U100": -12.31,
+      "U287": 12.11,
+      "U188": -7.0,
+      "U201": 176.51
+     }
+    },
+    {
+     "name": "Justin Jefferson",
+     "pos": "WR",
+     "team": "MIN",
+     "opp": "at NYJ",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 15.4,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 5.2,
+      "The Hound Dog 2": 3.4,
+      "The Little Dalmatian 2": 4.0
+     },
+     "eff": 153.07,
+     "by": {
+      "U100": 131.18,
+      "U287": 2.93,
+      "U188": 1.23,
+      "U201": 17.72
+     }
+    },
+    {
+     "name": "George Pickens",
+     "pos": "WR",
+     "team": "DAL",
+     "opp": "vs NYG",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 14.4,
+     "src": "props",
+     "mine": [
+      "U287",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 22.6,
+      "The Hound Dog 2": 27.8,
+      "The Little Dalmatian 2": 17.0
+     },
+     "eff": 143.87,
+     "by": {
+      "U100": -21.7,
+      "U287": 11.8,
+      "U188": -2.92,
+      "U201": 156.7
+     }
+    },
+    {
+     "name": "Colston Loveland",
+     "pos": "TE",
+     "team": "CHI",
+     "opp": "vs DET",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 8.7,
+     "src": "props",
+     "mine": [
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 7.9,
+      "The Hound Dog 2": 5.7,
+      "The Little Dalmatian 2": 3.8
+     },
+     "eff": 139.7,
+     "by": {
+      "U100": -4.88,
+      "U287": -2.35,
+      "U188": 1.51,
+      "U201": 145.42
+     }
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "pos": "RB",
+     "team": "JAX",
+     "opp": "vs WAS",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 11.9,
+     "src": "props",
+     "mine": [
+      "U100",
+      "U287",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 10.7,
+      "The Hound Dog 2": 14.3,
+      "The Little Dalmatian 2": 3.3
+     },
+     "eff": 139.05,
+     "by": {
+      "U100": 42.65,
+      "U287": 1.91,
+      "U188": -0.38,
+      "U201": 94.87
+     }
+    },
+    {
+     "name": "Tyler Allgeier",
+     "pos": "RB",
+     "team": "ARI",
+     "opp": "vs LV",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 9.3,
+     "src": "props",
+     "mine": [
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 9.5,
+      "The Hound Dog 2": 14.5,
+      "The Little Dalmatian 2": 12.6
+     },
+     "eff": 136.53,
+     "by": {
+      "U100": 5.22,
+      "U287": -3.7,
+      "U188": -0.57,
+      "U201": 135.58
+     }
+    },
+    {
+     "name": "Tetairoa McMillan",
+     "pos": "WR",
+     "team": "CAR",
+     "opp": "vs SEA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 12.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 27.3,
+      "The Hound Dog 2": 16.9,
+      "The Little Dalmatian 2": 33.9
+     },
+     "eff": -109.37,
+     "by": {
+      "U100": -28.16,
+      "U287": -0.16,
+      "U188": -19.88,
+      "U201": -61.17
+     }
+    },
+    {
+     "name": "Khalil Shakir",
+     "pos": "WR",
+     "team": "BUF",
+     "opp": "at MIA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 11.4,
+     "src": "props",
+     "mine": [
+      "U100",
+      "U188",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 24.5,
+      "The Hound Dog 2": 19.1,
+      "The Little Dalmatian 2": 31.1
+     },
+     "eff": 106.46,
+     "by": {
+      "U100": 29.07,
+      "U287": -4.0,
+      "U188": 13.24,
+      "U201": 68.15
+     }
+    },
+    {
+     "name": "Jaxon Smith-Njigba",
+     "pos": "WR",
+     "team": "SEA",
+     "opp": "at CAR",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 20.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 19.8,
+      "The Hound Dog 2": 13.1,
+      "The Little Dalmatian 2": 9.8
+     },
+     "eff": -104.75,
+     "by": {
+      "U100": -40.27,
+      "U287": -2.13,
+      "U188": -6.42,
+      "U201": -55.93
+     }
+    },
+    {
+     "name": "Tony Pollard",
+     "pos": "RB",
+     "team": "TEN",
+     "opp": "vs PIT",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 14.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 17.8,
+      "The Hound Dog 2": 17.6,
+      "The Little Dalmatian 2": 19.0
+     },
+     "eff": -96.8,
+     "by": {
+      "U100": -27.98,
+      "U287": -3.92,
+      "U188": -10.14,
+      "U201": -54.77
+     }
+    },
+    {
+     "name": "Josh Allen",
+     "pos": "QB",
+     "team": "BUF",
+     "opp": "at MIA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 22.9,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 27.7,
+      "The Hound Dog 2": 17.3,
+      "The Little Dalmatian 2": 35.8
+     },
+     "eff": -96.64,
+     "by": {
+      "U100": -33.62,
+      "U287": -5.39,
+      "U188": 23.13,
+      "U201": -80.75
+     }
+    },
+    {
+     "name": "Dak Prescott",
+     "pos": "QB",
+     "team": "DAL",
+     "opp": "vs NYG",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 19.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 17.8,
+      "The Hound Dog 2": 15.1,
+      "The Little Dalmatian 2": 10.3
+     },
+     "eff": -96.24,
+     "by": {
+      "U100": -25.04,
+      "U287": -1.38,
+      "U188": -2.4,
+      "U201": -67.42
+     }
+    },
+    {
+     "name": "Deebo Samuel",
+     "pos": "WR",
+     "team": "SF",
+     "opp": "vs PHI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 10.9,
+     "src": "props",
+     "mine": [
+      "U100",
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 3.1,
+      "The Hound Dog 2": 6.4,
+      "The Little Dalmatian 2": 4.5
+     },
+     "eff": 93.61,
+     "by": {
+      "U100": 55.24,
+      "U287": 4.28,
+      "U188": 25.78,
+      "U201": 8.3
+     }
+    },
+    {
+     "name": "Sean Tucker",
+     "pos": "RB",
+     "team": "TB",
+     "opp": "vs LA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 13.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 14.3,
+      "The Hound Dog 2": 8.9,
+      "The Little Dalmatian 2": 12.3
+     },
+     "eff": -84.65,
+     "by": {
+      "U100": -25.83,
+      "U287": -4.18,
+      "U188": -10.7,
+      "U201": -43.94
+     }
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "pos": "RB",
+     "team": "NE",
+     "opp": "vs DEN",
+     "kick": "2027-01-04T01:20:00Z",
+     "line": 14.4,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 11.4,
+      "The Hound Dog 2": 11.6,
+      "The Little Dalmatian 2": 14.9
+     },
+     "eff": -83.63,
+     "by": {
+      "U100": -25.92,
+      "U287": -3.89,
+      "U188": -7.61,
+      "U201": -46.2
+     }
+    },
+    {
+     "name": "Travis Kelce",
+     "pos": "TE",
+     "team": "KC",
+     "opp": "at LAC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 11.2,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 5.4,
+      "The Hound Dog 2": 12.3,
+      "The Little Dalmatian 2": 8.2
+     },
+     "eff": 77.19,
+     "by": {
+      "U100": 90.53,
+      "U287": 2.43,
+      "U188": -2.52,
+      "U201": -13.26
+     }
+    },
+    {
+     "name": "Blake Corum",
+     "pos": "RB",
+     "team": "LA",
+     "opp": "at TB",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 14.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 18.7,
+      "The Hound Dog 2": 13.8,
+      "The Little Dalmatian 2": 24.3
+     },
+     "eff": -75.88,
+     "by": {
+      "U100": -24.12,
+      "U287": -2.69,
+      "U188": -8.68,
+      "U201": -40.39
+     }
+    },
+    {
+     "name": "DeVonta Smith",
+     "pos": "WR",
+     "team": "PHI",
+     "opp": "at SF",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 13.1,
+     "src": "props",
+     "mine": [
+      "U287"
+     ],
+     "own": {
+      "The Frenchie 5": 8.6,
+      "The Hound Dog 2": 11.9,
+      "The Little Dalmatian 2": 13.0
+     },
+     "eff": -74.5,
+     "by": {
+      "U100": -15.87,
+      "U287": 20.54,
+      "U188": -2.24,
+      "U201": -76.92
+     }
+    },
+    {
+     "name": "Christian Watson",
+     "pos": "WR",
+     "team": "GB",
+     "opp": "vs HOU",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 12.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 8.0,
+      "The Hound Dog 2": 11.1,
+      "The Little Dalmatian 2": 18.1
+     },
+     "eff": -73.19,
+     "by": {
+      "U100": -18.03,
+      "U287": -4.07,
+      "U188": -7.27,
+      "U201": -43.81
+     }
+    },
+    {
+     "name": "Germie Bernard",
+     "pos": "WR",
+     "team": "PIT",
+     "opp": "at TEN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 6.8,
+     "src": "props",
+     "mine": [
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 1.2,
+      "The Hound Dog 2": 4.0,
+      "The Little Dalmatian 2": 3.0
+     },
+     "eff": 68.78,
+     "by": {
+      "U100": 0.15,
+      "U287": -0.61,
+      "U188": 1.31,
+      "U201": 67.93
+     }
+    },
+    {
+     "name": "Kenneth Walker III",
+     "pos": "RB",
+     "team": "KC",
+     "opp": "at LAC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 17.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 21.2,
+      "The Hound Dog 2": 14.2,
+      "The Little Dalmatian 2": 26.6
+     },
+     "eff": -67.09,
+     "by": {
+      "U100": -33.47,
+      "U287": 0.03,
+      "U188": -10.73,
+      "U201": -22.92
+     }
+    },
+    {
+     "name": "Isaiah Likely",
+     "pos": "TE",
+     "team": "NYG",
+     "opp": "at DAL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 11.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 17.1,
+      "The Hound Dog 2": 9.4,
+      "The Little Dalmatian 2": 15.6
+     },
+     "eff": -66.46,
+     "by": {
+      "U100": -20.11,
+      "U287": 1.66,
+      "U188": -8.64,
+      "U201": -39.38
+     }
+    },
+    {
+     "name": "Mike Evans",
+     "pos": "WR",
+     "team": "SF",
+     "opp": "vs PHI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 11.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 13.6,
+      "The Hound Dog 2": 8.0,
+      "The Little Dalmatian 2": 9.3
+     },
+     "eff": -64.24,
+     "by": {
+      "U100": -15.78,
+      "U287": -3.17,
+      "U188": -0.04,
+      "U201": -45.25
+     }
+    },
+    {
+     "name": "Brock Bowers",
+     "pos": "TE",
+     "team": "LV",
+     "opp": "at ARI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 15.5,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 15.3,
+      "The Hound Dog 2": 15.2,
+      "The Little Dalmatian 2": 16.6
+     },
+     "eff": -63.29,
+     "by": {
+      "U100": -28.17,
+      "U287": -4.78,
+      "U188": 17.28,
+      "U201": -47.62
+     }
+    },
+    {
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "team": "SEA",
+     "opp": "at CAR",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 14.9,
+     "src": "props",
+     "mine": [
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 5.5,
+      "The Hound Dog 2": 8.0,
+      "The Little Dalmatian 2": 2.1
+     },
+     "eff": 62.1,
+     "by": {
+      "U100": 14.06,
+      "U287": 0.49,
+      "U188": -9.47,
+      "U201": 57.02
+     }
+    },
+    {
+     "name": "Zach Charbonnet",
+     "pos": "RB",
+     "team": "SEA",
+     "opp": "at CAR",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 13.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 12.1,
+      "The Hound Dog 2": 6.8,
+      "The Little Dalmatian 2": 10.6
+     },
+     "eff": -60.99,
+     "by": {
+      "U100": -14.53,
+      "U287": -5.68,
+      "U188": -3.45,
+      "U201": -37.32
+     }
+    },
+    {
+     "name": "D'Andre Swift",
+     "pos": "RB",
+     "team": "CHI",
+     "opp": "vs DET",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 15.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 16.7,
+      "The Hound Dog 2": 10.0,
+      "The Little Dalmatian 2": 13.5
+     },
+     "eff": -57.08,
+     "by": {
+      "U100": -13.78,
+      "U287": -1.8,
+      "U188": 1.14,
+      "U201": -42.64
+     }
+    },
+    {
+     "name": "Chris Olave",
+     "pos": "WR",
+     "team": "NO",
+     "opp": "at ATL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 15.7,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 19.0,
+      "The Hound Dog 2": 22.3,
+      "The Little Dalmatian 2": 8.6
+     },
+     "eff": -55.86,
+     "by": {
+      "U100": -24.11,
+      "U287": -6.47,
+      "U188": -10.96,
+      "U201": -14.32
+     }
+    },
+    {
+     "name": "Chuba Hubbard",
+     "pos": "RB",
+     "team": "CAR",
+     "opp": "vs SEA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 15.6,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 27.7,
+      "The Hound Dog 2": 21.8,
+      "The Little Dalmatian 2": 31.2
+     },
+     "eff": -54.14,
+     "by": {
+      "U100": -23.5,
+      "U287": -4.96,
+      "U188": 23.67,
+      "U201": -49.35
+     }
+    },
+    {
+     "name": "Dalton Kincaid",
+     "pos": "TE",
+     "team": "BUF",
+     "opp": "at MIA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.1,
+     "src": "props",
+     "mine": [
+      "U287",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 14.8,
+      "The Hound Dog 2": 16.8,
+      "The Little Dalmatian 2": 18.1
+     },
+     "eff": 49.7,
+     "by": {
+      "U100": -8.82,
+      "U287": 12.82,
+      "U188": -5.31,
+      "U201": 51.01
+     }
+    },
+    {
+     "name": "Ja'Marr Chase",
+     "pos": "WR",
+     "team": "CIN",
+     "opp": "vs BAL",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 17.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.5,
+      "The Hound Dog 2": 11.6,
+      "The Little Dalmatian 2": 8.8
+     },
+     "eff": -47.57,
+     "by": {
+      "U100": -5.1,
+      "U287": -2.49,
+      "U188": -5.02,
+      "U201": -34.96
+     }
+    },
+    {
+     "name": "Josh Jacobs",
+     "pos": "RB",
+     "team": "GB",
+     "opp": "vs HOU",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 12.6,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 1.5,
+      "The Hound Dog 2": 1.8,
+      "The Little Dalmatian 2": 0.1
+     },
+     "eff": 45.71,
+     "by": {
+      "U100": 56.31,
+      "U287": -1.64,
+      "U188": 0.3,
+      "U201": -9.26
+     }
+    },
+    {
+     "name": "Bryce Young",
+     "pos": "QB",
+     "team": "CAR",
+     "opp": "vs SEA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 15.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 33.4,
+      "The Hound Dog 2": 15.8,
+      "The Little Dalmatian 2": 26.3
+     },
+     "eff": -45.06,
+     "by": {
+      "U100": -8.07,
+      "U287": -2.09,
+      "U188": -0.45,
+      "U201": -34.45
+     }
+    },
+    {
+     "name": "Joe Burrow",
+     "pos": "QB",
+     "team": "CIN",
+     "opp": "vs BAL",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 21.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 7.9,
+      "The Hound Dog 2": 9.4,
+      "The Little Dalmatian 2": 10.8
+     },
+     "eff": -44.68,
+     "by": {
+      "U100": -12.99,
+      "U287": -5.85,
+      "U188": 0.32,
+      "U201": -26.16
+     }
+    },
+    {
+     "name": "Ja'Kobi Lane",
+     "pos": "WR",
+     "team": "BAL",
+     "opp": "at CIN",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 7.8,
+     "src": "props",
+     "mine": [
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 8.0,
+      "The Hound Dog 2": 9.1,
+      "The Little Dalmatian 2": 5.1
+     },
+     "eff": 42.92,
+     "by": {
+      "U100": 9.0,
+      "U287": -1.9,
+      "U188": -0.06,
+      "U201": 35.88
+     }
+    },
+    {
+     "name": "T.J. Hockenson",
+     "pos": "TE",
+     "team": "MIN",
+     "opp": "at NYJ",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 9.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 7.7,
+      "The Hound Dog 2": 8.5,
+      "The Little Dalmatian 2": 6.5
+     },
+     "eff": -41.77,
+     "by": {
+      "U100": -10.01,
+      "U287": -2.07,
+      "U188": -4.46,
+      "U201": -25.23
+     }
+    },
+    {
+     "name": "Geno Smith",
+     "pos": "QB",
+     "team": "NYJ",
+     "opp": "vs MIN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 13.7,
+     "src": "props",
+     "mine": [
+      "U100",
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 4.8,
+      "The Hound Dog 2": 5.0,
+      "The Little Dalmatian 2": 6.8
+     },
+     "eff": 41.15,
+     "by": {
+      "U100": 26.77,
+      "U287": 1.01,
+      "U188": 5.07,
+      "U201": 8.3
+     }
+    },
+    {
+     "name": "Brian Robinson",
+     "pos": "RB",
+     "team": "ATL",
+     "opp": "vs NO",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 7.1,
+      "The Hound Dog 2": 6.8,
+      "The Little Dalmatian 2": 13.1
+     },
+     "eff": -40.34,
+     "by": {
+      "U100": -12.91,
+      "U287": -0.12,
+      "U188": -9.05,
+      "U201": -18.26
+     }
+    },
+    {
+     "name": "Rashee Rice",
+     "pos": "WR",
+     "team": "KC",
+     "opp": "at LAC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 8.7,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 12.3,
+      "The Hound Dog 2": 10.0,
+      "The Little Dalmatian 2": 10.3
+     },
+     "eff": -40.24,
+     "by": {
+      "U100": -13.12,
+      "U287": -0.93,
+      "U188": -2.27,
+      "U201": -23.91
+     }
+    },
+    {
+     "name": "Jaylen Waddle",
+     "pos": "WR",
+     "team": "DEN",
+     "opp": "at NE",
+     "kick": "2027-01-04T01:20:00Z",
+     "line": 7.7,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 10.0,
+      "The Hound Dog 2": 5.4,
+      "The Little Dalmatian 2": 8.1
+     },
+     "eff": -39.32,
+     "by": {
+      "U100": -18.96,
+      "U287": 0.98,
+      "U188": -1.85,
+      "U201": -19.48
+     }
+    },
+    {
+     "name": "Luther Burden III",
+     "pos": "WR",
+     "team": "CHI",
+     "opp": "vs DET",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 9.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.0,
+      "The Hound Dog 2": 16.1,
+      "The Little Dalmatian 2": 12.5
+     },
+     "eff": -38.55,
+     "by": {
+      "U100": -0.2,
+      "U287": -2.11,
+      "U188": -1.05,
+      "U201": -35.2
+     }
+    },
+    {
+     "name": "Christian McCaffrey",
+     "pos": "RB",
+     "team": "SF",
+     "opp": "vs PHI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 19.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 7.1,
+      "The Hound Dog 2": 6.6,
+      "The Little Dalmatian 2": 5.8
+     },
+     "eff": -38.46,
+     "by": {
+      "U100": -13.05,
+      "U287": -0.85,
+      "U188": -7.44,
+      "U201": -17.12
+     }
+    },
+    {
+     "name": "Kyle Monangai",
+     "pos": "RB",
+     "team": "CHI",
+     "opp": "vs DET",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 11.7,
+     "src": "season",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.3,
+      "The Hound Dog 2": 8.7,
+      "The Little Dalmatian 2": 3.6
+     },
+     "eff": -38.3,
+     "by": {
+      "U100": -3.81,
+      "U287": -3.28,
+      "U188": -0.58,
+      "U201": -30.63
+     }
+    },
+    {
+     "name": "Darnell Washington",
+     "pos": "TE",
+     "team": "PIT",
+     "opp": "at TEN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 5.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.4,
+      "The Hound Dog 2": 0.0,
+      "The Little Dalmatian 2": 0.2
+     },
+     "eff": -36.29,
+     "by": {
+      "U100": -12.36,
+      "U287": -4.24,
+      "U188": -1.23,
+      "U201": -18.46
+     }
+    },
+    {
+     "name": "Cam Skattebo",
+     "pos": "RB",
+     "team": "NYG",
+     "opp": "at DAL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 12.4,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.7,
+      "The Hound Dog 2": 6.3,
+      "The Little Dalmatian 2": 6.3
+     },
+     "eff": -34.85,
+     "by": {
+      "U100": 8.22,
+      "U287": -3.22,
+      "U188": -8.55,
+      "U201": -31.3
+     }
+    },
+    {
+     "name": "Ashton Jeanty",
+     "pos": "RB",
+     "team": "LV",
+     "opp": "at ARI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 16.1,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 19.7,
+      "The Hound Dog 2": 10.5,
+      "The Little Dalmatian 2": 23.4
+     },
+     "eff": 33.71,
+     "by": {
+      "U100": 69.88,
+      "U287": 1.74,
+      "U188": -8.49,
+      "U201": -29.42
+     }
+    },
+    {
+     "name": "Chig Okonkwo",
+     "pos": "TE",
+     "team": "WAS",
+     "opp": "at JAX",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 6.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.0,
+      "The Hound Dog 2": 6.9,
+      "The Little Dalmatian 2": 1.2
+     },
+     "eff": 33.67,
+     "by": {
+      "U100": 6.47,
+      "U287": -2.52,
+      "U188": 5.71,
+      "U201": 24.0
+     }
+    },
+    {
+     "name": "Jeremiyah Love",
+     "pos": "RB",
+     "team": "ARI",
+     "opp": "vs LV",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 8.4,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.4,
+      "The Hound Dog 2": 5.5,
+      "The Little Dalmatian 2": 5.7
+     },
+     "eff": -33.12,
+     "by": {
+      "U100": -7.16,
+      "U287": -0.26,
+      "U188": 3.4,
+      "U201": -29.11
+     }
+    },
+    {
+     "name": "Ryan Flournoy",
+     "pos": "WR",
+     "team": "DAL",
+     "opp": "vs NYG",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.0,
+     "src": "props",
+     "mine": [
+      "U287",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 11.3,
+      "The Hound Dog 2": 11.9,
+      "The Little Dalmatian 2": 15.7
+     },
+     "eff": 33.08,
+     "by": {
+      "U100": 7.93,
+      "U287": 1.56,
+      "U188": -1.96,
+      "U201": 25.55
+     }
+    },
+    {
+     "name": "Mike Gesicki",
+     "pos": "TE",
+     "team": "CIN",
+     "opp": "vs BAL",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 5.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.1,
+      "The Hound Dog 2": 4.0,
+      "The Little Dalmatian 2": 3.3
+     },
+     "eff": -32.53,
+     "by": {
+      "U100": -13.83,
+      "U287": -2.73,
+      "U188": -2.17,
+      "U201": -13.8
+     }
+    },
+    {
+     "name": "Rome Odunze",
+     "pos": "WR",
+     "team": "CHI",
+     "opp": "vs DET",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 10.2,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 15.8,
+      "The Hound Dog 2": 9.5,
+      "The Little Dalmatian 2": 18.2
+     },
+     "eff": -32.14,
+     "by": {
+      "U100": -15.75,
+      "U287": 0.73,
+      "U188": 5.67,
+      "U201": -22.79
+     }
+    },
+    {
+     "name": "Mark Andrews",
+     "pos": "TE",
+     "team": "BAL",
+     "opp": "at CIN",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 5.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.2,
+      "The Hound Dog 2": 3.3,
+      "The Little Dalmatian 2": 3.4
+     },
+     "eff": 31.97,
+     "by": {
+      "U100": 8.47,
+      "U287": -1.33,
+      "U188": 5.14,
+      "U201": 19.68
+     }
+    },
+    {
+     "name": "James Cook",
+     "pos": "RB",
+     "team": "BUF",
+     "opp": "at MIA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 17.3,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 16.8,
+      "The Hound Dog 2": 11.3,
+      "The Little Dalmatian 2": 24.4
+     },
+     "eff": -31.87,
+     "by": {
+      "U100": -21.4,
+      "U287": 4.53,
+      "U188": 24.88,
+      "U201": -39.88
+     }
+    },
+    {
+     "name": "Pat Bryant",
+     "pos": "WR",
+     "team": "DEN",
+     "opp": "at NE",
+     "kick": "2027-01-04T01:20:00Z",
+     "line": 11.4,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 9.8,
+      "The Hound Dog 2": 23.6,
+      "The Little Dalmatian 2": 27.5
+     },
+     "eff": 31.66,
+     "by": {
+      "U100": 75.3,
+      "U287": -7.6,
+      "U188": -7.22,
+      "U201": -28.82
+     }
+    },
+    {
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "team": "JAX",
+     "opp": "vs WAS",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 17.4,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.9,
+      "The Hound Dog 2": 3.6,
+      "The Little Dalmatian 2": 2.5
+     },
+     "eff": -31.23,
+     "by": {
+      "U100": -11.92,
+      "U287": 0.77,
+      "U188": -4.67,
+      "U201": -15.41
+     }
+    },
+    {
+     "name": "Justin Herbert",
+     "pos": "QB",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 15.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.4,
+      "The Hound Dog 2": 5.9,
+      "The Little Dalmatian 2": 2.7
+     },
+     "eff": -30.89,
+     "by": {
+      "U100": 0.28,
+      "U287": -5.09,
+      "U188": 1.44,
+      "U201": -27.51
+     }
+    },
+    {
+     "name": "Charlie Kolar",
+     "pos": "TE",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 4.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.3,
+      "The Hound Dog 2": 2.3,
+      "The Little Dalmatian 2": 0.9
+     },
+     "eff": 29.97,
+     "by": {
+      "U100": -2.64,
+      "U287": 3.31,
+      "U188": -1.8,
+      "U201": 31.09
+     }
+    },
+    {
+     "name": "Kyle Pitts",
+     "pos": "TE",
+     "team": "ATL",
+     "opp": "vs NO",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 6.1,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 8.7,
+      "The Hound Dog 2": 8.0,
+      "The Little Dalmatian 2": 10.7
+     },
+     "eff": 29.51,
+     "by": {
+      "U100": 18.55,
+      "U287": 2.54,
+      "U188": -3.0,
+      "U201": 11.41
+     }
+    },
+    {
+     "name": "Kirk Cousins",
+     "pos": "QB",
+     "team": "MIN",
+     "opp": "at NYJ",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 14.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.2,
+      "The Hound Dog 2": 3.2,
+      "The Little Dalmatian 2": 0.2
+     },
+     "eff": -29.27,
+     "by": {
+      "U100": -4.82,
+      "U287": -1.15,
+      "U188": -0.53,
+      "U201": -22.77
+     }
+    },
+    {
+     "name": "Oronde Gadsden II",
+     "pos": "TE",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 3.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 13.8,
+      "The Hound Dog 2": 8.5,
+      "The Little Dalmatian 2": 16.7
+     },
+     "eff": 29.1,
+     "by": {
+      "U100": 10.0,
+      "U287": -0.64,
+      "U188": 4.48,
+      "U201": 15.26
+     }
+    },
+    {
+     "name": "Fernando Mendoza",
+     "pos": "QB",
+     "team": "LV",
+     "opp": "at ARI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 13.4,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 10.4,
+      "The Hound Dog 2": 7.9,
+      "The Little Dalmatian 2": 7.4
+     },
+     "eff": 28.96,
+     "by": {
+      "U100": 38.32,
+      "U287": 1.31,
+      "U188": -4.81,
+      "U201": -5.87
+     }
+    },
+    {
+     "name": "Dallas Goedert",
+     "pos": "TE",
+     "team": "PHI",
+     "opp": "at SF",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 7.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.1,
+      "The Hound Dog 2": 6.5,
+      "The Little Dalmatian 2": 9.2
+     },
+     "eff": -28.76,
+     "by": {
+      "U100": -10.71,
+      "U287": -5.6,
+      "U188": -4.31,
+      "U201": -8.14
+     }
+    },
+    {
+     "name": "George Kittle",
+     "pos": "TE",
+     "team": "SF",
+     "opp": "vs PHI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 10.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.2,
+      "The Hound Dog 2": 8.8,
+      "The Little Dalmatian 2": 15.8
+     },
+     "eff": -28.72,
+     "by": {
+      "U100": -12.13,
+      "U287": -1.31,
+      "U188": -3.62,
+      "U201": -11.65
+     }
+    },
+    {
+     "name": "Drake London",
+     "pos": "WR",
+     "team": "ATL",
+     "opp": "vs NO",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 13.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.2,
+      "The Hound Dog 2": 6.6,
+      "The Little Dalmatian 2": 2.9
+     },
+     "eff": -28.2,
+     "by": {
+      "U100": -3.16,
+      "U287": -7.25,
+      "U188": -3.15,
+      "U201": -14.64
+     }
+    },
+    {
+     "name": "Harold Fannin",
+     "pos": "TE",
+     "team": "CLE",
+     "opp": "vs IND",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 10.8,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 4.2,
+      "The Hound Dog 2": 8.3,
+      "The Little Dalmatian 2": 5.9
+     },
+     "eff": 27.64,
+     "by": {
+      "U100": -0.95,
+      "U287": 1.18,
+      "U188": 31.39,
+      "U201": -3.97
+     }
+    },
+    {
+     "name": "Trey McBride",
+     "pos": "TE",
+     "team": "ARI",
+     "opp": "vs LV",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 12.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.7,
+      "The Hound Dog 2": 6.4,
+      "The Little Dalmatian 2": 4.5
+     },
+     "eff": -27.32,
+     "by": {
+      "U100": 2.34,
+      "U287": -1.71,
+      "U188": -5.61,
+      "U201": -22.34
+     }
+    },
+    {
+     "name": "Caleb Williams",
+     "pos": "QB",
+     "team": "CHI",
+     "opp": "vs DET",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 20.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 8.1,
+      "The Hound Dog 2": 11.0,
+      "The Little Dalmatian 2": 4.8
+     },
+     "eff": -27.3,
+     "by": {
+      "U100": -6.7,
+      "U287": -3.92,
+      "U188": -5.02,
+      "U201": -11.65
+     }
+    },
+    {
+     "name": "Tank Bigsby",
+     "pos": "RB",
+     "team": "PHI",
+     "opp": "at SF",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 4.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.8,
+      "The Hound Dog 2": 9.0,
+      "The Little Dalmatian 2": 5.3
+     },
+     "eff": 26.99,
+     "by": {
+      "U100": 18.14,
+      "U287": -0.23,
+      "U188": 0.46,
+      "U201": 8.62
+     }
+    },
+    {
+     "name": "Samaje Perine",
+     "pos": "RB",
+     "team": "CIN",
+     "opp": "vs BAL",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 8.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 8.8,
+      "The Hound Dog 2": 5.4,
+      "The Little Dalmatian 2": 3.0
+     },
+     "eff": 26.97,
+     "by": {
+      "U100": -1.62,
+      "U287": 3.84,
+      "U188": 4.29,
+      "U201": 20.46
+     }
+    },
+    {
+     "name": "DJ Moore",
+     "pos": "WR",
+     "team": "BUF",
+     "opp": "at MIA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 10.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 19.3,
+      "The Hound Dog 2": 12.5,
+      "The Little Dalmatian 2": 11.1
+     },
+     "eff": -26.67,
+     "by": {
+      "U100": -7.52,
+      "U287": -3.52,
+      "U188": -7.55,
+      "U201": -8.08
+     }
+    },
+    {
+     "name": "Carnell Tate",
+     "pos": "WR",
+     "team": "TEN",
+     "opp": "vs PIT",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 12.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.3,
+      "The Hound Dog 2": 7.2,
+      "The Little Dalmatian 2": 3.9
+     },
+     "eff": -26.42,
+     "by": {
+      "U100": -1.96,
+      "U287": -1.12,
+      "U188": -5.11,
+      "U201": -18.23
+     }
+    },
+    {
+     "name": "Antonio Williams",
+     "pos": "WR",
+     "team": "WAS",
+     "opp": "at JAX",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 9.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.4,
+      "The Hound Dog 2": 1.8,
+      "The Little Dalmatian 2": 7.5
+     },
+     "eff": -26.17,
+     "by": {
+      "U100": -8.45,
+      "U287": 4.0,
+      "U188": -2.06,
+      "U201": -19.66
+     }
+    },
+    {
+     "name": "Bucky Irving",
+     "pos": "RB",
+     "team": "TB",
+     "opp": "vs LA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.6,
+     "src": "season",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 12.3,
+      "The Hound Dog 2": 8.6,
+      "The Little Dalmatian 2": 11.7
+     },
+     "eff": -26.0,
+     "by": {
+      "U100": -8.87,
+      "U287": 1.1,
+      "U188": -7.29,
+      "U201": -10.94
+     }
+    },
+    {
+     "name": "Garrett Wilson",
+     "pos": "WR",
+     "team": "NYJ",
+     "opp": "vs MIN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 9.7,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 13.4,
+      "The Hound Dog 2": 7.5,
+      "The Little Dalmatian 2": 18.3
+     },
+     "eff": -25.5,
+     "by": {
+      "U100": 9.33,
+      "U287": 3.33,
+      "U188": -1.07,
+      "U201": -37.1
+     }
+    },
+    {
+     "name": "Keon Coleman",
+     "pos": "WR",
+     "team": "BUF",
+     "opp": "at MIA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 5.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.4,
+      "The Hound Dog 2": 3.6,
+      "The Little Dalmatian 2": 3.5
+     },
+     "eff": -25.2,
+     "by": {
+      "U100": -10.06,
+      "U287": 2.25,
+      "U188": -5.75,
+      "U201": -11.64
+     }
+    },
+    {
+     "name": "Jonathon Brooks",
+     "pos": "RB",
+     "team": "CAR",
+     "opp": "vs SEA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 4.4,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 8.7,
+      "The Hound Dog 2": 8.6,
+      "The Little Dalmatian 2": 6.5
+     },
+     "eff": 25.07,
+     "by": {
+      "U100": 0.47,
+      "U287": 1.33,
+      "U188": 0.35,
+      "U201": 22.92
+     }
+    },
+    {
+     "name": "Daniel Jones",
+     "pos": "QB",
+     "team": "IND",
+     "opp": "at CLE",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 9.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.1,
+      "The Hound Dog 2": 7.8,
+      "The Little Dalmatian 2": 6.8
+     },
+     "eff": 24.78,
+     "by": {
+      "U100": 11.23,
+      "U287": 1.45,
+      "U188": -3.51,
+      "U201": 15.62
+     }
+    },
+    {
+     "name": "Parker Washington",
+     "pos": "WR",
+     "team": "JAX",
+     "opp": "vs WAS",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 13.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.5,
+      "The Hound Dog 2": 6.0,
+      "The Little Dalmatian 2": 5.5
+     },
+     "eff": -24.57,
+     "by": {
+      "U100": -4.7,
+      "U287": -0.69,
+      "U188": 1.84,
+      "U201": -21.02
+     }
+    },
+    {
+     "name": "Kyren Williams",
+     "pos": "RB",
+     "team": "LA",
+     "opp": "at TB",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.9,
+      "The Hound Dog 2": 4.1,
+      "The Little Dalmatian 2": 1.5
+     },
+     "eff": -24.41,
+     "by": {
+      "U100": -1.67,
+      "U287": 0.49,
+      "U188": -1.41,
+      "U201": -21.82
+     }
+    },
+    {
+     "name": "Dylan Sampson",
+     "pos": "RB",
+     "team": "CLE",
+     "opp": "vs IND",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.3,
+      "The Hound Dog 2": 4.9,
+      "The Little Dalmatian 2": 0.9
+     },
+     "eff": -24.24,
+     "by": {
+      "U100": 3.42,
+      "U287": -0.3,
+      "U188": 3.58,
+      "U201": -30.94
+     }
+    },
+    {
+     "name": "Xavier Worthy",
+     "pos": "WR",
+     "team": "KC",
+     "opp": "at LAC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 2.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 7.4,
+      "The Hound Dog 2": 7.6,
+      "The Little Dalmatian 2": 4.6
+     },
+     "eff": 24.22,
+     "by": {
+      "U100": 11.11,
+      "U287": -1.88,
+      "U188": 4.74,
+      "U201": 10.25
+     }
+    },
+    {
+     "name": "Jonathan Taylor",
+     "pos": "RB",
+     "team": "IND",
+     "opp": "at CLE",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 15.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.9,
+      "The Hound Dog 2": 4.5,
+      "The Little Dalmatian 2": 3.3
+     },
+     "eff": -24.03,
+     "by": {
+      "U100": -13.1,
+      "U287": -2.0,
+      "U188": 2.65,
+      "U201": -11.59
+     }
+    },
+    {
+     "name": "Patrick Mahomes",
+     "pos": "QB",
+     "team": "KC",
+     "opp": "at LAC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 17.2,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 12.8,
+      "The Hound Dog 2": 12.0,
+      "The Little Dalmatian 2": 13.6
+     },
+     "eff": 23.13,
+     "by": {
+      "U100": 49.77,
+      "U287": 0.05,
+      "U188": -8.52,
+      "U201": -18.17
+     }
+    },
+    {
+     "name": "CeeDee Lamb",
+     "pos": "WR",
+     "team": "DAL",
+     "opp": "vs NYG",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 17.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.2,
+      "The Hound Dog 2": 5.2,
+      "The Little Dalmatian 2": 9.2
+     },
+     "eff": -22.75,
+     "by": {
+      "U100": -4.07,
+      "U287": -4.69,
+      "U188": -13.61,
+      "U201": -0.38
+     }
+    },
+    {
+     "name": "Jordan Love",
+     "pos": "QB",
+     "team": "GB",
+     "opp": "vs HOU",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 16.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 18.7,
+      "The Hound Dog 2": 14.6,
+      "The Little Dalmatian 2": 9.8
+     },
+     "eff": 22.11,
+     "by": {
+      "U100": -4.16,
+      "U287": 3.76,
+      "U188": 7.93,
+      "U201": 14.59
+     }
+    },
+    {
+     "name": "Javonte Williams",
+     "pos": "RB",
+     "team": "DAL",
+     "opp": "vs NYG",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 14.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 10.5,
+      "The Hound Dog 2": 5.5,
+      "The Little Dalmatian 2": 4.0
+     },
+     "eff": -21.19,
+     "by": {
+      "U100": -15.27,
+      "U287": -2.38,
+      "U188": 5.77,
+      "U201": -9.31
+     }
+    },
+    {
+     "name": "Jalen Coker",
+     "pos": "WR",
+     "team": "CAR",
+     "opp": "vs SEA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.4,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 15.3,
+      "The Hound Dog 2": 10.7,
+      "The Little Dalmatian 2": 14.2
+     },
+     "eff": -20.88,
+     "by": {
+      "U100": -8.93,
+      "U287": -2.39,
+      "U188": -0.89,
+      "U201": -8.67
+     }
+    },
+    {
+     "name": "Juwan Johnson",
+     "pos": "TE",
+     "team": "NO",
+     "opp": "at ATL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 6.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 9.0,
+      "The Hound Dog 2": 14.5,
+      "The Little Dalmatian 2": 9.4
+     },
+     "eff": -20.78,
+     "by": {
+      "U100": 3.67,
+      "U287": -3.76,
+      "U188": 2.16,
+      "U201": -22.86
+     }
+    },
+    {
+     "name": "Cam Ward",
+     "pos": "QB",
+     "team": "TEN",
+     "opp": "vs PIT",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 14.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.4,
+      "The Hound Dog 2": 7.0,
+      "The Little Dalmatian 2": 2.9
+     },
+     "eff": 20.31,
+     "by": {
+      "U100": 3.11,
+      "U287": -0.52,
+      "U188": -0.78,
+      "U201": 18.5
+     }
+    },
+    {
+     "name": "RJ Harvey",
+     "pos": "RB",
+     "team": "DEN",
+     "opp": "at NE",
+     "kick": "2027-01-04T01:20:00Z",
+     "line": 9.6,
+     "src": "props",
+     "mine": [
+      "U100",
+      "U287"
+     ],
+     "own": {
+      "The Frenchie 5": 12.4,
+      "The Hound Dog 2": 6.8,
+      "The Little Dalmatian 2": 7.6
+     },
+     "eff": 19.54,
+     "by": {
+      "U100": 13.9,
+      "U287": 4.55,
+      "U188": 6.55,
+      "U201": -5.45
+     }
+    },
+    {
+     "name": "Woody Marks",
+     "pos": "RB",
+     "team": "HOU",
+     "opp": "at GB",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 8.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.0,
+      "The Hound Dog 2": 6.3,
+      "The Little Dalmatian 2": 3.0
+     },
+     "eff": -19.26,
+     "by": {
+      "U100": -3.59,
+      "U287": -2.1,
+      "U188": 2.18,
+      "U201": -15.74
+     }
+    },
+    {
+     "name": "Jordan Addison",
+     "pos": "WR",
+     "team": "MIN",
+     "opp": "at NYJ",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 9.0,
+      "The Hound Dog 2": 7.6,
+      "The Little Dalmatian 2": 12.0
+     },
+     "eff": -18.91,
+     "by": {
+      "U100": -5.37,
+      "U287": -2.43,
+      "U188": -6.49,
+      "U201": -4.61
+     }
+    },
+    {
+     "name": "David Njoku",
+     "pos": "TE",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 5.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 8.2,
+      "The Hound Dog 2": 4.6,
+      "The Little Dalmatian 2": 2.3
+     },
+     "eff": -18.39,
+     "by": {
+      "U100": -4.8,
+      "U287": -0.01,
+      "U188": 2.74,
+      "U201": -16.31
+     }
+    },
+    {
+     "name": "Jerry Jeudy",
+     "pos": "WR",
+     "team": "CLE",
+     "opp": "vs IND",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 5.6,
+     "src": "props",
+     "mine": [
+      "U287"
+     ],
+     "own": {
+      "The Frenchie 5": 3.1,
+      "The Hound Dog 2": 4.7,
+      "The Little Dalmatian 2": 5.8
+     },
+     "eff": 18.24,
+     "by": {
+      "U100": 2.66,
+      "U287": 0.66,
+      "U188": -3.22,
+      "U201": 18.14
+     }
+    },
+    {
+     "name": "Isaac TeSlaa",
+     "pos": "WR",
+     "team": "DET",
+     "opp": "at CHI",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 2.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.0,
+      "The Hound Dog 2": 6.8,
+      "The Little Dalmatian 2": 16.7
+     },
+     "eff": -18.22,
+     "by": {
+      "U100": -12.6,
+      "U287": -3.03,
+      "U188": -1.67,
+      "U201": -0.92
+     }
+    },
+    {
+     "name": "Tutu Atwell",
+     "pos": "WR",
+     "team": "LA",
+     "opp": "at TB",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 2.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.4,
+      "The Hound Dog 2": 0.0,
+      "The Little Dalmatian 2": 0.0
+     },
+     "eff": -18.11,
+     "by": {
+      "U100": -3.04,
+      "U287": 1.14,
+      "U188": -1.71,
+      "U201": -14.5
+     }
+    },
+    {
+     "name": "Bijan Robinson",
+     "pos": "RB",
+     "team": "ATL",
+     "opp": "vs NO",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 19.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.7,
+      "The Hound Dog 2": 5.6,
+      "The Little Dalmatian 2": 2.1
+     },
+     "eff": -17.92,
+     "by": {
+      "U100": -8.79,
+      "U287": -3.77,
+      "U188": 3.24,
+      "U201": -8.59
+     }
+    },
+    {
+     "name": "Greg Dulcich",
+     "pos": "TE",
+     "team": "MIA",
+     "opp": "vs BUF",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 5.9,
+     "src": "props",
+     "mine": [
+      "U287",
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 6.7,
+      "The Hound Dog 2": 9.2,
+      "The Little Dalmatian 2": 6.2
+     },
+     "eff": 17.81,
+     "by": {
+      "U100": 0.49,
+      "U287": 6.86,
+      "U188": -1.84,
+      "U201": 12.3
+     }
+    },
+    {
+     "name": "Dalton Schultz",
+     "pos": "TE",
+     "team": "HOU",
+     "opp": "at GB",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 4.4,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 6.3,
+      "The Hound Dog 2": 7.9,
+      "The Little Dalmatian 2": 7.6
+     },
+     "eff": 17.54,
+     "by": {
+      "U100": 16.42,
+      "U287": 0.91,
+      "U188": -1.97,
+      "U201": 2.18
+     }
+    },
+    {
+     "name": "Courtland Sutton",
+     "pos": "WR",
+     "team": "DEN",
+     "opp": "at NE",
+     "kick": "2027-01-04T01:20:00Z",
+     "line": 2.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.0,
+      "The Hound Dog 2": 5.5,
+      "The Little Dalmatian 2": 15.8
+     },
+     "eff": -17.46,
+     "by": {
+      "U100": -3.59,
+      "U287": -2.51,
+      "U188": -5.05,
+      "U201": -6.31
+     }
+    },
+    {
+     "name": "Emmett Johnson",
+     "pos": "RB",
+     "team": "KC",
+     "opp": "at LAC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 4.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 11.2,
+      "The Hound Dog 2": 8.8,
+      "The Little Dalmatian 2": 12.6
+     },
+     "eff": 17.18,
+     "by": {
+      "U100": 6.23,
+      "U287": -1.63,
+      "U188": 4.06,
+      "U201": 8.52
+     }
+    },
+    {
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "team": "PHI",
+     "opp": "at SF",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 4.8,
+     "src": "season",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.9,
+      "The Hound Dog 2": 3.2,
+      "The Little Dalmatian 2": 3.2
+     },
+     "eff": -17.07,
+     "by": {
+      "U100": -6.69,
+      "U287": -1.16,
+      "U188": -1.38,
+      "U201": -7.84
+     }
+    },
+    {
+     "name": "Derrick Henry",
+     "pos": "RB",
+     "team": "BAL",
+     "opp": "at CIN",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 9.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.1,
+      "The Hound Dog 2": 4.6,
+      "The Little Dalmatian 2": 2.3
+     },
+     "eff": -16.91,
+     "by": {
+      "U100": -14.12,
+      "U287": 0.38,
+      "U188": -3.61,
+      "U201": 0.43
+     }
+    },
+    {
+     "name": "Alvin Kamara",
+     "pos": "RB",
+     "team": "NO",
+     "opp": "at ATL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 5.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 10.4,
+      "The Hound Dog 2": 9.3,
+      "The Little Dalmatian 2": 10.6
+     },
+     "eff": 16.73,
+     "by": {
+      "U100": 5.58,
+      "U287": -0.77,
+      "U188": 6.6,
+      "U201": 5.33
+     }
+    },
+    {
+     "name": "Jalen Nailor",
+     "pos": "WR",
+     "team": "LV",
+     "opp": "at ARI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 3.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.3,
+      "The Hound Dog 2": 8.8,
+      "The Little Dalmatian 2": 7.8
+     },
+     "eff": 16.52,
+     "by": {
+      "U100": 7.37,
+      "U287": -1.07,
+      "U188": 5.73,
+      "U201": 4.5
+     }
+    },
+    {
+     "name": "Malik Willis",
+     "pos": "QB",
+     "team": "MIA",
+     "opp": "vs BUF",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 15.7,
+     "src": "season",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.3,
+      "The Hound Dog 2": 3.5,
+      "The Little Dalmatian 2": 2.1
+     },
+     "eff": -16.51,
+     "by": {
+      "U100": -3.76,
+      "U287": -0.81,
+      "U188": 0.36,
+      "U201": -12.31
+     }
+    },
+    {
+     "name": "Eli Stowers",
+     "pos": "TE",
+     "team": "PHI",
+     "opp": "at SF",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 3.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.9,
+      "The Hound Dog 2": 0.1,
+      "The Little Dalmatian 2": 1.4
+     },
+     "eff": 16.45,
+     "by": {
+      "U100": 1.48,
+      "U287": 7.69,
+      "U188": -2.78,
+      "U201": 10.07
+     }
+    },
+    {
+     "name": "Kaelon Black",
+     "pos": "RB",
+     "team": "SF",
+     "opp": "vs PHI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 5.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.6,
+      "The Hound Dog 2": 4.5,
+      "The Little Dalmatian 2": 1.1
+     },
+     "eff": 16.29,
+     "by": {
+      "U100": 1.23,
+      "U287": 1.73,
+      "U188": 3.23,
+      "U201": 10.1
+     }
+    },
+    {
+     "name": "Kyle Williams",
+     "pos": "WR",
+     "team": "NE",
+     "opp": "vs DEN",
+     "kick": "2027-01-04T01:20:00Z",
+     "line": 2.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.1,
+      "The Hound Dog 2": 0.0,
+      "The Little Dalmatian 2": 0.0
+     },
+     "eff": 16.15,
+     "by": {
+      "U100": -6.44,
+      "U287": -1.44,
+      "U188": 6.9,
+      "U201": 17.14
+     }
+    },
+    {
+     "name": "Cyrus Allen",
+     "pos": "WR",
+     "team": "KC",
+     "opp": "at LAC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 3.2,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 4.2,
+      "The Hound Dog 2": 8.8,
+      "The Little Dalmatian 2": 7.7
+     },
+     "eff": 15.17,
+     "by": {
+      "U100": 3.23,
+      "U287": -2.01,
+      "U188": 5.58,
+      "U201": 8.37
+     }
+    },
+    {
+     "name": "Travis Etienne",
+     "pos": "RB",
+     "team": "NO",
+     "opp": "at ATL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 10.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.7,
+      "The Hound Dog 2": 4.2,
+      "The Little Dalmatian 2": 1.0
+     },
+     "eff": -15.17,
+     "by": {
+      "U100": -2.07,
+      "U287": 2.35,
+      "U188": 1.35,
+      "U201": -16.8
+     }
+    },
+    {
+     "name": "KC Concepcion",
+     "pos": "WR",
+     "team": "CLE",
+     "opp": "vs IND",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 9.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 10.6,
+      "The Hound Dog 2": 5.7,
+      "The Little Dalmatian 2": 12.8
+     },
+     "eff": -15.14,
+     "by": {
+      "U100": 0.32,
+      "U287": -3.83,
+      "U188": -6.62,
+      "U201": -5.02
+     }
+    },
+    {
+     "name": "Brenton Strange",
+     "pos": "TE",
+     "team": "JAX",
+     "opp": "vs WAS",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 7.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 9.1,
+      "The Hound Dog 2": 9.1,
+      "The Little Dalmatian 2": 3.8
+     },
+     "eff": -15.02,
+     "by": {
+      "U100": -5.36,
+      "U287": 0.64,
+      "U188": -1.55,
+      "U201": -8.75
+     }
+    },
+    {
+     "name": "Zay Flowers",
+     "pos": "WR",
+     "team": "BAL",
+     "opp": "at CIN",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 13.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.8,
+      "The Hound Dog 2": 6.9,
+      "The Little Dalmatian 2": 6.5
+     },
+     "eff": -14.68,
+     "by": {
+      "U100": -1.84,
+      "U287": 3.46,
+      "U188": -5.06,
+      "U201": -11.23
+     }
+    },
+    {
+     "name": "Kimani Vidal",
+     "pos": "RB",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 4.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 1.6,
+      "The Hound Dog 2": 6.9,
+      "The Little Dalmatian 2": 3.1
+     },
+     "eff": 14.06,
+     "by": {
+      "U100": -1.19,
+      "U287": 2.28,
+      "U188": -2.88,
+      "U201": 15.84
+     }
+    },
+    {
+     "name": "Chris Rodriguez Jr.",
+     "pos": "RB",
+     "team": "JAX",
+     "opp": "vs WAS",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 3.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 11.0,
+      "The Hound Dog 2": 11.2,
+      "The Little Dalmatian 2": 6.5
+     },
+     "eff": -13.82,
+     "by": {
+      "U100": 0.45,
+      "U287": -0.86,
+      "U188": 1.53,
+      "U201": -14.94
+     }
+    },
+    {
+     "name": "Nicholas Singleton",
+     "pos": "RB",
+     "team": "TEN",
+     "opp": "vs PIT",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 0.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.7,
+      "The Hound Dog 2": 3.0,
+      "The Little Dalmatian 2": 0.7
+     },
+     "eff": -13.75,
+     "by": {
+      "U100": 1.39,
+      "U287": 0.13,
+      "U188": -0.93,
+      "U201": -14.34
+     }
+    },
+    {
+     "name": "Omar Cooper Jr.",
+     "pos": "WR",
+     "team": "NYJ",
+     "opp": "vs MIN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 4.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.4,
+      "The Hound Dog 2": 9.7,
+      "The Little Dalmatian 2": 4.3
+     },
+     "eff": -13.37,
+     "by": {
+      "U100": -1.43,
+      "U287": 1.83,
+      "U188": -0.18,
+      "U201": -13.59
+     }
+    },
+    {
+     "name": "Jordan Mason",
+     "pos": "RB",
+     "team": "MIN",
+     "opp": "at NYJ",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 7.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 8.6,
+      "The Hound Dog 2": 6.7,
+      "The Little Dalmatian 2": 2.4
+     },
+     "eff": -12.65,
+     "by": {
+      "U100": -9.13,
+      "U287": 4.06,
+      "U188": -2.7,
+      "U201": -4.88
+     }
+    },
+    {
+     "name": "Jacoby Brissett",
+     "pos": "QB",
+     "team": "BAL",
+     "opp": "at CIN",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 15.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.4,
+      "The Hound Dog 2": 5.6,
+      "The Little Dalmatian 2": 13.2
+     },
+     "eff": -12.42,
+     "by": {
+      "U100": -9.48,
+      "U287": -4.51,
+      "U188": -3.99,
+      "U201": 5.57
+     }
+    },
+    {
+     "name": "Adonai Mitchell",
+     "pos": "WR",
+     "team": "NYJ",
+     "opp": "vs MIN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 3.2,
+     "src": "props",
+     "mine": [
+      "U287"
+     ],
+     "own": {
+      "The Frenchie 5": 5.2,
+      "The Hound Dog 2": 6.6,
+      "The Little Dalmatian 2": 7.5
+     },
+     "eff": -12.14,
+     "by": {
+      "U100": -9.56,
+      "U287": -4.84,
+      "U188": -5.0,
+      "U201": 7.26
+     }
+    },
+    {
+     "name": "Jalen McMillan",
+     "pos": "WR",
+     "team": "TB",
+     "opp": "vs LA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 3.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 11.1,
+      "The Hound Dog 2": 6.5,
+      "The Little Dalmatian 2": 9.0
+     },
+     "eff": -11.86,
+     "by": {
+      "U100": -13.3,
+      "U287": 0.04,
+      "U188": 2.39,
+      "U201": -0.99
+     }
+    },
+    {
+     "name": "Ray Davis",
+     "pos": "RB",
+     "team": "BUF",
+     "opp": "at MIA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 1.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 10.5,
+      "The Hound Dog 2": 13.8,
+      "The Little Dalmatian 2": 11.2
+     },
+     "eff": -11.85,
+     "by": {
+      "U100": -5.01,
+      "U287": -1.48,
+      "U188": 0.36,
+      "U201": -5.71
+     }
+    },
+    {
+     "name": "Quinshon Judkins",
+     "pos": "RB",
+     "team": "CLE",
+     "opp": "vs IND",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 11.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.4,
+      "The Hound Dog 2": 6.0,
+      "The Little Dalmatian 2": 1.2
+     },
+     "eff": -11.8,
+     "by": {
+      "U100": -6.01,
+      "U287": -2.27,
+      "U188": 0.55,
+      "U201": -4.08
+     }
+    },
+    {
+     "name": "Tyrone Tracy Jr.",
+     "pos": "RB",
+     "team": "NYG",
+     "opp": "at DAL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 4.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 9.7,
+      "The Hound Dog 2": 7.1,
+      "The Little Dalmatian 2": 8.5
+     },
+     "eff": -11.71,
+     "by": {
+      "U100": -1.65,
+      "U287": 0.58,
+      "U188": 0.15,
+      "U201": -10.79
+     }
+    },
+    {
+     "name": "Breece Hall",
+     "pos": "RB",
+     "team": "NYJ",
+     "opp": "vs MIN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 8.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 0.7,
+      "The Hound Dog 2": 3.1,
+      "The Little Dalmatian 2": 0.3
+     },
+     "eff": 11.7,
+     "by": {
+      "U100": -0.84,
+      "U287": -1.32,
+      "U188": -1.34,
+      "U201": 15.21
+     }
+    },
+    {
+     "name": "Colby Parkinson",
+     "pos": "TE",
+     "team": "LA",
+     "opp": "at TB",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 7.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.2,
+      "The Hound Dog 2": 1.6,
+      "The Little Dalmatian 2": 2.4
+     },
+     "eff": -11.23,
+     "by": {
+      "U100": -8.44,
+      "U287": -4.66,
+      "U188": -2.25,
+      "U201": 4.11
+     }
+    },
+    {
+     "name": "Amon-Ra St. Brown",
+     "pos": "WR",
+     "team": "DET",
+     "opp": "at CHI",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 14.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.9,
+      "The Hound Dog 2": 2.5,
+      "The Little Dalmatian 2": 2.8
+     },
+     "eff": -11.03,
+     "by": {
+      "U100": -1.81,
+      "U287": -4.52,
+      "U188": 1.72,
+      "U201": -6.43
+     }
+    },
+    {
+     "name": "Omarion Hampton",
+     "pos": "RB",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 10.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.4,
+      "The Hound Dog 2": 3.7,
+      "The Little Dalmatian 2": 1.1
+     },
+     "eff": -10.99,
+     "by": {
+      "U100": -3.18,
+      "U287": -1.48,
+      "U188": -2.97,
+      "U201": -3.35
+     }
+    },
+    {
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "team": "TEN",
+     "opp": "vs PIT",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 5.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 8.1,
+      "The Hound Dog 2": 8.4,
+      "The Little Dalmatian 2": 12.4
+     },
+     "eff": -10.84,
+     "by": {
+      "U100": -3.32,
+      "U287": -0.37,
+      "U188": 1.81,
+      "U201": -8.96
+     }
+    },
+    {
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "team": "SEA",
+     "opp": "at CAR",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 9.7,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 10.8,
+      "The Hound Dog 2": 0.4,
+      "The Little Dalmatian 2": 0.1
+     },
+     "eff": 10.82,
+     "by": {
+      "U100": -6.28,
+      "U287": 0.94,
+      "U188": 2.87,
+      "U201": 13.3
+     }
+    },
+    {
+     "name": "Isiah Pacheco",
+     "pos": "RB",
+     "team": "DET",
+     "opp": "at CHI",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 9.1,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.8,
+      "The Hound Dog 2": 2.3,
+      "The Little Dalmatian 2": 2.9
+     },
+     "eff": -10.42,
+     "by": {
+      "U100": -2.01,
+      "U287": 0.05,
+      "U188": 0.9,
+      "U201": -9.35
+     }
+    },
+    {
+     "name": "Matthew Golden",
+     "pos": "WR",
+     "team": "GB",
+     "opp": "vs HOU",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 11.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 14.0,
+      "The Hound Dog 2": 12.0,
+      "The Little Dalmatian 2": 12.7
+     },
+     "eff": -9.99,
+     "by": {
+      "U100": -6.38,
+      "U287": -1.5,
+      "U188": -3.99,
+      "U201": 1.88
+     }
+    },
+    {
+     "name": "Josh Downs",
+     "pos": "WR",
+     "team": "KC",
+     "opp": "at LAC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 7.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 5.7,
+      "The Hound Dog 2": 5.4,
+      "The Little Dalmatian 2": 2.9
+     },
+     "eff": 9.69,
+     "by": {
+      "U100": -4.19,
+      "U287": -1.77,
+      "U188": -2.59,
+      "U201": 18.25
+     }
+    },
+    {
+     "name": "C.J. Stroud",
+     "pos": "QB",
+     "team": "HOU",
+     "opp": "at GB",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 15.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.6,
+      "The Hound Dog 2": 10.6,
+      "The Little Dalmatian 2": 9.3
+     },
+     "eff": 9.55,
+     "by": {
+      "U100": -3.75,
+      "U287": 0.69,
+      "U188": 3.17,
+      "U201": 9.44
+     }
+    },
+    {
+     "name": "Michael Pittman",
+     "pos": "WR",
+     "team": "PIT",
+     "opp": "at TEN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 3.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.5,
+      "The Hound Dog 2": 8.7,
+      "The Little Dalmatian 2": 5.5
+     },
+     "eff": 9.39,
+     "by": {
+      "U100": 2.37,
+      "U287": 1.32,
+      "U188": -2.86,
+      "U201": 8.57
+     }
+    },
+    {
+     "name": "Tee Higgins",
+     "pos": "WR",
+     "team": "CIN",
+     "opp": "vs BAL",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 12.7,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.8,
+      "The Hound Dog 2": 6.8,
+      "The Little Dalmatian 2": 5.4
+     },
+     "eff": -9.34,
+     "by": {
+      "U100": 1.43,
+      "U287": 6.28,
+      "U188": -9.25,
+      "U201": -7.81
+     }
+    },
+    {
+     "name": "Ted Hurst",
+     "pos": "WR",
+     "team": "TB",
+     "opp": "vs LA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 6.3,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 6.9,
+      "The Hound Dog 2": 7.2,
+      "The Little Dalmatian 2": 4.6
+     },
+     "eff": 8.81,
+     "by": {
+      "U100": 7.98,
+      "U287": -2.59,
+      "U188": 8.43,
+      "U201": -5.02
+     }
+    },
+    {
+     "name": "Chase Brown",
+     "pos": "RB",
+     "team": "CIN",
+     "opp": "vs BAL",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 11.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.1,
+      "The Hound Dog 2": 3.2,
+      "The Little Dalmatian 2": 6.8
+     },
+     "eff": -8.62,
+     "by": {
+      "U100": 1.95,
+      "U287": -2.64,
+      "U188": -0.31,
+      "U201": -7.62
+     }
+    },
+    {
+     "name": "Justice Hill",
+     "pos": "RB",
+     "team": "BAL",
+     "opp": "at CIN",
+     "kick": "2027-01-01T01:15:00Z",
+     "line": 9.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.3,
+      "The Hound Dog 2": 2.5,
+      "The Little Dalmatian 2": 2.1
+     },
+     "eff": -8.39,
+     "by": {
+      "U100": -3.8,
+      "U287": -1.32,
+      "U188": 4.98,
+      "U201": -8.25
+     }
+    },
+    {
+     "name": "Cade Otton",
+     "pos": "TE",
+     "team": "TB",
+     "opp": "vs LA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 4.9,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 13.7,
+      "The Hound Dog 2": 9.6,
+      "The Little Dalmatian 2": 9.6
+     },
+     "eff": 8.28,
+     "by": {
+      "U100": 7.51,
+      "U287": -0.32,
+      "U188": 0.7,
+      "U201": 0.4
+     }
+    },
+    {
+     "name": "Kaytron Allen",
+     "pos": "RB",
+     "team": "MIA",
+     "opp": "vs BUF",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 2.4,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.4,
+      "The Hound Dog 2": 7.2,
+      "The Little Dalmatian 2": 1.9
+     },
+     "eff": 8.24,
+     "by": {
+      "U100": 3.02,
+      "U287": 1.54,
+      "U188": 2.73,
+      "U201": 0.94
+     }
+    },
+    {
+     "name": "Darren Waller",
+     "pos": "TE",
+     "team": "CAR",
+     "opp": "vs SEA",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 6.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 0.2,
+      "The Hound Dog 2": 5.5,
+      "The Little Dalmatian 2": 3.7
+     },
+     "eff": -7.94,
+     "by": {
+      "U100": -0.07,
+      "U287": 1.25,
+      "U188": -5.22,
+      "U201": -3.9
+     }
+    },
+    {
+     "name": "Jameson Williams",
+     "pos": "WR",
+     "team": "DET",
+     "opp": "at CHI",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 11.7,
+     "src": "props",
+     "mine": [
+      "U287"
+     ],
+     "own": {
+      "The Frenchie 5": 8.0,
+      "The Hound Dog 2": 16.4,
+      "The Little Dalmatian 2": 6.8
+     },
+     "eff": -7.69,
+     "by": {
+      "U100": -4.95,
+      "U287": 11.2,
+      "U188": 2.09,
+      "U201": -16.04
+     }
+    },
+    {
+     "name": "Tank Dell",
+     "pos": "WR",
+     "team": "HOU",
+     "opp": "at GB",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 5.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 7.2,
+      "The Hound Dog 2": 6.0,
+      "The Little Dalmatian 2": 4.6
+     },
+     "eff": 7.63,
+     "by": {
+      "U100": 0.68,
+      "U287": 0.42,
+      "U188": -0.23,
+      "U201": 6.76
+     }
+    },
+    {
+     "name": "Ladd McConkey",
+     "pos": "WR",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 10.0,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 2.4,
+      "The Hound Dog 2": 1.9,
+      "The Little Dalmatian 2": 0.4
+     },
+     "eff": 7.57,
+     "by": {
+      "U100": -2.02,
+      "U287": 1.69,
+      "U188": 34.83,
+      "U201": -26.93
+     }
+    },
+    {
+     "name": "MarShawn Lloyd",
+     "pos": "RB",
+     "team": "GB",
+     "opp": "vs HOU",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 3.9,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 1.8,
+      "The Hound Dog 2": 8.5,
+      "The Little Dalmatian 2": 3.8
+     },
+     "eff": 7.51,
+     "by": {
+      "U100": 0.81,
+      "U287": 0.99,
+      "U188": 2.92,
+      "U201": 2.79
+     }
+    },
+    {
+     "name": "Tory Horton",
+     "pos": "WR",
+     "team": "SEA",
+     "opp": "at CAR",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 2.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 0.4,
+      "The Hound Dog 2": 1.8,
+      "The Little Dalmatian 2": 0.4
+     },
+     "eff": 7.46,
+     "by": {
+      "U100": -6.52,
+      "U287": 3.16,
+      "U188": -4.23,
+      "U201": 15.06
+     }
+    },
+    {
+     "name": "Nico Collins",
+     "pos": "WR",
+     "team": "HOU",
+     "opp": "at GB",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 9.8,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.6,
+      "The Hound Dog 2": 5.2,
+      "The Little Dalmatian 2": 2.9
+     },
+     "eff": -7.06,
+     "by": {
+      "U100": -8.29,
+      "U287": -1.92,
+      "U188": 1.0,
+      "U201": 2.14
+     }
+    },
+    {
+     "name": "Jordyn Tyson",
+     "pos": "WR",
+     "team": "NO",
+     "opp": "at ATL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 7.9,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 7.6,
+      "The Hound Dog 2": 6.7,
+      "The Little Dalmatian 2": 9.4
+     },
+     "eff": 7.04,
+     "by": {
+      "U100": 7.2,
+      "U287": 3.56,
+      "U188": -1.69,
+      "U201": -2.03
+     }
+    },
+    {
+     "name": "Devaughn Vele",
+     "pos": "WR",
+     "team": "NO",
+     "opp": "at ATL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 7.2,
+     "src": "props",
+     "mine": [
+      "U287"
+     ],
+     "own": {
+      "The Frenchie 5": 1.8,
+      "The Hound Dog 2": 7.5,
+      "The Little Dalmatian 2": 1.2
+     },
+     "eff": -7.0,
+     "by": {
+      "U100": -8.11,
+      "U287": 2.58,
+      "U188": -0.36,
+      "U201": -1.12
+     }
+    },
+    {
+     "name": "Tucker Kraft",
+     "pos": "TE",
+     "team": "GB",
+     "opp": "vs HOU",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 2.7,
+     "src": "season",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 9.1,
+      "The Hound Dog 2": 7.3,
+      "The Little Dalmatian 2": 10.2
+     },
+     "eff": -6.95,
+     "by": {
+      "U100": -8.77,
+      "U287": 0.85,
+      "U188": -1.01,
+      "U201": 1.97
+     }
+    },
+    {
+     "name": "Stefon Diggs",
+     "pos": "WR",
+     "team": "WAS",
+     "opp": "at JAX",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 8.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.7,
+      "The Hound Dog 2": 5.6,
+      "The Little Dalmatian 2": 4.8
+     },
+     "eff": -6.86,
+     "by": {
+      "U100": -4.95,
+      "U287": 1.5,
+      "U188": -0.79,
+      "U201": -2.63
+     }
+    },
+    {
+     "name": "Keenan Allen",
+     "pos": "WR",
+     "team": "SF",
+     "opp": "vs PHI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 9.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 3.1,
+      "The Hound Dog 2": 6.5,
+      "The Little Dalmatian 2": 3.6
+     },
+     "eff": -6.64,
+     "by": {
+      "U100": -5.61,
+      "U287": -5.23,
+      "U188": 2.76,
+      "U201": 1.44
+     }
+    },
+    {
+     "name": "Carson Beck",
+     "pos": "QB",
+     "team": "ARI",
+     "opp": "vs LV",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 8.6,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 0.1,
+      "The Hound Dog 2": 1.2,
+      "The Little Dalmatian 2": 1.1
+     },
+     "eff": -6.58,
+     "by": {
+      "U100": -6.52,
+      "U287": -0.99,
+      "U188": -2.59,
+      "U201": 3.52
+     }
+    },
+    {
+     "name": "Bryce Lance",
+     "pos": "WR",
+     "team": "NO",
+     "opp": "at ATL",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 1.4,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 0.3,
+      "The Hound Dog 2": 1.1,
+      "The Little Dalmatian 2": 0.3
+     },
+     "eff": -6.48,
+     "by": {
+      "U100": -1.08,
+      "U287": 1.41,
+      "U188": -0.02,
+      "U201": -6.8
+     }
+    },
+    {
+     "name": "Jared Goff",
+     "pos": "QB",
+     "team": "DET",
+     "opp": "at CHI",
+     "kick": "2027-01-03T21:25:00Z",
+     "line": 16.1,
+     "src": "props",
+     "mine": [
+      "U287"
+     ],
+     "own": {
+      "The Frenchie 5": 11.1,
+      "The Hound Dog 2": 8.7,
+      "The Little Dalmatian 2": 5.2
+     },
+     "eff": 6.4,
+     "by": {
+      "U100": 4.44,
+      "U287": 19.88,
+      "U188": -3.86,
+      "U201": -14.07
+     }
+    },
+    {
+     "name": "Xavier Hutchinson",
+     "pos": "WR",
+     "team": "HOU",
+     "opp": "at GB",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 6.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 0.2,
+      "The Hound Dog 2": 0.9,
+      "The Little Dalmatian 2": 2.2
+     },
+     "eff": -6.33,
+     "by": {
+      "U100": -5.17,
+      "U287": 2.63,
+      "U188": 3.13,
+      "U201": -6.92
+     }
+    },
+    {
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "team": "JAX",
+     "opp": "vs WAS",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 9.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 6.3,
+      "The Hound Dog 2": 7.3,
+      "The Little Dalmatian 2": 6.5
+     },
+     "eff": -6.06,
+     "by": {
+      "U100": 6.24,
+      "U287": 0.04,
+      "U188": -2.73,
+      "U201": -9.62
+     }
+    },
+    {
+     "name": "Marvin Harrison",
+     "pos": "WR",
+     "team": "HOU",
+     "opp": "at GB",
+     "kick": "2027-01-05T01:15:00Z",
+     "line": 7.2,
+     "src": "props",
+     "mine": [
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 10.9,
+      "The Hound Dog 2": 9.2,
+      "The Little Dalmatian 2": 10.5
+     },
+     "eff": 6.03,
+     "by": {
+      "U100": -0.73,
+      "U287": 2.27,
+      "U188": -1.35,
+      "U201": 5.83
+     }
+    },
+    {
+     "name": "AJ Barner",
+     "pos": "TE",
+     "team": "SEA",
+     "opp": "at CAR",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 6.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 10.8,
+      "The Hound Dog 2": 9.2,
+      "The Little Dalmatian 2": 10.1
+     },
+     "eff": -5.86,
+     "by": {
+      "U100": 2.0,
+      "U287": -0.95,
+      "U188": -2.11,
+      "U201": -4.8
+     }
+    },
+    {
+     "name": "Shedeur Sanders",
+     "pos": "QB",
+     "team": "CLE",
+     "opp": "vs IND",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 10.3,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 0.5,
+      "The Hound Dog 2": 1.3,
+      "The Little Dalmatian 2": 4.9
+     },
+     "eff": -5.79,
+     "by": {
+      "U100": 2.44,
+      "U287": 1.62,
+      "U188": -4.32,
+      "U201": -5.52
+     }
+    },
+    {
+     "name": "Braelon Allen",
+     "pos": "RB",
+     "team": "NYJ",
+     "opp": "vs MIN",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 9.6,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 18.9,
+      "The Hound Dog 2": 17.7,
+      "The Little Dalmatian 2": 21.2
+     },
+     "eff": 5.76,
+     "by": {
+      "U100": 23.51,
+      "U287": -0.56,
+      "U188": -1.05,
+      "U201": -16.13
+     }
+    },
+    {
+     "name": "Jacory Croskey-Merritt",
+     "pos": "RB",
+     "team": "WAS",
+     "opp": "at JAX",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 9.9,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 10.2,
+      "The Hound Dog 2": 12.8,
+      "The Little Dalmatian 2": 9.7
+     },
+     "eff": -5.64,
+     "by": {
+      "U100": -3.9,
+      "U287": -2.73,
+      "U188": 17.33,
+      "U201": -16.33
+     }
+    },
+    {
+     "name": "Tre Tucker",
+     "pos": "WR",
+     "team": "LV",
+     "opp": "at ARI",
+     "kick": "2027-01-03T21:05:00Z",
+     "line": 9.2,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 8.4,
+      "The Hound Dog 2": 8.5,
+      "The Little Dalmatian 2": 14.1
+     },
+     "eff": -5.61,
+     "by": {
+      "U100": -2.99,
+      "U287": 0.01,
+      "U188": 24.43,
+      "U201": -27.06
+     }
+    },
+    {
+     "name": "Quentin Johnston",
+     "pos": "WR",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 8.2,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 11.0,
+      "The Hound Dog 2": 9.7,
+      "The Little Dalmatian 2": 2.3
+     },
+     "eff": 5.46,
+     "by": {
+      "U100": -5.25,
+      "U287": -3.08,
+      "U188": -0.5,
+      "U201": 14.29
+     }
+    },
+    {
+     "name": "Travis Hunter",
+     "pos": "CB",
+     "team": "JAX",
+     "opp": "vs WAS",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 0.9,
+     "src": "season",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 4.4,
+      "The Hound Dog 2": 6.0,
+      "The Little Dalmatian 2": 3.3
+     },
+     "eff": 5.41,
+     "by": {
+      "U100": 2.73,
+      "U287": 1.18,
+      "U188": 1.99,
+      "U201": -0.48
+     }
+    },
+    {
+     "name": "Jayden Daniels",
+     "pos": "QB",
+     "team": "WAS",
+     "opp": "at JAX",
+     "kick": "2027-01-02T21:30:00Z",
+     "line": 16.0,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.2,
+      "The Hound Dog 2": 8.9,
+      "The Little Dalmatian 2": 2.5
+     },
+     "eff": -5.31,
+     "by": {
+      "U100": 3.5,
+      "U287": -2.41,
+      "U188": -2.47,
+      "U201": -3.94
+     }
+    },
+    {
+     "name": "Keaton Mitchell",
+     "pos": "RB",
+     "team": "LAC",
+     "opp": "vs KC",
+     "kick": "2027-01-03T01:00:00Z",
+     "line": 3.5,
+     "src": "props",
+     "mine": [],
+     "own": {
+      "The Frenchie 5": 2.0,
+      "The Hound Dog 2": 2.6,
+      "The Little Dalmatian 2": 2.3
+     },
+     "eff": -5.15,
+     "by": {
+      "U100": 0.6,
+      "U287": 0.15,
+      "U188": 0.82,
+      "U201": -6.72
+     }
+    },
+    {
+     "name": "Cooper Kupp",
+     "pos": "WR",
+     "team": "SEA",
+     "opp": "at CAR",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 3.9,
+     "src": "props",
+     "mine": [
+      "U188"
+     ],
+     "own": {
+      "The Frenchie 5": 6.7,
+      "The Hound Dog 2": 3.6,
+      "The Little Dalmatian 2": 4.5
+     },
+     "eff": -4.07,
+     "by": {
+      "U100": 8.07,
+      "U287": 0.31,
+      "U188": 9.52,
+      "U201": -21.98
+     }
+    },
+    {
+     "name": "Jonah Coleman",
+     "pos": "RB",
+     "team": "DEN",
+     "opp": "at NE",
+     "kick": "2027-01-04T01:20:00Z",
+     "line": 10.4,
+     "src": "props",
+     "mine": [
+      "U287"
+     ],
+     "own": {
+      "The Frenchie 5": 6.7,
+      "The Hound Dog 2": 11.5,
+      "The Little Dalmatian 2": 6.5
+     },
+     "eff": 3.77,
+     "by": {
+      "U100": -13.56,
+      "U287": 8.42,
+      "U188": -3.62,
+      "U201": 12.53
+     }
+    },
+    {
+     "name": "Calvin Ridley",
+     "pos": "WR",
+     "team": "TEN",
+     "opp": "vs PIT",
+     "kick": "2027-01-03T18:00:00Z",
+     "line": 3.4,
+     "src": "props",
+     "mine": [
+      "U201"
+     ],
+     "own": {
+      "The Frenchie 5": 14.8,
+      "The Hound Dog 2": 7.0,
+      "The Little Dalmatian 2": 5.8
+     },
+     "eff": 1.72,
+     "by": {
+      "U100": -5.24,
+      "U287": 0.41,
+      "U188": -0.87,
+      "U201": 7.42
+     }
+    },
+    {
+     "name": "Romeo Doubs",
+     "pos": "WR",
+     "team": "NE",
+     "opp": "vs DEN",
+     "kick": "2027-01-04T01:20:00Z",
+     "line": 4.6,
+     "src": "props",
+     "mine": [
+      "U100"
+     ],
+     "own": {
+      "The Frenchie 5": 8.7,
+      "The Hound Dog 2": 3.9,
+      "The Little Dalmatian 2": 6.2
+     },
+     "eff": 1.55,
+     "by": {
+      "U100": -1.4,
+      "U287": 4.6,
+      "U188": -1.96,
+      "U201": 0.3
+     }
+    }
+   ]
+  },
+  "team_from": "sweat"
  }
 }

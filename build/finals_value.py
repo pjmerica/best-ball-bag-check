@@ -17,6 +17,14 @@ week 13; missed week 15 only plays in half the simulations; ruled out for week 1
 half (no week-17 news yet).
 Payout tables: Underdog data/external/ud_payouts/ud_payouts.csv (Final rows with place bands, cumulative totals);
 DraftKings data/external/dk_payouts/dk_ladders.csv.
+
+`py build/finals_value.py --sweat [--no-fetch]`: the week-17 sweat, after week 16. Only the finalists in
+docs/data/week17.json's preview; week-17 lines from the sportsbook props where the books have one (props_proj.py, the
+spread as sweat.py sets it), else the season line above; a player the owner marked hurt in week 16 with no prop yet
+plays in half the simulations; the owner's week-17 'out' rows play in none. Keeps every simulation's prize and writes
+data/processed/finals_sweat_w17.json (each final's chances, the total's spread, every player's effect on the total
+in dollars per +1 SD of his week-17 score); finals_value_w17.json is left as it is (the week-16 seat values).
+build/week17_preview.py puts it on the Week 17 tab.
 """
 import json
 import os
@@ -35,7 +43,11 @@ NS17, NS16 = 20000, 1500
 RHO_PASS, RHO_RUN, GAME_SHARE = 0.5, 0.3, 0.3
 st_ = pd.read_csv(os.path.join(REPO, 'data', 'external', 'player_status.csv'))
 OUT16 = {norm_name(p) for p, s in zip(st_.player, st_.status) if s.strip().lower() == 'out' and True}
-OWNER_OUT = set()
+_wk = pd.to_numeric(st_.week, errors='coerce')
+_st = st_.status.astype(str).str.strip().str.lower()
+OWNER_OUT = {norm_name(p) for p in st_.player[(_wk == 17) & (_st == 'out')]}          # the owner's week-17 news
+HURT16 = {norm_name(p) for p in st_.player[(_wk == 16) & (_st == 'done') & st_.note.fillna('').str.contains('hurt', case=False)]}
+SWEAT = '--sweat' in sys.argv
 W16J = json.load(open(os.path.join(REPO, 'docs', 'data', 'week16.json'), encoding='utf-8'))
 FINAL16 = {t for g_ in W16J['live']['games'] if g_['state'] == 'final' for t in (g_['away'], g_['home'])}
 import glob as _glob
@@ -90,6 +102,20 @@ for i, (a, h) in enumerate(zip(g17.away_team, g17.home_team)):
     opp17[a], opp17[h] = h, a
     game17[a] = game17[h] = i
 mult17 = {t: float(np.clip(0.5 * (pts_for[t] + pts_agst[opp17[t]]) / pts_for[t], 0.85, 1.15)) for t in opp17}
+
+# --sweat: the sportsbook props for week 17 (the books' lines already carry the matchup)
+PP, PROPS_AT = {}, None
+if SWEAT:
+    import props_proj  # noqa: E402
+    _odds = props_proj.load(fetch='--no-fetch' not in sys.argv)
+    if _odds:
+        PROPS_AT = _odds.get('lastUpdated')
+        _avg = w.assign(any_tds=w.rushing_tds.fillna(0) + w.receiving_tds.fillna(0)).groupby('key').agg(
+            pass_yds=('passing_yards', 'mean'), pass_tds=('passing_tds', 'mean'), rush_yds=('rushing_yards', 'mean'),
+            rec_yds=('receiving_yards', 'mean'), receptions=('receptions', 'mean'), any_tds=('any_tds', 'mean'))
+        PP = props_proj.projections(_odds, {props_proj.matchup_code(a_, h_) for a_, h_ in zip(g17.away_team, g17.home_team)},
+                                    _avg.to_dict('index'), pos_of.to_dict())
+    print(f'sweat: props {PROPS_AT}, {len(PP)} players with a week-17 line from the books', flush=True)
 
 base16 = {norm_name(p['name']): p for p in W16J['players']}      # the live sweat's lines for the games still to play
 
@@ -182,6 +208,11 @@ allsc = np.sort(dfld.w15.values)
 dfld['w_15'] = (np.searchsorted(allsc, dfld.w15.values) / len(allsc)) ** 11      # won a week-15 group of 12
 for x in W16['dk']['teams']:
     mine.append(dict(site='DK', code=x['code'], t=x['contest'], p_reach=x['p_win'], roster=dros[x['code']], fmt='dk'))
+if SWEAT:       # only the teams that reached the final
+    FIN = {t['code']: t for t in json.load(open(os.path.join(REPO, 'docs', 'data', 'week17.json'), encoding='utf-8'))['preview']['teams']}
+    mine = [m for m in mine if m['code'] in FIN]
+    print('sweat:', len(mine), 'finalists:', ', '.join(m['code'] for m in mine), flush=True)
+SW = {}
 
 # ------------------------------------------------------------------ simulation
 keys = sorted({k for r in ros.values() for k, _ in r} | {k for r in dros.values() for k, _ in r}
@@ -217,11 +248,19 @@ def lines(site, week):
             x = PTS16.get(k)
             M[i], S[i], P[i] = ((x[0] if site == 'dk' else x[1]) if x else 0.0), 0.0, 1.0
             continue
+        if week == 17 and k in PP and k not in OWNER_OUT:      # --sweat only: the books' line, sweat.py's spread
+            x = hist[k][site].values if k in hist else np.zeros(0)
+            cv = min(max(x.std() / x.mean(), 0.45), 1.0) if len(x) > 2 and x.mean() > 0 else 0.8
+            m = PP[k][f'm_{site}']
+            M[i], S[i], P[i] = m, max(cv * m, 1.5), 1.0
+            continue
         m, s = season_line(k, site)
         if week == 17:
             t = last_team.get(k)
             f = mult17.get(t, 1.0)
             M[i], S[i], P[i] = m * f, s * f, p_play17(k)
+            if SWEAT and k in HURT16:
+                P[i] = min(P[i], 0.5)
         else:
             M[i], S[i], P[i] = m, s, (0.0 if k in OUT16 or last_week.get(k, 0) <= 13 else 1.0)
     return M, S, P
@@ -399,6 +438,9 @@ for m in mine:
                    ev_adj=float(ev.mean() / fev * lad.mean()), p1_raw=float(lm.place_cdf(qn, Nn, 0).mean()),
                    p_top5_raw=float(lm.place_cdf(qn, Nn, min(4, Nn - 1)).mean()),
                    p_bottom_band=float(pb[:, prize_b == prize_b.min()].sum(1).mean()))
+        if SWEAT:       # every simulation's prize, scaled as ev_adj is
+            SW[m['code']] = dict(ev=ev * lad.mean() / fev, qn=qn, mu=mu, sd=sd, Nn=Nn, lad=lad, t=m['t'],
+                                 tids=list(frame.team_id), wfin=wfin, roster=m['roster'])
     if N:
         res['p_first'] = float(((1 - q) ** (N - 1)).mean())
         res['x_fair'] = res['p_first'] * N
@@ -426,6 +468,84 @@ for m in mine:
     print(m['site'], m['code'], m['t'], f"reach {m['p_reach']:.3f} proj {res['proj']:.1f} vs field {field_mean:.1f} "
           f"pctile {pct_proj:.2f} | normal: first {res['p_first_n']:.4f} ratio {res['ratio_first']:.2f} top1 {res['p_top1_n']:.3f} ratio {res['ratio_top1']:.2f} "
           f"(calib xN {res['calib_first_xN']:.2f}, top1 {res['calib_top1']:.3f}) own {res['own_w']:.3f} vs {own_avg:.3f} seat {res.get('ev_adj')}", flush=True)
+
+def write_sweat():
+    """data/processed/finals_sweat_w17.json from the kept simulations (--sweat)"""
+    old = json.load(open(os.path.join(PROC, 'finals_value_w17.json'), encoding='utf-8'))['teams']
+    byc = {r['code']: r for r in results}
+    rg = np.random.default_rng(1717)
+    D, R, V, p1s, teams = np.zeros(NS17), np.zeros(NS17), {}, [], {}
+    for code, s in SW.items():
+        r, f, N, lad = byc[code], FIN[code], s['Nn'], s['lad']
+        scale = lad.mean() / r['ev_field']
+        # what the earlier rounds already paid: the seat on the page is the week-16 run's expected prize minus it
+        paid = max(old[code]['ev_adj'] - f['seat'], 0.0) if code in old and f.get('seat') is not None else 0.0
+        V[code] = s['ev'] - paid
+        D += V[code]
+        place = 1 + rg.binomial(N - 1, np.clip(s['qn'], 0, 1))         # one place per simulation, for the spread
+        R += lad[place - 1] * scale - paid
+        p1s.append(lm.place_cdf(s['qn'], N, 0) * r['p_first_fair'] / max(r['p1_raw'], 1e-12))
+        prize_b, ends = lm.bands(lad)
+        teams[code] = dict(t=s['t'], seats=N, first_prize=float(lad[0]), min_prize=float(lad.min()),
+                           ev=round(float(V[code].mean()), 2), paid=round(paid, 2), seat16=f.get('seat'),
+                           p_first=r['p_first_fair'], p_top5=r['p_top5_raw'], p_top10=float(lm.place_cdf(s['qn'], N, 9).mean()),
+                           p_over_min=float(lm.place_cdf(s['qn'], N, int(np.flatnonzero(lad > lad.min())[-1])).mean()) if (lad > lad.min()).any() else 0.0,
+                           places_over_min=int((lad > lad.min()).sum()),
+                           proj=r['proj'], p90=r['p90'], p99=r['p99'], field_proj=r['field_proj'],
+                           win_score=float(np.median(s['mu'] + s['sd'] * norm.ppf(0.5 ** (1 / (N - 1))))),
+                           top10_score=float(np.median(s['mu'] + s['sd'] * norm.isf(10 / N))))
+    # each final's field: the weighted share of its likely finalists that have each player
+    own = {}
+    for s in SW.values():
+        Wt, o = s['wfin'].sum(), {}
+        for wj, tid in zip(s['wfin'], s['tids']):
+            for k, _ in ros[tid]:
+                o[k] = o.get(k, 0.0) + wj
+        own[s['t']] = {k: v / Wt for k, v in o.items()}
+    # each player's own effect, his teammates and game held as simulated (as the Week 16 sweat measures it): one
+    # regression of the total on every player your finalists or 1% of a final's field have, slope x his spread
+    my_keys = {k for s in SW.values() for k, _ in s['roster']}
+    cand = sorted(my_keys | {k for o in own.values() for k, v in o.items() if v >= 0.01})
+    cand = [k for k in cand if k in ki and S17u[ki[k]] > 0 and P17u[ki[k]] > 0]
+    Xc = X17[:, [ki[k] for k in cand]].astype(np.float64)
+    Xc -= Xc.mean(0)
+    sx = Xc.std(0)
+    sx[sx == 0] = 1.0
+    codes = list(V)
+    Y = np.stack([D] + [V[c] for c in codes], 1)
+    B = np.linalg.lstsq(Xc / sx, Y - Y.mean(0), rcond=None)[0]     # dollars per +1 SD of his week-17 points
+    eff = B[:, 0]
+    by = {c: B[:, 1 + j] for j, c in enumerate(codes)}
+    dn = w.groupby('key').player_display_name.last()
+    players = []
+    for j, k in enumerate(cand):
+        i = ki[k]
+        players.append(dict(name=dn.get(k, k), key=k, team=last_team.get(k), pos=pos_of.get(k),
+                            mine=[c for c, s in SW.items() if any(k == k_ for k_, _ in s['roster'])],
+                            own={t: round(o.get(k, 0.0), 4) for t, o in own.items()},
+                            m=round(float(M17u[i] * P17u[i]), 2), sd=round(float(S17u[i]), 2), p_play=round(float(P17u[i]), 2),
+                            src='props' if (k in PP and k not in OWNER_OUT) else 'season',
+                            eff=round(float(eff[j]), 2), by={c: round(float(b[j]), 2) for c, b in by.items()}))
+    players.sort(key=lambda p: -abs(p['eff']))
+    any1 = 1 - np.prod([1 - np.clip(p, 0, 1) for p in p1s], axis=0)
+    out = dict(built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), n_sim=NS17, props=PROPS_AT,
+               owner_out=sorted(OWNER_OUT), hurt16=sorted(HURT16), teams=teams,
+               total=dict(ev=round(float(D.mean()), 2), p_any_first=float(any1.mean()),
+                          pct={str(q): round(float(np.percentile(R, q)), 2) for q in (10, 25, 50, 75, 90, 95, 99)},
+                          p_over={str(a): float((R >= a).mean()) for a in (500, 1000, 2500, 5000, 10000, 25000)},
+                          best=round(float(R.max()), 2)),
+               players=players)
+    tmp = os.path.join(PROC, 'finals_sweat_w17.json.tmp')
+    with open(tmp, 'w', encoding='utf-8') as f_:
+        json.dump(out, f_, indent=1)
+    os.replace(tmp, os.path.join(PROC, 'finals_sweat_w17.json'))
+    print('wrote', os.path.join(PROC, 'finals_sweat_w17.json'), f"expected {out['total']['ev']:.2f}, any first {out['total']['p_any_first']:.4f},",
+          len(players), 'players')
+
+
+if SWEAT:
+    write_sweat()
+    sys.exit(0)
 
 keep = ('site', 't', 'seats', 'seat_avg', 'ev_adj', 'ratio_first', 'p_first_fair', 'p1_raw', 'p_top5_raw', 'proj', 'field_proj', 'lad_est')
 out = dict(built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), n_sim=NS17,

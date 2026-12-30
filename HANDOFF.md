@@ -133,6 +133,20 @@ Times on 2026-12-23/24 (`--no-bbmdb --no-download`, on a machine shared with oth
 
 - **Before the 2027 season (found 2026-12-24):** `ud_seasons.py` `season_2026()` sets `current: True`, so the History page's 2026 card keeps reading the newest week16/17 files; when 2026 joins `ud_seasons.py` properly (Best Ball Mania VII public files, summer 2027) give it `known_w16` / `known_w17`, and add Underdog 2026 finalists to `ud.teams` so the Hall of fame and History count them.
 - **To do (the owner will figure it out, 2026-12-24): which 2025 Puppy team advanced, U25-070 or U25-071.** Underdog paid one team in The Puppy for getting out of weeks 1-14 ($5), but the site counts two: U25-071 (marked in the tracker sheet, 57% by its points) and U25-070 (added on the owner's word on its points alone, 93%, unmarked). Once the owner says which, set the other to 0 in `data/external/ud_sheet_2025/mark_fixes.csv` (a U25-070 row is already there) and rebuild `ud_seasons`; the payments check on the Seasons tab then agrees everywhere.
+- **To do (owner, 2026-12-29: "not yet"): a "Money by player" table.**
+  - **What it shows:** for each player, the cash won by the owner's teams that had him, all seasons and both sites, with those teams' fees and the net. Each team's cash counts in full for every player on it. A second view leaves out the one or two biggest teams, to show who earned steadily.
+  - **Script:** worked out in chat 2026-12-29. It is `data/work/money_by_player.py` (private), with `money_post.py` for the tables. Run it from the repo root; it takes about 3 minutes.
+    - It runs `dk_2025.main()` and `ud_seasons.main()` with their outputs sent to its own folder.
+    - DraftKings 2026: `dk_layout`, `dk_pods_enriched`, `dk_round2` and week 16's `lose` amounts.
+    - Underdog 2026: `ud_teams` and `ud_picks`, with week15.json and week17.json.
+  - **Coverage then:** $14,659 of $16,293 in best-ball cash was tied to rosters.
+    - Not tied: DraftKings 2024 (no rosters), DraftKings playoff contests, Underdog playoff tournaments missing from the exports, and Underdog side prizes.
+    - Underdog 2024 is an estimate: each team's chance given how many teams its tournament paid.
+  - **To build it:**
+    - A `build/` step that writes a `docs/data/` file with no ids.
+    - A table on the Seasons tab or the Hall of fame.
+    - A smoke test.
+    - Redo it after the week-17 payouts and a fresh entry history. The 2026 finals seats aren't cash yet, and DraftKings week 16 comes from the payout tables until then.
 
 - **Playoffs tab (owner, 2026-12-23: "start adding in playoff best ball results too", "maybe a new tab").** Built from what is on file:
   - **DraftKings:** every playoff lineup since January 2024 is in the entry history (223 lineups: fees $1,259, cash $493.24, net −$765.76). Rosters only for the 12 January 2026 drafts in the Dec 10, 2025 exposure export.

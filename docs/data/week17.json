@@ -1,24 +1,24 @@
 {
- "built": "2026-12-30T20:12:42Z",
+ "built": "2026-12-30T20:31:15Z",
  "week": 17,
  "final_round": true,
  "n_games": 16,
  "games": [
   "BAL at CIN",
-  "NO at ATL",
-  "SEA at CAR",
-  "IND at CLE",
-  "NYG at DAL",
   "WAS at JAX",
   "KC at LAC",
   "BUF at MIA",
-  "DEN at NE",
-  "MIN at NYJ",
+  "IND at CLE",
   "LA at TB",
+  "MIN at NYJ",
+  "NO at ATL",
+  "NYG at DAL",
   "PIT at TEN",
+  "SEA at CAR",
   "LV at ARI",
-  "DET at CHI",
   "PHI at SF",
+  "DET at CHI",
+  "DEN at NE",
   "HOU at GB"
  ],
  "schedule": [
@@ -188,114 +188,152 @@
     "p_first": 0.005503,
     "p_top5": 0.019963,
     "lineup": "QB, 2 RB, 3 WR, TE, FLEX",
+    "now": 0.0,
+    "left": 18,
     "players": [
      {
       "name": "Patrick Mahomes",
       "pos": "QB",
       "pts16": 14.84,
-      "field": 7.9
+      "field": 7.9,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Fernando Mendoza",
       "pos": "QB",
       "pts16": 11.24,
-      "field": 10.2
+      "field": 10.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Geno Smith",
       "pos": "QB",
       "pts16": 5.4,
-      "field": 8.4
+      "field": 8.4,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Ashton Jeanty",
       "pos": "RB",
       "pts16": 22.7,
-      "field": 9.6
+      "field": 9.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Josh Jacobs",
       "pos": "RB",
       "pts16": 4.6,
-      "field": 6.0
+      "field": 6.0,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Bhayshul Tuten",
       "pos": "RB",
       "pts16": 11.5,
-      "field": 10.3
+      "field": 10.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "RJ Harvey",
       "pos": "RB",
       "pts16": 10.7,
-      "field": 8.8
+      "field": 8.8,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Braelon Allen",
       "pos": "RB",
       "pts16": 19.5,
-      "field": 10.4
+      "field": 10.4,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Justin Jefferson",
       "pos": "WR",
       "pts16": 8.9,
-      "field": 6.3
+      "field": 6.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Malik Nabers",
       "pos": "WR",
       "pts16": 5.1,
-      "field": 9.3
+      "field": 9.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jordyn Tyson",
       "pos": "WR",
       "pts16": 11.6,
-      "field": 5.3
+      "field": 5.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Romeo Doubs",
       "pos": "WR",
       "pts16": 1.2,
-      "field": 6.3
+      "field": 6.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Khalil Shakir",
       "pos": "WR",
       "pts16": 19.8,
-      "field": 21.2
+      "field": 21.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Deebo Samuel",
       "pos": "WR",
       "pts16": 0.0,
-      "field": 9.2
+      "field": 9.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Pat Bryant",
       "pos": "WR",
       "pts16": 22.1,
-      "field": 4.4
+      "field": 4.4,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Kyle Pitts",
       "pos": "TE",
       "pts16": 5.1,
-      "field": 10.6
+      "field": 10.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Travis Kelce",
       "pos": "TE",
       "pts16": 9.0,
-      "field": 9.4
+      "field": 9.4,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Dalton Schultz",
       "pos": "TE",
       "pts16": 0.0,
-      "field": 7.4
+      "field": 7.4,
+      "state": "pre",
+      "now": null
      }
     ],
     "field_avg": 8.9,
@@ -317,114 +355,152 @@
     "p_first": 0.000149,
     "p_top5": 0.001345,
     "lineup": "QB, 2 RB, 3 WR, TE, FLEX",
+    "now": 0.0,
+    "left": 15,
     "players": [
      {
       "name": "Jalen Hurts",
       "pos": "QB",
       "pts16": 0.0,
-      "field": 7.7
+      "field": 7.7,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jared Goff",
       "pos": "QB",
       "pts16": 13.0,
-      "field": 8.0
+      "field": 8.0,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jahmyr Gibbs",
       "pos": "RB",
       "pts16": 22.4,
-      "field": 25.8
+      "field": 25.8,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Bhayshul Tuten",
       "pos": "RB",
       "pts16": 11.5,
-      "field": 13.2
+      "field": 13.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jaylen Warren",
       "pos": "RB",
       "pts16": 3.6,
-      "field": 10.0
+      "field": 10.0,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "RJ Harvey",
       "pos": "RB",
       "pts16": 10.7,
-      "field": 7.1
+      "field": 7.1,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jonah Coleman",
       "pos": "RB",
       "pts16": 6.7,
-      "field": 15.2
+      "field": 15.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "George Pickens",
       "pos": "WR",
       "pts16": 26.3,
-      "field": 17.8
+      "field": 17.8,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "DeVonta Smith",
       "pos": "WR",
       "pts16": 5.9,
-      "field": 11.5
+      "field": 11.5,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jameson Williams",
       "pos": "WR",
       "pts16": 13.0,
-      "field": 14.2
+      "field": 14.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Alec Pierce",
       "pos": "WR",
       "pts16": 0.0,
-      "field": 5.6
+      "field": 5.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Ryan Flournoy",
       "pos": "WR",
       "pts16": 0.0,
-      "field": 11.2
+      "field": 11.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Adonai Mitchell",
       "pos": "WR",
       "pts16": 0.0,
-      "field": 9.2
+      "field": 9.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Devaughn Vele",
       "pos": "WR",
       "pts16": 2.6,
-      "field": 8.6
+      "field": 8.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jerry Jeudy",
       "pos": "WR",
       "pts16": 1.7,
-      "field": 6.5
+      "field": 6.5,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Dalton Kincaid",
       "pos": "TE",
       "pts16": 14.6,
-      "field": 11.0
+      "field": 11.0,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jake Ferguson",
       "pos": "TE",
       "pts16": 0.0,
-      "field": 7.5
+      "field": 7.5,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Greg Dulcich",
       "pos": "TE",
       "pts16": 1.1,
-      "field": 7.4
+      "field": 7.4,
+      "state": "pre",
+      "now": null
      }
     ],
     "field_avg": 11.8,
@@ -450,114 +526,152 @@
     "p_first": 0.000395,
     "p_top5": 0.003391,
     "lineup": "QB, 2 RB, 3 WR, TE, FLEX",
+    "now": 0.0,
+    "left": 17,
     "players": [
      {
       "name": "Josh Allen",
       "pos": "QB",
       "pts16": 26.14,
-      "field": 21.7
+      "field": 21.7,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Geno Smith",
       "pos": "QB",
       "pts16": 5.4,
-      "field": 7.6
+      "field": 7.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "James Cook",
       "pos": "RB",
       "pts16": 11.6,
-      "field": 13.3
+      "field": 13.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "TreVeyon Henderson",
       "pos": "RB",
       "pts16": 0.0,
-      "field": 3.4
+      "field": 3.4,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Chuba Hubbard",
       "pos": "RB",
       "pts16": 16.7,
-      "field": 36.6
+      "field": 36.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jacory Croskey-Merritt",
       "pos": "RB",
       "pts16": 20.7,
-      "field": 6.2
+      "field": 6.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "MarShawn Lloyd",
       "pos": "RB",
       "pts16": 0.0,
-      "field": 7.1
+      "field": 7.1,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Ladd McConkey",
       "pos": "WR",
       "pts16": 7.7,
-      "field": 3.9
+      "field": 3.9,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Rome Odunze",
       "pos": "WR",
       "pts16": 8.6,
-      "field": 12.6
+      "field": 12.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Khalil Shakir",
       "pos": "WR",
       "pts16": 19.8,
-      "field": 25.6
+      "field": 25.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Deebo Samuel",
       "pos": "WR",
       "pts16": 0.0,
-      "field": 8.4
+      "field": 8.4,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Tre Tucker",
       "pos": "WR",
       "pts16": 1.3,
-      "field": 12.3
+      "field": 12.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Cyrus Allen",
       "pos": "WR",
       "pts16": 2.5,
-      "field": 3.5
+      "field": 3.5,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Ted Hurst",
       "pos": "WR",
       "pts16": 7.6,
-      "field": 6.6
+      "field": 6.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Cooper Kupp",
       "pos": "WR",
       "pts16": 1.7,
-      "field": 6.8
+      "field": 6.8,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Brock Bowers",
       "pos": "TE",
       "pts16": 14.5,
-      "field": 9.3
+      "field": 9.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Tucker Kraft",
       "pos": "TE",
       "pts16": 0.0,
-      "field": 6.2
+      "field": 6.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Harold Fannin",
       "pos": "TE",
       "pts16": 8.4,
-      "field": 14.2
+      "field": 14.2,
+      "state": "pre",
+      "now": null
      }
     ],
     "field_avg": 11.9,
@@ -581,114 +695,152 @@
     "p_first": 0.00505,
     "p_top5": 0.027173,
     "lineup": "QB, 2 RB, 3 WR, TE, FLEX",
+    "now": 0.0,
+    "left": 17,
     "players": [
      {
       "name": "Jaxson Dart",
       "pos": "QB",
       "pts16": 0.0,
-      "field": 6.3
+      "field": 6.3,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Brock Purdy",
       "pos": "QB",
       "pts16": 4.64,
-      "field": 10.6
+      "field": 10.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Sam Darnold",
       "pos": "QB",
       "pts16": 11.22,
-      "field": 7.9
+      "field": 7.9,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jahmyr Gibbs",
       "pos": "RB",
       "pts16": 22.4,
-      "field": 16.7
+      "field": 16.7,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Bhayshul Tuten",
       "pos": "RB",
       "pts16": 11.5,
-      "field": 7.9
+      "field": 7.9,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Jaylen Warren",
       "pos": "RB",
       "pts16": 3.6,
-      "field": 5.1
+      "field": 5.1,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Tyler Allgeier",
       "pos": "RB",
       "pts16": 14.5,
-      "field": 8.6
+      "field": 8.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "George Pickens",
       "pos": "WR",
       "pts16": 26.3,
-      "field": 10.1
+      "field": 10.1,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Malik Nabers",
       "pos": "WR",
       "pts16": 5.1,
-      "field": 12.4
+      "field": 12.4,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Marvin Harrison",
       "pos": "WR",
       "pts16": 15.6,
-      "field": 8.4
+      "field": 8.4,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Khalil Shakir",
       "pos": "WR",
       "pts16": 19.8,
-      "field": 25.6
+      "field": 25.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Ja'Kobi Lane",
       "pos": "WR",
       "pts16": 10.3,
-      "field": 3.9
+      "field": 3.9,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Ryan Flournoy",
       "pos": "WR",
       "pts16": 0.0,
-      "field": 7.6
+      "field": 7.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Germie Bernard",
       "pos": "WR",
       "pts16": 6.8,
-      "field": 7.6
+      "field": 7.6,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Calvin Ridley",
       "pos": "WR",
       "pts16": 13.1,
-      "field": 7.2
+      "field": 7.2,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Colston Loveland",
       "pos": "TE",
       "pts16": 3.7,
-      "field": 4.9
+      "field": 4.9,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Dalton Kincaid",
       "pos": "TE",
       "pts16": 14.6,
-      "field": 10.0
+      "field": 10.0,
+      "state": "pre",
+      "now": null
      },
      {
       "name": "Greg Dulcich",
       "pos": "TE",
       "pts16": 1.1,
-      "field": 7.2
+      "field": 7.2,
+      "state": "pre",
+      "now": null
      }
     ],
     "field_avg": 9.5,
@@ -706,7 +858,9 @@
     "game": "KC at LAC",
     "kick": "2027-01-03T01:00:00Z",
     "line": 17.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Fernando Mendoza": {
     "name": "Fernando Mendoza",
@@ -716,7 +870,9 @@
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
     "line": 13.4,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Geno Smith": {
     "name": "Geno Smith",
@@ -726,7 +882,9 @@
     "game": "MIN at NYJ",
     "kick": "2027-01-03T18:00:00Z",
     "line": 13.7,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Ashton Jeanty": {
     "name": "Ashton Jeanty",
@@ -736,7 +894,9 @@
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
     "line": 16.1,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Josh Jacobs": {
     "name": "Josh Jacobs",
@@ -746,7 +906,9 @@
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
     "line": 12.6,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Bhayshul Tuten": {
     "name": "Bhayshul Tuten",
@@ -756,7 +918,9 @@
     "game": "WAS at JAX",
     "kick": "2027-01-02T21:30:00Z",
     "line": 11.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "RJ Harvey": {
     "name": "RJ Harvey",
@@ -766,7 +930,9 @@
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
     "line": 9.6,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Braelon Allen": {
     "name": "Braelon Allen",
@@ -776,7 +942,9 @@
     "game": "MIN at NYJ",
     "kick": "2027-01-03T18:00:00Z",
     "line": 9.6,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Justin Jefferson": {
     "name": "Justin Jefferson",
@@ -786,7 +954,9 @@
     "game": "MIN at NYJ",
     "kick": "2027-01-03T18:00:00Z",
     "line": 15.4,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Malik Nabers": {
     "name": "Malik Nabers",
@@ -796,7 +966,9 @@
     "game": "NYG at DAL",
     "kick": "2027-01-03T18:00:00Z",
     "line": 13.6,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jordyn Tyson": {
     "name": "Jordyn Tyson",
@@ -806,7 +978,9 @@
     "game": "NO at ATL",
     "kick": "2027-01-03T18:00:00Z",
     "line": 7.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Romeo Doubs": {
     "name": "Romeo Doubs",
@@ -816,7 +990,9 @@
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
     "line": 4.6,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Khalil Shakir": {
     "name": "Khalil Shakir",
@@ -826,7 +1002,9 @@
     "game": "BUF at MIA",
     "kick": "2027-01-03T18:00:00Z",
     "line": 11.4,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Deebo Samuel": {
     "name": "Deebo Samuel",
@@ -836,7 +1014,9 @@
     "game": "PHI at SF",
     "kick": "2027-01-03T21:05:00Z",
     "line": 10.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Pat Bryant": {
     "name": "Pat Bryant",
@@ -846,7 +1026,9 @@
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
     "line": 11.4,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Kyle Pitts": {
     "name": "Kyle Pitts",
@@ -856,7 +1038,9 @@
     "game": "NO at ATL",
     "kick": "2027-01-03T18:00:00Z",
     "line": 6.1,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Travis Kelce": {
     "name": "Travis Kelce",
@@ -866,7 +1050,9 @@
     "game": "KC at LAC",
     "kick": "2027-01-03T01:00:00Z",
     "line": 11.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Dalton Schultz": {
     "name": "Dalton Schultz",
@@ -876,7 +1062,9 @@
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
     "line": 4.4,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jalen Hurts": {
     "name": "Jalen Hurts",
@@ -886,7 +1074,9 @@
     "game": "PHI at SF",
     "kick": "2027-01-03T21:05:00Z",
     "line": 0.0,
-    "src": "has not played since week 5"
+    "src": "has not played since week 5",
+    "state": "pre",
+    "now": null
    },
    "Jared Goff": {
     "name": "Jared Goff",
@@ -896,7 +1086,9 @@
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
     "line": 16.1,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jahmyr Gibbs": {
     "name": "Jahmyr Gibbs",
@@ -906,7 +1098,9 @@
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
     "line": 19.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jaylen Warren": {
     "name": "Jaylen Warren",
@@ -916,7 +1110,9 @@
     "game": "PIT at TEN",
     "kick": "2027-01-03T18:00:00Z",
     "line": 14.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jonah Coleman": {
     "name": "Jonah Coleman",
@@ -926,7 +1122,9 @@
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
     "line": 10.4,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "George Pickens": {
     "name": "George Pickens",
@@ -936,7 +1134,9 @@
     "game": "NYG at DAL",
     "kick": "2027-01-03T18:00:00Z",
     "line": 14.4,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "DeVonta Smith": {
     "name": "DeVonta Smith",
@@ -946,7 +1146,9 @@
     "game": "PHI at SF",
     "kick": "2027-01-03T21:05:00Z",
     "line": 13.1,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jameson Williams": {
     "name": "Jameson Williams",
@@ -956,7 +1158,9 @@
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
     "line": 11.7,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Alec Pierce": {
     "name": "Alec Pierce",
@@ -966,7 +1170,9 @@
     "game": "IND at CLE",
     "kick": "2027-01-03T18:00:00Z",
     "line": 0.0,
-    "src": "has not played since week 2"
+    "src": "has not played since week 2",
+    "state": "pre",
+    "now": null
    },
    "Ryan Flournoy": {
     "name": "Ryan Flournoy",
@@ -976,7 +1182,9 @@
     "game": "NYG at DAL",
     "kick": "2027-01-03T18:00:00Z",
     "line": 8.0,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Adonai Mitchell": {
     "name": "Adonai Mitchell",
@@ -986,7 +1194,9 @@
     "game": "MIN at NYJ",
     "kick": "2027-01-03T18:00:00Z",
     "line": 3.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Devaughn Vele": {
     "name": "Devaughn Vele",
@@ -996,7 +1206,9 @@
     "game": "NO at ATL",
     "kick": "2027-01-03T18:00:00Z",
     "line": 7.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jerry Jeudy": {
     "name": "Jerry Jeudy",
@@ -1006,7 +1218,9 @@
     "game": "IND at CLE",
     "kick": "2027-01-03T18:00:00Z",
     "line": 5.6,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Dalton Kincaid": {
     "name": "Dalton Kincaid",
@@ -1016,7 +1230,9 @@
     "game": "BUF at MIA",
     "kick": "2027-01-03T18:00:00Z",
     "line": 8.1,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jake Ferguson": {
     "name": "Jake Ferguson",
@@ -1026,7 +1242,9 @@
     "game": "NYG at DAL",
     "kick": "2027-01-03T18:00:00Z",
     "line": 0.0,
-    "src": "has not played since week 9"
+    "src": "has not played since week 9",
+    "state": "pre",
+    "now": null
    },
    "Greg Dulcich": {
     "name": "Greg Dulcich",
@@ -1036,7 +1254,9 @@
     "game": "BUF at MIA",
     "kick": "2027-01-03T18:00:00Z",
     "line": 5.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Josh Allen": {
     "name": "Josh Allen",
@@ -1046,7 +1266,9 @@
     "game": "BUF at MIA",
     "kick": "2027-01-03T18:00:00Z",
     "line": 22.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "James Cook": {
     "name": "James Cook",
@@ -1056,7 +1278,9 @@
     "game": "BUF at MIA",
     "kick": "2027-01-03T18:00:00Z",
     "line": 17.3,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "TreVeyon Henderson": {
     "name": "TreVeyon Henderson",
@@ -1066,7 +1290,9 @@
     "game": "DEN at NE",
     "kick": "2027-01-04T01:20:00Z",
     "line": 0.0,
-    "src": "has not played since week 7"
+    "src": "has not played since week 7",
+    "state": "pre",
+    "now": null
    },
    "Chuba Hubbard": {
     "name": "Chuba Hubbard",
@@ -1076,7 +1302,9 @@
     "game": "SEA at CAR",
     "kick": "2027-01-03T18:00:00Z",
     "line": 15.6,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jacory Croskey-Merritt": {
     "name": "Jacory Croskey-Merritt",
@@ -1086,7 +1314,9 @@
     "game": "WAS at JAX",
     "kick": "2027-01-02T21:30:00Z",
     "line": 9.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "MarShawn Lloyd": {
     "name": "MarShawn Lloyd",
@@ -1096,7 +1326,9 @@
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
     "line": 3.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Ladd McConkey": {
     "name": "Ladd McConkey",
@@ -1106,7 +1338,9 @@
     "game": "KC at LAC",
     "kick": "2027-01-03T01:00:00Z",
     "line": 10.0,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Rome Odunze": {
     "name": "Rome Odunze",
@@ -1116,7 +1350,9 @@
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
     "line": 10.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Tre Tucker": {
     "name": "Tre Tucker",
@@ -1126,7 +1362,9 @@
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
     "line": 9.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Cyrus Allen": {
     "name": "Cyrus Allen",
@@ -1136,7 +1374,9 @@
     "game": "KC at LAC",
     "kick": "2027-01-03T01:00:00Z",
     "line": 3.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Ted Hurst": {
     "name": "Ted Hurst",
@@ -1146,7 +1386,9 @@
     "game": "LA at TB",
     "kick": "2027-01-03T18:00:00Z",
     "line": 6.3,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Cooper Kupp": {
     "name": "Cooper Kupp",
@@ -1156,7 +1398,9 @@
     "game": "SEA at CAR",
     "kick": "2027-01-03T18:00:00Z",
     "line": 3.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Brock Bowers": {
     "name": "Brock Bowers",
@@ -1166,7 +1410,9 @@
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
     "line": 15.5,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Tucker Kraft": {
     "name": "Tucker Kraft",
@@ -1176,7 +1422,9 @@
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
     "line": 5.8,
-    "src": "season (no line yet)"
+    "src": "season (no line yet)",
+    "state": "pre",
+    "now": null
    },
    "Harold Fannin": {
     "name": "Harold Fannin",
@@ -1186,7 +1434,9 @@
     "game": "IND at CLE",
     "kick": "2027-01-03T18:00:00Z",
     "line": 10.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Jaxson Dart": {
     "name": "Jaxson Dart",
@@ -1196,7 +1446,9 @@
     "game": "NYG at DAL",
     "kick": "2027-01-03T18:00:00Z",
     "line": 0.0,
-    "src": "has not played since week 2"
+    "src": "has not played since week 2",
+    "state": "pre",
+    "now": null
    },
    "Brock Purdy": {
     "name": "Brock Purdy",
@@ -1206,7 +1458,9 @@
     "game": "PHI at SF",
     "kick": "2027-01-03T21:05:00Z",
     "line": 22.0,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Sam Darnold": {
     "name": "Sam Darnold",
@@ -1216,7 +1470,9 @@
     "game": "SEA at CAR",
     "kick": "2027-01-03T18:00:00Z",
     "line": 14.9,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Tyler Allgeier": {
     "name": "Tyler Allgeier",
@@ -1226,7 +1482,9 @@
     "game": "LV at ARI",
     "kick": "2027-01-03T21:05:00Z",
     "line": 9.3,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Marvin Harrison": {
     "name": "Marvin Harrison",
@@ -1236,7 +1494,9 @@
     "game": "HOU at GB",
     "kick": "2027-01-05T01:15:00Z",
     "line": 7.2,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Ja'Kobi Lane": {
     "name": "Ja'Kobi Lane",
@@ -1246,7 +1506,9 @@
     "game": "BAL at CIN",
     "kick": "2027-01-01T01:15:00Z",
     "line": 7.8,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Germie Bernard": {
     "name": "Germie Bernard",
@@ -1256,7 +1518,9 @@
     "game": "PIT at TEN",
     "kick": "2027-01-03T18:00:00Z",
     "line": 6.8,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Calvin Ridley": {
     "name": "Calvin Ridley",
@@ -1266,7 +1530,9 @@
     "game": "PIT at TEN",
     "kick": "2027-01-03T18:00:00Z",
     "line": 3.4,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    },
    "Colston Loveland": {
     "name": "Colston Loveland",
@@ -1276,7 +1542,9 @@
     "game": "DET at CHI",
     "kick": "2027-01-03T21:25:00Z",
     "line": 8.7,
-    "src": "props"
+    "src": "props",
+    "state": "pre",
+    "now": null
    }
   },
   "shared": [
@@ -1698,7 +1966,7 @@
   "finals_built": "2026-12-29T04:54:29Z",
   "field_from": "bbmdb week-16 field",
   "sweat": {
-   "built": "2026-12-30T20:14:51Z",
+   "built": "2026-12-30T20:32:59Z",
    "props": "2026-12-29T17:37:42+00:00",
    "n_sim": 20000,
    "teams": {
@@ -1833,7 +2101,10 @@
       "U287": -6.33,
       "U188": -1.65,
       "U201": 179.04
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 277.21
     },
     {
      "name": "Brock Purdy",
@@ -1857,7 +2128,10 @@
       "U287": -0.33,
       "U188": 0.54,
       "U201": 238.37
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 226.56
     },
     {
      "name": "Jaylen Warren",
@@ -1882,7 +2156,10 @@
       "U287": 18.11,
       "U188": -8.69,
       "U201": 187.5
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 179.44
     },
     {
      "name": "Jahmyr Gibbs",
@@ -1907,7 +2184,10 @@
       "U287": 12.11,
       "U188": -7.0,
       "U201": 176.51
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 169.32
     },
     {
      "name": "Justin Jefferson",
@@ -1931,7 +2211,10 @@
       "U287": 2.93,
       "U188": 1.23,
       "U201": 17.72
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 153.07
     },
     {
      "name": "George Pickens",
@@ -1956,7 +2239,10 @@
       "U287": 11.8,
       "U188": -2.92,
       "U201": 156.7
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 143.87
     },
     {
      "name": "Colston Loveland",
@@ -1980,7 +2266,10 @@
       "U287": -2.35,
       "U188": 1.51,
       "U201": 145.42
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 139.7
     },
     {
      "name": "Bhayshul Tuten",
@@ -2006,7 +2295,10 @@
       "U287": 1.91,
       "U188": -0.38,
       "U201": 94.87
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 139.05
     },
     {
      "name": "Tyler Allgeier",
@@ -2030,7 +2322,10 @@
       "U287": -3.7,
       "U188": -0.57,
       "U201": 135.58
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 136.53
     },
     {
      "name": "Tetairoa McMillan",
@@ -2052,7 +2347,10 @@
       "U287": -0.16,
       "U188": -19.88,
       "U201": -61.17
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -109.37
     },
     {
      "name": "Khalil Shakir",
@@ -2078,7 +2376,10 @@
       "U287": -4.0,
       "U188": 13.24,
       "U201": 68.15
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 106.46
     },
     {
      "name": "Jaxon Smith-Njigba",
@@ -2100,7 +2401,10 @@
       "U287": -2.13,
       "U188": -6.42,
       "U201": -55.93
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -104.75
     },
     {
      "name": "Tony Pollard",
@@ -2122,7 +2426,10 @@
       "U287": -3.92,
       "U188": -10.14,
       "U201": -54.77
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -96.8
     },
     {
      "name": "Josh Allen",
@@ -2146,7 +2453,10 @@
       "U287": -5.39,
       "U188": 23.13,
       "U201": -80.75
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -96.64
     },
     {
      "name": "Dak Prescott",
@@ -2168,7 +2478,10 @@
       "U287": -1.38,
       "U188": -2.4,
       "U201": -67.42
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -96.24
     },
     {
      "name": "Deebo Samuel",
@@ -2193,7 +2506,10 @@
       "U287": 4.28,
       "U188": 25.78,
       "U201": 8.3
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 93.61
     },
     {
      "name": "Sean Tucker",
@@ -2215,7 +2531,10 @@
       "U287": -4.18,
       "U188": -10.7,
       "U201": -43.94
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -84.65
     },
     {
      "name": "Rhamondre Stevenson",
@@ -2237,7 +2556,10 @@
       "U287": -3.89,
       "U188": -7.61,
       "U201": -46.2
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -83.63
     },
     {
      "name": "Travis Kelce",
@@ -2261,7 +2583,10 @@
       "U287": 2.43,
       "U188": -2.52,
       "U201": -13.26
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 77.19
     },
     {
      "name": "Blake Corum",
@@ -2283,7 +2608,10 @@
       "U287": -2.69,
       "U188": -8.68,
       "U201": -40.39
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -75.88
     },
     {
      "name": "DeVonta Smith",
@@ -2307,7 +2635,10 @@
       "U287": 20.54,
       "U188": -2.24,
       "U201": -76.92
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -74.5
     },
     {
      "name": "Christian Watson",
@@ -2329,7 +2660,10 @@
       "U287": -4.07,
       "U188": -7.27,
       "U201": -43.81
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -73.19
     },
     {
      "name": "Germie Bernard",
@@ -2353,7 +2687,10 @@
       "U287": -0.61,
       "U188": 1.31,
       "U201": 67.93
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 68.78
     },
     {
      "name": "Kenneth Walker III",
@@ -2375,7 +2712,10 @@
       "U287": 0.03,
       "U188": -10.73,
       "U201": -22.92
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -67.09
     },
     {
      "name": "Isaiah Likely",
@@ -2397,7 +2737,10 @@
       "U287": 1.66,
       "U188": -8.64,
       "U201": -39.38
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -66.46
     },
     {
      "name": "Mike Evans",
@@ -2419,7 +2762,10 @@
       "U287": -3.17,
       "U188": -0.04,
       "U201": -45.25
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -64.24
     },
     {
      "name": "Brock Bowers",
@@ -2443,7 +2789,10 @@
       "U287": -4.78,
       "U188": 17.28,
       "U201": -47.62
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -63.29
     },
     {
      "name": "Sam Darnold",
@@ -2467,7 +2816,10 @@
       "U287": 0.49,
       "U188": -9.47,
       "U201": 57.02
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 62.1
     },
     {
      "name": "Zach Charbonnet",
@@ -2489,7 +2841,10 @@
       "U287": -5.68,
       "U188": -3.45,
       "U201": -37.32
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -60.99
     },
     {
      "name": "D'Andre Swift",
@@ -2511,7 +2866,10 @@
       "U287": -1.8,
       "U188": 1.14,
       "U201": -42.64
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -57.08
     },
     {
      "name": "Chris Olave",
@@ -2533,7 +2891,10 @@
       "U287": -6.47,
       "U188": -10.96,
       "U201": -14.32
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -55.86
     },
     {
      "name": "Chuba Hubbard",
@@ -2557,7 +2918,10 @@
       "U287": -4.96,
       "U188": 23.67,
       "U201": -49.35
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -54.14
     },
     {
      "name": "Dalton Kincaid",
@@ -2582,7 +2946,10 @@
       "U287": 12.82,
       "U188": -5.31,
       "U201": 51.01
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 49.7
     },
     {
      "name": "Ja'Marr Chase",
@@ -2604,7 +2971,10 @@
       "U287": -2.49,
       "U188": -5.02,
       "U201": -34.96
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -47.57
     },
     {
      "name": "Josh Jacobs",
@@ -2628,7 +2998,10 @@
       "U287": -1.64,
       "U188": 0.3,
       "U201": -9.26
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 45.71
     },
     {
      "name": "Bryce Young",
@@ -2650,7 +3023,10 @@
       "U287": -2.09,
       "U188": -0.45,
       "U201": -34.45
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -45.06
     },
     {
      "name": "Joe Burrow",
@@ -2672,7 +3048,10 @@
       "U287": -5.85,
       "U188": 0.32,
       "U201": -26.16
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -44.68
     },
     {
      "name": "Ja'Kobi Lane",
@@ -2696,7 +3075,10 @@
       "U287": -1.9,
       "U188": -0.06,
       "U201": 35.88
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 42.92
     },
     {
      "name": "T.J. Hockenson",
@@ -2718,7 +3100,10 @@
       "U287": -2.07,
       "U188": -4.46,
       "U201": -25.23
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -41.77
     },
     {
      "name": "Geno Smith",
@@ -2743,7 +3128,10 @@
       "U287": 1.01,
       "U188": 5.07,
       "U201": 8.3
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 41.15
     },
     {
      "name": "Brian Robinson",
@@ -2765,7 +3153,10 @@
       "U287": -0.12,
       "U188": -9.05,
       "U201": -18.26
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -40.34
     },
     {
      "name": "Rashee Rice",
@@ -2787,7 +3178,10 @@
       "U287": -0.93,
       "U188": -2.27,
       "U201": -23.91
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -40.24
     },
     {
      "name": "Jaylen Waddle",
@@ -2809,7 +3203,10 @@
       "U287": 0.98,
       "U188": -1.85,
       "U201": -19.48
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -39.32
     },
     {
      "name": "Luther Burden III",
@@ -2831,7 +3228,10 @@
       "U287": -2.11,
       "U188": -1.05,
       "U201": -35.2
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -38.55
     },
     {
      "name": "Christian McCaffrey",
@@ -2853,7 +3253,10 @@
       "U287": -0.85,
       "U188": -7.44,
       "U201": -17.12
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -38.46
     },
     {
      "name": "Kyle Monangai",
@@ -2875,7 +3278,10 @@
       "U287": -3.28,
       "U188": -0.58,
       "U201": -30.63
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -38.3
     },
     {
      "name": "Darnell Washington",
@@ -2897,7 +3303,10 @@
       "U287": -4.24,
       "U188": -1.23,
       "U201": -18.46
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -36.29
     },
     {
      "name": "Cam Skattebo",
@@ -2919,7 +3328,10 @@
       "U287": -3.22,
       "U188": -8.55,
       "U201": -31.3
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -34.85
     },
     {
      "name": "Ashton Jeanty",
@@ -2943,7 +3355,10 @@
       "U287": 1.74,
       "U188": -8.49,
       "U201": -29.42
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 33.71
     },
     {
      "name": "Chig Okonkwo",
@@ -2965,7 +3380,10 @@
       "U287": -2.52,
       "U188": 5.71,
       "U201": 24.0
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 33.67
     },
     {
      "name": "Jeremiyah Love",
@@ -2987,7 +3405,10 @@
       "U287": -0.26,
       "U188": 3.4,
       "U201": -29.11
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -33.12
     },
     {
      "name": "Ryan Flournoy",
@@ -3012,7 +3433,10 @@
       "U287": 1.56,
       "U188": -1.96,
       "U201": 25.55
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 33.08
     },
     {
      "name": "Mike Gesicki",
@@ -3034,7 +3458,10 @@
       "U287": -2.73,
       "U188": -2.17,
       "U201": -13.8
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -32.53
     },
     {
      "name": "Rome Odunze",
@@ -3058,7 +3485,10 @@
       "U287": 0.73,
       "U188": 5.67,
       "U201": -22.79
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -32.14
     },
     {
      "name": "Mark Andrews",
@@ -3080,7 +3510,10 @@
       "U287": -1.33,
       "U188": 5.14,
       "U201": 19.68
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 31.97
     },
     {
      "name": "James Cook",
@@ -3104,7 +3537,10 @@
       "U287": 4.53,
       "U188": 24.88,
       "U201": -39.88
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -31.87
     },
     {
      "name": "Pat Bryant",
@@ -3128,7 +3564,10 @@
       "U287": -7.6,
       "U188": -7.22,
       "U201": -28.82
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 31.66
     },
     {
      "name": "Trevor Lawrence",
@@ -3150,7 +3589,10 @@
       "U287": 0.77,
       "U188": -4.67,
       "U201": -15.41
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -31.23
     },
     {
      "name": "Justin Herbert",
@@ -3172,7 +3614,10 @@
       "U287": -5.09,
       "U188": 1.44,
       "U201": -27.51
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -30.89
     },
     {
      "name": "Charlie Kolar",
@@ -3194,7 +3639,10 @@
       "U287": 3.31,
       "U188": -1.8,
       "U201": 31.09
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 29.97
     },
     {
      "name": "Kyle Pitts",
@@ -3218,7 +3666,10 @@
       "U287": 2.54,
       "U188": -3.0,
       "U201": 11.41
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 29.51
     },
     {
      "name": "Kirk Cousins",
@@ -3240,7 +3691,10 @@
       "U287": -1.15,
       "U188": -0.53,
       "U201": -22.77
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -29.27
     },
     {
      "name": "Oronde Gadsden II",
@@ -3262,7 +3716,10 @@
       "U287": -0.64,
       "U188": 4.48,
       "U201": 15.26
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 29.1
     },
     {
      "name": "Fernando Mendoza",
@@ -3286,7 +3743,10 @@
       "U287": 1.31,
       "U188": -4.81,
       "U201": -5.87
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 28.96
     },
     {
      "name": "Dallas Goedert",
@@ -3308,7 +3768,10 @@
       "U287": -5.6,
       "U188": -4.31,
       "U201": -8.14
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -28.76
     },
     {
      "name": "George Kittle",
@@ -3330,7 +3793,10 @@
       "U287": -1.31,
       "U188": -3.62,
       "U201": -11.65
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -28.72
     },
     {
      "name": "Drake London",
@@ -3352,7 +3818,10 @@
       "U287": -7.25,
       "U188": -3.15,
       "U201": -14.64
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -28.2
     },
     {
      "name": "Harold Fannin",
@@ -3360,7 +3829,7 @@
      "team": "CLE",
      "opp": "vs IND",
      "kick": "2027-01-03T18:00:00Z",
-     "line": 10.8,
+     "line": 10.9,
      "src": "props",
      "mine": [
       "U188"
@@ -3376,7 +3845,10 @@
       "U287": 1.18,
       "U188": 31.39,
       "U201": -3.97
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 27.64
     },
     {
      "name": "Trey McBride",
@@ -3398,7 +3870,10 @@
       "U287": -1.71,
       "U188": -5.61,
       "U201": -22.34
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -27.32
     },
     {
      "name": "Caleb Williams",
@@ -3420,7 +3895,10 @@
       "U287": -3.92,
       "U188": -5.02,
       "U201": -11.65
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -27.3
     },
     {
      "name": "Tank Bigsby",
@@ -3442,7 +3920,10 @@
       "U287": -0.23,
       "U188": 0.46,
       "U201": 8.62
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 26.99
     },
     {
      "name": "Samaje Perine",
@@ -3464,7 +3945,10 @@
       "U287": 3.84,
       "U188": 4.29,
       "U201": 20.46
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 26.97
     },
     {
      "name": "DJ Moore",
@@ -3486,7 +3970,10 @@
       "U287": -3.52,
       "U188": -7.55,
       "U201": -8.08
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -26.67
     },
     {
      "name": "Carnell Tate",
@@ -3508,7 +3995,10 @@
       "U287": -1.12,
       "U188": -5.11,
       "U201": -18.23
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -26.42
     },
     {
      "name": "Antonio Williams",
@@ -3530,7 +4020,10 @@
       "U287": 4.0,
       "U188": -2.06,
       "U201": -19.66
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -26.17
     },
     {
      "name": "Bucky Irving",
@@ -3552,7 +4045,10 @@
       "U287": 1.1,
       "U188": -7.29,
       "U201": -10.94
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -26.0
     },
     {
      "name": "Garrett Wilson",
@@ -3574,7 +4070,10 @@
       "U287": 3.33,
       "U188": -1.07,
       "U201": -37.1
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -25.5
     },
     {
      "name": "Keon Coleman",
@@ -3596,7 +4095,10 @@
       "U287": 2.25,
       "U188": -5.75,
       "U201": -11.64
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -25.2
     },
     {
      "name": "Jonathon Brooks",
@@ -3618,7 +4120,10 @@
       "U287": 1.33,
       "U188": 0.35,
       "U201": 22.92
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 25.07
     },
     {
      "name": "Daniel Jones",
@@ -3640,7 +4145,10 @@
       "U287": 1.45,
       "U188": -3.51,
       "U201": 15.62
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 24.78
     },
     {
      "name": "Parker Washington",
@@ -3662,7 +4170,10 @@
       "U287": -0.69,
       "U188": 1.84,
       "U201": -21.02
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -24.57
     },
     {
      "name": "Kyren Williams",
@@ -3684,7 +4195,10 @@
       "U287": 0.49,
       "U188": -1.41,
       "U201": -21.82
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -24.41
     },
     {
      "name": "Dylan Sampson",
@@ -3706,7 +4220,10 @@
       "U287": -0.3,
       "U188": 3.58,
       "U201": -30.94
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -24.24
     },
     {
      "name": "Xavier Worthy",
@@ -3728,7 +4245,10 @@
       "U287": -1.88,
       "U188": 4.74,
       "U201": 10.25
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 24.22
     },
     {
      "name": "Jonathan Taylor",
@@ -3750,7 +4270,10 @@
       "U287": -2.0,
       "U188": 2.65,
       "U201": -11.59
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -24.03
     },
     {
      "name": "Patrick Mahomes",
@@ -3774,7 +4297,10 @@
       "U287": 0.05,
       "U188": -8.52,
       "U201": -18.17
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 23.13
     },
     {
      "name": "CeeDee Lamb",
@@ -3796,7 +4322,10 @@
       "U287": -4.69,
       "U188": -13.61,
       "U201": -0.38
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -22.75
     },
     {
      "name": "Jordan Love",
@@ -3818,7 +4347,10 @@
       "U287": 3.76,
       "U188": 7.93,
       "U201": 14.59
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 22.11
     },
     {
      "name": "Javonte Williams",
@@ -3840,7 +4372,10 @@
       "U287": -2.38,
       "U188": 5.77,
       "U201": -9.31
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -21.19
     },
     {
      "name": "Jalen Coker",
@@ -3862,7 +4397,10 @@
       "U287": -2.39,
       "U188": -0.89,
       "U201": -8.67
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -20.88
     },
     {
      "name": "Juwan Johnson",
@@ -3884,7 +4422,10 @@
       "U287": -3.76,
       "U188": 2.16,
       "U201": -22.86
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -20.78
     },
     {
      "name": "Cam Ward",
@@ -3906,7 +4447,10 @@
       "U287": -0.52,
       "U188": -0.78,
       "U201": 18.5
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 20.31
     },
     {
      "name": "RJ Harvey",
@@ -3931,7 +4475,10 @@
       "U287": 4.55,
       "U188": 6.55,
       "U201": -5.45
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 19.54
     },
     {
      "name": "Woody Marks",
@@ -3953,7 +4500,10 @@
       "U287": -2.1,
       "U188": 2.18,
       "U201": -15.74
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -19.26
     },
     {
      "name": "Jordan Addison",
@@ -3975,7 +4525,10 @@
       "U287": -2.43,
       "U188": -6.49,
       "U201": -4.61
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -18.91
     },
     {
      "name": "David Njoku",
@@ -3997,7 +4550,10 @@
       "U287": -0.01,
       "U188": 2.74,
       "U201": -16.31
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -18.39
     },
     {
      "name": "Jerry Jeudy",
@@ -4021,7 +4577,10 @@
       "U287": 0.66,
       "U188": -3.22,
       "U201": 18.14
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 18.24
     },
     {
      "name": "Isaac TeSlaa",
@@ -4043,7 +4602,10 @@
       "U287": -3.03,
       "U188": -1.67,
       "U201": -0.92
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -18.22
     },
     {
      "name": "Tutu Atwell",
@@ -4065,7 +4627,10 @@
       "U287": 1.14,
       "U188": -1.71,
       "U201": -14.5
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -18.11
     },
     {
      "name": "Bijan Robinson",
@@ -4087,7 +4652,10 @@
       "U287": -3.77,
       "U188": 3.24,
       "U201": -8.59
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -17.92
     },
     {
      "name": "Greg Dulcich",
@@ -4112,7 +4680,10 @@
       "U287": 6.86,
       "U188": -1.84,
       "U201": 12.3
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 17.81
     },
     {
      "name": "Dalton Schultz",
@@ -4136,7 +4707,10 @@
       "U287": 0.91,
       "U188": -1.97,
       "U201": 2.18
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 17.54
     },
     {
      "name": "Courtland Sutton",
@@ -4158,7 +4732,10 @@
       "U287": -2.51,
       "U188": -5.05,
       "U201": -6.31
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -17.46
     },
     {
      "name": "Emmett Johnson",
@@ -4180,7 +4757,10 @@
       "U287": -1.63,
       "U188": 4.06,
       "U201": 8.52
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 17.18
     },
     {
      "name": "Saquon Barkley",
@@ -4202,7 +4782,10 @@
       "U287": -1.16,
       "U188": -1.38,
       "U201": -7.84
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -17.07
     },
     {
      "name": "Derrick Henry",
@@ -4224,7 +4807,10 @@
       "U287": 0.38,
       "U188": -3.61,
       "U201": 0.43
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -16.91
     },
     {
      "name": "Alvin Kamara",
@@ -4246,7 +4832,10 @@
       "U287": -0.77,
       "U188": 6.6,
       "U201": 5.33
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 16.73
     },
     {
      "name": "Jalen Nailor",
@@ -4268,7 +4857,10 @@
       "U287": -1.07,
       "U188": 5.73,
       "U201": 4.5
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 16.52
     },
     {
      "name": "Malik Willis",
@@ -4290,7 +4882,10 @@
       "U287": -0.81,
       "U188": 0.36,
       "U201": -12.31
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -16.51
     },
     {
      "name": "Eli Stowers",
@@ -4312,7 +4907,10 @@
       "U287": 7.69,
       "U188": -2.78,
       "U201": 10.07
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 16.45
     },
     {
      "name": "Kaelon Black",
@@ -4334,7 +4932,10 @@
       "U287": 1.73,
       "U188": 3.23,
       "U201": 10.1
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 16.29
     },
     {
      "name": "Kyle Williams",
@@ -4356,7 +4957,10 @@
       "U287": -1.44,
       "U188": 6.9,
       "U201": 17.14
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 16.15
     },
     {
      "name": "Cyrus Allen",
@@ -4380,7 +4984,10 @@
       "U287": -2.01,
       "U188": 5.58,
       "U201": 8.37
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 15.17
     },
     {
      "name": "Travis Etienne",
@@ -4402,7 +5009,10 @@
       "U287": 2.35,
       "U188": 1.35,
       "U201": -16.8
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -15.17
     },
     {
      "name": "KC Concepcion",
@@ -4424,7 +5034,10 @@
       "U287": -3.83,
       "U188": -6.62,
       "U201": -5.02
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -15.14
     },
     {
      "name": "Brenton Strange",
@@ -4446,7 +5059,10 @@
       "U287": 0.64,
       "U188": -1.55,
       "U201": -8.75
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -15.02
     },
     {
      "name": "Zay Flowers",
@@ -4468,7 +5084,10 @@
       "U287": 3.46,
       "U188": -5.06,
       "U201": -11.23
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -14.68
     },
     {
      "name": "Kimani Vidal",
@@ -4490,7 +5109,10 @@
       "U287": 2.28,
       "U188": -2.88,
       "U201": 15.84
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 14.06
     },
     {
      "name": "Chris Rodriguez Jr.",
@@ -4512,7 +5134,10 @@
       "U287": -0.86,
       "U188": 1.53,
       "U201": -14.94
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -13.82
     },
     {
      "name": "Nicholas Singleton",
@@ -4534,7 +5159,10 @@
       "U287": 0.13,
       "U188": -0.93,
       "U201": -14.34
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -13.75
     },
     {
      "name": "Omar Cooper Jr.",
@@ -4556,7 +5184,10 @@
       "U287": 1.83,
       "U188": -0.18,
       "U201": -13.59
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -13.37
     },
     {
      "name": "Jordan Mason",
@@ -4578,7 +5209,10 @@
       "U287": 4.06,
       "U188": -2.7,
       "U201": -4.88
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -12.65
     },
     {
      "name": "Jacoby Brissett",
@@ -4600,7 +5234,10 @@
       "U287": -4.51,
       "U188": -3.99,
       "U201": 5.57
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -12.42
     },
     {
      "name": "Adonai Mitchell",
@@ -4624,7 +5261,10 @@
       "U287": -4.84,
       "U188": -5.0,
       "U201": 7.26
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -12.14
     },
     {
      "name": "Jalen McMillan",
@@ -4646,7 +5286,10 @@
       "U287": 0.04,
       "U188": 2.39,
       "U201": -0.99
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -11.86
     },
     {
      "name": "Ray Davis",
@@ -4668,7 +5311,10 @@
       "U287": -1.48,
       "U188": 0.36,
       "U201": -5.71
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -11.85
     },
     {
      "name": "Quinshon Judkins",
@@ -4690,7 +5336,10 @@
       "U287": -2.27,
       "U188": 0.55,
       "U201": -4.08
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -11.8
     },
     {
      "name": "Tyrone Tracy Jr.",
@@ -4712,7 +5361,10 @@
       "U287": 0.58,
       "U188": 0.15,
       "U201": -10.79
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -11.71
     },
     {
      "name": "Breece Hall",
@@ -4734,7 +5386,10 @@
       "U287": -1.32,
       "U188": -1.34,
       "U201": 15.21
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 11.7
     },
     {
      "name": "Colby Parkinson",
@@ -4756,7 +5411,10 @@
       "U287": -4.66,
       "U188": -2.25,
       "U201": 4.11
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -11.23
     },
     {
      "name": "Amon-Ra St. Brown",
@@ -4778,7 +5436,10 @@
       "U287": -4.52,
       "U188": 1.72,
       "U201": -6.43
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -11.03
     },
     {
      "name": "Omarion Hampton",
@@ -4800,7 +5461,10 @@
       "U287": -1.48,
       "U188": -2.97,
       "U201": -3.35
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -10.99
     },
     {
      "name": "Gunnar Helm",
@@ -4822,7 +5486,10 @@
       "U287": -0.37,
       "U188": 1.81,
       "U201": -8.96
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -10.84
     },
     {
      "name": "Emanuel Wilson",
@@ -4844,7 +5511,10 @@
       "U287": 0.94,
       "U188": 2.87,
       "U201": 13.3
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 10.82
     },
     {
      "name": "Isiah Pacheco",
@@ -4866,7 +5536,10 @@
       "U287": 0.05,
       "U188": 0.9,
       "U201": -9.35
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -10.42
     },
     {
      "name": "Matthew Golden",
@@ -4888,7 +5561,10 @@
       "U287": -1.5,
       "U188": -3.99,
       "U201": 1.88
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -9.99
     },
     {
      "name": "Josh Downs",
@@ -4910,7 +5586,10 @@
       "U287": -1.77,
       "U188": -2.59,
       "U201": 18.25
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 9.69
     },
     {
      "name": "C.J. Stroud",
@@ -4932,7 +5611,10 @@
       "U287": 0.69,
       "U188": 3.17,
       "U201": 9.44
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 9.55
     },
     {
      "name": "Michael Pittman",
@@ -4954,7 +5636,10 @@
       "U287": 1.32,
       "U188": -2.86,
       "U201": 8.57
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 9.39
     },
     {
      "name": "Tee Higgins",
@@ -4976,7 +5661,10 @@
       "U287": 6.28,
       "U188": -9.25,
       "U201": -7.81
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -9.34
     },
     {
      "name": "Ted Hurst",
@@ -5000,7 +5688,10 @@
       "U287": -2.59,
       "U188": 8.43,
       "U201": -5.02
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 8.81
     },
     {
      "name": "Chase Brown",
@@ -5022,7 +5713,10 @@
       "U287": -2.64,
       "U188": -0.31,
       "U201": -7.62
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -8.62
     },
     {
      "name": "Justice Hill",
@@ -5044,7 +5738,10 @@
       "U287": -1.32,
       "U188": 4.98,
       "U201": -8.25
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -8.39
     },
     {
      "name": "Cade Otton",
@@ -5066,7 +5763,10 @@
       "U287": -0.32,
       "U188": 0.7,
       "U201": 0.4
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 8.28
     },
     {
      "name": "Kaytron Allen",
@@ -5088,7 +5788,10 @@
       "U287": 1.54,
       "U188": 2.73,
       "U201": 0.94
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 8.24
     },
     {
      "name": "Darren Waller",
@@ -5110,7 +5813,10 @@
       "U287": 1.25,
       "U188": -5.22,
       "U201": -3.9
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -7.94
     },
     {
      "name": "Jameson Williams",
@@ -5134,7 +5840,10 @@
       "U287": 11.2,
       "U188": 2.09,
       "U201": -16.04
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -7.69
     },
     {
      "name": "Tank Dell",
@@ -5156,7 +5865,10 @@
       "U287": 0.42,
       "U188": -0.23,
       "U201": 6.76
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 7.63
     },
     {
      "name": "Ladd McConkey",
@@ -5180,7 +5892,10 @@
       "U287": 1.69,
       "U188": 34.83,
       "U201": -26.93
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 7.57
     },
     {
      "name": "MarShawn Lloyd",
@@ -5204,7 +5919,10 @@
       "U287": 0.99,
       "U188": 2.92,
       "U201": 2.79
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 7.51
     },
     {
      "name": "Tory Horton",
@@ -5226,7 +5944,10 @@
       "U287": 3.16,
       "U188": -4.23,
       "U201": 15.06
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 7.46
     },
     {
      "name": "Nico Collins",
@@ -5248,7 +5969,10 @@
       "U287": -1.92,
       "U188": 1.0,
       "U201": 2.14
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -7.06
     },
     {
      "name": "Jordyn Tyson",
@@ -5272,7 +5996,10 @@
       "U287": 3.56,
       "U188": -1.69,
       "U201": -2.03
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 7.04
     },
     {
      "name": "Devaughn Vele",
@@ -5296,7 +6023,10 @@
       "U287": 2.58,
       "U188": -0.36,
       "U201": -1.12
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -7.0
     },
     {
      "name": "Tucker Kraft",
@@ -5304,8 +6034,8 @@
      "team": "GB",
      "opp": "vs HOU",
      "kick": "2027-01-05T01:15:00Z",
-     "line": 2.7,
-     "src": "season",
+     "line": 5.8,
+     "src": "season (no line yet)",
      "mine": [
       "U188"
      ],
@@ -5320,7 +6050,10 @@
       "U287": 0.85,
       "U188": -1.01,
       "U201": 1.97
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -6.95
     },
     {
      "name": "Stefon Diggs",
@@ -5342,7 +6075,10 @@
       "U287": 1.5,
       "U188": -0.79,
       "U201": -2.63
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -6.86
     },
     {
      "name": "Keenan Allen",
@@ -5364,7 +6100,10 @@
       "U287": -5.23,
       "U188": 2.76,
       "U201": 1.44
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -6.64
     },
     {
      "name": "Carson Beck",
@@ -5386,7 +6125,10 @@
       "U287": -0.99,
       "U188": -2.59,
       "U201": 3.52
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -6.58
     },
     {
      "name": "Bryce Lance",
@@ -5408,7 +6150,10 @@
       "U287": 1.41,
       "U188": -0.02,
       "U201": -6.8
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -6.48
     },
     {
      "name": "Jared Goff",
@@ -5432,7 +6177,10 @@
       "U287": 19.88,
       "U188": -3.86,
       "U201": -14.07
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 6.4
     },
     {
      "name": "Xavier Hutchinson",
@@ -5454,7 +6202,10 @@
       "U287": 2.63,
       "U188": 3.13,
       "U201": -6.92
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -6.33
     },
     {
      "name": "Jakobi Meyers",
@@ -5476,7 +6227,10 @@
       "U287": 0.04,
       "U188": -2.73,
       "U201": -9.62
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -6.06
     },
     {
      "name": "Marvin Harrison",
@@ -5500,7 +6254,10 @@
       "U287": 2.27,
       "U188": -1.35,
       "U201": 5.83
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 6.03
     },
     {
      "name": "AJ Barner",
@@ -5522,7 +6279,10 @@
       "U287": -0.95,
       "U188": -2.11,
       "U201": -4.8
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -5.86
     },
     {
      "name": "Shedeur Sanders",
@@ -5544,7 +6304,10 @@
       "U287": 1.62,
       "U188": -4.32,
       "U201": -5.52
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -5.79
     },
     {
      "name": "Braelon Allen",
@@ -5568,7 +6331,10 @@
       "U287": -0.56,
       "U188": -1.05,
       "U201": -16.13
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 5.76
     },
     {
      "name": "Jacory Croskey-Merritt",
@@ -5592,7 +6358,10 @@
       "U287": -2.73,
       "U188": 17.33,
       "U201": -16.33
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -5.64
     },
     {
      "name": "Tre Tucker",
@@ -5616,7 +6385,10 @@
       "U287": 0.01,
       "U188": 24.43,
       "U201": -27.06
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -5.61
     },
     {
      "name": "Quentin Johnston",
@@ -5638,7 +6410,10 @@
       "U287": -3.08,
       "U188": -0.5,
       "U201": 14.29
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 5.46
     },
     {
      "name": "Travis Hunter",
@@ -5660,7 +6435,10 @@
       "U287": 1.18,
       "U188": 1.99,
       "U201": -0.48
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 5.41
     },
     {
      "name": "Jayden Daniels",
@@ -5682,7 +6460,10 @@
       "U287": -2.41,
       "U188": -2.47,
       "U201": -3.94
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -5.31
     },
     {
      "name": "Keaton Mitchell",
@@ -5704,7 +6485,10 @@
       "U287": 0.15,
       "U188": 0.82,
       "U201": -6.72
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -5.15
     },
     {
      "name": "Cooper Kupp",
@@ -5728,7 +6512,10 @@
       "U287": 0.31,
       "U188": 9.52,
       "U201": -21.98
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": -4.07
     },
     {
      "name": "Jonah Coleman",
@@ -5752,7 +6539,10 @@
       "U287": 8.42,
       "U188": -3.62,
       "U201": 12.53
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 3.77
     },
     {
      "name": "Calvin Ridley",
@@ -5776,7 +6566,10 @@
       "U287": 0.41,
       "U188": -0.87,
       "U201": 7.42
-     }
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 1.72
     },
     {
      "name": "Romeo Doubs",
@@ -5800,10 +6593,285 @@
       "U287": 4.6,
       "U188": -1.96,
       "U201": 0.3
+     },
+     "state": "pre",
+     "now": null,
+     "eff_pre": 1.55
+    }
+   ],
+   "pre": {
+    "built": "2026-12-30T20:32:59Z",
+    "total": {
+     "ev": 516.88,
+     "p_any_first": 0.010949,
+     "pct": {
+      "10": 82.32,
+      "25": 92.96,
+      "50": 112.33,
+      "75": 173.28,
+      "90": 626.26,
+      "95": 1507.73,
+      "99": 10703.13
+     },
+     "p_over": {
+      "500": 0.133,
+      "1000": 0.0729,
+      "2500": 0.0381,
+      "5000": 0.0223,
+      "10000": 0.01165,
+      "25000": 0.00015
+     }
+    },
+    "teams": {
+     "U100": {
+      "ev": 143.34,
+      "p_first": 0.005503,
+      "p_top10": 0.03743,
+      "p_over_min": 0.892095,
+      "proj": 132.87
+     },
+     "U287": {
+      "ev": 48.75,
+      "p_first": 0.000149,
+      "p_top10": 0.003513,
+      "p_over_min": 0.502715,
+      "proj": 125.19
+     },
+     "U188": {
+      "ev": 56.21,
+      "p_first": 0.000395,
+      "p_top10": 0.009947,
+      "p_over_min": 0.711125,
+      "proj": 132.51
+     },
+     "U201": {
+      "ev": 268.58,
+      "p_first": 0.00505,
+      "p_top10": 0.051505,
+      "p_over_min": 0.78839,
+      "proj": 137.61
      }
     }
-   ]
+   }
   },
   "team_from": "sweat"
+ },
+ "live_updated": "2026-12-30T20:31:09Z",
+ "live": {
+  "source": "ESPN",
+  "updated": "2026-12-30T20:31:09Z",
+  "final": 0,
+  "in_progress": 0,
+  "to_play": 16,
+  "games": [
+   {
+    "game": "BAL at CIN",
+    "away": "BAL",
+    "home": "CIN",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "12/31 - 8:15 PM EST",
+    "kickoff": "2027-01-01T01:15Z",
+    "left": 1.0
+   },
+   {
+    "game": "WAS at JAX",
+    "away": "WAS",
+    "home": "JAX",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/2 - 4:30 PM EST",
+    "kickoff": "2027-01-02T21:30Z",
+    "left": 1.0
+   },
+   {
+    "game": "KC at LAC",
+    "away": "KC",
+    "home": "LAC",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/2 - 8:00 PM EST",
+    "kickoff": "2027-01-03T01:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "BUF at MIA",
+    "away": "BUF",
+    "home": "MIA",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 1:00 PM EST",
+    "kickoff": "2027-01-03T18:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "IND at CLE",
+    "away": "IND",
+    "home": "CLE",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 1:00 PM EST",
+    "kickoff": "2027-01-03T18:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "LA at TB",
+    "away": "LA",
+    "home": "TB",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 1:00 PM EST",
+    "kickoff": "2027-01-03T18:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "MIN at NYJ",
+    "away": "MIN",
+    "home": "NYJ",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 1:00 PM EST",
+    "kickoff": "2027-01-03T18:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "NO at ATL",
+    "away": "NO",
+    "home": "ATL",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 1:00 PM EST",
+    "kickoff": "2027-01-03T18:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "NYG at DAL",
+    "away": "NYG",
+    "home": "DAL",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 1:00 PM EST",
+    "kickoff": "2027-01-03T18:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "PIT at TEN",
+    "away": "PIT",
+    "home": "TEN",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 1:00 PM EST",
+    "kickoff": "2027-01-03T18:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "SEA at CAR",
+    "away": "SEA",
+    "home": "CAR",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 1:00 PM EST",
+    "kickoff": "2027-01-03T18:00Z",
+    "left": 1.0
+   },
+   {
+    "game": "LV at ARI",
+    "away": "LV",
+    "home": "ARI",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 4:05 PM EST",
+    "kickoff": "2027-01-03T21:05Z",
+    "left": 1.0
+   },
+   {
+    "game": "DET at CHI",
+    "away": "DET",
+    "home": "CHI",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 4:25 PM EST",
+    "kickoff": "2027-01-03T21:25Z",
+    "left": 1.0
+   },
+   {
+    "game": "PHI at SF",
+    "away": "PHI",
+    "home": "SF",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 4:25 PM EST",
+    "kickoff": "2027-01-03T21:25Z",
+    "left": 1.0
+   },
+   {
+    "game": "DEN at NE",
+    "away": "DEN",
+    "home": "NE",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/3 - 8:20 PM EST",
+    "kickoff": "2027-01-04T01:20Z",
+    "left": 1.0
+   },
+   {
+    "game": "HOU at GB",
+    "away": "HOU",
+    "home": "GB",
+    "a_score": 0,
+    "h_score": 0,
+    "state": "pre",
+    "quarter": null,
+    "clock": null,
+    "detail": "1/4 - 8:15 PM EST",
+    "kickoff": "2027-01-05T01:15Z",
+    "left": 1.0
+   }
+  ]
  }
 }

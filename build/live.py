@@ -620,6 +620,7 @@ def publish(J, info, dry):
     import live_history                 # the week's chances and expected winnings over time, committed with the page
     hist = live_history.record(info['week'], J)
     files = [rel] + ([os.path.relpath(hist, ROOT).replace(os.sep, '/')] if hist else [])
+    git('add', '--', *files)            # a week's first history file is new: commit -- <path> takes only tracked files
     c = git('commit', '-m', msg, '--', *files)
     if c.returncode:
         print('commit failed: ' + (c.stdout + c.stderr)[-500:])

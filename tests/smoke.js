@@ -431,8 +431,8 @@ const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
             if (S && !/Root for: \d+ players/.test(pb.textContent)) errors.push(`week ${wk} preview: no root-for table`);
             // during the games (build/live.py on our own projection): the live line, points now, before-kickoff numbers
             if (W.live) {
-              if (!/Live: \d+ of \d+ games final/.test(pb.textContent)) errors.push(`week ${wk} preview: live data but no live status`);
               if (W.live.final + W.live.in_progress > 0) {
+                if (!/Live: \d+ of \d+ games final/.test(pb.textContent)) errors.push(`week ${wk} preview: games started but no live status`);
                 for (const t of P.teams) if (!(isFinite(t.now) && t.now >= 0 && t.now < 400)) errors.push(`week ${wk} preview ${t.code}: points now ${t.now}`);
                 if (!/Points now/.test(pb.textContent)) errors.push(`week ${wk} preview: games started but no points now on the tab`);
                 if (S && S.pre && !/Before kickoff/.test(pb.textContent)) errors.push(`week ${wk} preview: no before-kickoff numbers`);

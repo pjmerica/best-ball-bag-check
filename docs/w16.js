@@ -84,12 +84,13 @@ function drawPreview(J) {
   const best = T.slice().sort((a, b) => (b.p_first || 0) - (a.p_first || 0))[0];
   const kick = (s) => qlWhen(qlMs(s));
   const L = J.live;
-  const lv = L ? `Live: ${L.final} of ${L.games.length} games final${L.in_progress ? `, ${L.in_progress} on now` : ''} (ESPN ${w16time(L.updated)}). ` : '';
-  box.append(el('div', { cls: 'ql-status' }, [el('b', { text: L ? 'Week 17. ' : 'Before kickoff. ' }), lv +
+  const started = !!(L && L.final + L.in_progress > 0);
+  const lv = started ? `Live: ${L.final} of ${L.games.length} games final${L.in_progress ? `, ${L.in_progress} on now` : ''} (ESPN ${w16time(L.updated)}). `
+    : L ? `Checked ${w16time(L.updated)}. ` : '';
+  box.append(el('div', { cls: 'ql-status' }, [el('b', { text: started ? 'Week 17. ' : 'Before kickoff. ' }), lv +
     `Your ${T.length} Underdog team${T.length === 1 ? '' : 's'} in a final, on our own projection against the likely field from your draft rooms ` +
     '(bbmdb, which posted the finalists, now forwards to UD Tracker, which doesn\'t let scripts read it). ' +
     (P.dk_finalists.length ? `DraftKings: ${P.dk_finalists.length} lineup${P.dk_finalists.length === 1 ? '' : 's'} in a final.` : 'DraftKings: no lineup won its week-16 group.')]));
-  const started = !!(L && L.final + L.in_progress > 0);
   box.append(tilesOf([
     started ? ['Points now', T.map((t) => f1(t.now)).join(' · '), T.map((t) => `${t.code}: ${t.left} to play`).join(' · ')]
       : ['Underdog finalists', String(T.length), T.map((t) => t.code).join(' · ')],

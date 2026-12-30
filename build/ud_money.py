@@ -12,7 +12,8 @@ What each row is:
 - weekly contests: battle royale (DraftPoolEntry) and weekly winner entries and prizes.
 - pick'em (EntrySlip "Created pick'em entry", PickemPoolEntry, BoostPayout) and card packs (EntrySlip "... Pack ...",
   card buybacks): Underdog's other games, kept apart from best ball.
-- promotions: deposit bonuses and promo credits, playback refunds, support credits.
+- promotions: deposit bonuses and promo credits, playback refunds, support credits, and pick'em's No Sweat
+  refunds and token bonuses ("Pick'em boost payout" stays in pick'em: it pays the winning entry, not just the boost).
 - banking (deposits from the owner's bank or Venmo, withdrawals): not a result; left out of the page entirely.
 
 Writes docs/data/ud_money.json: results only (entries, prizes, net), no deposits, withdrawals or balances, no ids.
@@ -31,6 +32,7 @@ from common import DOCS, RAW  # noqa: E402
 SRC = os.path.join(RAW, 'ud_transactions')
 OUT = os.path.join(DOCS, 'data', 'ud_money.json')
 BANK = {'Online Banking deposit', 'Venmo deposit', 'Initiated withdrawal', 'Withdrawal cancelled'}
+PICKEM_PROMOS = {'No Sweat refund', 'Token bonus payout'}    # pick'em promos: credits, not winnings
 ROUND_NAME = {'Qual': 'Weeks 1-14', 'QF': 'Week 15', 'SF': 'Week 16', 'Final': 'Week 17 final'}
 PO_ROUND_NAME = {'Qual': 'Round 1', 'QF': 'Round 2', 'SF': 'Round 3', 'Final': 'Final'}
 # the season table's short labels; anything else (The Eliminator's weekly rounds, "Round N Prize") is "other"
@@ -70,6 +72,8 @@ def classify(r):
         return 'weekly', season_of(ts)
     if item == 'EntrySlip' and 'Pack' in d:
         return 'packs', ts.year
+    if item == 'BoostPayout' and d in PICKEM_PROMOS:
+        return 'promos', ts.year
     if item in ('EntrySlip', 'PickemPoolEntry', 'BoostPayout'):
         return 'pickem', ts.year
     if item in ('Deposit', 'PlaybackPayout'):

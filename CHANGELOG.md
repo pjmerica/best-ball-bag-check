@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 (night): Underdog's pick'em promos counted as promotions
+
+- `ud_money.py`: Underdog's "No Sweat refund" ($15, 2025) and "Token bonus payout" ($20, 2026) are promo credits, so they now count as promotions, not pick'em winnings. Promotions are now +$787.40 (2024 $472.40, 2025 $145, 2026 $170) and pick'em −$378.71. The all-in total is unchanged (−$1,115.31). "Pick'em boost payout" stays in pick'em, because it pays the winning entry, not just the boost.
+
 ## 2026-12-29 (evening): the week 17 sweat on the preview
 
 - **Week 17 sweat** (owner: "build out the week 17 sweat with my teams that made it"). `py build/week17_preview.py --sweat` writes the preview, runs `finals_value.py --sweat` on its finalists and puts the result on the Week 17 tab (`preview.sweat`, drawn by `drawFinalsSweat` in `docs/w16.js`):

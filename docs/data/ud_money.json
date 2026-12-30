@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T02:38:23Z",
+ "built": "2026-12-30T01:19:06Z",
  "first": "2024-05-11",
  "through": "2026-12-23",
  "seasons": [
@@ -1421,16 +1421,16 @@
    "year": 2025,
    "entries": 4,
    "cost": 30.0,
-   "back": 25.05,
-   "net": -4.95
+   "back": 10.05,
+   "net": -19.95
   },
   {
    "product": "pickem",
    "year": 2026,
    "entries": 2,
    "cost": 20.0,
-   "back": 63.12,
-   "net": 43.12
+   "back": 43.12,
+   "net": 23.12
   },
   {
    "product": "promos",
@@ -1445,16 +1445,16 @@
    "year": 2025,
    "entries": 0,
    "cost": -0.0,
-   "back": 130.0,
-   "net": 130.0
+   "back": 145.0,
+   "net": 145.0
   },
   {
    "product": "promos",
    "year": 2026,
    "entries": 0,
    "cost": -0.0,
-   "back": 150.0,
-   "net": 150.0
+   "back": 170.0,
+   "net": 170.0
   },
   {
    "product": "weekly",
@@ -1485,9 +1485,9 @@
   "season": -454.0,
   "playoffs": -948.0,
   "weekly": -123.0,
-  "pickem": -343.71,
+  "pickem": -378.71,
   "packs": 1.0,
-  "promos": 752.4,
+  "promos": 787.4,
   "best_ball_settled": 178.0,
   "all": -1115.31
  }

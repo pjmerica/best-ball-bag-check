@@ -10,10 +10,11 @@ What each row is:
   Final = week 17; a playoff contest's rounds are the playoff weeks) and TournamentPayout "{tournament} - Round N
   Prize". A prize paid in January or February belongs to the playoff contests of the season before.
 - weekly contests: battle royale (DraftPoolEntry) and weekly winner entries and prizes.
-- pick'em (EntrySlip "Created pick'em entry", PickemPoolEntry, BoostPayout) and card packs (EntrySlip "... Pack ...",
+- pick'em (EntrySlip "Created pick'em entry", PickemPoolEntry, BoostPayout, with its No Sweat refunds and token
+  bonuses): LEFT OUT of the page and the totals (owner, 2026-12-29: "dont include pick'em"); the ledger check still
+  counts it. Card packs (EntrySlip "... Pack ...",
   card buybacks): Underdog's other games, kept apart from best ball.
-- promotions: deposit bonuses and promo credits, playback refunds, support credits, and pick'em's No Sweat
-  refunds and token bonuses ("Pick'em boost payout" stays in pick'em: it pays the winning entry, not just the boost).
+- promotions: deposit bonuses and promo credits, playback refunds, support credits.
 - banking (deposits from the owner's bank or Venmo, withdrawals): not a result; left out of the page entirely.
 
 Writes docs/data/ud_money.json: results only (entries, prizes, net), no deposits, withdrawals or balances, no ids.
@@ -32,7 +33,7 @@ from common import DOCS, RAW  # noqa: E402
 SRC = os.path.join(RAW, 'ud_transactions')
 OUT = os.path.join(DOCS, 'data', 'ud_money.json')
 BANK = {'Online Banking deposit', 'Venmo deposit', 'Initiated withdrawal', 'Withdrawal cancelled'}
-PICKEM_PROMOS = {'No Sweat refund', 'Token bonus payout'}    # pick'em promos: credits, not winnings
+OTHER = ('weekly', 'packs', 'promos')       # Underdog's other games on the page; pick'em is left out (owner, 2026-12-29)
 ROUND_NAME = {'Qual': 'Weeks 1-14', 'QF': 'Week 15', 'SF': 'Week 16', 'Final': 'Week 17 final'}
 PO_ROUND_NAME = {'Qual': 'Round 1', 'QF': 'Round 2', 'SF': 'Round 3', 'Final': 'Final'}
 # the season table's short labels; anything else (The Eliminator's weekly rounds, "Round N Prize") is "other"
@@ -72,8 +73,6 @@ def classify(r):
         return 'weekly', season_of(ts)
     if item == 'EntrySlip' and 'Pack' in d:
         return 'packs', ts.year
-    if item == 'BoostPayout' and d in PICKEM_PROMOS:
-        return 'promos', ts.year
     if item in ('EntrySlip', 'PickemPoolEntry', 'BoostPayout'):
         return 'pickem', ts.year
     if item in ('Deposit', 'PlaybackPayout'):
@@ -151,7 +150,7 @@ def main():
 
     # ------------------------------------------------------------ everything else, by year
     other = []
-    for (p, y), g in res[res['product'].isin(['weekly', 'pickem', 'packs', 'promos'])].groupby(['product', 'season']):
+    for (p, y), g in res[res['product'].isin(OTHER)].groupby(['product', 'season']):
         ent = g[g.entry]
         rest = g[~g.entry]
         other.append(dict(product=p, year=int(y), entries=int(len(ent)), cost=r2(-ent.amount.sum()),
@@ -159,14 +158,14 @@ def main():
 
     def tot(kind):
         return r2(sum(r['net'] for r in rows if r['kind'] == kind))
-    oth = {p: r2(sum(o['net'] for o in other if o['product'] == p)) for p in ('weekly', 'pickem', 'packs', 'promos')}
+    oth = {p: r2(sum(o['net'] for o in other if o['product'] == p)) for p in OTHER}
     settled = [r for r in rows if not r['in_play']]
     totals = dict(season=tot('season'), playoffs=tot('playoffs'), **oth,
                   best_ball_settled=r2(sum(r['net'] for r in settled)),
-                  all=r2(res.amount.sum()))
-    # the ledger closes: everything but banking adds up to the money made or lost
+                  all=r2(res[res['product'] != 'pickem'].amount.sum()))
+    # the ledger closes: everything but banking adds up to the money made or lost (pick'em included here)
     bank = t[t['product'].isna()].amount.sum()
-    assert abs(totals['all'] + bank - t.new_balance.iloc[-1]) < 0.02
+    assert abs(res.amount.sum() + bank - t.new_balance.iloc[-1]) < 0.02
     out = dict(built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), first=f'{t.ts.min():%Y-%m-%d}', through=f'{through:%Y-%m-%d}',
                seasons=sorted(rows, key=lambda r: (r['season'], r['kind'] != 'season')), tours=tours, other=other, totals=totals)
     s = json.dumps(out, indent=1)

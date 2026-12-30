@@ -115,7 +115,7 @@ function moneyCard(J) {
     const yrs = [...new Set(M.other.map((o) => o.year))].sort();
     c.append(el('p', { cls: 'cap', style: 'margin-top:8px' }, [el('b', { text: 'Underdog\'s other games and promotions (not best ball), by calendar year: ' }),
       yrs.map((y) => `${y} ${usd(M.other.filter((o) => o.year === y).reduce((a, o) => a + o.net, 0))}`).join(' · ') +
-      `; together ${usd(A.other)}. Pick'em, weekly contests, card packs and promotions, `, el('a', { href: '#seasons', 'data-jump': 'ud-money', text: 'in the Underdog money card' }), '.']));
+      `; together ${usd(A.other)}. Weekly contests, card packs and promotions (pick'em left out), `, el('a', { href: '#seasons', 'data-jump': 'ud-money', text: 'in the Underdog money card' }), '.']));
   }
   return c;
 }
@@ -339,7 +339,7 @@ const realCols = (base) => [
 
 // ------------------------------------------------------------------ UNDERDOG MONEY (build/ud_money.py)
 const UD_KIND = { season: 'Season-long best ball', playoffs: 'Playoff best ball' };
-const UD_GAME = { pickem: "Pick'em", weekly: 'Weekly contests (battle royale, weekly winner)', packs: 'Card packs', promos: 'Promotions and credits' };
+const UD_GAME = { weekly: 'Weekly contests (battle royale, weekly winner)', packs: 'Card packs', promos: 'Promotions and credits' };
 const udNetCell = (v) => el('span', { cls: v > 0 ? 'up' : v < 0 ? 'down' : '', text: usd(v) });
 const udPaidCounts = (v) => (v ? [v.w15, v.w16, v.w17].map((n) => (isNum(n) ? String(n) : '–')).join(' / ') +
   (v.final && v.final.length ? ` · final ${usd0(v.final.reduce((a, x) => a + x, 0))}` : '') : '');
@@ -362,9 +362,9 @@ function udMoney(M, box) {
   c.append(tilesOf([
     ['Season-long best ball', usd0(T.season), live.some((r) => r.kind === 'season') ? `${live.filter((r) => r.kind === 'season').map((r) => r.season).join(', ')} still in play` : 'all seasons'],
     ['Playoff best ball', usd0(T.playoffs), 'every January so far'],
-    ["Pick'em and weekly", usd0(T.pickem + T.weekly), `pick'em ${usd0(T.pickem)} · weekly ${usd0(T.weekly)}`],
+    ['Weekly contests', usd0(T.weekly), 'battle royale, weekly winner'],
     ['Promotions', usd0(T.promos), 'deposit bonuses, promo credits, refunds'],
-    ['All in', usd0(T.all), 'everything above plus card packs'],
+    ['All in', usd0(T.all), "everything above plus card packs; pick'em left out"],
   ]));
   const t1 = el('div');
   c.append(el('h4', { text: 'Best ball by season', style: 'margin:12px 0 4px' }), t1);

@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-12-29 (night): Underdog's pick'em promos counted as promotions
+## 2026-12-29 (night): pick'em left out of the Underdog money
 
-- `ud_money.py`: Underdog's "No Sweat refund" ($15, 2025) and "Token bonus payout" ($20, 2026) are promo credits, so they now count as promotions, not pick'em winnings. Promotions are now +$787.40 (2024 $472.40, 2025 $145, 2026 $170) and pick'em −$378.71. The all-in total is unchanged (−$1,115.31). "Pick'em boost payout" stays in pick'em, because it pays the winning entry, not just the boost.
+- Owner: "dont include pick'em". `ud_money.py` leaves pick'em out of `ud_money.json`, together with its No Sweat refunds and token bonus. It is gone from the Seasons tab's tiles, the other-games table and the all-in total; the ledger check still counts it. Underdog all-in is now −$771.60 (was −$1,115.31; pick'em was −$343.71), and promotions are back to +$752.40. This replaces the same evening's move of the pick'em promos ($35) into promotions.
 
 ## 2026-12-29 (evening): the week 17 sweat on the preview
 

@@ -189,6 +189,13 @@ Times on 2026-12-23/24 (`--no-bbmdb --no-download`, on a machine shared with oth
     - **"My Reward Credited" rows (rewards hub, no amount or name):** 45 in 2025, the same count as the 2025 sheet's 45 rewards (6 DK Dollars + 39 tickets), and 135 in 2026 against the 2026 sheet's 53.
     - **"DFS Token Applied":** 19 rows, 2025-26.
     - **Ids:** "Crowns for DFS Entry ID {id}" carries the entry history's `Entry_Key`. The Fantasy fee rows carry no key that matches the entry history.
+  - **Asked DraftKings for the rest (owner emailed support, 2026-12-29):** every product, from account opening. The request covers:
+    - DK Dollars and contest tickets: each with its promotion, value and the entry it was used on.
+    - Sportsbook bonus bets and boosts, and casino bonuses and spins.
+    - The value of each "My Reward Credited" row, and what each applied token paid.
+    - How each entry or bet was paid (cash, DK Dollars, ticket, bonus, Crowns, token).
+    - Promotion payouts, and the promotions before August 2025.
+    - When the reply comes, put the files in `data/raw/dk_transactions/` (private). Sportsbook and casino stay off the site unless the owner says otherwise.
   - **When they arrive:** keep the file in `data/` (private), then add an all-time money line on the Seasons tab: best ball, playoffs and other contests, with and without promos and rewards. The 2025-26 sheets are enough for that line. DraftKings' transaction history (not downloaded as of 2026-12-29; the owner's `transactions_*.csv` is Underdog's) could add dates and promo names.
 - **Week 16 (tab built 2026-12-23, owner: "Can we build out week 16 sweats?"; real groups the same day).** bbmdb serves stage 16 (16 Underdog teams alive; bbmdb expects 4.7 to reach week 17, the simulation 4.4 with Tate and Irving questionable, equal odds 4.4). DraftKings: the owner downloaded all 8 groups' standings (2026-12-23, before kickoff): 0.48 expected group wins against the real opponents (the stand-in field had said 0.71; equal odds 0.70). The real opponents project higher than your lineups in most groups.
   - **During the week:** `py build/run_all.py --week` (or the full run: unchanged steps are skipped) re-reads bbmdb and re-runs the simulation with the finished games (nflverse posts a game's stats some hours after it ends). The week-15 pages are unchanged by a stage-16 run (checked: `site.json` identical). The pre-kickoff run is `sweat_w16_pre.json`: don't delete it, it is the "before kickoff" column.

@@ -9,7 +9,8 @@ A snapshot ("points", oldest first):
   games    the games final and on at that moment, e.g. "4 final | CIN 20-16 IND Half"
   ud, dk   Underdog teams expected to reach the next week, DraftKings group wins expected
   ud_ev, dk_ev   expected winnings from here (null in versions from before they were added)
-  p, ev    each team's chance and expected winnings ({code: value}); a settled result counts as 1 or 0
+  p, ev    each team's chance and expected winnings ({code: value}); a settled result counts as 1 or 0. Week 17 on
+           our own projection (no bbmdb): p is each team's chance of first (p_is 'first'), ev its expected finals prize
   ev_from  "later seat values" on a point from before the page showed expected winnings (filled in from the seats)
 "teams" keeps each team's site, contest and newest seat value once. Team codes only: no usernames, as on the page.
 
@@ -49,6 +50,14 @@ def games_label(J):
 def snapshot(J):
     """one point from a week{N}.json (any version since the Week 16 tab began); None if it has no teams"""
     U, K = J.get('ud') or {}, J.get('dk') or {}
+    P = J.get('preview') or {}
+    if P.get('sweat') and not (U.get('teams') or K.get('teams')):        # week 17 on our own projection (no bbmdb)
+        S = P['sweat']
+        p = {c: _r(t.get('p_first'), 6) for c, t in S['teams'].items()}
+        ev = {c: _r(t.get('ev'), 2) for c, t in S['teams'].items()}
+        teams = {t['code']: dict(site='UD', contest=t['contest'], seat=t.get('seat')) for t in P['teams']}
+        return dict(t=J.get('live_updated') or J.get('built'), games=games_label(J), ud=None, dk=None,
+                    ud_ev=_r(S['total']['ev'], 2), dk_ev=None, p=p, ev=ev, p_is='first'), teams
     if not (U.get('teams') or K.get('teams')):
         return None
     p, ev, teams = {}, {}, {}

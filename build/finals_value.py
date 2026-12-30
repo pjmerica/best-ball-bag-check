@@ -25,6 +25,14 @@ plays in half the simulations; the owner's week-17 'out' rows play in none. Keep
 data/processed/finals_sweat_w17.json (each final's chances, the total's spread, every player's effect on the total
 in dollars per +1 SD of his week-17 score); finals_value_w17.json is left as it is (the week-16 seat values).
 build/week17_preview.py puts it on the Week 17 tab.
+
+`--sweat --live` (build/live.py's Week 17 pass, through week17_preview.py): the same, during the games. The live read
+is {dir}/w17_preview_live.json (ESPN's scoreboard and box scores: each game's state and share left, each player's points
+so far). A game final: his points, no spread. A game on: points so far + the pre-kickoff line x share left, spread x
+its square root, never below the points so far; he plays if he has a line yet, else as before kickoff. Each player's
+line is frozen at his game's kickoff in {dir}/w17_preview_frozen.json (the books take a game's props down once it
+starts). `--dir=DIR`: read week17.json and the live files from DIR and write the sweat there (a rehearsal); default
+docs/data, data/live and data/processed.
 """
 import json
 import os
@@ -48,6 +56,11 @@ _st = st_.status.astype(str).str.strip().str.lower()
 OWNER_OUT = {norm_name(p) for p in st_.player[(_wk == 17) & (_st == 'out')]}          # the owner's week-17 news
 HURT16 = {norm_name(p) for p in st_.player[(_wk == 16) & (_st == 'done') & st_.note.fillna('').str.contains('hurt', case=False)]}
 SWEAT = '--sweat' in sys.argv
+LIVE = SWEAT and '--live' in sys.argv
+DIR = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--dir=')), None)
+PAGE17 = os.path.join(DIR or os.path.join(REPO, 'docs', 'data'), 'week17.json')
+LIVE_DIR = DIR or os.path.join(REPO, 'data', 'live')
+SWEAT_OUT = os.path.join(DIR or PROC, 'finals_sweat_w17.json')
 W16J = json.load(open(os.path.join(REPO, 'docs', 'data', 'week16.json'), encoding='utf-8'))
 FINAL16 = {t for g_ in W16J['live']['games'] if g_['state'] == 'final' for t in (g_['away'], g_['home'])}
 import glob as _glob
@@ -209,7 +222,7 @@ dfld['w_15'] = (np.searchsorted(allsc, dfld.w15.values) / len(allsc)) ** 11     
 for x in W16['dk']['teams']:
     mine.append(dict(site='DK', code=x['code'], t=x['contest'], p_reach=x['p_win'], roster=dros[x['code']], fmt='dk'))
 if SWEAT:       # only the teams that reached the final
-    FIN = {t['code']: t for t in json.load(open(os.path.join(REPO, 'docs', 'data', 'week17.json'), encoding='utf-8'))['preview']['teams']}
+    FIN = {t['code']: t for t in json.load(open(PAGE17, encoding='utf-8'))['preview']['teams']}
     mine = [m for m in mine if m['code'] in FIN]
     print('sweat:', len(mine), 'finalists:', ', '.join(m['code'] for m in mine), flush=True)
 SW = {}
@@ -224,7 +237,7 @@ a = np.sqrt(np.where(np.isin(pos_arr, ['QB', 'WR', 'TE']), RHO_PASS, RHO_RUN))
 tix = np.array([teams_nfl.index(last_team[k]) if k in last_team else -1 for k in keys])
 
 
-def draw(ns, M, S, P, use_game):
+def draw(ns, M, S, P, use_game, floor=None):
     Zt = rng.standard_normal((ns, len(teams_nfl)))
     if use_game:
         gi = np.array([game17.get(t, -1) for t in teams_nfl])
@@ -232,7 +245,7 @@ def draw(ns, M, S, P, use_game):
         Zt = np.where(gi >= 0, np.sqrt(1 - GAME_SHARE) * Zt + np.sqrt(GAME_SHARE) * Zg[:, np.maximum(gi, 0)], Zt)
     e = rng.standard_normal((ns, len(keys)))
     Z = np.where(tix >= 0, a * Zt[:, np.maximum(tix, 0)] + np.sqrt(1 - a ** 2) * e, e)
-    X = np.maximum(0, M + S * Z)
+    X = np.maximum(0 if floor is None else floor, M + S * Z)
     X *= rng.random((ns, len(keys))) < P
     return X.astype(np.float32)
 
@@ -264,6 +277,57 @@ def lines(site, week):
         else:
             M[i], S[i], P[i] = m, s, (0.0 if k in OUT16 or last_week.get(k, 0) <= 13 else 1.0)
     return M, S, P
+
+
+LINE0 = {}          # --live: each player's Underdog line from before his game started
+
+
+def live17(Mu, Su, Pu, Md, Sd, Pd):
+    """--live: the week-17 lines as the games stand (in place); returns each player's floor (points so far) per site and
+    the counts. A player whose game hasn't started gets his line frozen for when it does."""
+    L = json.load(open(os.path.join(LIVE_DIR, 'w17_preview_live.json'), encoding='utf-8'))
+    ff = os.path.join(LIVE_DIR, 'w17_preview_frozen.json')
+    fz = json.load(open(ff, encoding='utf-8')) if os.path.exists(ff) else {}
+    st = {}
+    for g_ in L['games']:
+        st[g_['away']] = st[g_['home']] = g_
+    pts, team = L['pts'], L['team']
+    Fu, Fd = np.zeros(len(keys)), np.zeros(len(keys))
+    n = dict(final=0, on=0, pre=0, unfrozen=0)
+    for k, i in ki.items():        # the line before his game started, for the page
+        LINE0[k] = float(Mu[i] * Pu[i]) if k not in fz else float(fz[k][0] * fz[k][2])
+    for k, i in ki.items():
+        g_ = st.get(team.get(k) or last_team.get(k))
+        if g_ is None or g_['state'] == 'pre':
+            fz[k] = [float(v) for v in (Mu[i], Su[i], Pu[i], Md[i], Sd[i], Pd[i])]
+            LINE0[k] = float(Mu[i] * Pu[i])
+            n['pre'] += 1
+            continue
+        if k not in fz:
+            n['unfrozen'] += 1          # started before any pass froze him: his line as it is now
+        mu, su, pu, md, sd_, pd_ = fz.get(k) or (Mu[i], Su[i], Pu[i], Md[i], Sd[i], Pd[i])
+        x = pts.get(k)                  # [dk, ud] so far, or None: no line in the box score yet
+        if g_['state'] == 'final':
+            Md[i], Mu[i] = (x[0], x[1]) if x else (0.0, 0.0)
+            Sd[i] = Su[i] = 0.0
+            Pd[i] = Pu[i] = 1.0
+            Fd[i], Fu[i] = Md[i], Mu[i]
+            n['final'] += 1
+            continue
+        left = float(min(max(g_.get('left') if g_.get('left') is not None else 1.0, 0.0), 1.0))
+        now_d, now_u = (x[0], x[1]) if x else (0.0, 0.0)
+        Md[i], Mu[i] = now_d + md * left, now_u + mu * left
+        Sd[i], Su[i] = sd_ * np.sqrt(left), su * np.sqrt(left)
+        Pd[i], Pu[i] = (1.0, 1.0) if x else (pd_, pu)
+        Fd[i], Fu[i] = now_d, now_u
+        n['on'] += 1
+    tmp = ff + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f_:
+        json.dump(fz, f_)
+    os.replace(tmp, ff)
+    print(f"live ({L.get('updated')}): {n['final']} players in games final, {n['on']} in games on, {n['pre']} to play"
+          + (f", {n['unfrozen']} with no line frozen before kickoff" if n['unfrozen'] else ''), flush=True)
+    return Fu, Fd, n
 
 
 def score(X, rosters, fmt, chunk=60):
@@ -333,9 +397,13 @@ M16d, S16d, P16d = lines('dk', 16)
 X16d = draw(NS16, M16d, S16d, P16d, use_game=False)
 # week 17
 M17u, S17u, P17u = lines('ud', 17)
-X17 = draw(NS17, M17u, S17u, P17u, use_game=True)
 M17d, S17d, P17d = lines('dk', 17)
-X17d = draw(NS17, M17d, S17d, P17d, use_game=True)
+FL17u = FL17d = None
+LIVE_N = None
+if LIVE:
+    FL17u, FL17d, LIVE_N = live17(M17u, S17u, P17u, M17d, S17d, P17d)
+X17 = draw(NS17, M17u, S17u, P17u, use_game=True, floor=FL17u)
+X17d = draw(NS17, M17d, S17d, P17d, use_game=True, floor=FL17d)
 
 results = []
 pools, wcache = {}, {}
@@ -523,23 +591,23 @@ def write_sweat():
         players.append(dict(name=dn.get(k, k), key=k, team=last_team.get(k), pos=pos_of.get(k),
                             mine=[c for c, s in SW.items() if any(k == k_ for k_, _ in s['roster'])],
                             own={t: round(o.get(k, 0.0), 4) for t, o in own.items()},
-                            m=round(float(M17u[i] * P17u[i]), 2), sd=round(float(S17u[i]), 2), p_play=round(float(P17u[i]), 2),
+                            m=round(LINE0.get(k, float(M17u[i] * P17u[i])), 2), sd=round(float(S17u[i]), 2), p_play=round(float(P17u[i]), 2),
                             src='props' if (k in PP and k not in OWNER_OUT) else 'season',
                             eff=round(float(eff[j]), 2), by={c: round(float(b[j]), 2) for c, b in by.items()}))
     players.sort(key=lambda p: -abs(p['eff']))
     any1 = 1 - np.prod([1 - np.clip(p, 0, 1) for p in p1s], axis=0)
     out = dict(built=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), n_sim=NS17, props=PROPS_AT,
-               owner_out=sorted(OWNER_OUT), hurt16=sorted(HURT16), teams=teams,
+               owner_out=sorted(OWNER_OUT), hurt16=sorted(HURT16), teams=teams, live=LIVE_N,
                total=dict(ev=round(float(D.mean()), 2), p_any_first=float(any1.mean()),
                           pct={str(q): round(float(np.percentile(R, q)), 2) for q in (10, 25, 50, 75, 90, 95, 99)},
                           p_over={str(a): float((R >= a).mean()) for a in (500, 1000, 2500, 5000, 10000, 25000)},
                           best=round(float(R.max()), 2)),
                players=players)
-    tmp = os.path.join(PROC, 'finals_sweat_w17.json.tmp')
+    tmp = SWEAT_OUT + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f_:
         json.dump(out, f_, indent=1)
-    os.replace(tmp, os.path.join(PROC, 'finals_sweat_w17.json'))
-    print('wrote', os.path.join(PROC, 'finals_sweat_w17.json'), f"expected {out['total']['ev']:.2f}, any first {out['total']['p_any_first']:.4f},",
+    os.replace(tmp, SWEAT_OUT)
+    print('wrote', SWEAT_OUT, f"expected {out['total']['ev']:.2f}, any first {out['total']['p_any_first']:.4f},",
           len(players), 'players')
 
 

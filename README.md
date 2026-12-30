@@ -16,7 +16,7 @@ The site has three parts, picked with the big buttons at the top; each has its o
 
 | Tab | What it shows |
 |-----|---------------|
-| Week 17 | The final (shows once week 17 is known): your Underdog finals (bbmdb) and DraftKings lineups in a final, each with its chance to win and expected place, and who you're sweating |
+| Week 17 | The final: your four Underdog finalists on our own projection against the likely field from your draft rooms (bbmdb closed on 2026-12-30), what each final is worth, its chances, who to root for and against; live during the games (points so far, chances now beside before kickoff) |
 | Week 16 | Round 3: your Underdog teams in their real week-16 pods (bbmdb) and your DraftKings lineups in their real groups (from the standings exports you downloaded; anonymous opponents with their projections and chances), each with its chance to reach week 17, and who you're sweating in the games left. After the week: the results beside the chances before kickoff |
 | Week 15 | **Results (final):** what happened, DraftKings' own place, points and prize for every round-2 entry (your contest history, each matched to its lineup), bbmdb's final Underdog pods, every team's lineup and your players on both sites. Below: what the page showed while the week was being played (the sweat, advancers against the other advancers from your pods) |
 
@@ -66,7 +66,7 @@ To refresh the Milly Metrics data, press **Sync Underdog** / **Sync DraftKings**
 | Flag | Effect |
 |------|--------|
 | `--week` | Only what weeks 16 and 17 need: `dk_history`, the bbmdb fetch, `ud_bbmdb`, `dk_groups`, `sweat`, `late_weeks`, `ud_freeze`, `teams`, `seasons`, `ud_money`. The season-long tabs keep their last build |
-| `--no-bbmdb` | Keeps the last bbmdb copy (the bbmdb fetch makes one request per pod of the current round, about 20 s each) |
+| `--no-bbmdb` | Keeps the last bbmdb copy. Since 2026-12-30 the fetch sends nothing anyway: bbmdb.com forwards to udtracker.app, which shuts out scripts |
 | `--no-download` | Keeps the current nflverse files |
 | `--no-copy` | Copies nothing from Downloads. Copied by default: new `milly_portfolio*.json` and `dk_bb_my_rosters_*.csv` files, `draftkings-contest-entry-history.csv` (dated), `contest-standings-*.csv`, the Underdog exposure exports and transactions file, and DraftKings exposure exports of past seasons (`dk_exposure*.csv`, the newest file per draft). `--copy-downloads` is still accepted |
 | `--force` | Runs every step, changed or not |

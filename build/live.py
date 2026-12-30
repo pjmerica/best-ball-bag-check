@@ -26,9 +26,15 @@ Each pass:
 
 nflverse stays the source for a game once its stats are in data/nflverse (run_all.py downloads them); ESPN fills the
 gap until then. Never contacts DraftKings.
+
+Week 17 without bbmdb (bbmdb.com forwards to udtracker.app since 2026-12-30, which shuts out scripts): when week17.json is
+week17_preview.py's page and no ud_real_s17.json exists, a pass (run_preview_pass) reads ESPN the same way, writes the
+live read to data/live/w17_preview_live.json and runs `week17_preview.py --sweat --live`: the finals simulation on the
+games as they stand, against the likely field from your draft rooms. `--week 17` or no --week picks it.
 """
 import argparse
 import gzip
+import io
 import json
 import os
 import re
@@ -330,6 +336,117 @@ def load_frozen(path, pre_file):
     return {}
 
 
+PROC = os.path.join(ROOT, 'data', 'processed')
+BUILD = os.path.dirname(os.path.abspath(__file__))
+
+
+def preview_mode(args):
+    """week 17 is week17_preview.py's page (no bbmdb finals): True when --week is 17 or not given, week 16 is over
+    and there is no ud_real_s17.json"""
+    if args.week not in (None, 17) or os.path.exists(os.path.join(PROC, 'ud_real_s17.json')):
+        return False
+    f = os.path.join(DOCS, 'data', 'week17.json')
+    if not os.path.exists(f) or 'preview' not in json.load(open(f, encoding='utf-8')):
+        return False
+    J16 = json.load(open(os.path.join(DOCS, 'data', 'week16.json'), encoding='utf-8'))
+    return args.week == 17 or not J16.get('games')
+
+
+def run_preview_pass(args):
+    """one Week 17 pass without bbmdb: ESPN -> data/live/w17_preview_live.json -> week17_preview.py --sweat --live"""
+    t0 = time.time()
+    week = 17
+    from common import load_weekly_2026
+    w = load_weekly_2026()
+    known = w.sort_values('week').groupby('key').team.last().to_dict()
+    log = io.StringIO()
+    if args.rehearse:
+        games = rehearsal_games(week, *[int(x) for x in args.scenario.split(',')])
+        rows, n_req = rehearsal_rows(games, args.rehearse, log=lambda s_: print(s_, file=log))
+        n_req += 1
+        have = set()
+    else:
+        games = scoreboard(week)
+        have = set(w.team[w.week == week])      # nflverse has these games' stats: it stays the source for them
+        boxes, n_req = box_scores(games, week, skip_games={g['game'] for g in games if g['home'] in have},
+                                  log=lambda s_: print(s_, file=log))
+        n_req += 1
+        for g in games:     # started, but no box score read yet and none kept: simulated as not started (not as 0 points)
+            if g['state'] != 'pre' and g['game'] not in boxes and g['home'] not in have:
+                g.update(state='pre', left=1.0, detail=f"{g['detail']} (no box score yet: simulated as not started)")
+        rows = pd.concat(boxes.values(), ignore_index=True) if boxes else pd.DataFrame(columns=['name', 'key', 'team', 'dk', 'ud'])
+    rows = rows.copy()
+    rows['key'], renamed = resolve(rows, known) if len(rows) else ([], [])
+    pts, clash = points_by_key(rows, known) if len(rows) else ({}, [])
+    P = {k: [round(v[0], 2), round(v[1], 2)] for k, v in pts.items()}
+    T = {k: v[2] for k, v in pts.items()}
+    for x in w[(w.week == week) & w.team.isin(have)].itertuples():       # games nflverse has: its points
+        P[x.key], T[x.key] = [round(float(x.dk), 2), round(float(x.ud), 2)], x.team
+    d = args.out or CACHE
+    os.makedirs(d, exist_ok=True)
+    live = dict(updated=pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), source='ESPN' + (' (rehearsal)' if args.rehearse else ''),
+                games=games, pts=P, team=T)
+    tmp = os.path.join(d, 'w17_preview_live.json.tmp')
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(live, f, default=str)
+    os.replace(tmp, os.path.join(d, 'w17_preview_live.json'))
+    cmd = ([sys.executable, os.path.join(BUILD, 'week17_preview.py'), '--sweat', '--live'] + (['--no-fetch'] if args.no_fetch else [])
+           + ([f'--dir={args.out}'] if args.out else []))
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=ROOT)
+    log.write(r.stdout + r.stderr)
+    with open(os.path.join(d, f'w{week}_last_pass.log'), 'w', encoding='utf-8') as f:
+        f.write(log.getvalue())
+    if r.returncode:
+        raise RuntimeError('week17_preview.py failed: ' + (r.stdout + r.stderr)[-800:])
+    page = os.path.join(args.out or os.path.join(DOCS, 'data'), f'week{week}.json')
+    J = json.load(open(page, encoding='utf-8'))
+    st = {x['away']: x for x in games} | {x['home']: x for x in games}
+    no_line = sorted(f"{p['name']} ({p['team']})" for p in J['preview']['players'].values()
+                     if p.get('line', 0) > 3 and (st.get(p.get('team')) or {}).get('state') == 'final'
+                     and norm_name(p['name']) not in P)
+    info = dict(week=week, games=games, n_req=n_req, secs=time.time() - t0, renamed=renamed, clash=clash, no_line=no_line,
+                page=page, preview=True)
+    return J, info
+
+
+def summary_preview(J, info):
+    """the one-screen summary of a Week 17 pass without bbmdb"""
+    G = J['live']['games']
+    lines = [f"Week 17 live, {J['live']['source']} {J['live_updated'].replace('T', ' ').replace('Z', ' UTC')}: "
+             f"{J['live']['final']} final, {J['live']['in_progress']} in progress, {J['live']['to_play']} to play "
+             f"({info['secs']:.0f} s, {info['n_req']} ESPN requests)"]
+    started = [x for x in G if x['state'] != 'pre']
+    bits = [f"{x['away']} {x['a_score']}-{x['h_score']} {x['home']} " + ('F' if x['state'] == 'final' else f"Q{x['quarter']} {x['clock']}")
+            for x in started]
+    for i in range(0, len(bits), 4):
+        lines.append('  ' + ' | '.join(bits[i:i + 4]))
+    nxt = next((x for x in G if x['state'] == 'pre'), None)
+    if nxt and nxt.get('kickoff'):
+        et = pd.Timestamp(nxt['kickoff']).tz_convert('America/New_York')
+        lines.append(f"  next: {nxt['game']}, {et:%a %b %d %I:%M %p} ET")
+    P = J['preview']
+    S = P.get('sweat') or {}
+    pre = S.get('pre') or {}
+    if S:
+        lines.append(f"Expected from the finals: ${S['total']['ev']:,.0f}" + (f" (before kickoff ${pre['total']['ev']:,.0f})" if pre else '')
+                     + f"; chance one wins {100 * S['total']['p_any_first']:.2f}%")
+        lines.append(f"{'team':6}{'final':26}{'pts now':>8}{'left':>6}{'worth':>8}{'before':>8}{'first':>8}{'before':>8}")
+        for t in P['teams']:
+            x, b = S['teams'].get(t['code'], {}), (pre.get('teams') or {}).get(t['code'], {})
+            lines.append(f"{t['code']:6}{t['contest'][:25]:26}{(t.get('now') or 0):8.1f}{t.get('left', 0):6d}"
+                         f"{x.get('ev', 0):8.0f}{b.get('ev', 0):8.0f}{100 * x.get('p_first', 0):7.2f}%{100 * b.get('p_first', 0):7.2f}%")
+        lines.append('Biggest swings (dollars per +1 SD of what is left):')
+        for p in S['players'][:8]:
+            where = {'in': 'playing', 'final': 'final'}.get(p.get('state'), 'to play')
+            lines.append(f"  {p['name']} ({p['team']}, {where}, {p.get('now') or 0:.1f} so far): {p['eff']:+.0f}")
+    if info['renamed']:
+        lines.append('Matched by team and last name: ' + '; '.join(info['renamed'][:6]))
+    if info['no_line']:
+        lines.append('Projected to play, game final, no ESPN line (inactive, or a name to check): ' + ', '.join(info['no_line'][:10]))
+    lines.append(f"wrote {info['page']}")
+    print('\n'.join(lines))
+
+
 def last_game(args, sweat, live, J, res):
     """build/final_sweat.py's section: a count-only run of sweat.py with more simulations, every run kept"""
     saved = sweat.N_SIM, sweat.EFFECTS, sweat.KEEP
@@ -465,6 +582,10 @@ def strip_times(J):
         J.pop(k, None)
     if isinstance(J.get('live'), dict):
         J['live'].pop('updated', None)
+    P = J.get('preview') or {}          # week 17 on our own projection: its sweat's build times
+    for x in (P.get('sweat'), (P.get('sweat') or {}).get('pre')):
+        if isinstance(x, dict):
+            x.pop('built', None)
     return J
 
 
@@ -560,18 +681,27 @@ def main():
         args.out = os.path.join(CACHE, 'dry')
     if args.out:
         os.makedirs(args.out, exist_ok=True)
-    # sweat.py reads its week and --no-fetch from the command line when imported
-    sys.argv = [sys.argv[0]] + ([f'--week={args.week}'] if args.week else []) + (['--no-fetch'] if args.no_fetch else [])
-    import sweat
-    import late_weeks
+    prev = preview_mode(args)
+    if prev:
+        print('Week 17 on our own projection (week17_preview.py: no bbmdb finals)')
+        sweat = late_weeks = None
+    else:
+        # sweat.py reads its week and --no-fetch from the command line when imported
+        sys.argv = [sys.argv[0]] + ([f'--week={args.week}'] if args.week else []) + (['--no-fetch'] if args.no_fetch else [])
+        import sweat
+        import late_weeks
     awake = args.every and not args.let_sleep and not args.rehearse
     on_last = True                  # a pass that fails keeps the laptop awake only if a game was on at the last good one
     while True:
         if awake:
             keep_awake(True)        # a pass and its publish take a few minutes: don't let the laptop sleep in the middle
         try:
-            J, info = run_pass(args, sweat, late_weeks)
-            summary(J, info)
+            if prev:
+                J, info = run_preview_pass(args)
+                summary_preview(J, info)
+            else:
+                J, info = run_pass(args, sweat, late_weeks)
+                summary(J, info)
             if args.push or args.dry_run:
                 publish(J, info, dry=args.dry_run or not args.push)
         except Exception as e:      # a failed pass (network, ESPN) is reported and tried again next time

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T23:18:44Z",
+ "built": "2026-12-30T20:12:42Z",
  "week": 17,
  "final_round": true,
  "n_games": 16,
@@ -1698,7 +1698,7 @@
   "finals_built": "2026-12-29T04:54:29Z",
   "field_from": "bbmdb week-16 field",
   "sweat": {
-   "built": "2026-12-29T23:16:08Z",
+   "built": "2026-12-30T20:14:51Z",
    "props": "2026-12-29T17:37:42+00:00",
    "n_sim": 20000,
    "teams": {

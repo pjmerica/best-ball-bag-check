@@ -1,4 +1,4 @@
-"""Underdog data from bbmdb.com (a public Plotly Dash app with no API).
+"""Underdog data from bbmdb.com (a public Plotly Dash app with no API). CLOSED since 2026-12-30: see CLOSED below.
 
 Two parts, both written under data/external/ (gitignored: they hold other users' names):
 
@@ -220,8 +220,15 @@ def exposures(contests):
     return r['nfl-exposures-store']['data']
 
 
+CLOSED = ('bbmdb.com is gone: since 2026-12-30 it forwards every request to udtracker.app (UD Tracker), whose robots.txt '
+          'disallows ClaudeBot from the whole site and every agent from /best-ball/mine and /api/, behind a cookie check '
+          'that turns scripts away. Nothing is fetched; the last reads stay in data/external/ (bbmdb_*.json and archive/).')
+
+
 def main():
-    os.makedirs(EXT, exist_ok=True)
+    print(CLOSED)           # no request goes out: one to bbmdb.com would be redirected to udtracker.app
+    return
+    os.makedirs(EXT, exist_ok=True)  # noqa: the fetch as it was, kept for the record
     now = lambda: time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())  # noqa: E731
 
     opts, val = contests_for_user()

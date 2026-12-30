@@ -18,22 +18,37 @@ The sweat: `py build/week17_preview.py --sweat` writes the preview, runs `finals
 finals are worth now with the books' lines, each final's chances, the spread of the total, and the players to root
 for and against (each one's effect on the total in dollars per +1 SD of his week-17 points, his teammates held as
 simulated). Without --sweat an existing sweat file is put in as it is, with its build time.
+
+bbmdb is gone (2026-12-30: bbmdb.com forwards to udtracker.app, whose robots.txt shuts out scripts), so this preview IS
+the Week 17 page: our own projection against the likely field from your draft rooms.
+
+During the games: `--sweat --live` (build/live.py runs it each pass, after writing the live read
+{dir}/w17_preview_live.json). Each player gets his points so far and his game's state, each finalist its best-ball
+points now, the page the live block late_weeks writes (`live`, `live_updated`, the games still to play, the schedule's
+scores), and the sweat is re-run on the games as they stand (finals_value.py --live). A player's line on the page is
+the one from before his game started ({dir}/w17_preview_lines.json). The sweat from before the first kickoff is kept as
+finals_sweat_w17_pre.json: its numbers go beside the live ones (`pre`). `--dir=DIR`: write and read there (a rehearsal).
 """
 import collections
 import json
 import os
+import shutil
 import subprocess
 import sys
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DOCS, PROC, ROOT, load_weekly_2026, norm_name  # noqa: E402
+from common import DOCS, POS_CODE, PROC, ROOT, best_ball, load_weekly_2026, norm_name  # noqa: E402
 import late_weeks  # noqa: E402
 import props_proj  # noqa: E402
 
 WEEK = 17
-OUT = os.path.join(DOCS, 'data', f'week{WEEK}.json')
+DIR = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--dir=')), None)
+LIVE = '--live' in sys.argv
+OUT = os.path.join(DIR or os.path.join(DOCS, 'data'), f'week{WEEK}.json')
+LIVE_DIR = DIR or os.path.join(ROOT, 'data', 'live')
 STATUS = os.path.join(ROOT, 'data', 'external', 'player_status.csv')
 LAST_OK = 13            # finals_value.py: no game since week 13 = not playing
 UD_FMT = {'ud': 'QB, 2 RB, 3 WR, TE, FLEX', 'ud_sf': 'QB, 2 RB, 2 WR, TE, FLEX, SUPERFLEX'}
@@ -79,15 +94,21 @@ def owner_out():
     return {norm_name(p): n for p, n in zip(out.player, out.note)}, {norm_name(p) for p in hurt.player}
 
 
-SWEAT_F = os.path.join(PROC, f'finals_sweat_w{WEEK}.json')
+SWEAT_F = os.path.join(DIR or PROC, f'finals_sweat_w{WEEK}.json')
+SWEAT_PRE = os.path.join(DIR or PROC, f'finals_sweat_w{WEEK}_pre.json')       # the last sweat before the first kickoff
 SWEAT_MIN = 5.0         # a field player with a smaller effect (dollars per +1 SD) is left off the page
 
 
-def sweat_part(players, game_of, last_team, codes):
-    """the sweat file for the page, or None: players keep the cards' spelling, with their game and kickoff"""
+def sweat_part(players, game_of, last_team, codes, live=None):
+    """the sweat file for the page, or None: players keep the cards' spelling, with their game and kickoff. live: the
+    live read; adds each player's points so far and state, and the pre-kickoff numbers (`pre`)"""
     if not os.path.exists(SWEAT_F):
         return None
     S = json.load(open(SWEAT_F, encoding='utf-8'))
+    PRE = json.load(open(SWEAT_PRE, encoding='utf-8')) if live and os.path.exists(SWEAT_PRE) else None
+    if PRE and set(PRE['teams']) != set(S['teams']):
+        PRE = None
+    eff_pre = {p['key']: p['eff'] for p in PRE['players']} if PRE else {}
     if set(S['teams']) != set(codes):
         print(f'{os.path.basename(SWEAT_F)} is for {sorted(S["teams"])}, not this week\'s finalists: left off')
         return None
@@ -98,17 +119,69 @@ def sweat_part(players, game_of, last_team, codes):
         k = p['key']
         team = (players.get(k) or {}).get('team') or p['team'] or last_team.get(k)
         g, opp = game_of.get(team, (None, 'no game'))
-        rows.append(dict(name=players[k]['name'] if k in players else p['name'], pos=p['pos'], team=team, opp=opp,
-                         kick=g['kick'] if g else None, line=round(p['m'], 1), src=p['src'], mine=p['mine'],
-                         own={t: round(100 * v, 1) for t, v in p['own'].items()}, eff=p['eff'], by=p['by']))
+        mp = players.get(k) or {}
+        row = dict(name=mp.get('name', p['name']), pos=p['pos'], team=team, opp=opp, kick=g['kick'] if g else None,
+                   line=round(p['m'], 1) if mp.get('line') is None else mp['line'], src=mp.get('src', p['src']), mine=p['mine'],
+                   own={t: round(100 * v, 1) for t, v in p['own'].items()}, eff=p['eff'], by=p['by'])
+        if live:
+            row['state'], row['now'] = live_of(live, k, team)
+            row['eff_pre'] = eff_pre.get(k)
+        rows.append(row)
     def rd(x):          # the page's files carry no long numbers (late_weeks.write refuses 9+ digits: ids)
         if isinstance(x, float):
             return round(x, 6) if abs(x) < 1 else round(x, 2)
         if isinstance(x, dict):
             return {k: rd(v) for k, v in x.items()}
         return x
-    return dict(built=S['built'], props=S['props'], n_sim=S['n_sim'], teams=rd(S['teams']), total=rd(S['total']),
-                hurt16=S.get('hurt16', []), players=rows)
+    out = dict(built=S['built'], props=S['props'], n_sim=S['n_sim'], teams=rd(S['teams']), total=rd(S['total']),
+               hurt16=S.get('hurt16', []), players=rows)
+    if PRE:
+        out['pre'] = dict(built=PRE['built'], total=rd({k: PRE['total'][k] for k in ('ev', 'p_any_first', 'pct', 'p_over')}),
+                          teams=rd({c: {k: t[k] for k in ('ev', 'p_first', 'p_top10', 'p_over_min', 'proj')} for c, t in PRE['teams'].items()}),
+                          )
+    return out
+
+
+def live_of(L, k, team):
+    """(state of his game: 'pre' | 'in' | 'final' | None, his Underdog points so far or None)"""
+    g = L['state'].get(L['team'].get(k) or team)
+    if g is None or g == 'pre':
+        return g, None
+    x = L['pts'].get(k)
+    return g, round(x[1], 2) if x else 0.0
+
+
+def read_live():
+    """the live read build/live.py wrote for this pass, with `state` {team: game state}"""
+    L = json.load(open(os.path.join(LIVE_DIR, 'w17_preview_live.json'), encoding='utf-8'))
+    L['state'] = {}
+    for g in L['games']:
+        L['state'][g['away']] = L['state'][g['home']] = g['state']
+    return L
+
+
+def live_block(J, L):
+    """the page's live fields, as late_weeks.live_fields writes them for the full page: live_updated, live (games),
+    the games still to play, the schedule's scores"""
+    G = sorted(L['games'], key=lambda x: (x.get('kickoff') or '', x['game']))
+    order = {g['game']: i for i, g in enumerate(J['schedule'])}
+    J['live_updated'] = L['updated']
+    J['games'] = sorted((x['game'] for x in G if x['state'] != 'final'), key=lambda g: (order.get(g, len(order)), g))
+    by_game = {x['game']: x for x in G}
+    for sg in J['schedule']:
+        x = by_game.get(sg['game'])
+        if not x or x['state'] == 'pre':
+            continue
+        sg['away_score'], sg['home_score'] = x.get('a_score'), x.get('h_score')
+        sg['final'] = sg['final'] or x['state'] == 'final'
+        sg['status'] = None if sg['final'] else (x.get('detail') or 'on now')
+    J['live'] = dict(source=L.get('source'), updated=L['updated'],
+                     final=sum(x['state'] == 'final' for x in G), in_progress=sum(x['state'] == 'in' for x in G),
+                     to_play=sum(x['state'] == 'pre' for x in G),
+                     games=[dict(game=x['game'], away=x['away'], home=x['home'], a_score=x.get('a_score'), h_score=x.get('h_score'),
+                                 state=x['state'], quarter=x.get('period') if x['state'] == 'in' else None,
+                                 clock=late_weeks._clock(x.get('clock')) if x['state'] == 'in' else None, detail=x.get('detail'),
+                                 kickoff=x.get('kickoff'), left=x.get('left')) for x in G])
 
 
 def main():
@@ -162,7 +235,23 @@ def main():
     codes = {props_proj.matchup_code(g['away'], g['home']) for g in sched}
     pp = props_proj.projections(odds, codes, avg.to_dict('index'), pos_of) if odds else {}
 
+    L = read_live() if LIVE else None
+    lines_f = os.path.join(LIVE_DIR, 'w17_preview_lines.json')
+    held = json.load(open(lines_f, encoding='utf-8')) if L and os.path.exists(lines_f) else {}
+
     def line(k):
+        """his week-17 line and where it comes from; live: the one held from before his game started"""
+        if L:
+            st, _ = live_of(L, k, last_team.get(k))
+            if st in ('in', 'final') and k in held:
+                return tuple(held[k])
+            m_src = line0(k)
+            if st in (None, 'pre'):
+                held[k] = list(m_src)
+            return m_src
+        return line0(k)
+
+    def line0(k):
         lw = last_week.get(k)
         if k in out_note:
             return 0.0, 'out (your note)'
@@ -191,7 +280,15 @@ def main():
             g, opp = game_of.get(team, (None, 'no game'))
             players[k] = dict(name=name, pos=pos, team=team, opp=opp, game=g['game'] if g else None,
                               kick=g['kick'] if g else None, line=m, src=src)
-            rows.append(dict(name=name, pos=pos, pts16=p16, field=round(100 * sh[k], 1) if k in sh else None))
+            row = dict(name=name, pos=pos, pts16=p16, field=round(100 * sh[k], 1) if k in sh else None)
+            if L:
+                players[k]['state'], players[k]['now'] = row['state'], row['now'] = live_of(L, k, team)
+            rows.append(row)
+        if L:           # best-ball points now, and how many of its players have yet to finish
+            v = np.array([r_.get('now') or 0.0 for r_ in rows])
+            pc = np.array([POS_CODE.get(r_['pos'], -1) for r_ in rows])
+            t['now'] = round(float(best_ball(v, pc, t['fmt'])), 2)
+            t['left'] = sum(1 for r_ in rows if r_['state'] in ('pre', 'in') and players[norm_name(r_['name'])]['line'] > 0)
         t['players'] = rows
         live = [r for r in rows if players[norm_name(r['name'])]['line'] > 0]
         fs = [r['field'] for r in live if r['field'] is not None]
@@ -213,13 +310,26 @@ def main():
              preview=dict(teams=teams, players={v['name']: v for v in players.values()}, shared=shared, games=games_, dk_finalists=dk_won,
                           props=(odds or {}).get('lastUpdated'), finals_built=FV.get('built'),
                           field_from='bbmdb week-16 field'))
+    if L:
+        live_block(J, L)
+        os.makedirs(LIVE_DIR, exist_ok=True)
+        with open(lines_f, 'w', encoding='utf-8') as f:
+            json.dump(held, f)
+        started = any(g['state'] != 'pre' for g in L['games'])
+        if started and not os.path.exists(SWEAT_PRE) and os.path.exists(SWEAT_F):
+            first = min(pd.Timestamp(g['kickoff']) for g in L['games'] if g.get('kickoff'))
+            if pd.Timestamp(json.load(open(SWEAT_F, encoding='utf-8'))['built']) < first:
+                shutil.copy2(SWEAT_F, SWEAT_PRE)        # the updater started after kickoff: the last sweat from before it
     if '--sweat' in sys.argv:
         late_weeks.write(J, OUT)        # finals_value.py --sweat reads the finalists from it
         r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finals_value.py'),
-                            '--sweat'] + (['--no-fetch'] if '--no-fetch' in sys.argv else []))
+                            '--sweat'] + (['--no-fetch'] if '--no-fetch' in sys.argv else []) + (['--live'] if L else [])
+                           + ([f'--dir={DIR}'] if DIR else []))
         if r.returncode:
             sys.exit('finals_value.py --sweat failed: the preview is written without a new sweat')
-    sw = J['preview']['sweat'] = sweat_part(players, game_of, last_team, [t['code'] for t in teams])
+        if L and not any(g['state'] != 'pre' for g in L['games']):
+            shutil.copy2(SWEAT_F, SWEAT_PRE)            # no game started yet: this is the "before kickoff" sweat
+    sw = J['preview']['sweat'] = sweat_part(players, game_of, last_team, [t['code'] for t in teams], live=L)
     if sw:      # one set of numbers on the tab: the teams' projections and chances from the sweat (the books' lines)
         for t in teams:
             s_ = sw['teams'][t['code']]

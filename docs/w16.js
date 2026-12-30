@@ -71,8 +71,11 @@ const w16pct = (v) => (isNum(v) ? (v < 0.001 && v > 0 ? '<0.1%' : (100 * v).toFi
 const w16who = (list) => (list || []).map(([n, v]) => `${n} ${v > 0 ? '+' : '−'}${Math.abs(100 * v).toFixed(0)}`).join(', ');
 const f2 = (v) => (isNum(v) ? v.toFixed(2) : '–');
 
-// ------------------------------------------------ Week 17 before bbmdb serves the finals (build/week17_preview.py): only
-// your own finalists, their players' week-17 lines and games, and who is on more than one of them
+// ------------------------------------------------ Week 17 on our own projection (build/week17_preview.py; bbmdb, which
+// posted the finalists, now forwards to UD Tracker, which shuts out scripts): your own finalists, their players' week-17
+// lines and games, who is on more than one of them, and the sweat. During the games (build/live.py) the same page
+// carries the points so far and the chances on the games as they stand, beside the numbers from before kickoff.
+const pvNow = (r) => (r.state === 'in' || r.state === 'final' ? `${f1(r.now || 0)}${r.state === 'in' ? ' (on)' : ''}` : '–');
 function drawPreview(J) {
   const box = $(`w${J.week}-body`), P = J.preview, T = P.teams;
   const pl = (n) => P.players[n] || {};      // keyed by the name as the cards spell it
@@ -80,12 +83,16 @@ function drawPreview(J) {
   const seat = T.reduce((s, t) => s + (isNum(t.seat) ? t.seat : 0), 0);
   const best = T.slice().sort((a, b) => (b.p_first || 0) - (a.p_first || 0))[0];
   const kick = (s) => qlWhen(qlMs(s));
-  box.append(el('div', { cls: 'ql-status' }, [el('b', { text: 'Preview. ' }),
-    `Your ${T.length} Underdog team${T.length === 1 ? '' : 's'} in a final, before bbmdb posts the finals. ` +
-    `The full page (every finalist, your chances, the live sweat) replaces this once it does. ` +
+  const L = J.live;
+  const lv = L ? `Live: ${L.final} of ${L.games.length} games final${L.in_progress ? `, ${L.in_progress} on now` : ''} (ESPN ${w16time(L.updated)}). ` : '';
+  box.append(el('div', { cls: 'ql-status' }, [el('b', { text: L ? 'Week 17. ' : 'Before kickoff. ' }), lv +
+    `Your ${T.length} Underdog team${T.length === 1 ? '' : 's'} in a final, on our own projection against the likely field from your draft rooms ` +
+    '(bbmdb, which posted the finalists, now forwards to UD Tracker, which doesn\'t let scripts read it). ' +
     (P.dk_finalists.length ? `DraftKings: ${P.dk_finalists.length} lineup${P.dk_finalists.length === 1 ? '' : 's'} in a final.` : 'DraftKings: no lineup won its week-16 group.')]));
+  const started = !!(L && L.final + L.in_progress > 0);
   box.append(tilesOf([
-    ['Underdog finalists', String(T.length), T.map((t) => t.code).join(' · ')],
+    started ? ['Points now', T.map((t) => f1(t.now)).join(' · '), T.map((t) => `${t.code}: ${t.left} to play`).join(' · ')]
+      : ['Underdog finalists', String(T.length), T.map((t) => t.code).join(' · ')],
     [P.sweat ? 'Seats after week 16' : 'What the seats are worth', usd0(seat), P.sweat ? 'on season lines, minus what each was already paid' : 'expected prize, minus what each was already paid'],
     ['Best chance of first', best && isNum(best.p_first) ? `1 in ${Math.round(1 / best.p_first).toLocaleString()}` : '–', best ? `${best.code}, ${best.contest}` : ''],
     ['Shared players', String(P.shared.length), 'on two or more of your finalists'],
@@ -96,13 +103,16 @@ function drawPreview(J) {
     (P.team_from === 'sweat'
       ? 'Team projection, field average, chance of first and of the top five: the week 17 sweat below (the books\' lines). Seat: its value at the end of week 16, on season lines. '
       : `Team projection, field average, chance of first and of the top five: the finals model (finals_value.py, built ${String(P.finals_built || '').slice(0, 16).replace('T', ' ')} UTC), which simulates week 17 from season lines with a matchup factor and correlation within NFL teams and games, against a field weighted to look like the teams that reached the final. `) +
-    `Field: the share of that tournament's week-16 teams that had the player (bbmdb's week-16 table), until bbmdb posts the finalists.`);
+    'Field: the share of that tournament\'s week-16 teams that had the player (bbmdb\'s week-16 table, its last read before it closed).' +
+    (L ? ' Now: Underdog points so far (ESPN\'s box scores, scored as Underdog does; "on" = his game is being played). A line stays as it was before his game started.' : ''));
   box.append(cap);
-  if (P.sweat) drawFinalsSweat(box, P, kick);
+  if (P.sweat) drawFinalsSweat(box, P, kick, started);
   for (const t of T) {
     const d = el('details', { cls: 'fs-team', open: '' });
     d.append(el('summary', {}, [el('b', { text: `${t.code} · ${t.contest}` }),
-      ` · ${isNum(t.seats) ? t.seats.toLocaleString() + '-team final' : 'final'} · seat ${usd0(t.seat)} · projects ${f1(t.proj)} vs the field's ${f1(t.field_proj)}`]));
+      ` · ${isNum(t.seats) ? t.seats.toLocaleString() + '-team final' : 'final'} · ` +
+      (started ? `${f1(t.now)} now, ${t.left} to play · projects ${f1(t.proj)} vs the field's ${f1(t.field_proj)}`
+        : `seat ${usd0(t.seat)} · projects ${f1(t.proj)} vs the field's ${f1(t.field_proj)}`)]));
     const facts = [`Week 16: ${f1(t.pts16)}, ${ordinal(t.place16)} of ${t.pod16} in its pod`,
       isNum(t.p_first) ? `chance of first ${(100 * t.p_first).toFixed(2)}% (1 in ${Math.round(1 / t.p_first).toLocaleString()})` : null,
       isNum(t.p_top5) ? `top five ${(100 * t.p_top5).toFixed(1)}%` : null,
@@ -120,6 +130,7 @@ function drawPreview(J) {
         { k: 'opp', label: 'Week 17', fmt: (v, r) => (r.team ? `${r.team} ${v}` : '–') },
         { k: 'kick', label: 'Kickoff', fmt: (v) => kick(v), sortVal: (r) => r.kick || '' },
         { k: 'line', label: 'Line', num: true, fmt: (v) => (v > 0 ? f1(v) : '0'), title: 'Underdog half-PPR points expected in week 17' },
+        ...(L ? [{ k: 'now', label: 'Now', num: true, fmt: (v, r) => pvNow(r), sortVal: (r) => (isNum(r.now) ? r.now : -1), title: 'Underdog points so far' }] : []),
         { k: 'src', label: 'From', fmt: (v) => (v === 'props' ? 'props' : v) },
         { k: 'pts16', label: 'Week 16', num: true, fmt: (v) => f1(v) },
         { k: 'field', label: 'Field', num: true, fmt: (v) => (isNum(v) ? pct(v, 0) : '–'), title: 'share of the tournament\'s week-16 teams that had him' },
@@ -159,8 +170,8 @@ function drawPreview(J) {
 
 // the week-17 sweat on the preview (finals_value.py --sweat): what the finals are worth with the books' lines, each
 // final's chances, and the players to root for and against
-function drawFinalsSweat(box, P, kick) {
-  const S = P.sweat, T = S.total;
+function drawFinalsSweat(box, P, kick, started) {
+  const S = P.sweat, T = S.total, PRE = started ? S.pre : null;      // before the first kickoff the two would be the same
   const one = (p) => (isNum(p) && p > 0 ? `1 in ${Math.round(1 / p).toLocaleString()}` : '–');
   const ab = (t) => t.replace(/^The /, '').split(' ').map((w) => (/^\d+$/.test(w) ? w : w[0])).join('');   // The Hound Dog 2 -> HD2
   const usdS = (v) => el('span', { cls: v > 0 ? 'up' : v < 0 ? 'down' : '', text: (v > 0 ? '+' : v < 0 ? '−' : '') + '$' + Math.round(Math.abs(v)).toLocaleString() });
@@ -169,32 +180,37 @@ function drawFinalsSweat(box, P, kick) {
   const finals = [...new Set(P.teams.map((t) => t.contest))];
   box.append(el('h3', { cls: 'section-sub', text: 'The week 17 sweat' }));
   box.append(tilesOf([
-    ['Expected from the finals', usd0(T.ev), `with the books' week-17 lines (${usd0(seat16)} on season lines after week 16)`],
-    ['Chance one of them wins', one(T.p_any_first), `first prize ${usd0(Math.min(...firsts))}${Math.max(...firsts) > Math.min(...firsts) ? ' to ' + usd0(Math.max(...firsts)) : ''}`],
+    PRE ? ['Expected from the finals', usd0(T.ev), `before kickoff ${usd0(PRE.total.ev)} (${usd0(seat16)} on season lines after week 16)`]
+      : ['Expected from the finals', usd0(T.ev), `with the books' week-17 lines (${usd0(seat16)} on season lines after week 16)`],
+    ['Chance one of them wins', one(T.p_any_first), (PRE ? `before kickoff ${one(PRE.total.p_any_first)}; ` : '') + `first prize ${usd0(Math.min(...firsts))}${Math.max(...firsts) > Math.min(...firsts) ? ' to ' + usd0(Math.max(...firsts)) : ''}`],
     ['$1,000 or more', pct(100 * T.p_over['1000'], 1), `$10,000 or more: ${pct(100 * T.p_over['10000'], 1)}`],
     ['Typical result', usd0(T.pct['50']), `half the simulations end below it; 9 in 10 below ${usd0(T.pct['90'])}`],
   ]));
   box.append(capMore(el('p', { cls: 'cap' }),
     'What each final is worth now, its chances, and about what it takes to win it; then the players to root for and against, by what a big game from him does to your expected finals winnings.',
     `${S.n_sim.toLocaleString()} simulations of week 17 (built ${String(S.built).slice(0, 16).replace('T', ' ')} UTC) on the sportsbook props of ${String(S.props || '').slice(0, 16).replace('T', ' ')} UTC, turned into Underdog points the way the Week 16 tab does; a player with no prop yet keeps his season line (with a matchup factor)` +
+    (PRE ? `; during the games, a game final counts his points, and a game on his points so far plus his line times the share of the game left (before kickoff: the run of ${String(PRE.built).slice(0, 16).replace('T', ' ')} UTC)` : '') +
     (S.hurt16.length ? `, and one hurt in week 16 with no prop yet (${S.hurt16.join(', ')}) plays in half the simulations` : '') + '. ' +
     'Each final\'s field is the finals model\'s: teams from your own draft rooms that got this far, weighted to match bbmdb\'s ownership and by their chance to win week 16. ' +
     'Your place in a simulation is the share of the field above your score; prizes come from the payout table, scaled so an average finalist is worth an average seat, minus what earlier rounds already paid. ' +
     'Effect: the change in your expected finals winnings when he scores one spread (standard deviation) above his line, with his teammates and his game as simulated (one regression over every player your finalists or 1% of a final\'s field have). ' +
     `Field: the share of each final's likely finalists that have him (${finals.map((t) => `${ab(t)} = ${t.replace(/^The /, '')}`).join(', ')}). Winning score: the middle of the simulated best scores in that final.`));
-  const tt = P.teams.map((t) => Object.assign({ code: t.code, contest: t.contest }, S.teams[t.code] || {}));
+  const tt = P.teams.map((t) => Object.assign({ code: t.code, contest: t.contest, now: t.now, left: t.left },
+    S.teams[t.code] || {}, { pre: PRE && PRE.teams[t.code] }));
   const tb = el('div');
   table(tb, {
     rows: tt, sort: 'ev',
     cols: [
       { k: 'code', label: 'Team' }, { k: 'contest', label: 'Final', fmt: (v, r) => `${v.replace(/^The /, '')} (${r.seats})` },
+      ...(PRE ? [{ k: 'now', label: 'Points now', num: true, fmt: (v, r) => `${f1(v)} (${r.left} to play)` }] : []),
       { k: 'ev', label: 'Worth now', num: true, fmt: (v) => usd0(v), title: 'expected prize with the books\' lines, minus what earlier rounds paid' },
-      { k: 'seat16', label: 'After week 16', num: true, fmt: (v) => usd0(v), title: 'the seat\'s value on season lines, from the end of week 16' },
-      { k: 'p_first', label: 'First', num: true, fmt: (v) => `${pct(100 * v, 2)} (${one(v)})` },
+      PRE ? { k: 'pre', label: 'Before kickoff', num: true, fmt: (v) => (v ? usd0(v.ev) : '–'), sortVal: (r) => (r.pre ? r.pre.ev : 0), title: 'worth before the first game' }
+        : { k: 'seat16', label: 'After week 16', num: true, fmt: (v) => usd0(v), title: 'the seat\'s value on season lines, from the end of week 16' },
+      { k: 'p_first', label: 'First', num: true, fmt: (v, r) => `${pct(100 * v, 2)} (${one(v)})` + (r.pre ? `, was ${pct(100 * r.pre.p_first, 2)}` : '') },
       { k: 'p_top10', label: 'Top 10', num: true, fmt: (v) => pct(100 * v, 1) },
       { k: 'p_over_min', label: 'Above the minimum prize', num: true, fmt: (v, r) => pct(100 * v, 0), title: 'finishing in a place that pays more than the last places do' },
       { k: 'proj', label: 'Projects', num: true, fmt: (v, r) => `${f1(v)} (field ${f1(r.field_proj)})` },
-      { k: 'p99', label: '1 in 100 week', num: true, fmt: (v) => f1(v), title: 'its 99th-percentile score' },
+      ...(PRE ? [] : [{ k: 'p99', label: '1 in 100 week', num: true, fmt: (v) => f1(v), title: 'its 99th-percentile score' }]),
       { k: 'win_score', label: 'Winning score', num: true, fmt: (v) => `about ${Math.round(v)}` },
     ],
   });
@@ -204,9 +220,11 @@ function drawFinalsSweat(box, P, kick) {
     { k: 'opp', label: 'Week 17', fmt: (v, r) => (r.team ? `${r.team} ${v}` : '–') },
     { k: 'kick', label: 'Kickoff', fmt: (v) => kick(v), sortVal: (r) => r.kick || '' },
     { k: 'line', label: 'Line', num: true, fmt: (v) => f1(v), title: 'Underdog half-PPR points expected in week 17' },
+    ...(PRE ? [{ k: 'now', label: 'Now', num: true, fmt: (v, r) => pvNow(r), sortVal: (r) => (isNum(r.now) ? r.now : -1), title: 'Underdog points so far' }] : []),
     { k: 'mine', label: 'Your teams', fmt: (v) => (v.length ? v.join(' · ') : '–'), sortVal: (r) => r.mine.length },
     { k: 'own', label: 'Field', fmt: (v) => finals.map((t) => `${ab(t)} ${pct(v[t], 0)}`).join(' · '), sortVal: (r) => Math.max(...finals.map((t) => r.own[t] || 0)) },
-    { k: 'eff', label: 'Effect', num: true, fmt: (v) => usdS(v), title: 'change in your expected finals winnings per +1 SD from him' },
+    { k: 'eff', label: 'Effect', num: true, fmt: (v) => usdS(v), title: 'change in your expected finals winnings per +1 SD from him' + (PRE ? ' (of what is left of his game)' : '') },
+    ...(PRE ? [{ k: 'eff_pre', label: 'Before kickoff', num: true, fmt: (v) => (isNum(v) ? usdS(v) : '–'), title: 'his effect before the first game' }] : []),
     { k: 'top', label: 'Mostly through', fmt: (v, r) => { const [c, x] = Object.entries(r.by).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]; return `${c} ${x > 0 ? '+' : '−'}$${Math.round(Math.abs(x))}`; } },
   ];
   for (const [label, sign, note] of [['Root for', 1, 'Mostly your own players. A player you share with the field can still help you overall.'],

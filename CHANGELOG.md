@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-30: Week 17 runs live on our own projection (bbmdb is gone)
+
+- **bbmdb.com closed.** Since 2026-12-30 every request to bbmdb.com is forwarded to udtracker.app (UD Tracker). Its robots.txt disallows ClaudeBot from the whole site and every agent from `/best-ball/mine` and `/api/`, and a cookie check turns scripts away, so nothing here reads it (owner OK or not). `fetch_bbmdb.py` now prints why and sends no request (a request to bbmdb.com would be redirected there); `run_all.py` carries on with the last reads in `data/external/`. Milly Metrics is gone too (owner).
+- **The Week 17 tab is the preview, made live** (owner: "can you just have our own projection"). `build/live.py` picks the Week 17 pass when `week17.json` is the preview and there is no `ud_real_s17.json` (`preview_mode`): it reads ESPN as in week 16, writes `data/live/w17_preview_live.json` and runs `week17_preview.py --sweat --live`, which re-runs `finals_value.py --sweat --live` on the games as they stand:
+  - a game final: the player's points, no spread; a game on: points so far + his pre-kickoff line × the share left (spread × its square root, never below the points so far); he plays if he has a box-score line yet;
+  - each player's line is frozen at his game's kickoff (`w17_preview_frozen.json`; the books take a game's props down), and the page shows that line (`w17_preview_lines.json`);
+  - the last sweat before the first kickoff is kept as `finals_sweat_w17_pre.json`: its worth, chances and effects go beside the live ones once a game has started.
+- **Page** (`docs/w16.js`): status "Live: N of 16 games final" with the ESPN time; a Points now tile and column (each finalist's best ball now and how many of its players have yet to play); each player's points so far ("on" while his game is being played) in the team, root-for and root-against tables; worth, chance of first and each player's effect before kickoff beside the live ones. The bbmdb wording is replaced (bbmdb "now forwards to UD Tracker, which doesn't let scripts read it").
+- `live.py` summary for the pass, `strip_times` ignores the sweat's build times (no commit when only they changed), `live_history.py` records the preview (each finalist's chance of first and expected prize, the total). `--rehearse 16 --scenario 4,1` rehearses week 17 on week 16's box scores (checked: 2 minutes a pass; $517 before kickoff).
+- Refreshed before kickoff on the 2026-12-29 17:37 UTC props: $517 expected from the four finals, 1 in 91 that one of them wins.
+- Tests: `tests/test_week17_live.py` (history snapshot, build times, `live_of`); `tests/smoke.js` checks the live status, the points now and the before-kickoff numbers once a game has started.
+
 ## 2026-12-29 (night): pick'em left out of the Underdog money
 
 - Owner: "dont include pick'em". `ud_money.py` leaves pick'em out of `ud_money.json`, together with its No Sweat refunds and token bonus. It is gone from the Seasons tab's tiles, the other-games table and the all-in total; the ledger check still counts it. Underdog all-in is now −$771.60 (was −$1,115.31; pick'em was −$343.71), and promotions are back to +$752.40. This replaces the same evening's move of the pick'em promos ($35) into promotions.

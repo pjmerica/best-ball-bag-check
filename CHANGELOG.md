@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-02: a shinier look (owner: "update my website to be more shiny")
+
+- **Style only** (`docs/style.css`, the logo in `docs/index.html`); no data, script or wording changes. The new layer is one block at the end of `style.css` ("the finish"), over the colors and fonts at its top.
+- **Header:** frosted glass over the page, with a gradient line along its bottom edge and a "BB" logo in the site's blue-to-violet gradient (also the tab icon). The open part (Sweat / 2026 season / History) is filled with the gradient, the open tab is underlined in it, and the live dot pulses.
+- **Page:** a soft blue/violet glow behind the top, page titles larger. Cards and tiles sit on soft shadows; tiles have a gradient strip along the top and capital-letter labels. Clickable cards lift under the pointer; the start-here links show an arrow.
+- **Tables:** capital-letter headers and light stripes; wide tables still fit where they did.
+- **Status lines, notes and warnings:** a tinted wash behind their colored edge.
+- **Dark mode:** a blue-black palette (cards `#151a23`). The chart colors are unchanged: against the new card color their contrast is 5.1-6.3:1 (5.1-6.4 before), and white text on the gradient is 4.9:1 or more.
+- **Reduced motion:** anyone whose device asks for less motion gets no pulse, fades or lifts.
+
 ## 2026-12-30: Week 17 runs live on our own projection (bbmdb is gone)
 
 - **bbmdb.com closed.** Since 2026-12-30 every request to bbmdb.com is forwarded to udtracker.app (UD Tracker). Its robots.txt disallows ClaudeBot from the whole site and every agent from `/best-ball/mine` and `/api/`, and a cookie check turns scripts away, so nothing here reads it (owner OK or not). `fetch_bbmdb.py` now prints why and sends no request (a request to bbmdb.com would be redirected there); `run_all.py` carries on with the last reads in `data/external/`. Milly Metrics is gone too (owner).
